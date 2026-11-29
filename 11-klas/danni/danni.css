@@ -17,9 +17,9 @@ body{--acc:#1d6f42}
 .fn p{color:var(--muted)}
 .fn.or{--c:#e8860a}.fn.gr{--c:#2a8f6f}.fn.rd{--c:#d93f3f}.fn.bl{--c:#3b6fd4}
 /* формула в тъмна кутия */
-.fx{background:#1c2230;border-radius:12px;padding:12px 16px;margin:8px 0;overflow-x:auto}
-.fx code{display:block;color:#ffd166;font:700 15px "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;white-space:pre-wrap;overflow-wrap:anywhere;background:none;padding:0}
-.fx small{display:block;color:#aab3c5;font:13.5px/1.5 "Nunito Sans",system-ui,sans-serif;margin-top:6px;white-space:normal}
+.fx{background:#eaf7ef;border:1px solid #bfe3cb;border-left:4px solid #2a8f5a;border-radius:12px;padding:12px 16px;margin:8px 0;overflow-x:auto}
+.fx code{display:block;color:#0f4a2a;font:700 15px "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;white-space:pre-wrap;overflow-wrap:anywhere;background:none;padding:0}
+.fx small{display:block;color:#3d6650;font:13.5px/1.5 "Nunito Sans",system-ui,sans-serif;margin-top:6px;white-space:normal}
 .lbl{font-weight:800;margin:14px 0 6px;font-size:15px}
 /* таблица на истинността */
 .tt{width:auto;min-width:0;font-size:14.5px}
@@ -44,3 +44,11 @@ main .band>.wrap>.muted{max-width:72ch}
 .task .ans .fx{margin-bottom:0}
 #test .row{justify-content:center}
 .stack2{display:grid;gap:22px}
+/* тест: веднага след отговора */
+.qz.answered .why{display:block}
+.qz label:has(input:disabled){cursor:default}
+.qz .verdict{margin:10px 6px 0;font:800 16px Nunito,sans-serif}
+.qz .verdict.yes{color:#0b6b35}
+.qz .verdict.no{color:#b3260e}
+.qz .verdict b{font-family:"JetBrains Mono",Consolas,monospace;font-variant-ligatures:none}
+.qz .why{font-size:15px}

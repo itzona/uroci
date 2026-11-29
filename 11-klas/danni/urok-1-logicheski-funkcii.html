@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261127b">
-<link rel="stylesheet" href="danni.css?v=20261203">
+<link rel="stylesheet" href="danni.css?v=20261204">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body>
@@ -93,7 +93,7 @@
 <section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
-    <p class="muted">14 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
+    <p class="muted">14 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
   </div>
@@ -132,6 +132,21 @@ document.getElementById("zadachi").addEventListener("click",e=>{const b=e.target
 const QUIZ=[["Какво връща =AND(TRUE; FALSE)?", ["TRUE", "FALSE", "Грешка", "0"], 1, "AND връща TRUE само когато ВСИЧКИ аргументи са TRUE."], ["Какво връща =OR(FALSE; FALSE; TRUE)?", ["FALSE", "TRUE", "Грешка", "Зависи"], 1, "OR връща TRUE ако ПОНЕ ЕДИН аргумент е TRUE."], ["Какво връща =NOT(TRUE)?", ["TRUE", "1", "FALSE", "Грешка"], 2, "NOT обръща стойността – TRUE става FALSE."], ["=IF(AND(10&gt;5; 3&gt;1); \"Да\"; \"Не\") връща:", ["\"Не\"", "\"Да\"", "TRUE", "Грешка"], 1, "И двете условия са TRUE, затова AND е TRUE и IF връща „Да“."], ["=IF(OR(5&gt;10; 3&lt;1); \"A\"; \"B\") връща:", ["\"A\"", "FALSE", "\"B\"", "Грешка"], 2, "И двете условия са FALSE, затова OR е FALSE и IF връща „B“."], ["Какво връща =IF(5&gt;10; \"A\"; IF(5&gt;3; \"B\"; \"C\"))?", ["\"A\"", "\"B\"", "\"C\"", "FALSE"], 1, "5&gt;10 е FALSE, затова се изпълнява вложеният IF: 5&gt;3 е TRUE → „B“."], ["В A1 е 4. Какво връща =IF(A1&gt;=5; \"Добър\"; IF(A1&gt;=3; \"Среден\"; \"Слаб\"))?", ["\"Добър\"", "\"Слаб\"", "Грешка", "\"Среден\""], 3, "A1&gt;=5 е FALSE, преминава се към вложения IF: 4&gt;=3 е TRUE → „Среден“."], ["Колко IF функции могат да се влагат една в друга в Excel?", ["Най-много 2", "Най-много 7", "До 64 нива", "Не могат да се влагат"], 2, "Могат до 64 нива, но дългите вериги са трудни за четене – често е по-добре да се ползва CHOOSE."], ["Какво връща =CHOOSE(3; \"A\"; \"B\"; \"C\"; \"D\")?", ["A", "B", "D", "C"], 3, "Индексът 3 избира третата стойност – „C“."], ["Какво връща =CHOOSE(5; \"Да\"; \"Не\"; \"Може би\")?", ["Може би", "#VALUE!", "0", "#N/A"], 1, "Индексът е по-голям от броя на стойностите (3), затова Excel връща #VALUE!."], ["В A1 има 6. Какво връща =CHOOSE(A1; \"Пон\"; \"Вт\"; \"Ср\"; \"Чт\"; \"Пт\"; \"Съб\"; \"Нд\")?", ["Пт", "Нд", "Чт", "Съб"], 3, "Индексът 6 избира шестата стойност от списъка – „Съб“."], ["В B2 има оценка 4. Коя формула връща „Добър“ за оценки 2–6 (Слаб, Среден, Добър, Мн. добър, Отличен)?", ["=CHOOSE(B2; \"Слаб\"; \"Среден\"; \"Добър\"; \"Мн. добър\"; \"Отличен\")", "=CHOOSE(B2+1; ...)", "=CHOOSE(B2-1; \"Слаб\"; \"Среден\"; \"Добър\"; \"Мн. добър\"; \"Отличен\")", "=CHOOSE(\"Добър\"; B2)"], 2, "Оценка 2 трябва да е индекс 1, затова от оценката се изважда 1. При 4 → индекс 3 → „Добър“."], ["С кой инструмент ще оцветите автоматично всички оценки под 3?", ["Sort", "Merge &amp; Center", "Условно форматиране", "Filter"], 2, "Conditional Formatting оцветява клетки според правило и се променя заедно с данните."], ["Коя комбинация отваря прозореца „Формат на клетки“ (Format Cells)?", ["Ctrl+1", "Ctrl+T", "Ctrl+Shift+L", "Ctrl+B"], 0, "Ctrl+1 отваря Format Cells – формат на числа, дати, валута и др."]];
 </script>
 <script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
 <script src="../../totop.js?v=20261129" defer></script>
 </body>
 </html>
