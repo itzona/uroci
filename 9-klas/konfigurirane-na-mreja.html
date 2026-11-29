@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свързване и конфигуриране на малка мрежа – Уроци по ИТ, 9. клас</title>
+<link rel="stylesheet" href="../style.css?v=20261122a">
+<link rel="icon" type="image/svg+xml" href="../icons/9-klas.svg">
+<style>
+/* урок 3 и упражнения: допълнителни елементи */
+.theme-9klas .sim label.il,.theme-9klas .kconvrow label,.theme-9klas .sim p>label{display:inline;font-size:1rem;color:var(--ink)}
+.theme-9klas input[type=text],.theme-9klas input[type=number],.theme-9klas .kx select{font:inherit;padding:6px 10px;border:1px solid #9fb1c1;border-radius:6px;background:#fff;color:var(--ink)}
+.theme-9klas input[type=number]{width:6.5em}
+.theme-9klas .kmap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.theme-9klas .kmap div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--sea);border-radius:8px;padding:8px 12px;min-width:120px}
+.theme-9klas .kmap b{display:block}.theme-9klas .kmap span{font-size:.9rem;color:var(--muted)}
+.theme-9klas .kmap i{font-style:normal;color:var(--sea);font-weight:700;font-size:1.3rem}
+.theme-9klas .kip{font-family:Consolas,"Courier New",monospace;font-size:1.1rem;background:#eef2f6;border-radius:6px;padding:6px 10px;display:inline-block;word-break:break-all}
+.theme-9klas .bintab th{width:9em}.theme-9klas .bintab td{text-align:center;font-weight:600}
+.theme-9klas .bits{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.theme-9klas .bits button{width:52px;border:1px solid #9fb1c1;border-radius:8px;background:#fff;padding:4px 0 6px;color:var(--ink);cursor:pointer;font-family:inherit}
+.theme-9klas .bits button small{display:block;font-size:.75rem;color:var(--muted)}
+.theme-9klas .bits button b{display:block;font-size:1.5rem;font-family:Consolas,monospace}
+.theme-9klas .bits button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.theme-9klas .bits button.on small{color:#dff2f3}
+.theme-9klas .kdiv{font-family:Consolas,"Courier New",monospace;font-size:.95rem;line-height:1.55;white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin-top:8px}
+.theme-9klas .kdiv b{color:var(--sea-d)}
+.theme-9klas .kres{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:10px}
+.theme-9klas .kres .seg{display:inline-block;padding:2px 8px;border-radius:5px;font-family:Consolas,monospace;font-weight:700;margin:2px}
+.theme-9klas .seg.n{background:var(--sea-l);color:var(--sea-d)}.theme-9klas .seg.h{background:var(--amber-l);color:#a8650f}
+.theme-9klas .ksteps{counter-reset:s;list-style:none;padding:0}
+.theme-9klas .ksteps li{position:relative;padding:8px 12px 8px 50px;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:8px}
+.theme-9klas .ksteps li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--sea);color:#fff;text-align:center;font-weight:700;line-height:26px}
+.theme-9klas .kurl{font-family:Consolas,"Courier New",monospace;font-size:1.25rem;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;word-break:break-all;text-align:center}
+.theme-9klas .kurl span{padding:2px 6px;border-radius:5px;font-weight:700}
+.theme-9klas .u1{background:var(--sea-l);color:var(--sea-d)}.theme-9klas .u2{background:var(--amber-l);color:#a8650f}.theme-9klas .u3{background:#e3e9f0;color:var(--ink)}
+.theme-9klas .kwin{border:1px solid #9fb1c1;border-radius:6px;background:#fff;box-shadow:0 4px 14px rgba(20,38,61,.15);max-width:400px;font-family:"Segoe UI",system-ui,sans-serif;font-size:.9rem;overflow:hidden}
+.theme-9klas .kwt{background:#eef2f6;padding:6px 10px;font-weight:600;border-bottom:1px solid #cfdae4}
+.theme-9klas .kwb{padding:10px 14px}
+.theme-9klas .kwb label{display:flex;align-items:center;gap:6px;margin:4px 0;color:var(--ink);font-size:.9rem;flex-direction:row}
+.theme-9klas .kwf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0 5px 22px}
+.theme-9klas .kwf input{width:10.5em;font-family:Consolas,monospace;font-size:.9rem;padding:3px 6px;border:1px solid #9fb1c1;border-radius:3px;color:var(--ink);background:#fff}
+.theme-9klas .kwf input:disabled{background:#f0f0f0;color:#9aa5b1}
+.theme-9klas .kwf input.ok{border-color:var(--ok);background:var(--ok-l)}.theme-9klas .kwf input.bad{border-color:var(--bad);background:var(--bad-l)}
+.theme-9klas .kterm pre{background:#0f1b2b;color:#d6e2ee;border-radius:8px;padding:12px 16px;overflow-x:auto;font-size:.9rem;margin:12px 0}
+/* упражнения */
+.theme-9klas .kx{border:1px solid var(--line);border-radius:10px;padding:10px 18px 14px;background:#f8fbfd;margin:16px 0}
+.theme-9klas .kx h3{margin-top:6px}
+.theme-9klas .kx .big{font-family:Consolas,monospace;font-size:1.5rem;font-weight:700;color:var(--sea-d)}
+.theme-9klas .kfb{font-weight:600;min-height:1.4em;margin:6px 0}
+.theme-9klas .kfb.y{color:var(--ok)}.theme-9klas .kfb.n{color:var(--bad)}
+.theme-9klas .kscore{font-size:.92rem;color:var(--muted)}
+.theme-9klas .kmatch{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:6px 12px;align-items:center}
+.theme-9klas .kmatch select,.theme-9klas .kmatch input{width:100%;min-width:0;max-width:100%}
+.theme-9klas .mono{overflow-wrap:anywhere}
+.theme-9klas .kmatch select.ok{border-color:var(--ok);background:var(--ok-l)}.theme-9klas .kmatch select.bad{border-color:var(--bad);background:var(--bad-l)}
+.theme-9klas .kchoice{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.theme-9klas .kchoice .opt{width:auto;display:inline-block;margin:0}
+.theme-9klas .ktabin td input{width:100%;min-width:9em}
+@media (max-width:560px){.theme-9klas .bits button{width:38px}.theme-9klas .bits button b{font-size:1.2rem}.theme-9klas .kmatch{grid-template-columns:minmax(0,1fr)}.theme-9klas .kwf{flex-direction:column;align-items:flex-start;margin-left:0}}
+</style>
+</head>
+<body class="theme-9klas">
+<div class="bg" id="bg" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pcicon" viewBox="0 0 128 128"><image href="data:image/webp;base64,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" width="128" height="128"/></symbol></svg>
+<nav class="top" id="menu" aria-label="Меню"><div class="nav-in"><a href="https://itzona.github.io/">Начало</a><a href="index.html">9. клас</a><a href="kompyutarni-mreji.html">1. Компютърни мрежи</a><a href="ustroystva-i-sredi.html">2. Устройства и среди</a><a href="konfigurirane-na-mreja.html" class="on" aria-current="page">3. Конфигуриране на мрежа</a><a href="krastoslovica.html">Упражнения и задачи</a></div></nav>
+<header style="background-image:linear-gradient(90deg,rgba(20,38,61,.97) 35%,rgba(20,38,61,.5)),var(--hdimg)"><div class="head-in"><img src="лого.png" alt="Лого на 127. СУ „Иван Николаевич Денкоглу“" onerror="this.style.display='none'"><div><p class="kick">Информационни технологии · 9. клас · Урок 3</p><h1>Свързване и конфигуриране на малка мрежа. Споделяне на ресурси</h1></div></div></header><nav class="sub" aria-label="Съдържание"><div class="nav-in"><a class="up" href="#menu">↑ Меню</a><a href="#k1">1. Протоколи</a><a href="#k2">2. IP адрес</a><a href="#k3">3. Маска</a><a href="#k4">4. Шлюз</a><a href="#k5">5. Домейни и DNS</a><a href="#k6">6. URL</a><a href="#k7">7. Настройки</a><a href="#k8">8. Споделяне</a><a href="#ksum">Обобщение</a><a href="#ktest">Тест</a></div></nav><main>
+
+<section id="k0"><h2>Какво ще научиш</h2>
+<p class="lead">Как компютрите в мрежата се „разбират“ помежду си, как всеки от тях получава адрес и как се стига от името на сайта до сървъра. Накрая ще настроиш мрежата на компютъра и ще споделиш папка и принтер.</p>
+<div class="kmap" aria-label="Пътят на заявката в урока">
+ <div><b>Протокол</b><span>общият „език“</span></div><i aria-hidden="true">→</i>
+ <div><b>IP адрес</b><span>номер на устройството</span></div><i aria-hidden="true">→</i>
+ <div><b>Маска</b><span>коя е моята мрежа</span></div><i aria-hidden="true">→</i>
+ <div><b>Шлюз</b><span>изход към интернет</span></div><i aria-hidden="true">→</i>
+ <div><b>DNS</b><span>име → IP адрес</span></div>
+</div>
+<div class="ex"><b class="t">Упражнения</b>След урока реши задачите и упражненията на страница <a href="krastoslovica.html">„Упражнения и задачи“</a> – там има и проверка на отговорите.</div>
+</section>
+
+<section id="k1"><h2>1. Протоколи в интернет</h2>
+<div class="box"><b class="t">Мрежов протокол</b>Система от правила, която определя как се обменя информация между компютри и устройства, свързани в мрежа.</div>
+<p>За всяка задача в мрежата има отделен протокол. Ето най-използваните:</p>
+<div class="grid3">
+ <div class="card sm"><div class="txt"><span class="badge">HTTP / HTTPS</span><h4>Уеб страници</h4><p><b>Hypertext Transfer Protocol</b> – обмен на хипертекст (WWW). Уеб страниците са написани на HTML (HyperText Markup Language).</p><details class="more"><summary aria-label="Още инфо" title="Още инфо">+</summary><p class="pm">HTTPS (HTTP Secure) е защитената версия – данните между браузъра и сървъра са шифрирани. Познава се по катинара в адресното поле.</p></details></div></div>
+ <div class="card sm"><div class="txt"><span class="badge">FTP</span><h4>Файлове</h4><p><b>File Transfer Protocol</b> – пренос (трансфер) на файлове между компютри, например качване на сайт на сървъра.</p></div></div>
+ <div class="card sm"><div class="txt"><span class="badge">SMTP</span><h4>Изпращане на поща</h4><p><b>Simple Mail Transfer Protocol</b> – изпраща имейли със снимки и документи към пощенския сървър.</p></div></div>
+ <div class="card sm"><div class="txt"><span class="badge">POP3 / IMAP</span><h4>Получаване на поща</h4><p><b>Post Office Protocol 3</b> и <b>Internet Message Access Protocol</b> – пращат заявки до пощенския сървър и изтеглят писмата.</p><details class="more"><summary aria-label="Още инфо" title="Още инфо">+</summary><p class="pm">POP3 обикновено сваля писмата на устройството. IMAP ги държи на сървъра, затова пощата изглежда еднакво на телефона и на компютъра.</p></details></div></div>
+ <div class="card sm"><div class="txt"><span class="badge">IRC</span><h4>Чат</h4><p><b>Internet Relay Chat</b> – разговори в реално време.</p></div></div>
+ <div class="card sm"><div class="txt"><span class="badge">TCP/IP</span><h4>Основата на интернет</h4><p>Пакет от протоколи, нужни за работа в интернет. Носи името на двата най-важни – <b>TCP</b> и <b>IP</b>.</p></div></div>
+</div>
+<h3>TCP и IP – как пътуват данните</h3>
+<div class="grid2">
+ <div class="box" style="margin:0"><b class="t">IP (Internet Protocol)</b><ul><li>дава на всяко устройство уникален адрес – <b>IP адрес</b>;</li><li>разделя информацията на части – <b>пакети</b>;</li><li>към всеки пакет прикрепя <b>хедър</b> (заглавна част) с IP адреса на подателя и на получателя.</li></ul></div>
+ <div class="box" style="margin:0"><b class="t">TCP (Transmission Control Protocol)</b><ul><li>изгражда връзка между подателя и получателя;</li><li>следи дали всички пакети са пристигнали и праща отново изгубените;</li><li>подрежда пакетите в правилния ред – осигурява <b>надеждност</b>.</li></ul></div>
+</div>
+<figure style="max-width:660px;margin:18px auto"><svg viewBox="0 0 660 230" role="img" aria-label="Съобщението се разделя на пакети 1, 2 и 3, всеки с хедър с адресите. Пакетите пътуват по различни пътища и пристигат в ред 2, 3, 1. TCP ги подрежда отново в 1, 2, 3.">
+<rect x="10" y="20" width="120" height="70" rx="8" class="dv"/><text x="70" y="50" class="w">Подател</text><text x="70" y="70" class="w sm">192.168.1.10</text>
+<rect x="530" y="20" width="120" height="70" rx="8" class="dv"/><text x="590" y="50" class="w">Получател</text><text x="590" y="70" class="w sm">93.184.216.34</text>
+<path d="M140 55C230 -5 430 -5 520 55" class="ln" stroke-dasharray="6 5"/><path d="M140 55C230 110 430 110 520 55" class="ln" stroke-dasharray="6 5"/>
+<g><rect x="200" y="12" width="26" height="22" rx="3" fill="#e7a23a"/><rect x="226" y="12" width="34" height="22" rx="3" fill="#cfe0ee" stroke="#14263d"/><text x="213" y="28" class="sm">H</text><text x="243" y="28" class="sm">1</text></g>
+<g><rect x="300" y="4" width="26" height="22" rx="3" fill="#e7a23a"/><rect x="326" y="4" width="34" height="22" rx="3" fill="#cfe0ee" stroke="#14263d"/><text x="313" y="20" class="sm">H</text><text x="343" y="20" class="sm">3</text></g>
+<g><rect x="380" y="72" width="26" height="22" rx="3" fill="#e7a23a"/><rect x="406" y="72" width="34" height="22" rx="3" fill="#cfe0ee" stroke="#14263d"/><text x="393" y="88" class="sm">H</text><text x="423" y="88" class="sm">2</text></g>
+<text x="330" y="125" class="sm">пакетите могат да минат по различни пътища</text>
+<text x="70" y="160" style="font-weight:700">1. Разделяне (IP)</text>
+<g transform="translate(10 172)"><rect width="40" height="26" rx="3" fill="#cfe0ee" stroke="#14263d"/><text x="20" y="18" class="sm">1</text><rect x="44" width="40" height="26" rx="3" fill="#cfe0ee" stroke="#14263d"/><text x="64" y="18" class="sm">2</text><rect x="88" width="40" height="26" rx="3" fill="#cfe0ee" stroke="#14263d"/><text x="108" y="18" class="sm">3</text></g>
+<text x="330" y="160" style="font-weight:700">2. Пристигат разбъркани</text>
+<g transform="translate(266 172)"><rect width="40" height="26" rx="3" fill="#cfe0ee" stroke="#14263d"/><text x="20" y="18" class="sm">2</text><rect x="44" width="40" height="26" rx="3" fill="#cfe0ee" stroke="#14263d"/><text x="64" y="18" class="sm">3</text><rect x="88" width="40" height="26" rx="3" fill="#cfe0ee" stroke="#14263d"/><text x="108" y="18" class="sm">1</text></g>
+<text x="590" y="160" style="font-weight:700">3. Подреждане (TCP)</text>
+<g transform="translate(526 172)"><rect width="40" height="26" rx="3" fill="#e0f4e8" stroke="#1b7f4a"/><text x="20" y="18" class="sm">1</text><rect x="44" width="40" height="26" rx="3" fill="#e0f4e8" stroke="#1b7f4a"/><text x="64" y="18" class="sm">2</text><rect x="88" width="40" height="26" rx="3" fill="#e0f4e8" stroke="#1b7f4a"/><text x="108" y="18" class="sm">3</text></g>
+<text x="330" y="222" class="sm">H – хедър с IP адреса на подателя и на получателя</text>
+</svg><figcaption>IP адресира и пренася пакетите, а TCP се грижи всички да пристигнат и да се подредят.</figcaption></figure>
+</section>
+
+<section id="k2"><h2>2. Адрес на компютър (IP адрес)</h2>
+<div class="box"><b class="t">IP адрес</b>Уникален номер на всяко устройство в мрежата. По него пакетите намират получателя – както писмото намира къщата по адреса ѝ.</div>
+<div class="grid2">
+ <div class="card"><div class="txt"><span class="badge">IPv4</span><h4>4 числа, разделени с точки</h4><p>Всяко число заема <b>1 байт</b> (8 бита), затова е от <b>0 до 255</b>. Общо 32 бита.</p><p class="kip">198.140.68.19</p><details class="more"><summary aria-label="Още инфо" title="Още инфо">+</summary><p class="pm">Възможните адреси са 256<sup>4</sup> = 2<sup>32</sup> ≈ 4,3 милиарда. Устройствата в света са повече, затова адресите не стигат.</p></details></div></div>
+ <div class="card"><div class="txt"><span class="badge">IPv6</span><h4>8 числа, разделени с двоеточие</h4><p>Числата са в <b>шестнайсетична</b> бройна система и всяко заема <b>2 байта</b>. Общо 128 бита.</p><p class="kip">bc43:5dee:ac3d:2fa3:3a4a:bf:ae8b:3bab</p><details class="more"><summary aria-label="Още инфо" title="Още инфо">+</summary><p class="pm">IPv6 е създаден, защото адресите IPv4 започнали да не стигат. Адресите IPv6 са 2<sup>128</sup> – практически неизчерпаеми.</p></details></div></div>
+</div>
+
+<h3>IPv4 адресът в двоичен вид</h3>
+<p>Компютърът „вижда“ адреса като 32 нули и единици – по 8 бита за всяко число. Например <span class="mono">192.168.1.10</span> е:</p>
+<div class="tablewrap"><table class="bintab"><tr><th>Десетично</th><td>192</td><td>168</td><td>1</td><td>10</td></tr><tr><th>Двоично</th><td class="mono">11000000</td><td class="mono">10101000</td><td class="mono">00000001</td><td class="mono">00001010</td></tr></table></div>
+<div class="grid2">
+ <div class="ex" style="margin:0"><b class="t">Десетично → двоично</b>Дели числото на 2, докато стигнеш 0, и записвай остатъците. Прочети ги <b>отдолу нагоре</b> и допълни с нули отпред до 8 цифри.<br><span class="mono">10:2=5 ост.0 · 5:2=2 ост.1 · 2:2=1 ост.0 · 1:2=0 ост.1</span><br>10<sub>(10)</sub> = 1010 → <b>00001010</b><sub>(2)</sub></div>
+ <div class="ex" style="margin:0"><b class="t">Двоично → десетично</b>Всяка позиция има тегло 128, 64, 32, 16, 8, 4, 2, 1. Събери теглата, където има 1.<br><span class="mono">10101000 = 1·2<sup>7</sup>+1·2<sup>5</sup>+1·2<sup>3</sup></span><br>= 128 + 32 + 8 = <b>168</b><sub>(10)</sub></div>
+</div>
+<div class="sim kconv"><h3 style="margin-top:0">Опитай сам: превключвай битовете</h3>
+<p>Натисни бит, за да го смениш от 0 на 1. Или въведи число от 0 до 255 и виж деленето на 2.</p>
+<div class="bits" id="kbits"></div>
+<p class="kconvrow"><label for="kdec">Десетично:</label> <input id="kdec" type="number" min="0" max="255" value="168" inputmode="numeric"> <span id="kbinout" class="mono"></span></p>
+<div class="kdiv" id="ksteps" aria-live="polite"></div>
+</div>
+
+<h3>Структура на IP адреса</h3>
+<p>IP адресите се раздават от регистриращи организации – всеки интернет доставчик иска от тях „блок от адреси“. Адресът има <b>две части</b>:</p>
+<figure style="max-width:520px;margin:12px auto"><svg viewBox="0 0 520 110" role="img" aria-label="IP адрес 192.168.1.10: първите три числа 192.168.1 са адрес на мрежата, последното 10 е адрес на компютъра (хоста)">
+<rect x="20" y="20" width="330" height="44" rx="8" fill="#dff2f3" stroke="#0d7f87" stroke-width="2"/><text x="185" y="49" style="font-size:22px;font-weight:700">192 . 168 . 1 .</text>
+<rect x="360" y="20" width="140" height="44" rx="8" fill="#fdf1da" stroke="#e7a23a" stroke-width="2"/><text x="430" y="49" style="font-size:22px;font-weight:700">10</text>
+<text x="185" y="90" style="font-weight:700;fill:#095d63">адрес на мрежата</text><text x="430" y="90" style="font-weight:700;fill:#a8650f">адрес на компютъра (хост)</text></svg></figure>
+<p>Всички компютри в кабинета имат еднаква мрежова част и различен номер на хоста.</p>
+
+<h3>Класове IP адреси</h3>
+<p>Първото число на адреса показва за какъв обхват е мрежата:</p>
+<div class="tablewrap"><table><tr><th>Първо число</th><th>Клас</th><th>Предназначение</th></tr><tr><td>от 1 до 127</td><td><b>A</b></td><td>за много големи мрежи</td></tr><tr><td>от 128 до 191</td><td><b>B</b></td><td>за средни мрежи</td></tr><tr><td>от 192 до 223</td><td><b>C</b></td><td>за малки локални мрежи</td></tr><tr><td>от 224 до 239</td><td><b>D</b></td><td>за групово разпращане (multicast)</td></tr><tr><td>от 240 до 255</td><td><b>E</b></td><td>за експериментални адреси</td></tr></table></div>
+<details class="more"><summary aria-label="Покажи подробности: специални адреси" title="Покажи подробности: специални адреси">+</summary><p>Адресите, които започват със <b>127</b>, са запазени за самия компютър. <span class="mono">127.0.0.1</span> (localhost) означава „аз“. Днес класовете се използват най-вече за ориентир – мрежите се делят гъвкаво с помощта на маската.</p></details>
+
+<h3>Видове IP адреси</h3>
+<div class="grid2">
+ <div class="card sm"><div class="txt"><span class="badge">Статичен (постоянен)</span><p>При всяко свързване адресът <b>остава същият</b>. Задава се ръчно от администратора или от доставчика. Използва се за сървъри и мрежови принтери.</p></div></div>
+ <div class="card sm"><div class="txt"><span class="badge">Динамичен</span><p>Адресът <b>се променя</b> при всяко включване в мрежата. Задава се автоматично от <b>DHCP</b> сървър (Dynamic Host Configuration Protocol). У дома това обикновено е рутерът.</p></div></div>
+ <div class="card sm"><div class="txt"><span class="badge">Публичен</span><p>Достъпен е <b>директно от интернет</b>. Имат го сървърите и рутерът към доставчика.</p></div></div>
+ <div class="card sm"><div class="txt"><span class="badge">Частен</span><p>Използва се <b>само в локалната мрежа</b> и не може да се достъпи директно от интернет.</p></div></div>
+</div>
+<div class="tablewrap"><table><tr><th>Диапазони на частните адреси IPv4</th></tr><tr><td class="mono">10.0.0.0 – 10.255.255.255</td></tr><tr><td class="mono">172.16.0.0 – 172.31.255.255</td></tr><tr><td class="mono">192.168.0.0 – 192.168.255.255</td></tr></table></div>
+<div class="sim"><h3 style="margin-top:0">Анализатор на IP адрес</h3>
+<p><label for="kip">Въведи IPv4 адрес:</label> <input id="kip" type="text" value="192.168.1.10" autocomplete="off" spellcheck="false" style="width:13em"> <button type="button" class="btn" id="kipgo">Анализирай</button></p>
+<div id="kipout" aria-live="polite"></div>
+</div>
+<div class="ex"><b class="t">Проучи</b>Каква е мрежата, към която е свързан компютърът в кабинета? Какъв е номерът на хоста, с който е определен той? Как се прави това – виж <a href="#k7">точка 7</a>.</div>
+</section>
+
+<section id="k3"><h2>3. Подмрежова маска (Subnet mask)</h2>
+<div class="box"><b class="t">Подмрежова маска</b>32-битово число – поредица от <b>единици</b>, следвани от <b>нули</b>. Показва кои битове от IP адреса са за <b>мрежата</b> (единиците) и кои – за <b>компютъра</b> в нея (нулите).</div>
+<figure style="max-width:640px;margin:16px auto"><svg viewBox="0 0 640 150" role="img" aria-label="Маска 255.255.255.0: 24 единици за мрежата и 8 нули за компютъра">
+<g style="font-family:Consolas,monospace"><text x="80" y="40" style="font-size:20px;font-family:Consolas,monospace">11111111</text><text x="160" y="40" style="font-size:20px">.</text><text x="240" y="40" style="font-size:20px;font-family:Consolas,monospace">11111111</text><text x="320" y="40" style="font-size:20px">.</text><text x="400" y="40" style="font-size:20px;font-family:Consolas,monospace">11111111</text><text x="480" y="40" style="font-size:20px">.</text><text x="560" y="40" style="font-size:20px;font-family:Consolas,monospace;fill:#a8650f">00000000</text></g>
+<path d="M30 50q0 10 10 10h30l10 8 10-8h30q10 0 10-10M190 50q0 10 10 10h30l10 8 10-8h30q10 0 10-10M350 50q0 10 10 10h30l10 8 10-8h30q10 0 10-10M510 50q0 10 10 10h30l10 8 10-8h30q10 0 10-10" class="ln" style="stroke:#14263d"/>
+<text x="80" y="90" style="font-size:17px;font-weight:700">255</text><text x="240" y="90" style="font-size:17px;font-weight:700">255</text><text x="400" y="90" style="font-size:17px;font-weight:700">255</text><text x="560" y="90" style="font-size:17px;font-weight:700">0</text>
+<rect x="30" y="104" width="420" height="30" rx="6" fill="#dff2f3" stroke="#0d7f87"/><text x="240" y="124" style="font-weight:700;fill:#095d63">мрежа (24 бита)</text>
+<rect x="510" y="104" width="100" height="30" rx="6" fill="#fdf1da" stroke="#e7a23a"/><text x="560" y="124" style="font-weight:700;fill:#a8650f">компютър</text></svg></figure>
+<ul><li>Маската <span class="mono">255.255.255.0</span> дава локална мрежа с <b>256 адреса</b> (0–255 в последното число).</li><li>Компютрите от една мрежа имат <b>една и съща маска</b>.</li><li>Маската и IP адресът се задават от администратора или от интернет доставчика.</li></ul>
+<details class="more"><summary aria-label="Покажи подробности: колко устройства" title="Покажи подробности: колко устройства">+</summary><p>От 256-те адреса два са запазени: <span class="mono">.0</span> е адресът на самата мрежа, а <span class="mono">.255</span> е за разпращане до всички (broadcast). Остават <b>254</b> адреса за устройства. Маската често се записва и кратко: <span class="mono">192.168.1.10/24</span> – 24 единици.</p></details>
+<div class="ex"><b class="t">Пример</b>Компютър А: <span class="mono">192.168.1.10</span>, компютър Б: <span class="mono">192.168.1.25</span>, маска <span class="mono">255.255.255.0</span>. Първите три числа съвпадат → двата компютъра са <b>в една мрежа</b> и общуват директно. Компютър В: <span class="mono">192.168.2.7</span> е в друга мрежа – до него се стига през шлюза.</div>
+</section>
+
+<section id="k4"><h2>4. Шлюз (Gateway)</h2>
+<div class="box"><b class="t">Шлюз</b>Хардуер или софтуер, който пренася данните от една мрежа към друга – например от локалната мрежа към интернет и обратно. Най-често това е <b>рутерът</b> (маршрутизаторът), а неговият адрес е адресът на шлюза.</div>
+<p><b>Default Gateway</b> (шлюз по подразбиране) е адресът, към който компютърът праща всичко, предназначено <b>извън неговата мрежа</b> – обикновено към интернет.</p>
+<figure style="max-width:700px;margin:16px auto"><svg viewBox="0 0 700 300" role="img" aria-label="Рутер с интернет и две локални мрежи 192.168.2.0 и 192.168.3.0. Шлюзът на първата мрежа е 192.168.2.1, на втората – 192.168.3.1.">
+<path d="M70 64a22 22 0 0 1 8-40 30 30 0 0 1 55-8 24 24 0 0 1 32 22 18 18 0 0 1-6 26z" fill="#cfe0ee" stroke="#14263d" stroke-width="2"/><text x="112" y="50">Интернет</text>
+<line x1="165" y1="52" x2="290" y2="52" stroke="#14263d" stroke-width="3"/>
+<rect x="290" y="30" width="120" height="44" rx="8" class="dv"/><text x="350" y="57" class="w" style="font-weight:700">Рутер</text>
+<line x1="310" y1="74" x2="175" y2="130" stroke="#14263d" stroke-width="3"/><line x1="390" y1="74" x2="525" y2="130" stroke="#14263d" stroke-width="3"/>
+<rect x="148" y="94" width="104" height="24" rx="5" fill="#fdf1da" stroke="#e7a23a"/><text x="200" y="111" class="sm" style="font-weight:700">шлюз 192.168.2.1</text>
+<rect x="448" y="94" width="104" height="24" rx="5" fill="#fdf1da" stroke="#e7a23a"/><text x="500" y="111" class="sm" style="font-weight:700">шлюз 192.168.3.1</text>
+<rect x="115" y="130" width="120" height="30" rx="6" fill="#2a3f58"/><text x="175" y="150" class="w sm">Суич</text>
+<rect x="465" y="130" width="120" height="30" rx="6" fill="#2a3f58"/><text x="525" y="150" class="w sm">Суич</text>
+<g class="ln"><path d="M140 160L65 205M175 160v45M210 160l75 45M490 160l-75 45M525 160v45M560 160l75 45"/></g>
+<g><rect x="46" y="205" width="38" height="38" rx="8" fill="#fff"/><use href="#pcicon" x="46" y="205" width="38" height="38"/><rect x="156" y="205" width="38" height="38" rx="8" fill="#fff"/><use href="#pcicon" x="156" y="205" width="38" height="38"/><rect x="266" y="205" width="38" height="38" rx="8" fill="#fff"/><use href="#pcicon" x="266" y="205" width="38" height="38"/><rect x="396" y="205" width="38" height="38" rx="8" fill="#fff"/><use href="#pcicon" x="396" y="205" width="38" height="38"/><rect x="506" y="205" width="38" height="38" rx="8" fill="#fff"/><use href="#pcicon" x="506" y="205" width="38" height="38"/><rect x="616" y="205" width="38" height="38" rx="8" fill="#fff"/><use href="#pcicon" x="616" y="205" width="38" height="38"/></g>
+<g class="sm"><text x="65" y="260" class="sm">192.168.2.10</text><text x="175" y="260" class="sm">192.168.2.11</text><text x="285" y="260" class="sm">192.168.2.12</text><text x="415" y="260" class="sm">192.168.3.10</text><text x="525" y="260" class="sm">192.168.3.11</text><text x="635" y="260" class="sm">192.168.3.12</text></g>
+<text x="175" y="290" style="font-weight:700;fill:#095d63">Мрежа 192.168.2.0</text><text x="525" y="290" style="font-weight:700;fill:#095d63">Мрежа 192.168.3.0</text>
+</svg><figcaption>Компютрите от една мрежа общуват през суича. Към другата мрежа и към интернет данните минават през шлюза – рутера.</figcaption></figure>
+</section>
+
+<section id="k5"><h2>5. Домейни и DNS</h2>
+<p class="lead">Числата се помнят трудно. Затова в интернет IP адресите се заменят с имена – <b>домейни</b> (от англ. domain – област, владение).</p>
+<div class="box"><b class="t">Домейн</b>Уникално буквено име, на което съответства IP адрес. Образува се от думи на латиница без интервали, разделени с точки – например <span class="mono">mon.bg</span>.</div>
+<div class="box"><b class="t">DNS (Domain Name System)</b>Специални сървъри, които пазят кой домейн на кой IP адрес съответства – като телефонен указател на интернет. Свързани са в дървовидна (йерархична) структура.<br><span class="mono">google.com ⇄ 172.217.4.78</span></div>
+<h3>Нива на домейните</h3>
+<p>Колкото <b>по-надясно</b> е думата в името, толкова по-високо е нивото ѝ. Името се чете от най-малката част към най-голямата.</p>
+<figure style="max-width:560px;margin:14px auto"><svg viewBox="0 0 560 120" role="img" aria-label="Домейнът bg.wikipedia.org: org е първо ниво, wikipedia е второ ниво, bg е трето ниво">
+<rect x="40" y="16" width="90" height="46" rx="8" fill="#fdf1da" stroke="#e7a23a" stroke-width="2"/><text x="85" y="46" style="font-size:22px;font-weight:700">bg</text>
+<text x="140" y="46" style="font-size:24px;font-weight:700">.</text>
+<rect x="150" y="16" width="200" height="46" rx="8" fill="#dff2f3" stroke="#0d7f87" stroke-width="2"/><text x="250" y="46" style="font-size:22px;font-weight:700">wikipedia</text>
+<text x="360" y="46" style="font-size:24px;font-weight:700">.</text>
+<rect x="370" y="16" width="110" height="46" rx="8" class="dv"/><text x="425" y="46" class="w" style="font-size:22px;font-weight:700">org</text>
+<text x="85" y="88" style="font-weight:700">3. ниво</text><text x="250" y="88" style="font-weight:700">2. ниво</text><text x="425" y="88" style="font-weight:700">1. ниво</text>
+<path d="M80 108H480" class="ln" stroke="#14263d"/><path d="M470 102l10 6-10 6" fill="none" stroke="#8ea3b6" stroke-width="2"/><text x="280" y="104" class="sm" style="paint-order:stroke;stroke:#fff;stroke-width:6px">по-високо ниво →</text></svg></figure>
+<div class="grid3">
+ <div class="card sm"><div class="txt"><span class="badge">1. ниво (Top-Level Domain)</span><p><b>com</b> – търговски организации<br><b>edu</b> – образователни институции<br><b>net</b> – мрежови организации<br><b>org</b> – нетърговски организации<br><b>bg, uk, de</b> – държави (двубуквени)</p></div></div>
+ <div class="card sm"><div class="txt"><span class="badge">2. ниво</span><p>Регистрирани (закупени) домейни – поддомейни на първо ниво. Те са главните домейни на организациите.</p><p class="mono">google.com · wikipedia.org</p></div></div>
+ <div class="card sm"><div class="txt"><span class="badge">3. ниво</span><p>Поддомейни на второ ниво. Управляват се от собствениците на главния домейн.</p><p class="mono">bg.wikipedia.org · translate.google.bg</p></div></div>
+</div>
+<h3>Как се зарежда уеб сайт</h3>
+<ol class="ksteps">
+ <li><b>Въвеждаш името на сайта</b> в адресното поле на браузъра, например <span class="mono">mon.bg</span>.</li>
+ <li><b>Браузърът пита DNS сървъра:</b> „Какъв е IP адресът на mon.bg?“</li>
+ <li><b>DNS сървърът отговаря</b> с IP адреса на сървъра на сайта.</li>
+ <li><b>Браузърът се свързва</b> с този IP адрес и зарежда страницата.</li>
+</ol>
+<div class="ex"><b class="t">Защо е удобно</b>Ако сайтът се премести на друг сървър с нов IP адрес, домейнът остава същият – променя се само записът в DNS.</div>
+</section>
+
+<section id="k6"><h2>6. Адрес на ресурс в интернет (URL)</h2>
+<div class="box"><b class="t">URL (Uniform Resource Locator)</b>Унифициран указател на ресурс – уникалният адрес на документ, страница или файл в интернет. Показва как и откъде да се вземе ресурсът.</div>
+<p class="kurl" aria-label="https://en.wikipedia.org/wiki/Computer"><span class="u1">https</span>://<span class="u2">en.wikipedia.org</span>/<span class="u3">wiki/Computer</span></p>
+<div class="grid3">
+ <div class="ex" style="margin:0;border-color:#0d7f87;background:#dff2f3"><b class="t">Протокол</b><span class="mono">https</span> – как се взема ресурсът.</div>
+ <div class="ex" style="margin:0"><b class="t">Домейн (сървър)</b><span class="mono">en.wikipedia.org</span> – <b>en</b> е поддомейн на <b>wikipedia.org</b>, а <b>wikipedia</b> – на домейна от първо ниво <b>org</b>.</div>
+ <div class="ex" style="margin:0;border-color:#14263d;background:#eef2f6"><b class="t">Път до ресурса</b><span class="mono">wiki/Computer</span> – къде точно на сървъра е страницата.</div>
+</div>
+</section>
+
+<section id="k7"><h2>7. Настройване на мрежата в Windows</h2>
+<p class="lead">За да работи в мрежата, компютърът трябва да знае четири неща: своя <b>IP адрес</b>, <b>маската</b>, <b>шлюза</b> и <b>DNS сървъра</b>.</p>
+<div class="split"><div>
+<h3 style="margin-top:0">Къде са настройките</h3>
+<ol><li><b>Control Panel</b> → <b>Network and Sharing Center</b>.</li><li>Щракни върху връзката (Ethernet или Wi-Fi) → отваря се <b>Status</b>. Бутонът <b>Details</b> показва всички текущи настройки.</li><li>Бутон <b>Properties</b> → маркирай <b>Internet Protocol Version 4 (TCP/IPv4)</b> → <b>Properties</b>.</li><li>Избери начина:<ul><li><b>Obtain an IP address automatically</b> – динамичен адрес от DHCP;</li><li><b>Use the following IP address</b> – статичен адрес, който въвеждаш сам, заедно с DNS сървъра.</li></ul></li></ol>
+<details class="more"><summary aria-label="Покажи подробности: Windows 11" title="Покажи подробности: Windows 11">+</summary><p>В Windows 11: <b>Settings</b> → <b>Network &amp; internet</b> → Ethernet или Wi-Fi → <b>IP assignment</b> → <b>Edit</b> → Manual. Старият прозорец се отваря и с <b>Win + R</b> → <span class="mono">ncpa.cpl</span>.</p></details>
+</div><div>
+<div class="kwin" role="group" aria-label="Пример: прозорец Internet Protocol Version 4 Properties">
+ <div class="kwt">Internet Protocol Version 4 (TCP/IPv4) Properties</div>
+ <div class="kwb">
+  <label><input type="radio" name="kwm" value="a"> Obtain an IP address automatically</label>
+  <label><input type="radio" name="kwm" value="s" checked> Use the following IP address:</label>
+  <div class="kwf"><span>IP address:</span><input value="192.168.1.25" readonly></div>
+  <div class="kwf"><span>Subnet mask:</span><input value="255.255.255.0" readonly></div>
+  <div class="kwf"><span>Default gateway:</span><input value="192.168.1.1" readonly></div>
+  <div class="kwf"><span>Preferred DNS server:</span><input value="192.168.1.1" readonly></div>
+ </div>
+</div>
+<p style="font-size:.92rem;color:var(--muted)">Пример за статични настройки. Избери „Obtain…“, за да видиш как полетата се заключват.</p>
+</div></div>
+<h3>Команден ред: бърза проверка</h3>
+<p>Натисни <b>Start</b>, напиши <span class="mono">cmd</span> и натисни <b>Enter</b>. После въведи:</p>
+<div class="tablewrap"><table><tr><th>Команда</th><th>Какво показва</th></tr><tr><td class="mono">ipconfig</td><td>IP адреса, маската и шлюза – под „Ethernet adapter“ или „Wireless LAN adapter“</td></tr><tr><td class="mono">ipconfig /all</td><td>всичко, плюс MAC адреса, DHCP и DNS сървърите</td></tr><tr><td class="mono">ping 192.168.1.1</td><td>дали има връзка с дадено устройство (тук – шлюза)</td></tr><tr><td class="mono">nslookup mon.bg</td><td>какъв IP адрес отговаря на домейна – питане към DNS</td></tr></table></div>
+<div class="kterm" aria-label="Примерен резултат от ipconfig"><pre>C:\&gt; ipconfig
+
+Ethernet adapter Ethernet:
+   IPv4 Address. . . . . . . . . . . : 192.168.1.25
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 192.168.1.1</pre></div>
+<div class="ex"><b class="t">Публичен IP адрес</b><code>ipconfig</code> показва <b>частния</b> адрес в локалната мрежа. Публичния адрес на рутера виждаш, като отвориш сайт, който показва IP адреса ти (например потърси „what is my IP“). Може да видиш IPv4 или IPv6 адрес – зависи от доставчика.</div>
+</section>
+
+<section id="k8"><h2>8. Споделяне на ресурси в локалната мрежа</h2>
+<div class="box"><b class="t">Споделени ресурси</b>Папки, файлове, принтери, програми и други ресурси на един компютър, до които имат достъп и другите компютри в мрежата.</div>
+<div class="ctabs" role="tablist" aria-label="Споделяне на ресурси"><button type="button" role="tab" id="kt-f" aria-controls="kp-f" aria-selected="true" tabindex="0">Споделяне на папка</button><button type="button" role="tab" id="kt-x" aria-controls="kp-x" aria-selected="false" tabindex="-1">Обмен на файлове</button><button type="button" role="tab" id="kt-p" aria-controls="kp-p" aria-selected="false" tabindex="-1">Споделяне на принтер</button><button type="button" role="tab" id="kt-a" aria-controls="kp-a" aria-selected="false" tabindex="-1">Добавяне на мрежов принтер</button></div>
+<div class="cpanel" role="tabpanel" id="kp-f" aria-labelledby="kt-f"><h3>Как да споделиш папка</h3><ol><li>Отвори <b>File Explorer</b> и намери папката.</li><li>Десен бутон → <b>Properties</b> → раздел <b>Sharing</b> → <b>Share…</b> (или <b>Give access to</b>).</li><li>Избери с кого споделяш (например <b>Everyone</b>) и правата: <b>Read</b> – само четене, <b>Read/Write</b> – и промяна.</li><li>Натисни <b>Share</b> → <b>Done</b>.</li></ol><details class="more"><summary aria-label="Покажи подробности: откриване в мрежата" title="Покажи подробности: откриване в мрежата">+</summary><p>За да виждат компютрите един друг, трябва да е включено <b>Network discovery</b> и <b>File and printer sharing</b>: Network and Sharing Center → <b>Change advanced sharing settings</b>.</p></details><div class="warn" style="background:var(--bad-l);border-left:5px solid var(--bad)"><b class="t">Внимание</b> Споделяй само това, което е нужно, и давай право за промяна само на хора, на които имаш доверие.</div></div>
+<div class="cpanel" role="tabpanel" id="kp-x" aria-labelledby="kt-x" hidden><h3>Как да вземеш файл от друг компютър</h3><ol><li>Папката на другия компютър трябва да е <b>споделена</b>.</li><li>В File Explorer отвори <b>Network</b> и намери компютъра.</li><li>Отвори споделената папка и маркирай файловете → <b>Copy</b>.</li><li>Отвори папка на своя компютър → <b>Paste</b>.</li></ol><p>Можеш да отвориш папката и директно, като напишеш в адресното поле <span class="mono">\\ИМЕ-НА-КОМПЮТЪРА</span> или <span class="mono">\\192.168.1.25</span>.</p></div>
+<div class="cpanel" role="tabpanel" id="kp-p" aria-labelledby="kt-p" hidden><h3>Как да споделиш принтер</h3><ol><li><b>Start</b> → <b>Windows System</b> → <b>Control Panel</b> → <b>Devices and Printers</b>.</li><li>Десен бутон върху принтера → <b>Printer properties</b>.</li><li>Раздел <b>Sharing</b> → отметни <b>Share this printer</b> → <b>OK</b>.</li></ol><p>В Windows 11 същото е в <b>Settings</b> → <b>Bluetooth &amp; devices</b> → <b>Printers &amp; scanners</b>.</p></div>
+<div class="cpanel" role="tabpanel" id="kp-a" aria-labelledby="kt-a" hidden><h3>Как да инсталираш мрежов принтер</h3><p>Мрежовият принтер получава собствен <b>IP адрес</b>, когато се свърже към мрежата.</p><ol><li><b>Control Panel</b> → <b>Devices and Printers</b> → <b>Add a printer</b>.</li><li>Избери принтера от списъка → <b>Next</b>.</li><li>Следвай указанията – принтерът се добавя.</li></ol><p>Ако принтерът не се показва, избери „The printer that I want isn't listed“ и въведи IP адреса му.</p></div>
+</section>
+
+<section id="ksum"><h2>Обобщение</h2>
+<div class="tablewrap"><table><tr><th>Понятие</th><th>Какво е</th><th>Пример</th></tr>
+<tr><td><b>Протокол</b></td><td>правила за обмен на информация</td><td>HTTP, FTP, SMTP, TCP/IP</td></tr>
+<tr><td><b>IP адрес</b></td><td>уникален номер на устройството</td><td class="mono">192.168.1.25</td></tr>
+<tr><td><b>Подмрежова маска</b></td><td>коя част от адреса е мрежата и коя – компютърът</td><td class="mono">255.255.255.0</td></tr>
+<tr><td><b>Шлюз (Default Gateway)</b></td><td>адресът на рутера – изходът към други мрежи</td><td class="mono">192.168.1.1</td></tr>
+<tr><td><b>DHCP</b></td><td>сървър, който раздава IP адреси автоматично</td><td>домашният рутер</td></tr>
+<tr><td><b>Домейн</b></td><td>буквено име вместо IP адрес</td><td class="mono">mon.bg</td></tr>
+<tr><td><b>DNS</b></td><td>превежда домейна в IP адрес</td><td class="mono">mon.bg → IP</td></tr>
+<tr><td><b>URL</b></td><td>пълният адрес на ресурс в интернет</td><td class="mono">https://en.wikipedia.org/wiki/Computer</td></tr></table></div>
+</section>
+
+<section id="ktest"><h2>Кратък тест</h2><p class="lead">12 въпроса. Отговорът се проверява веднага и получаваш обяснение.</p><div id="kquiz"></div><div class="result" id="kresult" role="status"></div>
+<div class="ex"><b class="t">Продължи</b>Към <a href="krastoslovica.html">упражненията и задачите</a> – двоични числа, IP адреси, настройка на мрежа и кръстословица.</div></section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+
+<script>
+/* двоични битове и делене на 2 */
+(function(){
+  var host=document.getElementById('kbits'),dec=document.getElementById('kdec'),out=document.getElementById('kbinout'),st=document.getElementById('ksteps'),btn=[];
+  for(var i=7;i>=0;i--){(function(p){var b=document.createElement('button');b.type='button';b.innerHTML='<small>'+Math.pow(2,p)+'</small><b>0</b>';b.setAttribute('aria-label','Бит с тегло '+Math.pow(2,p));b.setAttribute('aria-pressed','false');
+    b.onclick=function(){var v=+dec.value||0;v^=Math.pow(2,p);dec.value=v;show(v);};host.appendChild(b);btn.push({b:b,w:Math.pow(2,p)});})(i);}
+  function bin(v){return ('00000000'+v.toString(2)).slice(-8);}
+  function show(v){
+    btn.forEach(function(o){var on=(v&o.w)>0;o.b.classList.toggle('on',on);o.b.querySelector('b').textContent=on?1:0;o.b.setAttribute('aria-pressed',on);});
+    var sum=btn.filter(function(o){return v&o.w}).map(function(o){return o.w});
+    out.innerHTML='= <b>'+bin(v)+'</b><sub>(2)</sub>';
+    var s='',n=v,rows=[];
+    if(n===0)rows.push('0 : 2 = 0   остатък <b>0</b>');
+    while(n>0){rows.push((n+' : 2 = '+Math.floor(n/2)).padEnd(15)+' остатък <b>'+(n%2)+'</b>');n=Math.floor(n/2);}
+    s='Делене на 2 (остатъците се четат отдолу нагоре):\n'+rows.join('\n')+'\n→ '+v.toString(2)+(v.toString(2).length<8?' → допълваме с нули: '+bin(v):'')+
+      '\n\nПроверка: '+(sum.length?sum.join(' + '):'0')+' = '+v;
+    st.innerHTML=s;
+  }
+  dec.addEventListener('input',function(){var v=parseInt(dec.value,10);if(isNaN(v)){return;}if(v>255){v=255;dec.value=255;}if(v<0){v=0;dec.value=0;}show(v);});
+  show(168);
+})();
+/* анализатор на IP адрес */
+(function(){
+  var inp=document.getElementById('kip'),out=document.getElementById('kipout');
+  function bin(v){return ('00000000'+v.toString(2)).slice(-8);}
+  function go(){
+    var t=inp.value.trim(),p=t.split('.');
+    if(p.length!==4||p.some(function(x){return !/^\d{1,3}$/.test(x)||+x>255;})){
+      out.innerHTML='<div class="kres"><b style="color:var(--bad)">Невалиден IPv4 адрес.</b> Трябва да има 4 цели числа от 0 до 255, разделени с точки, например 192.168.1.10.</div>';return;}
+    var n=p.map(Number),a=n[0],cls,use;
+    if(a===0){cls='–';use='специален адрес (0 не се дава на устройства)';}
+    else if(a===127){cls='A';use='запазен за самия компютър (localhost)';}
+    else if(a<=127){cls='A';use='много големи мрежи';}else if(a<=191){cls='B';use='средни мрежи';}else if(a<=223){cls='C';use='малки локални мрежи';}else if(a<=239){cls='D';use='групово разпращане';}else{cls='E';use='експериментални адреси';}
+    var priv=a===10||(a===172&&n[1]>=16&&n[1]<=31)||(a===192&&n[1]===168);
+    var kind=a===127?'адрес на самия компютър':priv?'<b>частен</b> – работи само в локалната мрежа':(a>=224?'специален (не е за обикновено устройство)':'<b>публичен</b> – достъпен от интернет');
+    out.innerHTML='<div class="kres"><p><b style="color:var(--ok)">Валиден IPv4 адрес.</b></p>'+
+      '<p>Двоично: <span class="mono">'+n.map(bin).join('.')+'</span></p>'+
+      '<p>Клас: <b>'+cls+'</b> ('+use+') · Вид: '+kind+'</p>'+
+      '<p>С маска 255.255.255.0: <span class="seg n">'+n.slice(0,3).join('.')+'.</span> <span class="seg h">'+n[3]+'</span><br><small>адрес на мрежата: <b>'+n.slice(0,3).join('.')+'.0</b> · номер на хоста: <b>'+n[3]+'</b>'+(n[3]===0?' (това е адресът на самата мрежа)':n[3]===255?' (това е адресът за разпращане до всички)':'')+'</small></p></div>';
+  }
+  document.getElementById('kipgo').onclick=go;inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});go();
+})();
+/* прозорец IPv4: автоматично или ръчно */
+document.querySelectorAll('.kwin input[name=kwm]').forEach(function(r){r.addEventListener('change',function(){var m=document.querySelector('.kwin input[name=kwm]:checked').value;document.querySelectorAll('.kwin .kwf input').forEach(function(x){x.disabled=m==='a';});});});
+/* раздели */
+document.querySelectorAll('.ctabs').forEach(function(bar){var t=[].slice.call(bar.querySelectorAll('[role=tab]'));
+function sel(x,f){t.forEach(function(b){var on=b===x;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});if(f)x.focus();}
+t.forEach(function(b,i){b.addEventListener('click',function(){sel(b)});b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();sel(t[(i+k+t.length)%t.length],1);}});});});
+/* тест */
+(function(){
+  var Q=[
+  {q:'Какво е мрежов протокол?',o:['Кабел, който свързва два компютъра','Система от правила за обмен на информация между устройства в мрежа','Програма за рисуване на мрежи','Адресът на рутера'],a:1,e:'Протоколът е набор от правила – общ „език“, по който устройствата в мрежата се разбират.'},
+  {q:'Кой протокол се използва за изпращане на електронна поща?',o:['FTP','HTTP','SMTP','IRC'],a:2,e:'SMTP (Simple Mail Transfer Protocol) изпраща писмата. POP3 и IMAP ги получават от сървъра.'},
+  {q:'Каква е задачата на TCP?',o:['Дава имена на сайтовете','Следи всички пакети да пристигнат и ги подрежда','Задава маската на мрежата','Печата документи по мрежата'],a:1,e:'TCP (Transmission Control Protocol) осигурява надеждност: праща отново изгубените пакети и ги подрежда.'},
+  {q:'Кой от адресите е валиден IPv4 адрес?',o:['192.168.1.300','192.168.1','10.0.0.25','bc43:5dee::1'],a:2,e:'IPv4 има 4 числа от 0 до 255. 300 е твърде голямо, а последният адрес е IPv6.'},
+  {q:'Колко бита има IPv4 адресът?',o:['8','16','32','128'],a:2,e:'4 числа по 8 бита (1 байт) = 32 бита. IPv6 има 128 бита.'},
+  {q:'Колко е 10 в двоична бройна система (с 8 бита)?',o:['00001010','00000110','00010100','10100000'],a:0,e:'10 = 8 + 2, затова единиците са на позиции с тегло 8 и 2: 00001010.'},
+  {q:'Кой адрес е частен?',o:['8.8.8.8','192.168.0.15','172.217.4.78','194.153.145.104'],a:1,e:'Частните диапазони са 10.x.x.x, 172.16–31.x.x и 192.168.x.x.'},
+  {q:'Какво показва подмрежовата маска?',o:['Скоростта на мрежата','Коя част от IP адреса е за мрежата и коя – за компютъра','Паролата на Wi-Fi мрежата','Името на компютъра'],a:1,e:'Единиците в маската отбелязват мрежовата част, а нулите – частта за компютъра.'},
+  {q:'Какво е Default Gateway?',o:['Адресът на устройството (обикновено рутера), през което се излиза към друга мрежа','Адресът на принтера','Най-бързият кабел в мрежата','Програма за споделяне на папки'],a:0,e:'Шлюзът по подразбиране е изходът от локалната мрежа – обикновено адресът на рутера.'},
+  {q:'Какво прави DNS сървърът?',o:['Раздава IP адреси автоматично','Превежда домейна в IP адрес','Пази файловете на сайта','Свързва кабелите в кабинета'],a:1,e:'DNS е като телефонен указател: по името (домейна) намира IP адреса. IP адресите автоматично ги раздава DHCP.'},
+  {q:'В адреса bg.wikipedia.org кое е домейнът от първо ниво?',o:['bg','wikipedia','org','wikipedia.org'],a:2,e:'Колкото по-надясно е думата, толкова по-високо е нивото. org е първо ниво, wikipedia – второ, bg – трето.'},
+  {q:'Коя настройка избираш, за да получи компютърът IP адрес автоматично?',o:['Use the following IP address','Obtain an IP address automatically','Share this printer','Add a printer'],a:1,e:'При „Obtain an IP address automatically“ адресът идва от DHCP сървъра – това е динамичен адрес.'}];
+  var box=document.getElementById('kquiz'),res=document.getElementById('kresult'),score=0,answered=0;
+  function render(){
+    box.innerHTML='';res.style.display='none';score=0;answered=0;
+    Q.forEach(function(it,qi){
+      var d=document.createElement('div');d.className='q';
+      var p=document.createElement('p');p.className='qt';p.textContent=(qi+1)+'. '+it.q;d.appendChild(p);
+      var fb=document.createElement('p');fb.className='fb';fb.setAttribute('aria-live','polite');var btns=[];
+      it.o.forEach(function(t,oi){
+        var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+        b.onclick=function(){
+          btns.forEach(function(x,xi){x.disabled=true;if(xi===it.a)x.className='opt right';});
+          if(oi===it.a){score++;fb.innerHTML='<b style="color:var(--ok)">Вярно.</b> '+it.e;}
+          else{b.className='opt wrong';fb.innerHTML='<b style="color:var(--bad)">Не е вярно.</b> '+it.e;}
+          if(++answered===Q.length)finish();
+        };
+        btns.push(b);d.appendChild(b);
+      });
+      d.appendChild(fb);box.appendChild(d);
+    });
+  }
+  function finish(){
+    var msg=score>=10?'Отлично! Можеш да конфигурираш малка мрежа.':score>=8?'Много добре! Прегледай въпросите с грешка.':score>=5?'Добре, но прочети темите отново.':'Прочети урока още веднъж и опитай пак.';
+    res.innerHTML='Резултат: <b>'+score+' от '+Q.length+'</b><br>'+msg+'<br><button type="button" class="btn" id="kretry" style="margin-top:10px;background:var(--amber);color:var(--ink)">Опитай отново</button>';
+    res.style.display='block';
+    document.getElementById('kretry').onclick=function(){render();document.getElementById('ktest').scrollIntoView();};
+    res.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  render();
+})();
+</script>
+<script>
+/* плаващи теми в фона: компютри, глобус, облак, сървър, Wi-Fi, поща и др. */
+(function(){
+  var icons=['<path d="M22 8v14M42 8v14M16 22h32v10a16 16 0 0 1-32 0zM32 48v10"/>','<path d="M32 30v26M24 56h16M20 18a17 17 0 0 0 0 24M44 18a17 17 0 0 1 0 24M26 24a8 8 0 0 0 0 12M38 24a8 8 0 0 1 0 12"/><circle cx="32" cy="30" r="3"/>','<path d="M8 50C24 50 20 14 36 14s12 36 20 36M8 40C24 40 20 24 36 24"/>','<rect x="8" y="20" width="48" height="26" rx="2"/><path d="M14 46v8M22 46v8M30 46v8M38 46v8M16 28h12v10H16z"/>',
+    '<rect x="8" y="10" width="48" height="32" rx="3"/><path d="M24 54h16M32 42v12"/>',
+    '<circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><path d="M10 32h44M14 20h36M14 44h36"/>',
+    '<path d="M18 46a10 10 0 0 1-1-20 14 14 0 0 1 27-3 11 11 0 0 1 2 23z"/>',
+    '<rect x="8" y="34" width="48" height="14" rx="3"/><path d="M18 41h.01M26 41h.01M34 41h.01M22 34l-6-14M42 34l6-14"/>',
+    '<rect x="12" y="8" width="40" height="14" rx="2"/><rect x="12" y="25" width="40" height="14" rx="2"/><rect x="12" y="42" width="40" height="14" rx="2"/><path d="M19 15h.01M19 32h.01M19 49h.01"/>',
+    '<path d="M8 26a34 34 0 0 1 48 0M15 34a23 23 0 0 1 34 0M23 42a12 12 0 0 1 18 0"/><circle cx="32" cy="50" r="2"/>',
+    '<rect x="8" y="14" width="48" height="36" rx="3"/><path d="M8 18l24 18 24-18"/>',
+    '<circle cx="32" cy="14" r="6"/><circle cx="12" cy="48" r="6"/><circle cx="52" cy="48" r="6"/><path d="M28 19L15 43M36 19l13 24M18 48h28"/>',
+    '<path d="M8 18h18l5 6h25v26H8z"/>',
+    '<rect x="14" y="28" width="36" height="26" rx="3"/><path d="M22 28v-8a10 10 0 0 1 20 0v8"/>'
+  ];
+  var seed=20261108;
+  function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+  var host=document.getElementById('bg'),N=window.innerWidth<700?14:38;
+  for(var i=0;i<N;i++){
+    var el=document.createElement('i'),s=Math.round(40+rnd()*50);
+    el.style.cssText='left:'+(function(){var r=rnd();return r<.32?rnd()*20:r<.64?80+rnd()*16:rnd()*96;})().toFixed(1)+'%;top:'+(rnd()*92).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;'+
+      '--t:'+(32+rnd()*38).toFixed(0)+'s;--d:-'+(rnd()*60).toFixed(0)+'s;'+
+      '--dx:'+((rnd()-.5)*90).toFixed(0)+'px;--dy:'+((rnd()-.5)*110).toFixed(0)+'px;'+
+      '--r0:'+((rnd()-.5)*24).toFixed(0)+'deg;--r1:'+((rnd()-.5)*24).toFixed(0)+'deg';
+    el.innerHTML='<svg viewBox="0 0 64 64">'+icons[Math.floor(rnd()*icons.length)]+'</svg>';
+    host.appendChild(el);
+  }
+})();
+</script>
+<script src="../totop.js?v=20261126" defer></script>
+</body>
+</html>
