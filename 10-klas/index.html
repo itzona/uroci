@@ -7,8 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <title>Информационни технологии – 10 клас</title>
-<link rel="stylesheet" href="../style.css?v=20261129c">
+<link rel="stylesheet" href="../style.css?v=20261130">
 <link rel="icon" type="image/svg+xml" href="../icons/10-klas.svg">
 </head>
 <body class="theme-12klas page-data page-klas">
@@ -58,23 +59,33 @@
 <div class="wrap">
   <nav id="nav"></nav>
   <main id="main">
-  <div class="hero"><h2>🎓 Информационни технологии – 10. клас</h2><p>Тук са всички учебни материали за <b>10. клас</b> – уроци със стъпка по стъпка обяснения, интерактивни симулатори, задачи за часа и тестове. Всички уроци са в менюто най-горе.</p><button onclick="go(0)">🚀 Започни с преговора</button></div>
+  <section class="khero">
+   <div class="ktxt">
+    <span class="ktag">Информационни технологии · 10. клас</span>
+    <h2>Всички уроци за 10. клас на едно място</h2>
+    <p>Уроци със стъпка по стъпка обяснения, интерактивни симулатори, задачи за часа и тестове. Всички уроци са и в менюто най-горе.</p>
+    <button class="kbtn" onclick="go(0)">🚀 Започни с преговора</button>
+   </div>
+   <div class="hart" aria-hidden="true"><div class="big">🎓</div><span class="w" style="left:4%;top:8%">Информация</span><span class="w" style="right:2%;top:4%">Python</span><span class="w" style="right:0;top:44%">Изкуствен интелект</span><span class="w" style="left:0;top:62%">Excel и VBA</span><span class="w" style="right:8%;bottom:4%">Безопасност</span></div>
+  </section>
 
   <h3>📚 Учебни раздели</h3>
   <p>Материалът е разделен на шест раздела. Всеки урок има обяснения, интерактивни упражнения, задача за часа и тест, а отделните уроци са в менюто най-горе.</p>
-  <div class="sg">
-   <div class="sc" style="cursor:pointer" onclick="go(0)"><div class="mk"><div style="font-size:34px;text-align:center;line-height:50px">🧭</div><div style="width:75%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div><div style="width:55%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div></div><div class="tx"><b>Преговор и входно ниво</b>Припомняме основното от 9. клас – мрежи, файлове, формули в таблици и сигурни пароли – и проверяваме откъде тръгваме.</div></div>
-   <div class="sc" style="cursor:pointer" onclick="go(1)"><div class="mk"><div style="font-size:34px;text-align:center;line-height:50px">🟣</div><div style="width:75%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div><div style="width:55%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div></div><div class="tx"><b>Обработка на информацията и комуникация</b>Как да разпознаваме достоверна информация и фалшиви новини, как да работим заедно в общи документи и какво трябва да знаем, когато ползваме изкуствен интелект.</div></div>
-   <div class="sc" style="cursor:pointer" onclick="go(5)"><div class="mk"><div style="font-size:34px;text-align:center;line-height:50px">🔵</div><div style="width:75%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div><div style="width:55%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div></div><div class="tx"><b>Програмиране и изкуствен интелект</b>Алгоритми и блок-схеми, първи програми на Python, работа с реални данни и диаграми, как се обучава изкуственият интелект и защо личните данни са важни. Завършва с проект за анализ на данни.</div></div>
-   <div class="sc" style="cursor:pointer" onclick="go(14)"><div class="mk"><div style="font-size:34px;text-align:center;line-height:50px">🟢</div><div style="width:75%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div><div style="width:55%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div></div><div class="tx"><b>Решаване на проблеми и безопасност</b>Как да откриваме и решаваме проблеми с компютъра и мрежата стъпка по стъпка, как да ползваме чатбот като помощник и как технологиите влияят на здравето и околната среда.</div></div>
-   <div class="sc" id="makrosi" style="cursor:pointer" onclick="go(21)"><div class="mk"><div style="font-size:34px;text-align:center;line-height:50px">📗</div><div style="width:75%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div><div style="width:55%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div></div><div class="tx"><b>Макроси в Excel</b>Как Excel да върши повтарящата се работа вместо нас: записване на макроси, код на VBA с клетки, цикли и условия и автоматичен дневник с отчети.</div></div>
-   <div class="sc" style="cursor:pointer" onclick="go(19)"><div class="mk"><div style="font-size:34px;text-align:center;line-height:50px">🏁</div><div style="width:75%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div><div style="width:55%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div></div><div class="tx"><b>Какво научихте в 10. клас</b>Обобщение на понятията и уменията от годината и годишен тест за проверка.</div></div>
+  <div class="kgrid">
+   <a class="kcard s0" href="it/preg.html"><span class="kic">🧭</span><h4>Преговор и входно ниво</h4><p>Припомняме основното от 9. клас – мрежи, файлове, формули в таблици и сигурни пароли – и проверяваме откъде тръгваме.</p><span class="kgo">Към преговора →</span></a>
+   <a class="kcard s1" href="it/urok-01-validnost-na-informaciyata.html"><span class="kic">🟣</span><h4>Обработка на информацията и комуникация</h4><p>Как да разпознаваме достоверна информация и фалшиви новини, как да работим заедно в общи документи и какво трябва да знаем, когато ползваме изкуствен интелект.</p><span class="kgo">Към уроците →</span></a>
+   <a class="kcard s2" href="it/urok-04-algoritam.html"><span class="kic">🔵</span><h4>Програмиране и изкуствен интелект</h4><p>Алгоритми и блок-схеми, първи програми на Python, работа с реални данни и диаграми, как се обучава изкуственият интелект и защо личните данни са важни. Завършва с проект за анализ на данни.</p><span class="kgo">Към уроците →</span></a>
+   <a class="kcard s3" href="it/urok-12-reshavane-na-problemi.html"><span class="kic">🟢</span><h4>Решаване на проблеми и безопасност</h4><p>Как да откриваме и решаваме проблеми с компютъра и мрежата стъпка по стъпка, как да ползваме чатбот като помощник и как технологиите влияят на здравето и околната среда.</p><span class="kgo">Към уроците →</span></a>
+   <a class="kcard s5" id="makrosi" href="it/makrosi-1-zapisvane-na-makros.html"><span class="kic">📗</span><h4>Макроси в Excel</h4><p>Как Excel да върши повтарящата се работа вместо нас: записване на макроси, код на VBA с клетки, цикли и условия и автоматичен дневник с отчети.</p><span class="kgo">Към уроците →</span></a>
+   <a class="kcard s4" href="it/obobshtenie.html"><span class="kic">🏁</span><h4>Какво научихте в 10. клас</h4><p>Обобщение на понятията и уменията от годината и годишен тест за проверка.</p><span class="kgo">Към обобщението →</span></a>
   </div>
-  <div class="fact">🐍 Полетата с бутон „▶ Изпълни“ пускат истински Python в браузъра. Първия път се зарежда до 20 секунди и изисква интернет.</div>
+  <div class="fact knote">🐍 Полетата с бутон „▶ Изпълни“ пускат истински Python в браузъра. Първия път се зарежда до 20 секунди и изисква интернет.</div>
 
+  <section class="kabout">
   <h3>📘 За предмета</h3>
   <p>Предметът „Информационни технологии“ в 10. клас продължава 9. клас. Развива умения, които са полезни във всяка професия: работа с електронни таблици и данни, логическо мислене, автоматизиране на повтаряща се работа и умение да се довърши един проект докрай.</p>
     <p>Във всеки урок има кратко обяснение, пример и задачи за самостоятелна работа, така че материалите да са подходящи както за работа в клас, така и за учене у дома.</p>
+  </section>
 
   <h3>🕰️ Интересни факти от света на технологиите</h3>
   <p class="sub">Малко история, която прави компютрите по-близки</p>
