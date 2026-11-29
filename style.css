@@ -523,7 +523,7 @@ body.theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-
 .theme-12klas:where(.page-ikt,.page-mm,.page-ip,.page-data) nav .dd{flex:1 1 30%;position:static}
 .theme-12klas:where(.page-ikt,.page-mm,.page-ip,.page-data) nav button.grp{width:100%;font-size:.72rem;padding:9px 2px;gap:4px;white-space:nowrap}
 .theme-12klas:where(.page-web,.page-ikt,.page-mm,.page-ip,.page-data) nav a.home{flex:1 1 100%;font-size:.8rem;padding:9px 4px}
-.theme-12klas:where(.page-web,.page-ikt,.page-mm,.page-ip,.page-data) nav :is(a.home:has(+a.cls),a.cls){flex:1 1 45%;font-size:.8rem;padding:9px 4px}
+.theme-12klas:where(.page-web,.page-ikt,.page-mm,.page-ip,.page-data) nav :is(a.home:has(+a.cls),a.cls){flex:1 1 30%;font-size:.8rem;padding:9px 4px}
 .theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-data) .menu{left:8px;right:8px;top:calc(100% + 8px);transform:none;min-width:0;max-width:none;animation:none}
 .theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-data) main{border-radius:14px}
 .theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-data) .lab{grid-template-columns:minmax(0,1fr)}

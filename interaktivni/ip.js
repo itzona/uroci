@@ -27,7 +27,7 @@ const items=g=>g.r.map(i=>`<a class="${i==cur?'on':''}" href="${P[i][0]}"${i==cu
 
 /* Началната страница на модула ползва общия стил (style.css). */
 function navIndex(){
-  document.getElementById("nav").innerHTML='<a class="grp home" href="https://itzona.github.io/">🏠 Начало</a>'+G.map((g,gi)=>
+  document.getElementById("nav").innerHTML='<a class="grp home" href="https://itzona.github.io/">🏠 Начало</a><a class="grp cls" href="../11-klas/index.html">🎓 11. клас</a><a class="grp cls" href="../12-klas/index.html">🎓 12. клас</a>'+G.map((g,gi)=>
     `<div class="dd"><button class="grp ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.ic} ${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("");
 }
 
@@ -53,7 +53,7 @@ function navLesson(){
     bar=document.createElement("div");bar.id="itzbar";bar.setAttribute("role","navigation");bar.setAttribute("aria-label","Менюта на модула");
     document.body.prepend(bar);
   }
-  bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/">🏠 Начало</a><a class="itzb-g" href="index.html">📊 Интерактивни презентации</a>'+G.map((g,gi)=>
+  bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/">🏠 Начало</a><a class="itzb-g" href="../11-klas/index.html">🎓 11. клас</a><a class="itzb-g" href="../12-klas/index.html">🎓 12. клас</a><a class="itzb-g" href="index.html">📊 Интерактивни презентации</a>'+G.map((g,gi)=>
     `<div class="itzb-dd"><button class="itzb-g ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.ic} ${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("")+'</div>';
 }
 function nav(){cur<0?navIndex():navLesson()}
