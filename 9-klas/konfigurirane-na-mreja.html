@@ -64,6 +64,18 @@
 .theme-9klas table.kw td.on{background:var(--sea);color:#fff;font-weight:700}
 .theme-9klas .grid2>*,.theme-9klas .grid3>*{min-width:0}
 .theme-9klas .kdiv{overflow-x:auto}
+.theme-9klas details.kmore{background:none;border:0;padding:0;margin:10px 0}
+.theme-9klas details.kmore>summary{list-style:none;display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--sea);color:var(--sea-d);border-radius:999px;padding:5px 14px 5px 6px;font-weight:600;user-select:none}
+.theme-9klas details.kmore>summary::-webkit-details-marker{display:none}
+.theme-9klas details.kmore>summary::before{content:"+";width:24px;height:24px;flex:none;border-radius:50%;background:var(--sea);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 1.15rem/1 "Segoe UI",system-ui,sans-serif}
+.theme-9klas details.kmore>summary:hover{background:var(--sea-l)}
+.theme-9klas details.kmore[open]>summary{background:var(--sea);color:#fff}
+.theme-9klas details.kmore[open]>summary::before{content:"–";background:#fff;color:var(--sea-d)}
+.theme-9klas details.kmore>.kin{border-left:3px solid var(--sea-l);padding:2px 0 2px 16px;margin-top:10px}
+.theme-9klas .kflow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.theme-9klas .kflow span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.theme-9klas .kflow i{font-style:normal;color:var(--sea);font-weight:700}
+.theme-9klas .kchip{padding:1px 8px;border-radius:5px;font-weight:700}
 /* упражнения */
 .theme-9klas .kx{border:1px solid var(--line);border-radius:10px;padding:10px 18px 14px;background:#f8fbfd;margin:16px 0}
 .theme-9klas .kx h3{margin-top:6px}
@@ -88,30 +100,31 @@
 <header style="background-image:linear-gradient(90deg,rgba(20,38,61,.97) 35%,rgba(20,38,61,.5)),var(--hdimg)"><div class="head-in"><img src="лого.png" alt="Лого на 127. СУ „Иван Николаевич Денкоглу“" onerror="this.style.display='none'"><div><p class="kick">Информационни технологии · 9. клас</p><h1>Свързване и конфигуриране на малка мрежа. Споделяне на ресурси</h1></div></div></header><nav class="sub" aria-label="Съдържание"><div class="nav-in"><a class="up" href="#menu">↑ Меню</a><a href="#k1">1. Протоколи</a><a href="#k2">2. IP адрес</a><a href="#k3">3. Маска</a><a href="#k4">4. Шлюз</a><a href="#k5">5. Домейни и DNS</a><a href="#k6">6. URL</a><a href="#k7">7. Настройки</a><a href="#k8">8. Споделяне</a><a href="#ksum">Обобщение</a><a href="#ktest">Тест</a></div></nav><main>
 
 <section id="k1"><h2>1. Протоколи в интернет</h2>
-<div class="box"><b class="t">Мрежов протокол</b>Правила, по които компютрите и устройствата в мрежата си разменят информация.</div>
-<div class="kan"><b class="t">Представи си</b>Двама души се разбират, само ако говорят на <b>един и същ език</b>. Протоколът е общият „език“ на компютрите. Без него телефонът ти и сървърът на YouTube няма да се „разберат“.</div>
-<h3>Какво правиш → кой протокол работи</h3>
-<div class="kact">
+<div class="box"><b class="t">Протокол</b>Правила, по които устройствата в мрежата си разменят информация – техният общ „език“.</div>
+<div class="tablewrap"><table><tr><th>Какво правиш</th><th>Протокол</th></tr>
+<tr><td>Отваряш сайт</td><td><b>HTTP / HTTPS</b></td></tr>
+<tr><td>Качваш или сваляш файлове</td><td><b>FTP</b></td></tr>
+<tr><td>Изпращаш имейл</td><td><b>SMTP</b></td></tr>
+<tr><td>Получаваш имейл</td><td><b>POP3 / IMAP</b></td></tr>
+<tr><td>Пишеш в чат</td><td><b>IRC</b></td></tr>
+<tr><td>Всичко в интернет (основата)</td><td><b>TCP/IP</b></td></tr></table></div>
+<p><b>IP</b> слага адрес на всяка част от данните (пакет). <b>TCP</b> проверява дали са пристигнали всички части и ги подрежда.</p>
+<details class="kmore"><summary>Подробно: пълните имена и примери</summary><div class="kin"><div class="kact">
  <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 17h38M11 13h.01M16 13h.01"/></svg><b>Отваряш сайт</b><span class="pr">HTTP / HTTPS</span><small>Hypertext Transfer Protocol – протокол за пренос на уеб страници</small><em>Пример: отваряш wikipedia.org</em></div>
  <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h14l4 5h14v23H8z"/><path d="M24 20v12M19 27l5 5 5-5"/></svg><b>Качваш или сваляш файлове</b><span class="pr">FTP</span><small>File Transfer Protocol – протокол за пренос на файлове</small><em>Пример: учителят качва сайта на училището на сървъра</em></div>
  <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="3"/><path d="M6 13l18 13 18-13"/></svg><b>Изпращаш имейл</b><span class="pr">SMTP</span><small>Simple Mail Transfer Protocol – протокол за изпращане на поща</small><em>Пример: натискаш „Изпрати“ в Gmail</em></div>
  <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26l6-14h24l6 14v12H6z"/><path d="M6 26h11l2 4h10l2-4h11"/></svg><b>Получаваш имейл</b><span class="pr">POP3 / IMAP</span><small>Post Office Protocol 3 и Internet Message Access Protocol – протоколи за получаване на поща</small><em>Пример: писмото се появява в „Входящи“</em></div>
  <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 9h26v18H17l-7 6v-6H7z"/><path d="M37 17h4v16h-3v5l-6-5H21v-3"/></svg><b>Пишеш в чат</b><span class="pr">IRC</span><small>Internet Relay Chat – чат в реално време</small><em>Съобщенията пристигат веднага, докато пишеш</em></div>
  <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="7" ry="17"/><path d="M7 24h34"/></svg><b>Всичко в интернет</b><span class="pr">TCP/IP</span><small>Основният пакет протоколи – върху него работят всички останали</small><em>Работи при всяко отваряне на сайт, гледане на видео или игра</em></div>
-</div>
-<details class="more"><summary aria-label="Още: HTTP и HTTPS" title="Още: HTTP и HTTPS">+</summary><p><b>Хипертекст</b> е текст с връзки (линкове) към други страници. <b>HTTPS</b> (HTTP Secure – защитен HTTP) шифрира данните. Познаваш го по <b>катинара</b> до адреса. Въвеждай пароли и данни за карта само в сайтове с HTTPS.</p></details>
-<h3>Пример: пътят на един имейл</h3>
-<figure style="max-width:700px;margin:12px auto"><svg viewBox="0 0 700 150" role="img" aria-label="Ти изпращаш имейл по SMTP към пощенския сървър, а приятелят ти го получава от сървъра по POP3 или IMAP">
+</div><figure style="max-width:700px;margin:12px auto"><svg viewBox="0 0 700 150" role="img" aria-label="Ти изпращаш имейл по SMTP към пощенския сървър, а приятелят ти го получава от сървъра по POP3 или IMAP">
 <rect x="10" y="40" width="130" height="60" rx="10" class="dv"/><text x="75" y="66" class="w" style="font-weight:700">Ти</text><text x="75" y="86" class="w sm">натискаш „Изпрати“</text>
 <path d="M140 70h120" stroke="#e7a23a" stroke-width="4"/><path d="M252 62l10 8-10 8" fill="none" stroke="#e7a23a" stroke-width="4"/><rect x="160" y="34" width="80" height="24" rx="12" fill="#fdf1da" stroke="#e7a23a"/><text x="200" y="51" class="sm" style="font-weight:700">SMTP</text>
 <rect x="270" y="30" width="160" height="80" rx="10" fill="#dff2f3" stroke="#0d7f87" stroke-width="2"/><text x="350" y="62" style="font-weight:700">Пощенски сървър</text><text x="350" y="84" class="sm">пази писмото</text>
 <path d="M430 70h120" stroke="#0d7f87" stroke-width="4"/><path d="M542 62l10 8-10 8" fill="none" stroke="#0d7f87" stroke-width="4"/><rect x="440" y="34" width="100" height="24" rx="12" fill="#dff2f3" stroke="#0d7f87"/><text x="490" y="51" class="sm" style="font-weight:700">POP3 / IMAP</text>
 <rect x="560" y="40" width="130" height="60" rx="10" class="dv"/><text x="625" y="66" class="w" style="font-weight:700">Приятелят ти</text><text x="625" y="86" class="w sm">вижда „Входящи“</text>
-<text x="350" y="138" class="sm">За една задача работят два различни протокола – за изпращане и за получаване.</text></svg></figure>
-
-<h3>TCP и IP – как пътуват данните</h3>
-<div class="kan"><b class="t">Представи си</b>Пращаш на приятел дебела книга по пощата, но в плика влизат само по 10 страници. Разделяш я на <b>много пликове</b> и на всеки пишеш адреса на получателя и своя адрес (това прави <b>IP</b>). Пликовете стигат в различен ред. Приятелят проверява дали са дошли всички, иска липсващите и подрежда страниците по номер (това прави <b>TCP</b>).</div>
-<figure style="max-width:660px;margin:18px auto"><svg viewBox="0 0 660 230" role="img" aria-label="Съобщението се разделя на пакети 1, 2 и 3, всеки с хедър с адресите. Пакетите пристигат в ред 2, 3, 1. TCP ги подрежда отново в 1, 2, 3.">
+<text x="350" y="138" class="sm">За една задача работят два различни протокола – за изпращане и за получаване.</text></svg></figure></div></details>
+<details class="kmore"><summary>Подробно: как TCP и IP пренасят данните</summary><div class="kin">
+<div class="kan"><b class="t">Представи си</b>Пращаш дебела книга по пощата на части – в много пликове. На всеки плик пишеш адресите (това прави <b>IP</b>). Пликовете стигат разбъркани. Получателят проверява дали са дошли всички и ги подрежда (това прави <b>TCP</b>).</div><figure style="max-width:660px;margin:18px auto"><svg viewBox="0 0 660 230" role="img" aria-label="Съобщението се разделя на пакети 1, 2 и 3, всеки с хедър с адресите. Пакетите пристигат в ред 2, 3, 1. TCP ги подрежда отново в 1, 2, 3.">
 <rect x="10" y="20" width="120" height="70" rx="8" class="dv"/><text x="70" y="50" class="w">Подател</text><text x="70" y="70" class="w sm">192.168.1.10</text>
 <rect x="530" y="20" width="120" height="70" rx="8" class="dv"/><text x="590" y="50" class="w">Получател</text><text x="590" y="70" class="w sm">93.184.216.34</text>
 <path d="M140 55C230 -5 430 -5 520 55" class="ln" stroke-dasharray="6 5"/><path d="M140 55C230 110 430 110 520 55" class="ln" stroke-dasharray="6 5"/>
@@ -127,32 +140,26 @@
 <g transform="translate(526 172)"><rect width="40" height="26" rx="3" fill="#e0f4e8" stroke="#1b7f4a"/><text x="20" y="18" class="sm">1</text><rect x="44" width="40" height="26" rx="3" fill="#e0f4e8" stroke="#1b7f4a"/><text x="64" y="18" class="sm">2</text><rect x="88" width="40" height="26" rx="3" fill="#e0f4e8" stroke="#1b7f4a"/><text x="108" y="18" class="sm">3</text></g>
 <text x="330" y="222" class="sm">А – адресите на подателя и на получателя (заглавна част на пакета, на англ. header)</text>
 </svg></figure>
-<div class="grid2">
- <div class="box" style="margin:0"><b class="t">IP – Internet Protocol (интернет протокол)</b>Дава на всяко устройство <b>адрес</b> и слага адресите върху всеки <b>пакет</b> (част от данните).</div>
- <div class="box" style="margin:0"><b class="t">TCP – Transmission Control Protocol (протокол за управление на предаването)</b>Проверява дали всички пакети са пристигнали, праща отново изгубените и ги <b>подрежда</b>.</div>
-</div>
-<div class="kuse"><b class="t">Къде го виждаш</b>Видеото „зарежда“ – пристигат пакети. Голям файл се сваля без грешка, дори връзката да прекъсне за миг – TCP е поискал изгубените пакети отново.</div>
+<p><b>IP</b> – Internet Protocol (интернет протокол). <b>TCP</b> – Transmission Control Protocol (протокол за управление на предаването). <b>HTTPS</b> е защитеният HTTP – познаваш го по катинара до адреса.</p></div></details>
 </section>
 
-<section id="k2"><h2>2. Адрес на компютър (IP адрес)</h2>
-<div class="box"><b class="t">IP адрес</b>Уникален номер на всяко устройство в мрежата – компютър, телефон, принтер, телевизор.</div>
-<div class="kan"><b class="t">Представи си</b>Писмото стига до теб, защото къщата ти има <b>адрес</b>. Пакетите в мрежата стигат до телефона ти, защото той има <b>IP адрес</b>. Две устройства в една мрежа не може да имат еднакъв адрес – също като две къщи на една улица с един номер.</div>
+<section id="k2"><h2>2. IP адрес</h2>
+<div class="box"><b class="t">IP адрес</b>Уникален номер на всяко устройство в мрежата – като адрес на къща. Пример: <span class="mono">192.168.1.10</span> – <b>4 числа от 0 до 255</b>, разделени с точки.</div>
 <figure style="max-width:640px;margin:14px auto"><svg viewBox="0 0 640 190" role="img" aria-label="Улица 192.168.1 с къщи с номера 10, 11 и 12. Адресът 192.168.1.10 е като улица и номер на къща.">
 <rect x="10" y="130" width="620" height="34" fill="#cfd8e2"/><path d="M20 147h600" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/><text x="320" y="182" style="font-weight:700;fill:#095d63">ул. „192.168.1“ – адрес на мрежата</text>
 <g><path d="M70 70l50-40 50 40v60H70z" fill="#fff" stroke="#14263d" stroke-width="2"/><rect x="108" y="96" width="24" height="34" fill="#fdf1da" stroke="#e7a23a"/><circle cx="120" cy="64" r="15" fill="#e7a23a"/><text x="120" y="69" style="font-weight:700">10</text><text x="120" y="22" class="sm">лаптоп</text></g>
 <g><path d="M270 70l50-40 50 40v60H270z" fill="#fff" stroke="#14263d" stroke-width="2"/><rect x="308" y="96" width="24" height="34" fill="#fdf1da" stroke="#e7a23a"/><circle cx="320" cy="64" r="15" fill="#e7a23a"/><text x="320" y="69" style="font-weight:700">11</text><text x="320" y="22" class="sm">телефон</text></g>
 <g><path d="M470 70l50-40 50 40v60H470z" fill="#fff" stroke="#14263d" stroke-width="2"/><rect x="508" y="96" width="24" height="34" fill="#fdf1da" stroke="#e7a23a"/><circle cx="520" cy="64" r="15" fill="#e7a23a"/><text x="520" y="69" style="font-weight:700">12</text><text x="520" y="22" class="sm">принтер</text></g>
 </svg><figcaption>Лаптопът е 192.168.1.<b>10</b>, телефонът – 192.168.1.<b>11</b>, принтерът – 192.168.1.<b>12</b>.</figcaption></figure>
-
-<h3>Две версии: IPv4 и IPv6</h3>
-<div class="grid2">
- <div class="card"><div class="txt"><span class="badge">IPv4 (версия 4)</span><h4>4 числа с точки</h4><p class="kip">192.168.1.10</p><p>Всяко число е от <b>0 до 255</b> (заема 1 байт = 8 бита). Общо 32 бита.</p><p class="pm"><b class="p">Проверка:</b> 192.168.1.300 <b>не е</b> адрес – 300 е повече от 255.</p></div></div>
- <div class="card"><div class="txt"><span class="badge">IPv6 (версия 6)</span><h4>8 групи с двоеточия</h4><p class="kip">bc43:5dee:ac3d:2fa3:3a4a:bf:ae8b:3bab</p><p>Използва и букви от <b>a до f</b> – това е шестнайсетичната бройна система. Общо 128 бита.</p><p class="pm"><b class="p">Защо е нужен:</b> адресите IPv4 са около 4,3 милиарда, а устройствата в света са повече.</p></div></div>
-</div>
-
-<h3>Как компютърът вижда IP адреса – с нули и единици</h3>
-<p>Всяко число от адреса компютърът пази като <b>8 нули и единици</b> (8 бита):</p>
-<div class="tablewrap"><table class="bintab"><tr><th>Ние пишем</th><td>192</td><td>168</td><td>1</td><td>10</td></tr><tr><th>Компютърът пази</th><td class="mono">11000000</td><td class="mono">10101000</td><td class="mono">00000001</td><td class="mono">00001010</td></tr></table></div>
+<div class="tablewrap"><table><tr><th>Вид</th><th>Какво значи</th><th>Пример</th></tr>
+<tr><td><b>Статичен</b></td><td>винаги един и същ, задава се ръчно</td><td>мрежов принтер, сървър</td></tr>
+<tr><td><b>Динамичен</b></td><td>сменя се, дава го автоматично рутерът (DHCP)</td><td>телефон, лаптоп</td></tr>
+<tr><td><b>Частен</b></td><td>работи само в локалната мрежа</td><td class="mono">192.168.1.10</td></tr>
+<tr><td><b>Публичен</b></td><td>видим от целия интернет</td><td class="mono">8.8.8.8</td></tr></table></div>
+<details class="kmore"><summary>Подробно: IPv4 и IPv6</summary><div class="kin">
+<p><b>IPv4</b> – 4 числа с точки, всяко от 0 до 255 (1 байт = 8 бита), общо 32 бита: <span class="mono">198.140.68.19</span>. Адресите са около 4,3 милиарда и вече не стигат.</p>
+<p><b>IPv6</b> – 8 групи с двоеточия, с цифри и букви от a до f (шестнайсетична бройна система), общо 128 бита: <span class="mono">bc43:5dee:ac3d:2fa3:3a4a:bf:ae8b:3bab</span>.</p></div></details>
+<details class="kmore"><summary>Подробно: адресът в двоичен вид (с упражнение)</summary><div class="kin"><div class="tablewrap"><table class="bintab"><tr><th>Ние пишем</th><td>192</td><td>168</td><td>1</td><td>10</td></tr><tr><th>Компютърът пази</th><td class="mono">11000000</td><td class="mono">10101000</td><td class="mono">00000001</td><td class="mono">00001010</td></tr></table></div>
 <div class="grid2">
  <div class="ex" style="margin:0"><b class="t">От число към нули и единици</b>Делим на 2 и записваме остатъка. Четем остатъците <b>отдолу нагоре</b>.
 <div class="kdiv">10 : 2 = 5   остатък <b>0</b>  ↑
@@ -168,19 +175,10 @@
 <div class="bits" id="kbits"></div>
 <p class="kconvrow"><label for="kdec">Число:</label> <input id="kdec" type="number" min="0" max="255" value="168" inputmode="numeric"> <span id="kbinout" class="mono"></span></p>
 <div class="kdiv" id="ksteps" aria-live="polite"></div>
-</div>
-
-<h3>Класове IP адреси – по първото число</h3>
-<div class="tablewrap"><table><tr><th>Първото число е</th><th>Клас</th><th>За какво е</th><th>Пример</th></tr><tr><td>от 1 до 127</td><td><b>A</b></td><td>огромни мрежи (големи компании)</td><td class="mono">10.0.0.5</td></tr><tr><td>от 128 до 191</td><td><b>B</b></td><td>средни мрежи (университети)</td><td class="mono">172.16.4.20</td></tr><tr><td>от 192 до 223</td><td><b>C</b></td><td>малки мрежи (дом, кабинет)</td><td class="mono">192.168.1.10</td></tr><tr><td>от 224 до 239</td><td><b>D</b></td><td>групово разпращане – едно съобщение до много устройства</td><td class="mono">224.0.0.1</td></tr><tr><td>от 240 до 255</td><td><b>E</b></td><td>експерименти</td><td class="mono">250.1.1.1</td></tr></table></div>
-<details class="more"><summary aria-label="Още: адресът 127.0.0.1" title="Още: адресът 127.0.0.1">+</summary><p>Адресът <span class="mono">127.0.0.1</span> (на англ. localhost – „този компютър“) винаги означава <b>самия компютър</b>. С него програмистите пробват сайтове на своя компютър, преди да ги качат в интернет.</p></details>
-
-<h3>Статичен или динамичен адрес</h3>
-<div class="grid2">
- <div class="card sm"><div class="txt"><span class="badge">Статичен (постоянен)</span><p>Адресът е <b>винаги един и същ</b>. Задава се ръчно.</p><p class="pm"><b class="p">Като:</b> твоето място в класната стая – всеки ден сядаш на същия чин.</p><p class="pm"><b class="p">Използва се за:</b> сървъри, мрежови принтери, камери – за да ги намират винаги на същото място.</p></div></div>
- <div class="card sm"><div class="txt"><span class="badge">Динамичен</span><p>Адресът <b>се сменя</b> при всяко свързване. Дава се автоматично.</p><p class="pm"><b class="p">Като:</b> стая в хотел – всеки път получаваш свободна стая.</p><p class="pm"><b class="p">Използва се за:</b> телефони, лаптопи, таблети. Раздава го <b>DHCP сървър</b> (Dynamic Host Configuration Protocol – протокол за автоматично задаване на адреси). У дома това е <b>рутерът</b>.</p></div></div>
-</div>
-
-<h3>Публичен или частен адрес</h3>
+</div></div></details>
+<details class="kmore"><summary>Подробно: класове IP адреси</summary><div class="kin"><div class="tablewrap"><table><tr><th>Първото число е</th><th>Клас</th><th>За какво е</th><th>Пример</th></tr><tr><td>от 1 до 127</td><td><b>A</b></td><td>огромни мрежи (големи компании)</td><td class="mono">10.0.0.5</td></tr><tr><td>от 128 до 191</td><td><b>B</b></td><td>средни мрежи (университети)</td><td class="mono">172.16.4.20</td></tr><tr><td>от 192 до 223</td><td><b>C</b></td><td>малки мрежи (дом, кабинет)</td><td class="mono">192.168.1.10</td></tr><tr><td>от 224 до 239</td><td><b>D</b></td><td>групово разпращане – едно съобщение до много устройства</td><td class="mono">224.0.0.1</td></tr><tr><td>от 240 до 255</td><td><b>E</b></td><td>експерименти</td><td class="mono">250.1.1.1</td></tr></table></div><p>Адресът <span class="mono">127.0.0.1</span> (localhost – „този компютър“) винаги означава самия компютър.</p></div></details>
+<details class="kmore"><summary>Подробно: статичен, динамичен, частен и публичен адрес</summary><div class="kin">
+<p><b>Статичен</b> – като твоето място в класа: всеки ден същият чин. <b>Динамичен</b> – като стая в хотел: всеки път получаваш свободна. Динамичните адреси ги раздава <b>DHCP сървър</b> (Dynamic Host Configuration Protocol – протокол за автоматично задаване на адреси), у дома – рутерът.</p>
 <figure style="max-width:680px;margin:14px auto"><svg viewBox="0 0 680 250" role="img" aria-label="Рутерът у дома има един публичен адрес 85.130.20.7 към интернет. Устройствата вкъщи имат частни адреси 192.168.1.10, 192.168.1.11 и 192.168.1.12.">
 <path d="M40 104a24 24 0 0 1 8-44 32 32 0 0 1 60-8 26 26 0 0 1 34 24 20 20 0 0 1-6 28z" fill="#cfe0ee" stroke="#14263d" stroke-width="2"/><text x="88" y="88" style="font-weight:700">Интернет</text>
 <line x1="140" y1="90" x2="250" y2="90" stroke="#14263d" stroke-width="3"/>
@@ -192,39 +190,34 @@
 <rect x="460" y="116" width="90" height="28" rx="6" fill="#fff" stroke="#14263d"/><text x="505" y="135" class="sm">телефон</text><text x="610" y="135" class="sm" style="font-weight:700;fill:#095d63">192.168.1.11</text>
 <rect x="460" y="166" width="90" height="28" rx="6" fill="#fff" stroke="#14263d"/><text x="505" y="185" class="sm">телевизор</text><text x="610" y="185" class="sm" style="font-weight:700;fill:#095d63">192.168.1.12</text>
 <text x="455" y="222" class="sm" style="fill:#095d63">частни адреси – работят само вътре у дома</text></svg></figure>
-<div class="grid2">
- <div class="card sm"><div class="txt"><span class="badge">Публичен</span><p>Видим е <b>от целия интернет</b>. Имат го рутерът и сървърите на сайтовете.</p><p class="pm"><b class="p">Като:</b> адресът на училището – всеки може да изпрати писмо до него.</p></div></div>
- <div class="card sm"><div class="txt"><span class="badge">Частен</span><p>Работи <b>само в локалната мрежа</b> – у дома или в училище.</p><p class="pm"><b class="p">Като:</b> номерът на кабинета – „Кабинет 21“ има смисъл само вътре в училището.</p></div></div>
-</div>
-<div class="tablewrap"><table><tr><th>Частните адреси започват с</th><th>Пример</th></tr><tr><td class="mono">10.</td><td class="mono">10.0.0.25</td></tr><tr><td class="mono">172.16. до 172.31.</td><td class="mono">172.20.5.3</td></tr><tr><td class="mono">192.168.</td><td class="mono">192.168.1.10 – най-честият у дома</td></tr></table></div>
+<p>Частните адреси започват с <span class="mono">10.</span>, <span class="mono">172.16.</span>–<span class="mono">172.31.</span> или <span class="mono">192.168.</span></p>
 <div class="sim"><h3 style="margin-top:0">Провери IP адрес</h3>
 <p><label for="kip">Напиши IPv4 адрес:</label> <input id="kip" type="text" value="192.168.1.10" autocomplete="off" spellcheck="false" style="width:13em"> <button type="button" class="btn" id="kipgo">Провери</button></p>
 <p style="font-size:.92rem;color:var(--muted)">Опитай: 8.8.8.8 · 10.0.0.5 · 172.217.4.78 · 192.168.1.300</p>
 <div id="kipout" aria-live="polite"></div>
-</div>
+</div></div></details>
 </section>
 
 <section id="k3"><h2>3. Подмрежова маска</h2>
-<div class="box"><b class="t">Подмрежова маска (на англ. subnet mask)</b>Показва коя част от IP адреса е <b>мрежата</b> („улицата“) и коя е <b>компютърът</b> („номерът на къщата“).</div>
-<div class="kan"><b class="t">Представи си</b>Маската е като шаблон, който слагаш върху адреса. Където в маската пише <b>255</b>, това е мрежата. Където пише <b>0</b>, това е номерът на компютъра.</div>
+<div class="box"><b class="t">Подмрежова маска</b>Показва коя част от IP адреса е <b>мрежата</b> и коя е <b>компютърът</b>. Най-честата: <span class="mono">255.255.255.0</span> – където е 255, е мрежата, където е 0 – компютърът.</div>
 <figure style="max-width:620px;margin:16px auto"><svg viewBox="0 0 620 170" role="img" aria-label="Адрес 192.168.1.10 и маска 255.255.255.0. Под 255 е мрежата 192.168.1, под 0 е компютърът 10.">
 <text x="20" y="45" style="text-anchor:start;font-weight:700">IP адрес:</text><text x="20" y="95" style="text-anchor:start;font-weight:700">Маска:</text>
 <g style="font-size:22px;font-weight:700"><rect x="140" y="20" width="330" height="40" rx="8" fill="#dff2f3" stroke="#0d7f87"/><text x="305" y="48" style="font-size:22px;font-weight:700">192 . 168 . 1 .</text><rect x="480" y="20" width="110" height="40" rx="8" fill="#fdf1da" stroke="#e7a23a"/><text x="535" y="48" style="font-size:22px;font-weight:700">10</text>
 <rect x="140" y="70" width="330" height="40" rx="8" fill="#fff" stroke="#0d7f87"/><text x="305" y="98" style="font-size:22px;font-weight:700">255 . 255 . 255 .</text><rect x="480" y="70" width="110" height="40" rx="8" fill="#fff" stroke="#e7a23a"/><text x="535" y="98" style="font-size:22px;font-weight:700">0</text></g>
 <text x="305" y="140" style="font-weight:700;fill:#095d63">мрежа („улица“)</text><text x="535" y="140" style="font-weight:700;fill:#a8650f">компютър („номер“)</text>
 <text x="310" y="164" class="sm">В двоичен вид маската е 24 единици и 8 нули: 11111111.11111111.11111111.00000000</text></svg></figure>
-<ul><li>Маска <span class="mono">255.255.255.0</span> → в мрежата има място за <b>256 адреса</b> (последното число от 0 до 255). На практика за устройства остават <b>254</b>: <span class="mono">.0</span> е адресът на самата мрежа, а <span class="mono">.255</span> е за съобщение до всички.</li><li>Компютрите от една мрежа имат <b>една и съща маска</b>.</li></ul>
+<p>Компютрите с еднаква мрежова част (тук <span class="mono">192.168.1</span>) са <b>в една мрежа</b> и си говорят директно.</p>
+<details class="kmore"><summary>Подробно: колко устройства и проверка „В една мрежа ли са?“</summary><div class="kin">
+<p>Маска 255.255.255.0 дава 256 адреса, от които <b>254</b> за устройства: <span class="mono">.0</span> е адресът на мрежата, а <span class="mono">.255</span> – за съобщение до всички. Компютрите от една мрежа имат една и съща маска.</p>
 <div class="sim"><h3 style="margin-top:0">В една мрежа ли са? (маска 255.255.255.0)</h3>
 <p><label for="km1">Компютър 1:</label> <input id="km1" type="text" value="192.168.1.10" autocomplete="off" spellcheck="false" style="width:11em"> <label for="km2">Компютър 2:</label> <input id="km2" type="text" value="192.168.2.7" autocomplete="off" spellcheck="false" style="width:11em"> <button type="button" class="btn" id="kmgo">Провери</button></p>
-<div id="kmout" aria-live="polite"></div></div>
-<div class="kuse"><b class="t">Защо е важно</b>Ако два компютъра са в една мрежа, те си говорят <b>директно</b> (например играете LAN игра в кабинета). Ако са в различни мрежи, данните трябва да минат през <b>шлюза</b>.</div>
+<div id="kmout" aria-live="polite"></div></div></div></details>
 </section>
 
 <section id="k4"><h2>4. Шлюз</h2>
-<div class="box"><b class="t">Шлюз (на англ. gateway)</b>Устройството, през което данните излизат от твоята мрежа към друга мрежа или към интернет. Почти винаги това е <b>рутерът</b>.</div>
-<div class="kan"><b class="t">Представи си</b>Класната стая е мрежата. Със съученик в стаята говориш <b>директно</b>. За да отидеш в друг клас или навън, минаваш през <b>вратата</b>. Шлюзът е вратата на мрежата.</div>
-<p><b>Шлюз по подразбиране</b> (на англ. default gateway) е адресът на рутера, към който компютърът праща <b>всичко, което не е в неговата мрежа</b>. У дома обикновено е <span class="mono">192.168.1.1</span> или <span class="mono">192.168.0.1</span>.</p>
-<figure style="max-width:700px;margin:16px auto"><svg viewBox="0 0 700 300" role="img" aria-label="Рутер с интернет и две локални мрежи 192.168.2.0 и 192.168.3.0. Шлюзът на първата мрежа е 192.168.2.1, на втората – 192.168.3.1.">
+<div class="box"><b class="t">Шлюз (Default Gateway – шлюз по подразбиране)</b>Устройството, през което данните излизат от мрежата към интернет или към друга мрежа – почти винаги <b>рутерът</b>. У дома обикновено е <span class="mono">192.168.1.1</span>.</div>
+<div class="kan"><b class="t">Представи си</b>Класната стая е мрежата, а шлюзът е <b>вратата</b>. Със съученик говориш директно, а за да излезеш – минаваш през вратата.</div>
+<details class="kmore"><summary>Подробно: схема и пример</summary><div class="kin"><figure style="max-width:700px;margin:16px auto"><svg viewBox="0 0 700 300" role="img" aria-label="Рутер с интернет и две локални мрежи 192.168.2.0 и 192.168.3.0. Шлюзът на първата мрежа е 192.168.2.1, на втората – 192.168.3.1.">
 <path d="M70 64a22 22 0 0 1 8-40 30 30 0 0 1 55-8 24 24 0 0 1 32 22 18 18 0 0 1-6 26z" fill="#cfe0ee" stroke="#14263d" stroke-width="2"/><text x="112" y="50">Интернет</text>
 <line x1="165" y1="52" x2="290" y2="52" stroke="#14263d" stroke-width="3"/>
 <rect x="290" y="30" width="120" height="44" rx="8" class="dv"/><text x="350" y="57" class="w" style="font-weight:700">Рутер</text>
@@ -238,24 +231,21 @@
 <g><text x="65" y="260" class="sm">192.168.2.10</text><text x="175" y="260" class="sm">192.168.2.11</text><text x="285" y="260" class="sm">192.168.2.12</text><text x="415" y="260" class="sm">192.168.3.10</text><text x="525" y="260" class="sm">192.168.3.11</text><text x="635" y="260" class="sm">192.168.3.12</text></g>
 <text x="175" y="290" style="font-weight:700;fill:#095d63">Мрежа 192.168.2.0</text><text x="525" y="290" style="font-weight:700;fill:#095d63">Мрежа 192.168.3.0</text>
 </svg></figure>
-<div class="ex"><b class="t">Пример</b>Компютърът 192.168.2.10 праща файл на 192.168.2.11 – <b>директно през суича</b>, същата мрежа е. Ако отвори google.com или прати файл на 192.168.3.11 – данните минават <b>през шлюза 192.168.2.1</b>.</div>
-<div class="kuse"><b class="t">Приложение</b>Ако шлюзът е въведен грешно, компютърът вижда другите в кабинета, но <b>няма интернет</b>. Това е една от първите неща, които проверява администраторът.</div>
+<p>Компютърът 192.168.2.10 праща файл на 192.168.2.11 – директно през суича. Ако отвори google.com – данните минават през шлюза 192.168.2.1. Ако шлюзът е въведен грешно, кабинетът се вижда, но <b>няма интернет</b>.</p></div></details>
 </section>
 
 <section id="k5"><h2>5. Домейни и DNS</h2>
-<div class="box"><b class="t">Домейн (на англ. domain – област)</b>Име на сайт, което хората помнят лесно, вместо IP адреса му. Например <span class="mono">mon.bg</span>, <span class="mono">google.com</span>.</div>
-<div class="box"><b class="t">DNS – Domain Name System (система за имена на домейни)</b>Сървъри, които „превеждат“ името на сайта в неговия IP адрес.</div>
-<div class="kan"><b class="t">Представи си</b>В телефона не помниш номерата на приятелите си – търсиш „Мама“ и телефонът набира номера. DNS е <b>указателят с контакти</b> на интернет: пишеш име, а DNS намира номера (IP адреса).</div>
-<figure style="max-width:640px;margin:14px auto"><svg viewBox="0 0 640 170" role="img" aria-label="Сравнение: контакти в телефона – Мама срещу номер; DNS – google.com срещу IP адрес">
+<div class="box"><b class="t">Домейн</b>Име на сайт вместо IP адреса му – по-лесно се помни: <span class="mono">mon.bg</span>, <span class="mono">google.com</span>.</div>
+<div class="box"><b class="t">DNS (система за имена на домейни)</b>Превежда името в IP адрес – като контактите в телефона: търсиш „Мама“, а телефонът знае номера. <span class="mono">google.com → 172.217.4.78</span></div>
+<p class="kflow"><span>Пишеш <b>mon.bg</b></span><i aria-hidden="true">→</i><span>DNS дава <b>IP адреса</b></span><i aria-hidden="true">→</i><span>Браузърът <b>зарежда сайта</b></span></p>
+<details class="kmore"><summary>Подробно: как се отваря сайт</summary><div class="kin"><figure style="max-width:640px;margin:14px auto"><svg viewBox="0 0 640 170" role="img" aria-label="Сравнение: контакти в телефона – Мама срещу номер; DNS – google.com срещу IP адрес">
 <rect x="20" y="10" width="270" height="150" rx="16" fill="#fff" stroke="#14263d" stroke-width="2"/><text x="155" y="38" style="font-weight:700">Контакти в телефона</text>
 <rect x="36" y="54" width="238" height="40" rx="8" fill="#eef2f6"/><text x="80" y="79" style="font-weight:700">Мама</text><text x="210" y="79" class="sm">0888 123 456</text>
 <rect x="36" y="102" width="238" height="40" rx="8" fill="#eef2f6"/><text x="80" y="127" style="font-weight:700">Иван</text><text x="210" y="127" class="sm">0899 654 321</text>
 <rect x="350" y="10" width="270" height="150" rx="16" fill="#dff2f3" stroke="#0d7f87" stroke-width="2"/><text x="485" y="38" style="font-weight:700">DNS сървър</text>
 <rect x="366" y="54" width="238" height="40" rx="8" fill="#fff"/><text x="425" y="79" style="font-weight:700">google.com</text><text x="540" y="79" class="sm">172.217.4.78</text>
 <rect x="366" y="102" width="238" height="40" rx="8" fill="#fff"/><text x="425" y="127" style="font-weight:700">mon.bg</text><text x="540" y="127" class="sm">IP на сървъра</text>
-<text x="320" y="90" style="font-size:26px;font-weight:700;fill:#0d7f87">=</text></svg></figure>
-<h3>Как се отваря сайт – 4 стъпки</h3>
-<figure style="max-width:700px;margin:12px auto"><svg viewBox="0 0 700 200" role="img" aria-label="1. Пишеш mon.bg в браузъра. 2. Браузърът пита DNS сървъра. 3. DNS отговаря с IP адреса. 4. Браузърът зарежда сайта от сървъра.">
+<text x="320" y="90" style="font-size:26px;font-weight:700;fill:#0d7f87">=</text></svg></figure><figure style="max-width:700px;margin:12px auto"><svg viewBox="0 0 700 200" role="img" aria-label="1. Пишеш mon.bg в браузъра. 2. Браузърът пита DNS сървъра. 3. DNS отговаря с IP адреса. 4. Браузърът зарежда сайта от сървъра.">
 <rect x="10" y="60" width="150" height="80" rx="10" class="dv"/><text x="85" y="94" class="w" style="font-weight:700">Браузър</text><text x="85" y="116" class="w sm">пишеш: mon.bg</text>
 <rect x="275" y="10" width="150" height="60" rx="10" fill="#dff2f3" stroke="#0d7f87" stroke-width="2"/><text x="350" y="45" style="font-weight:700">DNS сървър</text>
 <rect x="540" y="60" width="150" height="80" rx="10" fill="#fdf1da" stroke="#e7a23a" stroke-width="2"/><text x="615" y="94" style="font-weight:700">Сървър на</text><text x="615" y="116" style="font-weight:700">сайта mon.bg</text>
@@ -263,57 +253,42 @@
 <path d="M275 58L165 92" stroke="#0d7f87" stroke-width="3" stroke-dasharray="6 4"/><text x="235" y="98" class="sm" style="font-weight:700">3. „На този IP адрес“</text>
 <path d="M160 125H537" stroke="#e7a23a" stroke-width="3"/><text x="350" y="146" class="sm" style="font-weight:700">4. браузърът се свързва и зарежда страницата</text>
 <text x="85" y="170" class="sm" style="font-weight:700">1. пишеш адреса</text>
-<text x="350" y="194" class="sm">Всичко това става за части от секундата.</text></svg></figure>
-<h3>Нива на домейна – четем отдясно наляво</h3>
-<figure style="max-width:560px;margin:14px auto"><svg viewBox="0 0 560 120" role="img" aria-label="Домейнът bg.wikipedia.org: org е първо ниво, wikipedia е второ ниво, bg е трето ниво">
+<text x="350" y="194" class="sm">Всичко това става за части от секундата.</text></svg></figure><p>Ако сайтът се премести на сървър с нов IP адрес, ти пак пишеш същото име – сменя се само записът в DNS.</p></div></details>
+<details class="kmore"><summary>Подробно: нива на домейна</summary><div class="kin"><figure style="max-width:560px;margin:14px auto"><svg viewBox="0 0 560 120" role="img" aria-label="Домейнът bg.wikipedia.org: org е първо ниво, wikipedia е второ ниво, bg е трето ниво">
 <rect x="40" y="16" width="90" height="46" rx="8" fill="#fdf1da" stroke="#e7a23a" stroke-width="2"/><text x="85" y="46" style="font-size:22px;font-weight:700">bg</text>
 <text x="140" y="46" style="font-size:24px;font-weight:700">.</text>
 <rect x="150" y="16" width="200" height="46" rx="8" fill="#dff2f3" stroke="#0d7f87" stroke-width="2"/><text x="250" y="46" style="font-size:22px;font-weight:700">wikipedia</text>
 <text x="360" y="46" style="font-size:24px;font-weight:700">.</text>
 <rect x="370" y="16" width="110" height="46" rx="8" class="dv"/><text x="425" y="46" class="w" style="font-size:22px;font-weight:700">org</text>
 <text x="85" y="88" style="font-weight:700">3. ниво</text><text x="250" y="88" style="font-weight:700">2. ниво</text><text x="425" y="88" style="font-weight:700">1. ниво</text>
-<path d="M480 108H80" stroke="#8ea3b6" stroke-width="2"/><path d="M90 102l-10 6 10 6" fill="none" stroke="#8ea3b6" stroke-width="2"/><text x="280" y="104" class="sm" style="paint-order:stroke;stroke:#fff;stroke-width:6px">четем отдясно наляво: от голямото към малкото</text></svg></figure>
-<div class="tablewrap"><table><tr><th>Ниво</th><th>Какво е</th><th>Примери</th></tr>
+<path d="M480 108H80" stroke="#8ea3b6" stroke-width="2"/><path d="M90 102l-10 6 10 6" fill="none" stroke="#8ea3b6" stroke-width="2"/><text x="280" y="104" class="sm" style="paint-order:stroke;stroke:#fff;stroke-width:6px">четем отдясно наляво: от голямото към малкото</text></svg></figure><div class="tablewrap"><table><tr><th>Ниво</th><th>Какво е</th><th>Примери</th></tr>
 <tr><td><b>1. ниво</b> (най-дясното)</td><td>вид организация или държава</td><td><b>.com</b> – фирми · <b>.org</b> – организации с нестопанска цел · <b>.edu</b> – образование · <b>.net</b> – мрежови организации · <b>.bg</b> – България · <b>.de</b> – Германия · <b>.uk</b> – Великобритания</td></tr>
 <tr><td><b>2. ниво</b></td><td>името, което организацията купува (регистрира)</td><td class="mono">google.com · wikipedia.org · mon.bg</td></tr>
-<tr><td><b>3. ниво</b></td><td>част от сайта, която собственикът създава сам (поддомейн)</td><td class="mono">bg.wikipedia.org · translate.google.bg · mail.google.com</td></tr></table></div>
-<div class="kuse"><b class="t">Защо е удобно</b>Ако сайтът се премести на нов сървър с нов IP адрес, ти пак пишеш <b>mon.bg</b> – сменя се само записът в DNS. Също като когато приятелят ти смени номера си, а ти пак търсиш „Иван“ в контактите.</div>
+<tr><td><b>3. ниво</b></td><td>част от сайта, която собственикът създава сам (поддомейн)</td><td class="mono">bg.wikipedia.org · translate.google.bg · mail.google.com</td></tr></table></div></div></details>
 </section>
 
-<section id="k6"><h2>6. Адрес на страница в интернет (URL)</h2>
-<div class="box"><b class="t">URL – Uniform Resource Locator (единен адрес на ресурс)</b>Пълният адрес на една страница, снимка или файл в интернет. Това, което виждаш в адресното поле на браузъра.</div>
-<div class="kan"><b class="t">Представи си</b>Домейнът е адресът на <b>сградата</b> (en.wikipedia.org). URL е пълният адрес чак до <b>стаята</b> – коя страница точно искаш (wiki/Computer). Протоколът е <b>начинът на доставка</b> (https).</div>
+<section id="k6"><h2>6. URL – адрес на страница</h2>
+<div class="box"><b class="t">URL (единен адрес на ресурс)</b>Пълният адрес на страница или файл – това, което виждаш в адресното поле на браузъра.</div>
 <p class="kurl" aria-label="https://en.wikipedia.org/wiki/Computer"><span class="u1">https</span>://<span class="u2">en.wikipedia.org</span>/<span class="u3">wiki/Computer</span></p>
-<div class="grid3">
- <div class="ex" style="margin:0;border-color:#0d7f87;background:#dff2f3"><b class="t">Протокол</b><span class="mono">https</span> – как се изтегля страницата (защитено).</div>
- <div class="ex" style="margin:0"><b class="t">Домейн</b><span class="mono">en.wikipedia.org</span> – на кой сървър е. <b>en</b> (английската версия) е част от <b>wikipedia.org</b>.</div>
- <div class="ex" style="margin:0;border-color:#14263d;background:#eef2f6"><b class="t">Път до ресурса</b><span class="mono">wiki/Computer</span> – коя страница точно (статията „Компютър“).</div>
-</div>
-<h3>Още примери</h3>
-<div class="tablewrap"><table><tr><th>URL</th><th>Протокол</th><th>Домейн</th><th>Път – какво отваря</th></tr>
+<p><span class="u1 kchip">протокол</span> – как · <span class="u2 kchip">домейн</span> – на кой сървър · <span class="u3 kchip">път</span> – коя страница</p>
+<details class="kmore"><summary>Подробно: още примери</summary><div class="kin"><div class="tablewrap"><table><tr><th>URL</th><th>Протокол</th><th>Домейн</th><th>Път – какво отваря</th></tr>
 <tr><td class="mono">https://bg.wikipedia.org/wiki/Интернет</td><td>https</td><td>bg.wikipedia.org</td><td>статията „Интернет“ на български</td></tr>
 <tr><td class="mono">https://www.youtube.com/results</td><td>https</td><td>www.youtube.com</td><td>страницата с резултати от търсене</td></tr>
-<tr><td class="mono">ftp://ftp.example.com/files/report.pdf</td><td>ftp</td><td>ftp.example.com</td><td>файлът report.pdf в папка files</td></tr></table></div>
+<tr><td class="mono">ftp://ftp.example.com/files/report.pdf</td><td>ftp</td><td>ftp.example.com</td><td>файлът report.pdf в папка files</td></tr></table></div></div></details>
 </section>
 
 <section id="k7"><h2>7. Настройване на мрежата в Windows</h2>
-<p class="lead">За да работи в мрежата, компютърът трябва да знае <b>4 неща</b>:</p>
+<p>Компютърът трябва да знае 4 неща:</p>
 <div class="k4">
  <div><b>IP адрес</b><span>кой съм аз</span><code>192.168.1.25</code></div>
  <div><b>Маска</b><span>коя е моята мрежа</span><code>255.255.255.0</code></div>
  <div><b>Шлюз</b><span>откъде излизам</span><code>192.168.1.1</code></div>
  <div><b>DNS сървър</b><span>кой превежда имената</span><code>192.168.1.1</code></div>
 </div>
-<div class="split"><div>
-<h3 style="margin-top:0">Къде са настройките</h3>
-<ol class="ksteps">
-<li><b>Control Panel</b> (Контролен панел) → <b>Network and Sharing Center</b> (Център за мрежи и споделяне).</li>
-<li>Щракни върху връзката – <b>Ethernet</b> (кабел) или <b>Wi-Fi</b> (безжична). Отваря се <b>Status</b> (Състояние). Бутонът <b>Details</b> (Подробности) показва текущите настройки.</li>
-<li>Бутон <b>Properties</b> (Свойства) → маркирай <b>Internet Protocol Version 4 (TCP/IPv4)</b> (Интернет протокол версия 4) → <b>Properties</b> (Свойства).</li>
-<li>Избери:<br>• <b>Obtain an IP address automatically</b> (Получавай IP адрес автоматично) – динамичен адрес;<br>• <b>Use the following IP address</b> (Използвай следния IP адрес) – статичен адрес, който въвеждаш сам.</li>
-</ol>
-<details class="more"><summary aria-label="Още: Windows 11" title="Още: Windows 11">+</summary><p>В Windows 11: <b>Settings</b> (Настройки) → <b>Network &amp; internet</b> (Мрежа и интернет) → Ethernet или Wi-Fi → <b>IP assignment</b> (Задаване на IP) → <b>Edit</b> (Редактиране) → <b>Manual</b> (Ръчно). По-бърз път: клавиши <b>Win + R</b>, пишеш <span class="mono">ncpa.cpl</span> и натискаш Enter.</p></details>
-</div><div>
+<p><b>Къде:</b> Control Panel (Контролен панел) → Network and Sharing Center (Център за мрежи и споделяне) → връзката → Properties (Свойства) → Internet Protocol Version 4 → Properties.</p>
+<p><b>Бърза проверка:</b> Start → <span class="mono">cmd</span> → <span class="mono">ipconfig</span> → Enter – показва IP адреса, маската и шлюза.</p>
+<details class="kmore"><summary>Подробно: прозорецът с настройките</summary><div class="kin">
+<p><b>Obtain an IP address automatically</b> (Получавай IP адрес автоматично) – динамичен адрес; използва се почти винаги. <b>Use the following IP address</b> (Използвай следния IP адрес) – статичен адрес, който въвеждаш сам; за принтер или сървър.</p>
 <div class="kwin" role="group" aria-label="Пример: прозорец за настройка на IPv4 с превод на български">
  <div class="kwt">Internet Protocol Version 4 (TCP/IPv4) Properties<small>Свойства на интернет протокол версия 4</small></div>
  <div class="kwb">
@@ -325,44 +300,38 @@
   <div class="kwf"><span>Preferred DNS server:<small>Предпочитан DNS сървър</small></span><input value="192.168.1.1" readonly></div>
  </div>
 </div>
-<p style="font-size:.92rem;color:var(--muted)">Избери „Obtain…“ (автоматично) и виж как полетата се заключват – адресът ще дойде сам от рутера.</p>
-</div></div>
-<div class="grid2">
- <div class="kuse" style="margin:0"><b class="t">Кога е автоматично</b>Почти винаги – у дома, в кафене, в училище. Свързваш се с Wi-Fi и всичко се настройва само.</div>
- <div class="kuse" style="margin:0"><b class="t">Кога е ръчно (статично)</b>За мрежов принтер или сървър в кабинета – за да е винаги на един и същ адрес и всички да го намират.</div>
-</div>
-<h3>Команден ред: бърза проверка</h3>
-<p>Натисни <b>Start</b> (Старт), напиши <span class="mono">cmd</span> и натисни <b>Enter</b>. Отваря се черен прозорец – <b>командният ред</b>. Въведи:</p>
-<div class="tablewrap"><table><tr><th>Команда</th><th>Какво прави</th><th>Кога я ползваш</th></tr>
+<p>В Windows 11: Settings (Настройки) → Network &amp; internet (Мрежа и интернет) → IP assignment (Задаване на IP) → Edit (Редактиране).</p></div></details>
+<details class="kmore"><summary>Подробно: команди в командния ред</summary><div class="kin"><div class="tablewrap"><table><tr><th>Команда</th><th>Какво прави</th><th>Кога я ползваш</th></tr>
 <tr><td class="mono">ipconfig</td><td>показва IP адреса, маската и шлюза</td><td>„Какъв е адресът на моя компютър?“</td></tr>
 <tr><td class="mono">ipconfig /all</td><td>показва всичко, плюс MAC адреса и DNS сървъра</td><td>пълна проверка на настройките</td></tr>
 <tr><td class="mono">ping 192.168.1.1</td><td>„чука“ на устройство и мери за колко време отговаря</td><td>„Имам ли връзка с рутера?“</td></tr>
-<tr><td class="mono">nslookup mon.bg</td><td>пита DNS какъв е IP адресът на сайта</td><td>„Кой IP адрес стои зад това име?“</td></tr></table></div>
-<div class="kterm" aria-label="Примерен резултат от ipconfig с превод"><pre>C:\&gt; ipconfig
+<tr><td class="mono">nslookup mon.bg</td><td>пита DNS какъв е IP адресът на сайта</td><td>„Кой IP адрес стои зад това име?“</td></tr></table></div><div class="kterm" aria-label="Примерен резултат от ipconfig с превод"><pre>C:\&gt; ipconfig
 
 Ethernet adapter Ethernet:                  ← кабелна мрежова карта
    IPv4 Address. . . . . . . . . . . : 192.168.1.25    ← IP адрес
    Subnet Mask . . . . . . . . . . . : 255.255.255.0   ← маска
-   Default Gateway . . . . . . . . . : 192.168.1.1     ← шлюз (рутерът)</pre></div>
-<p>При Wi-Fi ще видиш <b>Wireless LAN adapter</b> (безжична мрежова карта).</p>
-<div class="ex"><b class="t">Публичен адрес</b><code>ipconfig</code> показва <b>частния</b> адрес (192.168…). За да видиш <b>публичния</b> адрес на рутера, потърси в Google „what is my IP“ (какъв е моят IP адрес).</div>
+   Default Gateway . . . . . . . . . : 192.168.1.1     ← шлюз (рутерът)</pre></div><p>За <b>публичния</b> адрес на рутера потърси в Google „what is my IP“ (какъв е моят IP адрес).</p></div></details>
 </section>
 
-<section id="k8"><h2>8. Споделяне на ресурси в локалната мрежа</h2>
-<div class="box"><b class="t">Споделени ресурси</b>Папки, файлове или принтер на един компютър, които могат да използват и другите компютри в мрежата.</div>
-<figure style="max-width:620px;margin:14px auto"><svg viewBox="0 0 620 200" role="img" aria-label="Четири компютъра в кабинета използват една споделена папка на учителския компютър и един мрежов принтер">
+<section id="k8"><h2>8. Споделяне на ресурси</h2>
+<div class="box"><b class="t">Споделен ресурс</b>Папка или принтер на един компютър, които използват и другите в мрежата. Пример: учителят споделя папка „Задачи“, а целият кабинет печата на един принтер.</div>
+<ul>
+<li><b>Папка:</b> десен бутон → Properties (Свойства) → Sharing (Споделяне) → Share (Сподели).</li>
+<li><b>Взимане на файл:</b> File Explorer → Network (Мрежа) → компютърът → Copy (Копирай) → Paste (Постави).</li>
+<li><b>Принтер:</b> Control Panel → Devices and Printers (Устройства и принтери) → Printer properties → Sharing → Share this printer (Сподели този принтер).</li>
+</ul>
+<details class="kmore"><summary>Подробно: стъпка по стъпка</summary><div class="kin"><figure style="max-width:620px;margin:14px auto"><svg viewBox="0 0 620 200" role="img" aria-label="Четири компютъра в кабинета използват една споделена папка на учителския компютър и един мрежов принтер">
 <rect x="230" y="14" width="160" height="56" rx="10" class="dv"/><text x="310" y="38" class="w" style="font-weight:700">Компютър на учителя</text><text x="310" y="58" class="w sm">споделена папка „Задачи“</text>
 <rect x="470" y="14" width="130" height="56" rx="10" fill="#fdf1da" stroke="#e7a23a" stroke-width="2"/><text x="535" y="38" style="font-weight:700">Мрежов принтер</text><text x="535" y="58" class="sm">192.168.1.50</text>
 <rect x="250" y="96" width="120" height="26" rx="6" fill="#2a3f58"/><text x="310" y="114" class="w sm">Суич</text>
 <g class="ln"><path d="M310 70v26M370 109h165V70M265 122L70 150M290 122l-60 28M330 122l60 28M355 122l195 28"/></g>
 <g><rect x="51" y="150" width="38" height="38" rx="8" fill="#fff"/><use href="#pcicon" x="51" y="150" width="38" height="38"/><rect x="211" y="150" width="38" height="38" rx="8" fill="#fff"/><use href="#pcicon" x="211" y="150" width="38" height="38"/><rect x="371" y="150" width="38" height="38" rx="8" fill="#fff"/><use href="#pcicon" x="371" y="150" width="38" height="38"/><rect x="531" y="150" width="38" height="38" rx="8" fill="#fff"/><use href="#pcicon" x="531" y="150" width="38" height="38"/></g>
-<text x="145" y="176" class="sm">ученици</text><text x="465" y="176" class="sm">ученици</text></svg><figcaption>Всички ученици взимат задачите от една папка и печатат на един принтер.</figcaption></figure>
-<div class="kuse"><b class="t">Примери от живота</b><ul style="margin:4px 0 0"><li>Учителят споделя папка „Задачи“ – учениците отварят задачите от своите компютри, без флашки.</li><li>Един принтер в кабинета – печатат всички 16 компютъра.</li><li>У дома – снимките от лаптопа се гледат на телевизора.</li></ul></div>
-<div class="ctabs" role="tablist" aria-label="Споделяне на ресурси"><button type="button" role="tab" id="kt-f" aria-controls="kp-f" aria-selected="true" tabindex="0">Споделяне на папка</button><button type="button" role="tab" id="kt-x" aria-controls="kp-x" aria-selected="false" tabindex="-1">Взимане на файл</button><button type="button" role="tab" id="kt-p" aria-controls="kp-p" aria-selected="false" tabindex="-1">Споделяне на принтер</button><button type="button" role="tab" id="kt-a" aria-controls="kp-a" aria-selected="false" tabindex="-1">Добавяне на мрежов принтер</button></div>
+<text x="145" y="176" class="sm">ученици</text><text x="465" y="176" class="sm">ученици</text></svg><figcaption>Всички ученици взимат задачите от една папка и печатат на един принтер.</figcaption></figure><div class="ctabs" role="tablist" aria-label="Споделяне на ресурси"><button type="button" role="tab" id="kt-f" aria-controls="kp-f" aria-selected="true" tabindex="0">Споделяне на папка</button><button type="button" role="tab" id="kt-x" aria-controls="kp-x" aria-selected="false" tabindex="-1">Взимане на файл</button><button type="button" role="tab" id="kt-p" aria-controls="kp-p" aria-selected="false" tabindex="-1">Споделяне на принтер</button><button type="button" role="tab" id="kt-a" aria-controls="kp-a" aria-selected="false" tabindex="-1">Добавяне на мрежов принтер</button></div>
 <div class="cpanel" role="tabpanel" id="kp-f" aria-labelledby="kt-f"><h3>Как да споделиш папка</h3><ol class="ksteps"><li>Отвори <b>File Explorer</b> (Файлов мениджър) и намери папката.</li><li>Десен бутон върху нея → <b>Properties</b> (Свойства) → раздел <b>Sharing</b> (Споделяне) → <b>Share…</b> (Сподели).</li><li>Избери с кого – например <b>Everyone</b> (Всички) – и какво може да прави: <b>Read</b> (Четене – само гледа) или <b>Read/Write</b> (Четене/писане – може и да променя).</li><li>Натисни <b>Share</b> (Сподели) → <b>Done</b> (Готово).</li></ol><details class="more"><summary aria-label="Още: ако компютрите не се виждат" title="Още: ако компютрите не се виждат">+</summary><p>Включи <b>Network discovery</b> (Откриване на мрежата) и <b>File and printer sharing</b> (Споделяне на файлове и принтери): Network and Sharing Center → <b>Change advanced sharing settings</b> (Промяна на разширените настройки за споделяне).</p></details><div class="warn" style="background:var(--bad-l);border-left:5px solid var(--bad)"><b class="t">Внимание</b> Давай <b>Read</b> (само четене), ако другите не трябва да променят файловете. Иначе някой може по погрешка да изтрие работата ти.</div></div>
 <div class="cpanel" role="tabpanel" id="kp-x" aria-labelledby="kt-x" hidden><h3>Как да вземеш файл от друг компютър</h3><ol class="ksteps"><li>Папката на другия компютър трябва да е <b>споделена</b>.</li><li>В File Explorer (Файлов мениджър) отвори <b>Network</b> (Мрежа) и щракни върху компютъра.</li><li>Отвори папката, маркирай файла → <b>Copy</b> (Копирай).</li><li>Отвори своя папка → <b>Paste</b> (Постави).</li></ol><p><b>По-бърз начин:</b> в адресното поле на File Explorer напиши <span class="mono">\\ИМЕ-НА-КОМПЮТЪРА</span> или IP адреса му, например <span class="mono">\\192.168.1.25</span>.</p></div>
 <div class="cpanel" role="tabpanel" id="kp-p" aria-labelledby="kt-p" hidden><h3>Как да споделиш принтер</h3><ol class="ksteps"><li><b>Start</b> (Старт) → <b>Windows System</b> (Системни на Windows) → <b>Control Panel</b> (Контролен панел) → <b>Devices and Printers</b> (Устройства и принтери).</li><li>Десен бутон върху принтера → <b>Printer properties</b> (Свойства на принтера).</li><li>Раздел <b>Sharing</b> (Споделяне) → отметни <b>Share this printer</b> (Сподели този принтер) → <b>OK</b>.</li></ol><p>В Windows 11: <b>Settings</b> (Настройки) → <b>Bluetooth &amp; devices</b> (Bluetooth и устройства) → <b>Printers &amp; scanners</b> (Принтери и скенери).</p></div>
 <div class="cpanel" role="tabpanel" id="kp-a" aria-labelledby="kt-a" hidden><h3>Как да добавиш мрежов принтер</h3><p>Когато се свърже с мрежата, принтерът получава <b>собствен IP адрес</b>, например <span class="mono">192.168.1.50</span>.</p><ol class="ksteps"><li><b>Control Panel</b> (Контролен панел) → <b>Devices and Printers</b> (Устройства и принтери) → <b>Add a printer</b> (Добави принтер).</li><li>Избери принтера от списъка → <b>Next</b> (Напред).</li><li>Следвай указанията на екрана – принтерът се добавя.</li></ol><p>Ако го няма в списъка: избери „The printer that I want isn't listed“ (Принтерът, който искам, не е в списъка) и въведи IP адреса му.</p></div>
+</div></details>
 </section>
 
 <section id="ksum"><h2>Обобщение</h2>
