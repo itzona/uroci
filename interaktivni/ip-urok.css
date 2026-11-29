@@ -29,7 +29,7 @@ a{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.bargrow{animation:none}html{scroll-behavior:auto}}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 4px 16px rgba(20,30,80,.06)}
-nav .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:6px max(2vw,8px)}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px max(2vw,8px)}
 nav details{position:relative}
 nav summary,nav>.wrap>a{list-style:none;cursor:pointer;font-weight:700;padding:10px 14px;border-radius:10px;min-height:44px;display:flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none}
 nav summary::-webkit-details-marker{display:none}
