@@ -43,6 +43,27 @@
 .theme-9klas .kwf input:disabled{background:#f0f0f0;color:#9aa5b1}
 .theme-9klas .kwf input.ok{border-color:var(--ok);background:var(--ok-l)}.theme-9klas .kwf input.bad{border-color:var(--bad);background:var(--bad-l)}
 .theme-9klas .kterm pre{background:#0f1b2b;color:#d6e2ee;border-radius:8px;padding:12px 16px;overflow-x:auto;font-size:.9rem;margin:12px 0}
+.theme-9klas .kan{background:#f1edf9;border-left:5px solid #7a5cc0;border-radius:8px;padding:12px 18px;margin:16px 0}
+.theme-9klas .kan b.t{color:#5a3fa0}
+.theme-9klas .kan b.t::before{content:"💡 "}
+.theme-9klas .kuse{background:#fff;border:2px dashed var(--sea);border-radius:8px;padding:12px 18px;margin:16px 0}
+.theme-9klas .kuse b.t{color:var(--sea-d)}
+.theme-9klas .kan b.t,.theme-9klas .kuse b.t{display:block;margin-bottom:4px}
+.theme-9klas .kact{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}
+.theme-9klas .kact>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.theme-9klas .kact svg{width:40px;height:40px;fill:none;stroke:var(--sea);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.theme-9klas .kact .pr{align-self:flex-start;background:var(--ink);color:#fff;border-radius:5px;padding:1px 8px;font-weight:700;font-size:.9rem}
+.theme-9klas .kact small{color:var(--muted);font-size:.85rem}
+.theme-9klas .kact em{font-style:normal;font-size:.9rem;background:var(--amber-l);border-radius:5px;padding:3px 8px;margin-top:auto}
+.theme-9klas .k4{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0 18px}
+.theme-9klas .k4>div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.theme-9klas .k4 span{color:var(--muted);font-size:.9rem}
+.theme-9klas .kwt small,.theme-9klas .kwb label span small,.theme-9klas .kwf span small{display:block;font-weight:400;font-size:.75rem;color:#0d7f87}
+.theme-9klas td.mono{padding:8px 10px;background:transparent;border-radius:0}
+.theme-9klas table.kw td,.theme-9klas table.kw th{padding:4px 6px;text-align:center;font-family:Consolas,monospace}
+.theme-9klas table.kw td.on{background:var(--sea);color:#fff;font-weight:700}
+.theme-9klas .grid2>*,.theme-9klas .grid3>*{min-width:0}
+.theme-9klas .kdiv{overflow-x:auto}
 /* упражнения */
 .theme-9klas .kx{border:1px solid var(--line);border-radius:10px;padding:10px 18px 14px;background:#f8fbfd;margin:16px 0}
 .theme-9klas .kx h3{margin-top:6px}
@@ -67,7 +88,7 @@
 
 <section id="x0"><h2>Как да работиш</h2>
 <p class="lead">Упражненията те поправят веднага и дават нова задача. Задачите се решават в тетрадката или на компютъра – към всяка има примерно решение. Накрая те чака кръстословицата.</p>
-<div class="box"><b class="t">Преди да започнеш</b>Упражненията са по <a href="konfigurirane-na-mreja.html">Урок 3. Свързване и конфигуриране на малка мрежа</a>. Ако нещо не ти е ясно, върни се към урока.</div>
+<div class="box"><b class="t">Преди да започнеш</b>Упражненията са по урока <a href="konfigurirane-na-mreja.html">„Свързване и конфигуриране на малка мрежа“</a>. Ако нещо не ти е ясно, върни се към урока.</div>
 </section>
 
 <section id="x1"><h2>Упражнения: двоични числа</h2>
@@ -114,19 +135,19 @@
 <section id="x4"><h2>Упражнение 6. Настрой мрежата на компютъра</h2>
 <p class="lead">Ти си администратор на компютърния кабинет. Задай <b>статични</b> настройки на компютър <b>№ <span id="xcn">12</span></b>.</p>
 <div class="split"><div>
-<div class="box" style="margin-top:0"><b class="t">Данни за мрежата на кабинета</b><ul><li>Мрежа: <span class="mono" id="xnet">192.168.10.0</span></li><li>Маска: 24 единици (последното число е за компютъра)</li><li>Рутер (шлюз): последното число е <b>1</b></li><li>DNS сървър: същият като рутера</li><li>Номерът на хоста е номерът на компютъра</li></ul></div>
+<div class="box" style="margin-top:0"><b class="t">Данни за мрежата на кабинета</b><ul><li>Мрежа: <span class="mono" id="xnet">192.168.10.0</span></li><li>Маска: 255.255.255.0 (последното число е за компютъра)</li><li>Рутер (шлюз): последното число е <b>1</b></li><li>DNS сървър: същият като рутера</li><li>Номерът на хоста е номерът на компютъра</li></ul></div>
 <p><button type="button" class="btn" id="xcfgcheck">Провери настройките</button> <button type="button" class="btn alt" id="xcfgnew">Друг компютър</button></p>
 <div class="kfb" id="xcfgfb" aria-live="polite"></div>
 </div><div>
 <div class="kwin" role="group" aria-label="Прозорец Internet Protocol Version 4 Properties за попълване">
- <div class="kwt">Internet Protocol Version 4 (TCP/IPv4) Properties</div>
+ <div class="kwt">Internet Protocol Version 4 (TCP/IPv4) Properties<small>Свойства на интернет протокол версия 4</small></div>
  <div class="kwb">
-  <label><input type="radio" name="xwm" value="a" checked> Obtain an IP address automatically</label>
-  <label><input type="radio" name="xwm" value="s"> Use the following IP address:</label>
-  <div class="kwf"><span>IP address:</span><input id="xf1" aria-label="IP address" disabled autocomplete="off" spellcheck="false"></div>
-  <div class="kwf"><span>Subnet mask:</span><input id="xf2" aria-label="Subnet mask" disabled autocomplete="off" spellcheck="false"></div>
-  <div class="kwf"><span>Default gateway:</span><input id="xf3" aria-label="Default gateway" disabled autocomplete="off" spellcheck="false"></div>
-  <div class="kwf"><span>Preferred DNS server:</span><input id="xf4" aria-label="Preferred DNS server" disabled autocomplete="off" spellcheck="false"></div>
+  <label><input type="radio" name="xwm" value="a" checked> <span>Obtain an IP address automatically<small>Получавай IP адрес автоматично</small></span></label>
+  <label><input type="radio" name="xwm" value="s"> <span>Use the following IP address:<small>Използвай следния IP адрес</small></span></label>
+  <div class="kwf"><span>IP address:<small>IP адрес</small></span><input id="xf1" aria-label="IP address" disabled autocomplete="off" spellcheck="false"></div>
+  <div class="kwf"><span>Subnet mask:<small>Подмрежова маска</small></span><input id="xf2" aria-label="Subnet mask" disabled autocomplete="off" spellcheck="false"></div>
+  <div class="kwf"><span>Default gateway:<small>Шлюз по подразбиране</small></span><input id="xf3" aria-label="Default gateway" disabled autocomplete="off" spellcheck="false"></div>
+  <div class="kwf"><span>Preferred DNS server:<small>Предпочитан DNS сървър</small></span><input id="xf4" aria-label="Preferred DNS server" disabled autocomplete="off" spellcheck="false"></div>
  </div>
 </div>
 </div></div>
@@ -168,21 +189,21 @@
 <p>3. Сравни двата адреса. Защо са различни?</p>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи примерното решение</button></p>
 <div class="ans"><b class="t">Примерно решение</b>
-<p><b>1.</b> Start → напиши <span class="mono">cmd</span> → Enter → въведи <span class="mono">ipconfig</span> → Enter. Адресът е под „Ethernet adapter“ (кабел) или „Wireless LAN adapter“ (Wi-Fi), например IPv4 Address 192.168.1.25, Subnet Mask 255.255.255.0, Default Gateway 192.168.1.1.</p>
-<p><b>2.</b> От браузъра отвори сайт, който показва IP адреса ти (потърси „what is my IP“). Там се вижда публичният адрес, с който рутерът излиза в интернет.</p>
+<p><b>1.</b> Start (Старт) → напиши <span class="mono">cmd</span> → Enter → въведи <span class="mono">ipconfig</span> → Enter. Адресът е под „Ethernet adapter“ (кабелна мрежова карта) или „Wireless LAN adapter“ (безжична мрежова карта), например IPv4 Address (IP адрес) 192.168.1.25, Subnet Mask (маска) 255.255.255.0, Default Gateway (шлюз) 192.168.1.1.</p>
+<p><b>2.</b> От браузъра отвори сайт, който показва IP адреса ти (потърси „what is my IP“ – какъв е моят IP адрес). Там се вижда публичният адрес, с който рутерът излиза в интернет.</p>
 <p><b>3.</b> Локалният адрес е частен (192.168.x.x) и работи само в домашната или училищната мрежа. Всички устройства у дома излизат в интернет с един общ публичен адрес – този на рутера.</p></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
 
 <div class="task"><h3>Задача 4. Мрежата в кабинета <span class="tag">компютър</span></h3>
 <p>Проучи каква е мрежата, към която е свързан твоят компютър. Какъв е номерът на хоста, с който е определен компютърът в кабинета? Разгледай настройките (IP адрес, подмрежова маска, Default Gateway) и на домашния си компютър.</p>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи примерното решение</button></p>
-<div class="ans"><b class="t">Примерно решение</b><p>Ако <span class="mono">ipconfig</span> показва IPv4 Address 192.168.10.12 и маска 255.255.255.0, мрежата е <b>192.168.10.0</b>, а номерът на хоста е <b>12</b>. Шлюзът (обикновено 192.168.10.1) е рутерът на училището. У дома мрежата най-често е 192.168.0.0 или 192.168.1.0, а шлюзът – домашният рутер.</p></div>
+<div class="ans"><b class="t">Примерно решение</b><p>Ако <span class="mono">ipconfig</span> показва IPv4 Address 192.168.10.12 и маска 255.255.255.0, мрежата е <b>192.168.10.0</b>, а номерът на хоста е <b>12</b>. Шлюзът (Default Gateway, обикновено 192.168.10.1) е рутерът на училището. У дома мрежата най-често е 192.168.0.0 или 192.168.1.0, а шлюзът – домашният рутер.</p></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
 
 <div class="task"><h3>Задача 5. Конфигурирай настройките на интернет протокола <span class="tag">компютър</span></h3>
-<p>Отвори настройките на мрежата на компютъра си и разгледай прозорците <b>Status</b>, <b>Details</b> и <b>Internet Protocol Version 4 (TCP/IPv4) Properties</b>. Как получава адреса си компютърът – автоматично или ръчно?</p>
+<p>Отвори настройките на мрежата на компютъра си и разгледай прозорците <b>Status</b> (Състояние), <b>Details</b> (Подробности) и <b>Internet Protocol Version 4 (TCP/IPv4) Properties</b> (Свойства на интернет протокол версия 4). Как получава адреса си компютърът – автоматично или ръчно?</p>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи примерното решение</button></p>
-<div class="ans"><b class="t">Примерно решение</b><ol><li>Control Panel → Network and Sharing Center → щракни върху връзката (Local Area Connection / Ethernet) → отваря се <b>Status</b>.</li><li><b>Details</b> → прозорецът Network Connection Details показва адреса, маската, шлюза, DHCP и DNS сървърите.</li><li><b>Properties</b> → маркирай Internet Protocol Version 4 (TCP/IPv4) → Properties.</li><li>Ако е избрано „Obtain an IP address automatically“, адресът е динамичен (от DHCP). Ако е „Use the following IP address“ – статичен.</li></ol><p><b>Внимание:</b> в училище само разглеждай – не променяй настройките без разрешение от учителя, иначе компютърът може да загуби връзка.</p></div>
+<div class="ans"><b class="t">Примерно решение</b><ol><li>Control Panel (Контролен панел) → Network and Sharing Center (Център за мрежи и споделяне) → щракни върху връзката (Ethernet или Local Area Connection – локална връзка) → отваря се <b>Status</b> (Състояние).</li><li><b>Details</b> (Подробности) → прозорецът Network Connection Details (Подробности за мрежовата връзка) показва адреса, маската, шлюза, DHCP и DNS сървърите.</li><li><b>Properties</b> (Свойства) → маркирай Internet Protocol Version 4 (TCP/IPv4) → Properties (Свойства).</li><li>Ако е избрано „Obtain an IP address automatically“ (Получавай IP адрес автоматично), адресът е динамичен – от DHCP сървъра. Ако е „Use the following IP address“ (Използвай следния IP адрес) – статичен.</li></ol><p><b>Внимание:</b> в училище само разглеждай – не променяй настройките без разрешение от учителя, иначе компютърът може да загуби връзка.</p></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
 
 <div class="task"><h3>Задача 6. Чий е този IP адрес? <span class="tag">компютър</span></h3>
@@ -194,21 +215,21 @@
 <tr><td class="mono">91.215.218.239</td><td><input type="text" aria-label="Уеб адрес за 91.215.218.239" autocomplete="off"></td></tr>
 <tr><td class="mono">193.84.86.4</td><td><input type="text" aria-label="Уеб адрес за 193.84.86.4" autocomplete="off"></td></tr></table></div>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи как се решава</button></p>
-<div class="ans"><b class="t">Как се решава</b><ul><li>Въведи IP адреса в сайт за справка (потърси „IP lookup“ или „whois“) – той показва организацията, на която е адресът.</li><li>В командния ред <span class="mono">nslookup 172.217.17.228</span> показва името на сървъра, ако има такъв запис.</li><li>Обратната проверка: <span class="mono">nslookup google.com</span> дава IP адреса на домейна – сравни го с таблицата.</li></ul><p>Пример: адресите 172.217.x.x са на <b>Google</b>. <b>Важно:</b> големите сайтове имат много IP адреси и те се сменят с времето, затова справката може да покаже различен резултат.</p></div>
+<div class="ans"><b class="t">Как се решава</b><ul><li>Въведи IP адреса в сайт за справка (потърси „IP lookup“ – справка за IP адрес, или „whois“ – „чий е“) – той показва организацията, на която е адресът.</li><li>В командния ред <span class="mono">nslookup 172.217.17.228</span> показва името на сървъра, ако има такъв запис.</li><li>Обратната проверка: <span class="mono">nslookup google.com</span> дава IP адреса на домейна – сравни го с таблицата.</li></ul><p>Пример: адресите 172.217.x.x са на <b>Google</b>. <b>Важно:</b> големите сайтове имат много IP адреси и те се сменят с времето, затова справката може да покаже различен резултат.</p></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
 
 <div class="task"><h3>Задача 7. Справка за домейни <span class="tag">компютър</span></h3>
 <p>Направи справка за характеристиките на домейните: <b>mon.bg</b>, <b>google.com</b>, <b>nsi.bg</b>, <b>nap.bg</b>, <b>president.bg</b>, <b>government.bg</b>, <b>vss.justice.bg</b>, <b>mvr.bg</b>, <b>constcourt.bg</b>. За всеки запиши: на кого е, от кое ниво е, какъв е IP адресът му и кои са DNS сървърите му.</p>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи как се решава</button></p>
-<div class="ans"><b class="t">Как се решава</b><ul><li>За домейните <b>.bg</b> използвай търсачката на регистъра на българските домейни – <a href="https://www.register.bg/" target="_blank" rel="noopener">register.bg</a> (справка WHOIS).</li><li>За <b>google.com</b> – сайт за справка WHOIS (потърси „whois google.com“).</li><li>IP адреса намираш с <span class="mono">nslookup mon.bg</span>.</li></ul><p>Нива: <b>bg</b> и <b>com</b> са първо ниво; <b>mon.bg</b>, <b>google.com</b>, <b>justice.bg</b> са второ ниво; <b>vss.justice.bg</b> е трето ниво – поддомейн на justice.bg (Висш съдебен съвет).</p></div>
+<div class="ans"><b class="t">Как се решава</b><ul><li>За домейните <b>.bg</b> използвай търсачката на регистъра на българските домейни – <a href="https://www.register.bg/" target="_blank" rel="noopener">register.bg</a> (справка WHOIS – „чий е домейнът“).</li><li>За <b>google.com</b> – сайт за справка WHOIS (потърси „whois google.com“).</li><li>IP адреса намираш с <span class="mono">nslookup mon.bg</span>.</li></ul><p>Нива: <b>bg</b> и <b>com</b> са първо ниво; <b>mon.bg</b>, <b>google.com</b>, <b>justice.bg</b> са второ ниво; <b>vss.justice.bg</b> е трето ниво – поддомейн на justice.bg (Висш съдебен съвет).</p></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
 
 <div class="task"><h3>Задача 8. Сподели ресурси в кабинета <span class="tag">практика</span></h3>
-<p>1. Създай папка с твоето име и я сподели в мрежата само за четене (Read).</p>
-<p>2. Отвори споделената папка на съседа си през <b>Network</b> и копирай един файл от нея на своя компютър.</p>
+<p>1. Създай папка с твоето име и я сподели в мрежата само за четене (Read – Четене).</p>
+<p>2. Отвори споделената папка на съседа си през <b>Network</b> (Мрежа) и копирай един файл от нея на своя компютър.</p>
 <p>3. Опиши стъпките, с които се споделя принтер и се добавя мрежов принтер.</p>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи примерното решение</button></p>
-<div class="ans"><b class="t">Примерно решение</b><ol><li>File Explorer → десен бутон върху папката → Properties → Sharing → Share… → Everyone → Read → Share → Done.</li><li>File Explorer → Network → компютърът на съседа → споделената папка → маркирай файла → Copy → отвори своя папка → Paste. Може и с <span class="mono">\\ИМЕ-НА-КОМПЮТЪРА</span> в адресното поле.</li><li>Споделяне: Control Panel → Devices and Printers → десен бутон върху принтера → Printer properties → Sharing → Share this printer. Добавяне: Devices and Printers → Add a printer → избери принтера → Next → следвай указанията.</li></ol></div>
+<div class="ans"><b class="t">Примерно решение</b><ol><li>File Explorer (Файлов мениджър) → десен бутон върху папката → Properties (Свойства) → Sharing (Споделяне) → Share… (Сподели) → Everyone (Всички) → Read (Четене) → Share (Сподели) → Done (Готово).</li><li>File Explorer → Network (Мрежа) → компютърът на съседа → споделената папка → маркирай файла → Copy (Копирай) → отвори своя папка → Paste (Постави). Може и с <span class="mono">\\ИМЕ-НА-КОМПЮТЪРА</span> в адресното поле.</li><li>Споделяне: Control Panel (Контролен панел) → Devices and Printers (Устройства и принтери) → десен бутон върху принтера → Printer properties (Свойства на принтера) → Sharing (Споделяне) → Share this printer (Сподели този принтер). Добавяне: Devices and Printers → Add a printer (Добави принтер) → избери принтера → Next (Напред) → следвай указанията.</li></ol></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
 </section>
 
@@ -393,7 +414,7 @@
     function setup(){cn=R(2,30);pre=NETS[R(0,NETS.length-1)];document.getElementById('xcn').textContent=cn;document.getElementById('xnet').textContent=pre+'.0';F.forEach(function(x){x.value='';x.className='';});f.textContent='';f.className='kfb';}
     document.getElementById('xcfgnew').onclick=setup;
     document.getElementById('xcfgcheck').onclick=function(){
-      if(mode()==='a'){fb(f,false,'Компютърът трябва да има статичен адрес – избери „Use the following IP address“.');return;}
+      if(mode()==='a'){fb(f,false,'Компютърът трябва да има статичен адрес – избери „Use the following IP address“ (Използвай следния IP адрес).');return;}
       var want=[pre+'.'+cn,'255.255.255.0',pre+'.1',pre+'.1'],names=['IP адресът','маската','шлюзът','DNS сървърът'],bad=[];
       F.forEach(function(x,k){var g=x.value.trim().replace(/\s/g,'')===want[k];x.className=g?'ok':'bad';if(!g)bad.push(names[k]);});
       if(!bad.length)fb(f,true,'✓ Отлично! Компютър № '+cn+' е настроен правилно.');
