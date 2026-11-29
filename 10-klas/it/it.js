@@ -36,16 +36,19 @@ const P=[
  ["makrosi-2-vba-kletki-i-cikli.html","VBA: клетки, цикли и условия","М2"],
  ["makrosi-3-avtomatizacia.html","Събития, отчети и автоматичен дневник","М3"]];
 const cur=typeof CUR=="number"?CUR:-1;
-function go(i){location.href=i<0||!P[i]?"index.html":P[i][0]}
+/* ITBASE – път до папката it/ от началната страница на класа (10-klas/index.html задава "it/"). */
+const B=typeof ITBASE=="string"?ITBASE:"";
+/* go(-1) – към началната страница на 10. клас, go(i) – към урок i */
+function go(i){location.href=i<0||!P[i]?(B?"index.html":"../index.html"):B+P[i][0]}
 
 /* ---------- меню ---------- */
 let og=-1;
 function tg(g,e){e.stopPropagation();og=og==g?-1:g;nav()}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".menu a"))return;if(og!=-1){og=-1;nav()}});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&og!=-1){og=-1;nav()}});
-const items=g=>g.r.map(i=>`<a class="${i==cur?'on':''}" href="${P[i][0]}"${i==cur?' aria-current="page"':''}><span class="n">${P[i][2]}</span><span class="t">${P[i][1]}</span></a>`).join("");
+const items=g=>g.r.map(i=>`<a class="${i==cur?'on':''}" href="${B+P[i][0]}"${i==cur?' aria-current="page"':''}><span class="n">${P[i][2]}</span><span class="t">${P[i][1]}</span></a>`).join("");
 function navIndex(){
-  document.getElementById("nav").innerHTML='<a class="grp home" href="https://itzona.github.io/">🏠 Начало</a><a class="grp cls" href="../index.html">🎓 10. клас</a>'+G.map((g,gi)=>
+  document.getElementById("nav").innerHTML='<a class="grp home" href="https://itzona.github.io/">🏠 Начало</a>'+G.map((g,gi)=>
     `<div class="dd"><button class="grp ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.ic} ${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("");
 }
 function navLesson(){
@@ -69,7 +72,7 @@ function navLesson(){
     bar=document.createElement("div");bar.id="itzbar";bar.setAttribute("role","navigation");bar.setAttribute("aria-label","Менюта на модула");
     document.body.prepend(bar);
   }
-  bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/">🏠</a><a class="itzb-g" href="../index.html">🎓 10. клас</a><a class="itzb-g" href="index.html">💻 ИТ</a>'+G.map((g,gi)=>
+  bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/">🏠</a><a class="itzb-g" href="../index.html">🎓 10. клас</a>'+G.map((g,gi)=>
     `<div class="itzb-dd"><button class="itzb-g ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.ic} ${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("")+'</div>';
 }
 function nav(){cur<0?navIndex():navLesson()}
