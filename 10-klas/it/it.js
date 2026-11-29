@@ -71,6 +71,8 @@ function navLesson(){
     document.head.appendChild(st);
     bar=document.createElement("div");bar.id="itzbar";bar.setAttribute("role","navigation");bar.setAttribute("aria-label","Менюта на модула");
     document.body.prepend(bar);
+    /* горна част като на началните страници: учителката, учениците, предметът и класът */
+    if(!window.ITZ_HDR){window.ITZ_HDR={title:"Информационни технологии",sub:"10. клас",home:"../index.html",type:"data",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261130";document.head.appendChild(hs)}
   }
   bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/">🏠</a><a class="itzb-g" href="../index.html">🎓 10. клас</a>'+G.map((g,gi)=>
     `<div class="itzb-dd"><button class="itzb-g ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.ic} ${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("")+'</div>';
