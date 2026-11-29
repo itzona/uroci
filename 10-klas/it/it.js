@@ -73,6 +73,8 @@ function navLesson(){
     document.body.prepend(bar);
     /* горна част: предметът и класът (както на началната страница, но без рисунките) */
     if(!window.ITZ_HDR){window.ITZ_HDR={title:"Информационни технологии",sub:"10. клас",home:"../index.html",type:"data",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261201";document.head.appendChild(hs)}
+    /* плаващи думи във фона според темата на урока */
+    {const LB={"21": ["Sub", "End Sub", "Range(\"A1\")", "Macro", "Ctrl+Shift+F", ".xlsm", "VBA"], "22": ["For i = 2", "Next", "If", "Then", "Cells(i, 3)", "Dim", "MsgBox", "VBA"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["</>", "01", "if", "for", "while", "print()", "AI", "www", "{ }", "%", "Python", "True", "False"];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261205";document.head.appendChild(bs)}
   }
   bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/">🏠</a><a class="itzb-g" href="../index.html">🎓 10. клас</a>'+G.map((g,gi)=>
     `<div class="itzb-dd"><button class="itzb-g ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.ic} ${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("")+'</div>';

@@ -47,6 +47,8 @@ function navLesson(){
     document.body.prepend(bar);
     /* горна част: модулът и класът (както на началните страници, но без рисунките) */
     if(!window.ITZ_HDR){window.ITZ_HDR={title:"Модул 1: Обработка и анализ на данни",sub:"Профилираната подготовка по информационни технологии (ИТ) за 11. клас",home:"index.html",type:"data",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261201";document.head.appendChild(hs)}
+    /* плаващи думи във фона според темата на урока */
+    {const LB={};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["=IF()", "AND", "OR", "NOT", "CHOOSE()", "TRUE", "FALSE", "%", "Σ", "A1:B9", "<", ">", "≥", "≤", "="];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261205";document.head.appendChild(bs)}
   }
   bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/">🏠 Начало</a><a class="itzb-g" href="../index.html">🎓 11. клас</a><a class="itzb-g" href="index.html">📊 Обработка и анализ на данни</a>'+G.map((g,gi)=>
     `<div class="itzb-dd"><button class="itzb-g ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.ic} ${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("")+'</div>';
