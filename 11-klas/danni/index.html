@@ -58,12 +58,12 @@
 <div class="wrap">
   <nav id="nav"></nav>
   <main id="main">
-  <div class="hero"><h2>📊 Модул „Обработка и анализ на данни“</h2><p>Тук ще се научиш да <b>събираш, подреждаш и анализираш данни</b> и да представяш изводите си ясно – с таблици и диаграми.</p><p style="margin-top:14px"><b>🛠️ Уроците от този модул предстоят и ще бъдат добавени скоро.</b></p></div>
+  <div class="hero"><h2>📊 Модул „Обработка и анализ на данни“</h2><p>Тук ще се научиш да <b>събираш, подреждаш и анализираш данни</b> и да представяш изводите си ясно – с таблици и диаграми.</p><button onclick="go(0)">🚀 Започни първия урок</button></div>
 
   <h3>🗂️ Какво се изучава</h3>
   <div class="sg">
    <div class="sc"><div class="mk"><div style="font-size:34px;text-align:center;line-height:50px">🔎</div><div style="width:75%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div><div style="width:55%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div></div><div class="tx"><b>Събиране на данни</b>Откъде идват данните, как се провежда анкета и как се подготвят данните за работа – проверка за грешки, липсващи и повтарящи се стойности.</div></div>
-   <div class="sc"><div class="mk"><div style="font-size:34px;text-align:center;line-height:50px">🧮</div><div style="width:75%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div><div style="width:55%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div></div><div class="tx"><b>Обработка в електронни таблици</b>Сортиране, филтриране, формули и функции, обобщаващи таблици – как от много редове да стигнем до няколко ясни числа.</div></div>
+   <div class="sc" style="cursor:pointer" onclick="go(0)"><div class="mk"><div style="font-size:34px;text-align:center;line-height:50px">🧮</div><div style="width:75%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div><div style="width:55%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div></div><div class="tx"><b>Обработка в електронни таблици</b>Сортиране, филтриране, формули и функции, обобщаващи таблици – как от много редове да стигнем до няколко ясни числа. Започваме с логическите функции AND, OR, NOT, IF и CHOOSE.<br><br><span style="color:var(--accent,#3a5a8c);font-weight:700">Към уроците →</span></div></div>
    <div class="sc"><div class="mk"><div style="font-size:34px;text-align:center;line-height:50px">📈</div><div style="width:75%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div><div style="width:55%;height:6px;background:#cbd5e1;border-radius:3px;margin:5px 0"></div></div><div class="tx"><b>Диаграми и изводи</b>Кой вид диаграма кога да изберем, как да четем графики, без да се подведем, и как да представим изводите си пред другите.</div></div>
   </div>
 
@@ -98,18 +98,8 @@
   </div>
 </footer>
 
-<script>
-/* Модул „Обработка и анализ на данни“ (11. клас). Уроците предстоят – когато се добавят,
-   скриптът ще стане като ../multimedia/mm.js. Засега менюто показва, че уроците предстоят. */
-(function(){let og=-1;const n=document.getElementById("nav");
-const dd=(k,cls,lbl,head,links)=>`<div class="dd"><button class="grp ${cls}" data-g="${k}" aria-expanded="${og==k}">${lbl} ▾</button><div class="menu" style="display:${og==k?'block':'none'}"><div class="mh">${head}</div>${links}</div></div>`;
-function r(){n.innerHTML='<a class="grp home" href="https://itzona.github.io/">🏠 Начало</a><a class="grp cls" href="../index.html">🎓 11. клас</a>'+
- dd(1,'on','📊 Обработка и анализ на данни','Обработка и анализ на данни','<a class="on" href="index.html" aria-current="page"><span class="n">·</span><span class="t">Уроците предстоят</span></a>');
- n.querySelectorAll("button").forEach(b=>b.onclick=e=>{e.stopPropagation();const k=+b.dataset.g;og=og==k?-1:k;r()})}
-document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".menu a"))return;if(og!=-1){og=-1;r()}});
-document.addEventListener("keydown",e=>{if(e.key=="Escape"&&og!=-1){og=-1;r()}});r()})();
-function go(){location.href="index.html"}
-</script>
+<script>const CUR=-1;</script>
+<script src="danni.js?v=20261201"></script>
 <script src="../../totop.js?v=20261129" defer></script>
 </body>
 </html>
