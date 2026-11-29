@@ -64,6 +64,18 @@
 .theme-9klas table.kw td.on{background:var(--sea);color:#fff;font-weight:700}
 .theme-9klas .grid2>*,.theme-9klas .grid3>*{min-width:0}
 .theme-9klas .kdiv{overflow-x:auto}
+.theme-9klas details.kfold{border:1px solid var(--line);border-radius:10px;background:#fff;margin:10px 0;overflow:hidden}
+.theme-9klas details.kfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;font-weight:700;font-size:1.05rem;color:var(--ink)}
+.theme-9klas details.kfold>summary::-webkit-details-marker{display:none}
+.theme-9klas details.kfold>summary::after{content:"+";margin-left:auto;width:28px;height:28px;flex:none;border-radius:50%;background:var(--sea-l);color:var(--sea-d);display:flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1}
+.theme-9klas details.kfold[open]>summary::after{content:"–"}
+.theme-9klas details.kfold>summary:hover{background:#f3f8fb}
+.theme-9klas details.kfold[open]>summary{border-bottom:1px solid var(--line);background:#f3f8fb}
+.theme-9klas details.kfold .kn{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sea);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.theme-9klas details.kfold .kt{flex:0 1 auto}
+.theme-9klas details.kfold>summary .tag{display:inline-block;background:var(--sea-l);color:var(--sea-d);border-radius:4px;padding:0 8px;font-size:.82rem;font-weight:600}
+.theme-9klas details.kfold>:not(summary){margin:12px 16px}
+.theme-9klas details.kfold>.kx,.theme-9klas details.kfold>.task{border:none;background:transparent;padding:0}
 /* упражнения */
 .theme-9klas .kx{border:1px solid var(--line);border-radius:10px;padding:10px 18px 14px;background:#f8fbfd;margin:16px 0}
 .theme-9klas .kx h3{margin-top:6px}
@@ -84,43 +96,40 @@
 <body class="theme-9klas">
 <div class="bg" id="bg" aria-hidden="true"></div>
 <nav class="top" id="menu" aria-label="Меню"><div class="nav-in"><a href="https://itzona.github.io/">Начало</a><a href="index.html">9. клас</a><a href="kompyutarni-mreji.html">1. Компютърни мрежи</a><a href="ustroystva-i-sredi.html">2. Устройства и среди</a><a href="konfigurirane-na-mreja.html">3. Конфигуриране на мрежа</a><a href="krastoslovica.html" class="on" aria-current="page">Упражнения и задачи</a></div></nav>
-<header style="background-image:linear-gradient(90deg,rgba(20,38,61,.97) 35%,rgba(20,38,61,.5)),var(--hdimg)"><div class="head-in"><img src="лого.png" alt="Лого на 127. СУ „Иван Николаевич Денкоглу“" onerror="this.style.display='none'"><div><p class="kick">Информационни технологии · 9. клас</p><h1>Упражнения и задачи</h1><p class="sub">Упражнения с проверка, задачи с примерни решения и кръстословица.</p></div></div></header><nav class="sub" aria-label="Съдържание"><div class="nav-in"><a class="up" href="#menu">↑ Меню</a><a href="#x1">Двоични числа</a><a href="#x2">IP адреси</a><a href="#x3">Протоколи и URL</a><a href="#x4">Настрой мрежата</a><a href="#xtasks">Задачи</a><a href="#cw1">Кръстословица</a></div></nav><main>
+<header style="background-image:linear-gradient(90deg,rgba(20,38,61,.97) 35%,rgba(20,38,61,.5)),var(--hdimg)"><div class="head-in"><img src="лого.png" alt="Лого на 127. СУ „Иван Николаевич Денкоглу“" onerror="this.style.display='none'"><div><p class="kick">Информационни технологии · 9. клас</p><h1>Упражнения и задачи</h1><p class="sub">Упражнения с проверка, задачи с примерни решения и кръстословица.</p></div></div></header><nav class="sub" aria-label="Съдържание"><div class="nav-in"><a class="up" href="#menu">↑ Меню</a><a href="#xex">Упражнения</a><a href="#xtasks">Задачи</a><a href="#cw1">Кръстословица</a></div></nav><main>
 
 <section id="x0"><h2>Как да работиш</h2>
-<p class="lead">Упражненията те поправят веднага и дават нова задача. Задачите се решават в тетрадката или на компютъра – към всяка има примерно решение. Накрая те чака кръстословицата.</p>
+<p class="lead">Всяко упражнение и всяка задача са скрити под заглавието си – натисни заглавието, за да ги отвориш.</p>
 <div class="box"><b class="t">Преди да започнеш</b>Упражненията са по урока <a href="konfigurirane-na-mreja.html">„Свързване и конфигуриране на малка мрежа“</a>. Ако нещо не ти е ясно, върни се към урока.</div>
 </section>
 
-<section id="x1"><h2>Упражнения: двоични числа</h2>
-<div class="kx" id="xb1"><h3>Упражнение 1. Десетично → двоично</h3>
-<p>Запиши числото като <b>8 двоични цифри</b> (например 10 → 00001010).</p>
+<section id="xex"><h2>Упражнения</h2><p class="lead">Натисни заглавието, за да отвориш упражнението. Отговорите се проверяват веднага.</p>
+<details class="kfold" id="u1"><summary><span class="kn">1</span><span class="kt">Десетично → двоично</span> <span class="tag">бройни системи</span></summary>
+<div class="kx" id="xb1"><p>Запиши числото като <b>8 двоични цифри</b> (например 10 → 00001010).</p>
 <p><span class="big" data-q></span><sub>(10)</sub> = <input type="text" data-a maxlength="8" inputmode="numeric" autocomplete="off" spellcheck="false" style="width:8em;font-family:Consolas,monospace" aria-label="Отговор с 8 двоични цифри"><sub>(2)</sub></p>
 <p><button type="button" class="btn" data-check>Провери</button> <button type="button" class="btn alt" data-next>Ново число</button> <button type="button" class="btn alt" data-help>Подсказка</button></p>
 <div class="kfb" data-fb aria-live="polite"></div><div class="kdiv" data-steps hidden></div><p class="kscore" data-score></p></div>
-
-<div class="kx" id="xb2"><h3>Упражнение 2. Двоично → десетично</h3>
-<p>Събери теглата 128, 64, 32, 16, 8, 4, 2, 1 там, където има единица.</p>
+</details>
+<details class="kfold" id="u2"><summary><span class="kn">2</span><span class="kt">Двоично → десетично</span> <span class="tag">бройни системи</span></summary>
+<div class="kx" id="xb2"><p>Събери теглата 128, 64, 32, 16, 8, 4, 2, 1 там, където има единица.</p>
 <p><span class="big" data-q></span><sub>(2)</sub> = <input type="number" data-a min="0" max="255" inputmode="numeric" aria-label="Отговор в десетична бройна система"><sub>(10)</sub></p>
 <p><button type="button" class="btn" data-check>Провери</button> <button type="button" class="btn alt" data-next>Ново число</button> <button type="button" class="btn alt" data-help>Подсказка</button></p>
 <div class="kfb" data-fb aria-live="polite"></div><div class="kdiv" data-steps hidden></div><p class="kscore" data-score></p></div>
-</section>
-
-<section id="x2"><h2>Упражнение 3. Разпознай IP адреса</h2>
+</details>
+<details class="kfold" id="u3"><summary><span class="kn">3</span><span class="kt">Разпознай IP адреса</span> <span class="tag">IP адрес</span></summary>
 <div class="kx" id="xip"><p>Адрес: <span class="big" data-q></span></p>
 <p><b>а) Валиден ли е и от кой клас е?</b></p><div class="kchoice" data-cls></div>
 <p><b>б) Частен или публичен е?</b></p><div class="kchoice" data-kind></div>
 <div class="kfb" data-fb aria-live="polite"></div>
 <p><button type="button" class="btn" data-check>Провери</button> <button type="button" class="btn alt" data-next>Нов адрес</button></p><p class="kscore" data-score></p>
 <details class="more"><summary aria-label="Покажи помощ: класове и частни адреси" title="Покажи помощ: класове и частни адреси">+</summary><p>Клас по първото число: <b>A</b> 1–127, <b>B</b> 128–191, <b>C</b> 192–223, <b>D</b> 224–239, <b>E</b> 240–255. Частни: <span class="mono">10.x.x.x</span>, <span class="mono">172.16.x.x – 172.31.x.x</span>, <span class="mono">192.168.x.x</span>. Всяко число трябва да е от 0 до 255.</p></details></div>
-</section>
-
-<section id="x3"><h2>Упражнения: протоколи, домейни и URL</h2>
-<div class="kx" id="xproto"><h3>Упражнение 4. Свържи протокола със задачата му</h3>
-<div class="kmatch" data-rows></div>
+</details>
+<details class="kfold" id="u4"><summary><span class="kn">4</span><span class="kt">Свържи протокола със задачата му</span> <span class="tag">протоколи</span></summary>
+<div class="kx" id="xproto"><div class="kmatch" data-rows></div>
 <p><button type="button" class="btn" data-check>Провери</button> <button type="button" class="btn alt" data-reset>Започни отначало</button></p><div class="kfb" data-fb aria-live="polite"></div></div>
-
-<div class="kx" id="xurl"><h3>Упражнение 5. Разглоби адреса</h3>
-<p>Адрес: <span class="kip" data-q></span></p>
+</details>
+<details class="kfold" id="u5"><summary><span class="kn">5</span><span class="kt">Разглоби адреса (URL)</span> <span class="tag">URL</span></summary>
+<div class="kx" id="xurl"><p>Адрес: <span class="kip" data-q></span></p>
 <div class="kmatch">
  <label class="il" for="xu1">Протокол:</label><input type="text" id="xu1" data-f="p" autocomplete="off" spellcheck="false">
  <label class="il" for="xu2">Целият домейн:</label><input type="text" id="xu2" data-f="d" autocomplete="off" spellcheck="false">
@@ -130,9 +139,8 @@
 </div>
 <p><button type="button" class="btn" data-check>Провери</button> <button type="button" class="btn alt" data-next>Нов адрес</button></p><div class="kfb" data-fb aria-live="polite"></div>
 <p style="font-size:.92rem;color:var(--muted)">Домейн от 2. ниво пиши заедно с първото ниво, например <span class="mono">wikipedia.org</span>.</p></div>
-</section>
-
-<section id="x4"><h2>Упражнение 6. Настрой мрежата на компютъра</h2>
+</details>
+<details class="kfold" id="u6"><summary><span class="kn">6</span><span class="kt">Настрой мрежата на компютъра</span> <span class="tag">настройки</span></summary>
 <p class="lead">Ти си администратор на компютърния кабинет. Задай <b>статични</b> настройки на компютър <b>№ <span id="xcn">12</span></b>.</p>
 <div class="split"><div>
 <div class="box" style="margin-top:0"><b class="t">Данни за мрежата на кабинета</b><ul><li>Мрежа: <span class="mono" id="xnet">192.168.10.0</span></li><li>Маска: 255.255.255.0 (последното число е за компютъра)</li><li>Рутер (шлюз): последното число е <b>1</b></li><li>DNS сървър: същият като рутера</li><li>Номерът на хоста е номерът на компютъра</li></ul></div>
@@ -151,12 +159,12 @@
  </div>
 </div>
 </div></div>
+</details>
 </section>
 
-<section id="xtasks"><h2>Задачи</h2><p class="lead">Отбелязвай задачите, които си свършил. Погледни примерното решение, след като си опитал сам.</p>
-
-<div class="task"><h3>Задача 1. Преобразуване между бройни системи <span class="tag">тетрадка</span></h3>
-<p>1. Преобразувай в двоична бройна система (с 8 бита): <b>10</b>, <b>168</b>, <b>192</b>, <b>255</b>.</p>
+<section id="xtasks"><h2>Задачи</h2><p class="lead">Натисни заглавието, за да видиш задачата. Отбелязвай свършените – примерното решение погледни, след като си опитал сам.</p>
+<details class="kfold" id="z1"><summary><span class="kn">1</span><span class="kt">Преобразуване между бройни системи</span> <span class="tag">тетрадка</span></summary>
+<div class="task"><p>1. Преобразувай в двоична бройна система (с 8 бита): <b>10</b>, <b>168</b>, <b>192</b>, <b>255</b>.</p>
 <p>2. Преобразувай в десетична бройна система: <b>10101000</b>, <b>00001010</b>, <b>11000000</b>.</p>
 <p>3. Запиши IP адреса <span class="mono">192.168.1.10</span> в двоичен вид.</p>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи примерното решение</button></p>
@@ -167,9 +175,9 @@
 <p><b>2.</b> 10101000 = 1·2<sup>7</sup> + 0·2<sup>6</sup> + 1·2<sup>5</sup> + 0·2<sup>4</sup> + 1·2<sup>3</sup> + 0·2<sup>2</sup> + 0·2<sup>1</sup> + 0·2<sup>0</sup> = 128 + 32 + 8 = <b>168</b>. 00001010 = 8 + 2 = <b>10</b>. 11000000 = 128 + 64 = <b>192</b>.</p>
 <p><b>3.</b> <span class="mono">11000000.10101000.00000001.00001010</span></p></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
-
-<div class="task"><h3>Задача 2. Въпроси <span class="tag">тетрадка</span></h3>
-<p>1. Посочи някои от най-често използваните протоколи в интернет и за какво служат.</p>
+</details>
+<details class="kfold" id="z2"><summary><span class="kn">2</span><span class="kt">Въпроси</span> <span class="tag">тетрадка</span></summary>
+<div class="task"><p>1. Посочи някои от най-често използваните протоколи в интернет и за какво служат.</p>
 <p>2. Какво представлява адресът (IP адресът) на компютъра?</p>
 <p>3. Какво показва подмрежовата маска на адреса на компютъра?</p>
 <p>4. Каква е разликата между статичен и динамичен IP адрес?</p>
@@ -182,9 +190,9 @@
 <li>Статичният остава същият при всяко свързване и се задава ръчно. Динамичният се сменя и се задава автоматично от DHCP сървър.</li>
 <li>Имената се помнят по-лесно от числата. DNS (Domain Name System) сървърите превеждат домейна в IP адрес.</li></ol></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
-
-<div class="task"><h3>Задача 3. Намери IP адреса на своя компютър <span class="tag">компютър</span></h3>
-<p>1. Намери <b>локалния (частния)</b> IP адрес на компютъра с команда в командния ред. Запиши IP адреса, маската и шлюза.</p>
+</details>
+<details class="kfold" id="z3"><summary><span class="kn">3</span><span class="kt">Намери IP адреса на своя компютър</span> <span class="tag">компютър</span></summary>
+<div class="task"><p>1. Намери <b>локалния (частния)</b> IP адрес на компютъра с команда в командния ред. Запиши IP адреса, маската и шлюза.</p>
 <p>2. Намери <b>публичния</b> IP адрес на рутера. IPv4 ли е или IPv6?</p>
 <p>3. Сравни двата адреса. Защо са различни?</p>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи примерното решение</button></p>
@@ -193,21 +201,21 @@
 <p><b>2.</b> От браузъра отвори сайт, който показва IP адреса ти (потърси „what is my IP“ – какъв е моят IP адрес). Там се вижда публичният адрес, с който рутерът излиза в интернет.</p>
 <p><b>3.</b> Локалният адрес е частен (192.168.x.x) и работи само в домашната или училищната мрежа. Всички устройства у дома излизат в интернет с един общ публичен адрес – този на рутера.</p></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
-
-<div class="task"><h3>Задача 4. Мрежата в кабинета <span class="tag">компютър</span></h3>
-<p>Проучи каква е мрежата, към която е свързан твоят компютър. Какъв е номерът на хоста, с който е определен компютърът в кабинета? Разгледай настройките (IP адрес, подмрежова маска, Default Gateway) и на домашния си компютър.</p>
+</details>
+<details class="kfold" id="z4"><summary><span class="kn">4</span><span class="kt">Мрежата в кабинета</span> <span class="tag">компютър</span></summary>
+<div class="task"><p>Проучи каква е мрежата, към която е свързан твоят компютър. Какъв е номерът на хоста, с който е определен компютърът в кабинета? Разгледай настройките (IP адрес, подмрежова маска, Default Gateway) и на домашния си компютър.</p>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи примерното решение</button></p>
 <div class="ans"><b class="t">Примерно решение</b><p>Ако <span class="mono">ipconfig</span> показва IPv4 Address 192.168.10.12 и маска 255.255.255.0, мрежата е <b>192.168.10.0</b>, а номерът на хоста е <b>12</b>. Шлюзът (Default Gateway, обикновено 192.168.10.1) е рутерът на училището. У дома мрежата най-често е 192.168.0.0 или 192.168.1.0, а шлюзът – домашният рутер.</p></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
-
-<div class="task"><h3>Задача 5. Конфигурирай настройките на интернет протокола <span class="tag">компютър</span></h3>
-<p>Отвори настройките на мрежата на компютъра си и разгледай прозорците <b>Status</b> (Състояние), <b>Details</b> (Подробности) и <b>Internet Protocol Version 4 (TCP/IPv4) Properties</b> (Свойства на интернет протокол версия 4). Как получава адреса си компютърът – автоматично или ръчно?</p>
+</details>
+<details class="kfold" id="z5"><summary><span class="kn">5</span><span class="kt">Конфигурирай настройките на интернет протокола</span> <span class="tag">компютър</span></summary>
+<div class="task"><p>Отвори настройките на мрежата на компютъра си и разгледай прозорците <b>Status</b> (Състояние), <b>Details</b> (Подробности) и <b>Internet Protocol Version 4 (TCP/IPv4) Properties</b> (Свойства на интернет протокол версия 4). Как получава адреса си компютърът – автоматично или ръчно?</p>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи примерното решение</button></p>
 <div class="ans"><b class="t">Примерно решение</b><ol><li>Control Panel (Контролен панел) → Network and Sharing Center (Център за мрежи и споделяне) → щракни върху връзката (Ethernet или Local Area Connection – локална връзка) → отваря се <b>Status</b> (Състояние).</li><li><b>Details</b> (Подробности) → прозорецът Network Connection Details (Подробности за мрежовата връзка) показва адреса, маската, шлюза, DHCP и DNS сървърите.</li><li><b>Properties</b> (Свойства) → маркирай Internet Protocol Version 4 (TCP/IPv4) → Properties (Свойства).</li><li>Ако е избрано „Obtain an IP address automatically“ (Получавай IP адрес автоматично), адресът е динамичен – от DHCP сървъра. Ако е „Use the following IP address“ (Използвай следния IP адрес) – статичен.</li></ol><p><b>Внимание:</b> в училище само разглеждай – не променяй настройките без разрешение от учителя, иначе компютърът може да загуби връзка.</p></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
-
-<div class="task"><h3>Задача 6. Чий е този IP адрес? <span class="tag">компютър</span></h3>
-<p>Намери на кой уеб адрес (домейн) отговаря всеки IP адрес и попълни таблицата.</p>
+</details>
+<details class="kfold" id="z6"><summary><span class="kn">6</span><span class="kt">Чий е този IP адрес?</span> <span class="tag">компютър</span></summary>
+<div class="task"><p>Намери на кой уеб адрес (домейн) отговаря всеки IP адрес и попълни таблицата.</p>
 <div class="tablewrap"><table class="ktabin"><tr><th>IP адрес</th><th>Уеб адрес</th></tr>
 <tr><td class="mono">172.217.17.228</td><td><input type="text" aria-label="Уеб адрес за 172.217.17.228" autocomplete="off"></td></tr>
 <tr><td class="mono">194.153.145.104</td><td><input type="text" aria-label="Уеб адрес за 194.153.145.104" autocomplete="off"></td></tr>
@@ -217,29 +225,31 @@
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи как се решава</button></p>
 <div class="ans"><b class="t">Как се решава</b><ul><li>Въведи IP адреса в сайт за справка (потърси „IP lookup“ – справка за IP адрес, или „whois“ – „чий е“) – той показва организацията, на която е адресът.</li><li>В командния ред <span class="mono">nslookup 172.217.17.228</span> показва името на сървъра, ако има такъв запис.</li><li>Обратната проверка: <span class="mono">nslookup google.com</span> дава IP адреса на домейна – сравни го с таблицата.</li></ul><p>Пример: адресите 172.217.x.x са на <b>Google</b>. <b>Важно:</b> големите сайтове имат много IP адреси и те се сменят с времето, затова справката може да покаже различен резултат.</p></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
-
-<div class="task"><h3>Задача 7. Справка за домейни <span class="tag">компютър</span></h3>
-<p>Направи справка за характеристиките на домейните: <b>mon.bg</b>, <b>google.com</b>, <b>nsi.bg</b>, <b>nap.bg</b>, <b>president.bg</b>, <b>government.bg</b>, <b>vss.justice.bg</b>, <b>mvr.bg</b>, <b>constcourt.bg</b>. За всеки запиши: на кого е, от кое ниво е, какъв е IP адресът му и кои са DNS сървърите му.</p>
+</details>
+<details class="kfold" id="z7"><summary><span class="kn">7</span><span class="kt">Справка за домейни</span> <span class="tag">компютър</span></summary>
+<div class="task"><p>Направи справка за характеристиките на домейните: <b>mon.bg</b>, <b>google.com</b>, <b>nsi.bg</b>, <b>nap.bg</b>, <b>president.bg</b>, <b>government.bg</b>, <b>vss.justice.bg</b>, <b>mvr.bg</b>, <b>constcourt.bg</b>. За всеки запиши: на кого е, от кое ниво е, какъв е IP адресът му и кои са DNS сървърите му.</p>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи как се решава</button></p>
 <div class="ans"><b class="t">Как се решава</b><ul><li>За домейните <b>.bg</b> използвай търсачката на регистъра на българските домейни – <a href="https://www.register.bg/" target="_blank" rel="noopener">register.bg</a> (справка WHOIS – „чий е домейнът“).</li><li>За <b>google.com</b> – сайт за справка WHOIS (потърси „whois google.com“).</li><li>IP адреса намираш с <span class="mono">nslookup mon.bg</span>.</li></ul><p>Нива: <b>bg</b> и <b>com</b> са първо ниво; <b>mon.bg</b>, <b>google.com</b>, <b>justice.bg</b> са второ ниво; <b>vss.justice.bg</b> е трето ниво – поддомейн на justice.bg (Висш съдебен съвет).</p></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
-
-<div class="task"><h3>Задача 8. Сподели ресурси в кабинета <span class="tag">практика</span></h3>
-<p>1. Създай папка с твоето име и я сподели в мрежата само за четене (Read – Четене).</p>
+</details>
+<details class="kfold" id="z8"><summary><span class="kn">8</span><span class="kt">Сподели ресурси в кабинета</span> <span class="tag">практика</span></summary>
+<div class="task"><p>1. Създай папка с твоето име и я сподели в мрежата само за четене (Read – Четене).</p>
 <p>2. Отвори споделената папка на съседа си през <b>Network</b> (Мрежа) и копирай един файл от нея на своя компютър.</p>
 <p>3. Опиши стъпките, с които се споделя принтер и се добавя мрежов принтер.</p>
 <p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи примерното решение</button></p>
 <div class="ans"><b class="t">Примерно решение</b><ol><li>File Explorer (Файлов мениджър) → десен бутон върху папката → Properties (Свойства) → Sharing (Споделяне) → Share… (Сподели) → Everyone (Всички) → Read (Четене) → Share (Сподели) → Done (Готово).</li><li>File Explorer → Network (Мрежа) → компютърът на съседа → споделената папка → маркирай файла → Copy (Копирай) → отвори своя папка → Paste (Постави). Може и с <span class="mono">\\ИМЕ-НА-КОМПЮТЪРА</span> в адресното поле.</li><li>Споделяне: Control Panel (Контролен панел) → Devices and Printers (Устройства и принтери) → десен бутон върху принтера → Printer properties (Свойства на принтера) → Sharing (Споделяне) → Share this printer (Сподели този принтер). Добавяне: Devices and Printers → Add a printer (Добави принтер) → избери принтера → Next (Напред) → следвай указанията.</li></ol></div>
 <label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+</details>
 </section>
 
-<section id="cw1"><h2>Кръстословица по компютърни мрежи</h2>
-
+<section id="cw1"><h2>Кръстословица</h2>
+<details class="kfold" id="kcw"><summary><span class="kn">★</span><span class="kt">Кръстословица по компютърни мрежи</span> <span class="tag">игра</span></summary>
 <p class="lead">Пиши с <b>латински букви</b> (английската клавиатура), по една буква във всяко квадратче. Натисни „Провери“, за да видиш кое е вярно и кое – грешно.</p>
 <div class="cwwrap"><div class="cw" id="cwgrid"></div></div>
 <p class="cwbtns"><button type="button" class="btn" id="cwCheck">Провери</button> <button type="button" class="btn alt" id="cwShow">Покажи отговорите</button> <button type="button" class="btn alt" id="cwClear">Изчисти</button></p>
 <div class="cwstat" id="cwStat" role="status" aria-live="polite"></div>
 <div class="grid2"><div><h3>Хоризонтално</h3><ol class="cl" id="clH" start="1"></ol></div><div><h3>Вертикално</h3><ol class="cl" id="clV" start="6"></ol></div></div>
+</details>
 </section></main>
 <footer class="site-footer">
   <div class="sf-inner">
