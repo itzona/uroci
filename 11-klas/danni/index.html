@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <title>Обработка и анализ на данни – 11 клас</title>
-<link rel="stylesheet" href="../../style.css?v=20261125a">
+<link rel="stylesheet" href="../../style.css?v=20261129">
 <link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
 </head>
 <body class="theme-12klas page-data">
@@ -94,7 +94,7 @@
    скриптът ще стане като ../multimedia/mm.js. Засега менюто показва, че уроците предстоят. */
 (function(){let og=-1;const n=document.getElementById("nav");
 const dd=(k,cls,lbl,head,links)=>`<div class="dd"><button class="grp ${cls}" data-g="${k}" aria-expanded="${og==k}">${lbl} ▾</button><div class="menu" style="display:${og==k?'block':'none'}"><div class="mh">${head}</div>${links}</div></div>`;
-function r(){n.innerHTML='<a class="grp home" href="https://itzona.github.io/">🏠 Начало</a>'+
+function r(){n.innerHTML='<a class="grp home" href="https://itzona.github.io/">🏠 Начало</a><a class="grp cls" href="../index.html">🎓 11. клас</a>'+
  dd(1,'on','📊 Обработка и анализ на данни','Обработка и анализ на данни','<a class="on" href="index.html" aria-current="page"><span class="n">·</span><span class="t">Уроците предстоят</span></a>');
  n.querySelectorAll("button").forEach(b=>b.onclick=e=>{e.stopPropagation();const k=+b.dataset.g;og=og==k?-1:k;r()})}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".menu a"))return;if(og!=-1){og=-1;r()}});
