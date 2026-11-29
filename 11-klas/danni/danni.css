@@ -6,7 +6,7 @@ body{--acc:#1d6f42}
 .hart{position:relative;aspect-ratio:47/32;width:100%;max-width:470px;justify-self:center}
 .hart .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56%;aspect-ratio:1;border-radius:32px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font:900 clamp(60px,10vw,120px) Nunito,sans-serif;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
 .hart .big i{font-style:italic;font-family:Georgia,serif;margin-right:.04em}
-.hart .w{position:absolute;background:#fff;color:#1b2240;font:800 clamp(11px,1.4vw,15px) "JetBrains Mono",Consolas,monospace;padding:6px 12px;border-radius:99px;box-shadow:0 8px 18px rgba(0,0,0,.18);white-space:nowrap;animation:fl 4s ease-in-out infinite}
+.hart .w{font-variant-ligatures:none;position:absolute;background:#fff;color:#1b2240;font:800 clamp(11px,1.4vw,15px) "JetBrains Mono",Consolas,monospace;padding:6px 12px;border-radius:99px;box-shadow:0 8px 18px rgba(0,0,0,.18);white-space:nowrap;animation:fl 4s ease-in-out infinite}
 .hart .w:nth-child(odd){animation-delay:-2s}
 @keyframes fl{50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.hart .w{animation:none}}
@@ -18,7 +18,7 @@ body{--acc:#1d6f42}
 .fn.or{--c:#e8860a}.fn.gr{--c:#2a8f6f}.fn.rd{--c:#d93f3f}.fn.bl{--c:#3b6fd4}
 /* формула в тъмна кутия */
 .fx{background:#1c2230;border-radius:12px;padding:12px 16px;margin:8px 0;overflow-x:auto}
-.fx code{display:block;color:#ffd166;font:700 15px "JetBrains Mono",Consolas,monospace;white-space:pre;background:none;padding:0}
+.fx code{display:block;color:#ffd166;font:700 15px "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;white-space:pre-wrap;overflow-wrap:anywhere;background:none;padding:0}
 .fx small{display:block;color:#aab3c5;font:13.5px/1.5 "Nunito Sans",system-ui,sans-serif;margin-top:6px;white-space:normal}
 .lbl{font-weight:800;margin:14px 0 6px;font-size:15px}
 /* таблица на истинността */
@@ -35,9 +35,12 @@ body{--acc:#1d6f42}
 .task .btn{margin-top:10px;padding:8px 16px;font-size:15px}
 .task .ans{margin-top:10px}
 .task .ans[hidden]{display:none}
-/* видео */
-.vid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.vid a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;color:var(--ink);text-decoration:none;font:800 18px Nunito,sans-serif}
-.vid a:hover{border-color:var(--acc)}
-.vid a span{display:block;color:var(--muted);font:600 15px "Nunito Sans",sans-serif;margin-top:4px}
-.vid a::before{content:"▶";display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ff0033;color:#fff;font-size:12px;margin-right:10px;vertical-align:2px}
+/* центриране: заглавия и уводи на лентите, карти с ограничена ширина, таблици */
+main .band>.wrap>h2,main .band>.wrap>.muted{text-align:center;margin-left:auto;margin-right:auto}
+main .band>.wrap>.muted{max-width:72ch}
+.mid{max-width:900px;margin:20px auto 0}
+.fn .scroll{display:flex;justify-content:center}
+.fn .lbl{text-align:center}
+.task .ans .fx{margin-bottom:0}
+#test .row{justify-content:center}
+.stack2{display:grid;gap:22px}
