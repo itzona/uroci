@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <title>Урок 14: Оформление с атрибута style – Уроци по уеб дизайн</title>
-<link rel="stylesheet" href="../../style.css?v=20261130">
+<link rel="stylesheet" href="../../style.css?v=20261230t">
 <link rel="icon" type="image/svg+xml" href="../../icons/web.svg">
 </head>
 <body class="theme-12klas page-web">
@@ -55,7 +55,8 @@
 <h3>Рамка, отстъпи и ширина</h3>
 <ul class="tg"><li><code>border</code><span>рамка: дебелина, вид, цвят</span><span class="r" style="border:2px solid #3a5a8c;border-radius:6px">2px solid #3a5a8c</span></li><li><code>padding</code><span>вътрешен отстъп – между текста и рамката</span><span class="r" style="padding:12px">padding:12px</span></li><li><code>margin</code><span>външен отстъп – около елемента</span></li><li><code>width</code><span>ширина – в px или в %</span></li></ul>
 
-<div class="fig"><div style="display:inline-block;background:#fed7aa;border:2px dashed #f97316;border-radius:6px;padding:8px 36px 20px;font:700 14px Arial;color:#9a3412"><div style="margin-bottom:6px">margin – външен отстъп</div><div style="background:#fde68a;border:5px solid #3a5a8c;padding:6px 26px 18px;color:#3a5a8c"><div style="margin-bottom:6px">border – рамка</div><div style="background:#bbf7d0;padding:6px 26px 18px;color:#166534"><div style="margin-bottom:8px">padding – вътрешен отстъп</div><div style="background:#fff;border:1px solid #94a3b8;padding:14px 22px;color:#1c2333;font-weight:400">текст (съдържание)</div></div></div></div><small>Всеки елемент е „кутия“: съдържание → padding → border → margin</small></div>
+<style>@media(max-width:480px){.boxm,.boxm div{padding-left:10px!important;padding-right:10px!important}}</style>
+<div class="fig"><div class="boxm" style="display:inline-block;max-width:100%;background:#fed7aa;border:2px dashed #f97316;border-radius:6px;padding:8px 36px 20px;font:700 14px Arial;color:#9a3412"><div style="margin-bottom:6px">margin – външен отстъп</div><div style="background:#fde68a;border:5px solid #3a5a8c;padding:6px 26px 18px;color:#3a5a8c"><div style="margin-bottom:6px">border – рамка</div><div style="background:#bbf7d0;padding:6px 26px 18px;color:#166534"><div style="margin-bottom:8px">padding – вътрешен отстъп</div><div style="background:#fff;border:1px solid #94a3b8;padding:14px 22px;color:#1c2333;font-weight:400">текст (съдържание)</div></div></div></div><small>Всеки елемент е „кутия“: съдържание → padding → border → margin</small></div>
 <div class="box">За да центрираш <b>самия блок</b> (а не текста в него), му задай ширина и автоматичен външен отстъп:<br><code>style="width:60%; margin:0 auto;"</code>.</div>
 
 <h3>Пример: всичко заедно</h3>

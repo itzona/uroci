@@ -37,6 +37,6 @@
     if(bar)bar.parentNode.insertBefore(w,bar);else document.body.prepend(w);
   };
   if(document.querySelector('link[href*="style.css"]'))return show();
-  const l=document.createElement("link");l.rel="stylesheet";l.href=C.base+"style.css?v=20261130";
+  const l=document.createElement("link");l.rel="stylesheet";l.href=C.base+"style.css?v=20261230t";
   l.onload=show;l.onerror=show;document.head.prepend(l);
 })();
