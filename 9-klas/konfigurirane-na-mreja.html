@@ -80,6 +80,7 @@
 .theme-9klas details.more.kp[open]>summary{transform:none;background:var(--sea);color:#fff}
 .theme-9klas details.more.kp .kpl{width:24px;height:24px;border-radius:50%;background:var(--sea);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;transition:transform .2s}
 .theme-9klas details.more.kp[open] .kpl{transform:rotate(45deg);background:#fff;color:var(--sea-d)}
+.theme-9klas .kmain li{margin:8px 0}
 /* упражнения */
 .theme-9klas .kx{border:1px solid var(--line);border-radius:10px;padding:10px 18px 14px;background:#f8fbfd;margin:16px 0}
 .theme-9klas .kx h3{margin-top:6px}
@@ -105,11 +106,15 @@
 
 <section id="k1"><h2>1. Протоколът TCP/IP</h2>
 <div class="box"><b class="t">TCP/IP</b>Основният пакет протоколи (правила) на интернет. Върху него работят всички останали услуги – уеб страници, имейл, видео, игри, чат. Името идва от двата най-важни протокола в него: <b>TCP</b> и <b>IP</b>.</div>
+<ul class="kmain">
+<li><b>IP (Internet Protocol – интернет протокол):</b> отговаря за адресирането и маршрутизирането на пакетите от устройство до устройство през различни мрежи.</li>
+<li><b>TCP (Transmission Control Protocol – протокол за управление на предаването):</b> установява надеждна връзка, следи пакетите да пристигнат без загуби и в правилния ред, и при нужда ги изпраща повторно.</li>
+</ul>
+<details class="more kp"><summary aria-label="Покажи повече информация за TCP/IP" title="Покажи повече информация за TCP/IP"><span class="kpl" aria-hidden="true">+</span>Повече информация</summary><div class="kin">
 <div class="grid2">
  <div class="card"><div class="txt"><span class="badge">IP</span><h4>Internet Protocol – интернет протокол</h4><p><b>Задачата му: адресиране и доставка.</b></p><ul><li>дава на всяко устройство уникален <b>IP адрес</b>;</li><li>разделя данните на малки части – <b>пакети</b>;</li><li>към всеки пакет слага <b>заглавна част</b> (на англ. header) с адреса на подателя и на получателя;</li><li>насочва пакетите през мрежата към получателя.</li></ul><p class="pm"><b class="m">Не проверява</b> дали пакетът е пристигнал.</p></div></div>
  <div class="card"><div class="txt"><span class="badge">TCP</span><h4>Transmission Control Protocol – протокол за управление на предаването</h4><p><b>Задачата му: надеждност.</b></p><ul><li>преди да започне, <b>изгражда връзка</b> между подателя и получателя;</li><li>номерира пакетите;</li><li>проверява дали <b>всички</b> са пристигнали и праща отново изгубените;</li><li>подрежда ги в <b>правилния ред</b>, независимо кога са пристигнали.</li></ul></div></div>
 </div>
-<details class="more kp"><summary aria-label="Покажи повече информация за TCP/IP" title="Покажи повече информация за TCP/IP"><span class="kpl" aria-hidden="true">+</span>Повече информация</summary><div class="kin">
 <div class="kan"><b class="t">Представи си</b>Пращаш на приятел дебела книга по пощата, но в един плик влизат само 10 страници. Разделяш книгата на <b>много пликове</b> и на всеки пишеш неговия адрес и своя – това прави <b>IP</b>. Номерираш пликовете. Те стигат в различен ред, а един се губи. Приятелят проверява номерата, иска ти изгубения плик и подрежда страниците – това прави <b>TCP</b>.</div>
 
 <h3>Как пътуват данните – стъпка по стъпка</h3>
