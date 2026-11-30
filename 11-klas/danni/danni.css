@@ -2,3 +2,18 @@
 body{--acc:#1d6f42}
 .hero.xl{background:#1d6f42}
 .hero.xl .tag{background:#d6f0de}
+/* мини лист от Excel в примерите: <table class="sh"> – буквите на колоните и номерата на редовете се добавят от генератора */
+.sh{width:auto;min-width:0;margin:8px auto;font-size:14px;border:1px solid #c9d3cc;border-radius:8px}
+.sh th,.sh td{padding:5px 10px;border:1px solid #dfe5e1;text-align:left;vertical-align:middle;white-space:nowrap}
+.sh th{background:#eef2ef;color:#5b6b61;font:700 12.5px "Nunito Sans",sans-serif;text-align:center}
+.sh td.h{font-weight:800;background:#f6faf7}
+.sh td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sh td.f{color:#0f4a2a;font:700 13px "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none}
+.sh td.y{background:#fff3c4}.sh td.g{background:#d9f2e1}.sh td.r{background:#fbdcdc}
+.scroll{overflow-x:auto;max-width:100%}
+.ex{background:#f7faf8;border:1px dashed #bcd6c4;border-radius:14px;padding:12px 16px;margin:12px 0}
+.ex b.t{display:block;color:var(--acc);margin-bottom:4px}
+.fn .scroll{display:block}.scroll>.tt{margin:0 auto}
+.fn table th,.fn table td{padding:8px 10px}
+.ex p{max-width:none}
+.qz legend,.qz label{overflow-wrap:anywhere}

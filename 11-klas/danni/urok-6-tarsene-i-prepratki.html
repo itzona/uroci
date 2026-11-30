@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 6: Функции за търсене и препратки. Връзки между листове – Обработка и анализ на данни, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="danni.css?v=20261230">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 6 · Обработка и анализ на данни · 11 клас</span>
+      <h1>Функции за търсене и препратки. Връзки между листове</h1>
+      <p>Пишеш код на продукт – Excel сам намира цената му. VLOOKUP, HLOOKUP, XLOOKUP, INDEX и MATCH, и как да свързваш данни от различни листове.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🔍</div><span class="w" style="left:6%;top:8%">VLOOKUP</span><span class="w" style="left:64%;top:2%">XLOOKUP</span><span class="w" style="left:76%;top:44%">INDEX</span><span class="w" style="left:0;top:58%">MATCH</span><span class="w" style="left:56%;top:84%">'Цени'!B2</span><span class="w" style="left:30%;top:36%">#N/A</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#vlookup">VLOOKUP</a><a href="#hlookup">HLOOKUP и XLOOKUP</a><a href="#index">INDEX и MATCH</a><a href="#listove">Връзки между листове</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="vlookup">
+  <div class="wrap">
+    <h2>VLOOKUP – търсене по вертикала</h2>
+    <p class="muted">VLOOKUP търси стойност в <b>първата колона</b> на таблица и връща стойност от същия ред, от колоната, която посочим. Като да намериш име в телефонен указател и да прочетеш номера до него.</p>
+<div class="mid stack2"><div class="card fn gr"><h3>Синтаксис</h3><div class="fx"><code>=VLOOKUP(какво_търсим; таблица; номер_на_колона; FALSE)</code></div><div class="scroll"><table><tr><th>Аргумент</th><th>Значение</th></tr><tr><td>lookup_value</td><td>какво търсим – напр. код P03 или клетка A2</td></tr><tr><td>table_array</td><td>таблицата; търсената стойност трябва да е в ПЪРВАТА ѝ колона</td></tr><tr><td>col_index_num</td><td>номер на колоната В ТАБЛИЦАТА, от която връщаме (1, 2, 3…)</td></tr><tr><td>range_lookup</td><td><b>FALSE</b> (0) – точно съвпадение; TRUE (1) – приблизително (за интервали)</td></tr></table></div></div></div><div class="ex"><b class="t">Пример 1: цена по код</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td class="h">Код</td><td class="h">Продукт</td><td class="h">Цена</td><td class="h">Наличност</td></tr><tr><th>2</th><td>P01</td><td>Тетрадка</td><td class="n">2.50</td><td class="n">120</td></tr><tr><th>3</th><td>P02</td><td>Химикалка</td><td class="n">1.20</td><td class="n">300</td></tr><tr><th>4</th><td>P03</td><td>Линия</td><td class="n">1.80</td><td class="n">45</td></tr><tr><th>5</th><td>P04</td><td>Папка</td><td class="n">3.80</td><td class="n">60</td></tr></table></div><div class="fx"><code>=VLOOKUP("P03"; A2:D5; 3; FALSE)</code><small>търси P03 в колона A и връща 3-тата колона (Цена) → 1.80</small></div><div class="fx"><code>=VLOOKUP("P04"; A2:D5; 2; FALSE)</code><small>връща името → Папка</small></div></div><div class="ex"><b class="t">Пример 2: фактура – попълване по въведен код</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td class="h">Код</td><td class="h">Продукт</td><td class="h">Цена</td><td class="h">Брой</td><td class="h">Стойност</td></tr><tr><th>2</th><td class="y">P02</td><td class="f">=VLOOKUP(A2;Ценоразпис;2;FALSE)</td><td class="f">=VLOOKUP(A2;Ценоразпис;3;FALSE)</td><td class="n">10</td><td class="f">=C2*D2</td></tr></table></div><p>Таблицата с продуктите е с име <b>Ценоразпис</b>. Касиерът пише само кода и броя; продуктът (Химикалка), цената (1.20) и стойността (12.00) се попълват сами.</p></div><div class="ex"><b class="t">Пример 3: приблизително търсене (TRUE) – оценка по точки</b><div class="scroll"><table class="sh"><tr><th></th><th>G</th><th>H</th></tr><tr><th>1</th><td class="h">Точки от</td><td class="h">Оценка</td></tr><tr><th>2</th><td class="n">0</td><td>Слаб 2</td></tr><tr><th>3</th><td class="n">30</td><td>Среден 3</td></tr><tr><th>4</th><td class="n">50</td><td>Добър 4</td></tr><tr><th>5</th><td class="n">70</td><td>Мн. добър 5</td></tr><tr><th>6</th><td class="n">85</td><td>Отличен 6</td></tr></table></div><div class="fx"><code>=VLOOKUP(B2; $G$2:$H$6; 2; TRUE)</code><small>за 77 точки намира най-близкия по-малък праг (70) → „Мн. добър 5“. Първата колона ТРЯБВА да е сортирана възходящо.</small></div></div><div class="tip">💡 Най-честата грешка е да забравите FALSE. Без него VLOOKUP търси приблизително и може да върне грешен продукт!</div>
+  </div>
+</section>
+
+<section class="band alt" id="hlookup">
+  <div class="wrap">
+    <h2>HLOOKUP и XLOOKUP</h2>
+    <p class="muted">Различни случаи на търсене – хоризонтално или в която и да е посока.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn or"><h3>HLOOKUP – по хоризонтала</h3><p>Същото като VLOOKUP, но таблицата е „легнала“: търси в <b>първия ред</b> и връща от посочения <b>ред</b>.</p><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td class="h">Месец</td><td class="h">Яну</td><td class="h">Фев</td><td class="h">Мар</td></tr><tr><th>2</th><td>Приход</td><td class="n">1200</td><td class="n">1500</td><td class="n">1800</td></tr><tr><th>3</th><td>Разход</td><td class="n">900</td><td class="n">1100</td><td class="n">950</td></tr></table></div><div class="fx"><code>=HLOOKUP("Фев"; A1:D3; 3; FALSE)</code><small>намира „Фев“ в ред 1 и връща 3-тия ред → 1100</small></div></div><div class="card fn bl"><h3>XLOOKUP (Excel 365/2021)</h3><p>Модерната функция – търси в една колона, връща от друга, <b>в която и да е посока</b> (и наляво!). Точното съвпадение е по подразбиране.</p><div class="fx"><code>=XLOOKUP(какво; къде_търсим; откъде_връщаме; [ако_няма])</code></div><div class="fx"><code>=XLOOKUP("Линия"; B2:B5; A2:A5)</code><small>търси по име и връща кода вляво → P03 (VLOOKUP не може наляво)</small></div><div class="fx"><code>=XLOOKUP(A2; Кодове; Цени; "Няма такъв")</code><small>вместо #N/A пише текст</small></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="index">
+  <div class="wrap">
+    <h2>INDEX и MATCH</h2>
+    <p class="muted">Две функции, които заедно заместват VLOOKUP навсякъде и са много гъвкави.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>MATCH – на кое място е?</h3><div class="fx"><code>=MATCH(какво; област; 0)</code><small>0 = точно съвпадение</small></div><div class="fx"><code>=MATCH("Линия"; B2:B5; 0)</code><small>→ 3 (третата позиция в областта)</small></div><p><b>Къде:</b> на кое място в класирането е ученикът, в коя колона е месец „Март“.</p></div><div class="card fn or"><h3>INDEX – какво има на място N?</h3><div class="fx"><code>=INDEX(област; ред; [колона])</code></div><div class="fx"><code>=INDEX(C2:C5; 3)</code><small>третата стойност в колоната → 1.80</small></div><div class="fx"><code>=INDEX(A2:D5; 2; 4)</code><small>ред 2, колона 4 → 300</small></div></div></div><div class="ex"><b class="t">Пример: INDEX + MATCH – търсене по име, връщане на цена</b><div class="fx"><code>=INDEX(C2:C5; MATCH("Линия"; B2:B5; 0))</code><small>MATCH намира, че „Линия“ е на 3-то място; INDEX връща 3-тата цена → 1.80</small></div><p>Предимства: търси наляво, не се чупи при вмъкване на колона, работи и с двумерни таблици:</p><div class="fx"><code>=INDEX(B2:M30; MATCH("Иван"; A2:A30; 0); MATCH("Март"; B1:M1; 0))</code><small>пресечната точка на ред „Иван“ и колона „Март“</small></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="listove">
+  <div class="wrap">
+    <h2>Свързване на данни от различни листове и файлове</h2>
+    <p class="muted">Големите проекти се разделят на листове: Продукти, Клиенти, Поръчки, Отчет. Формулите могат да вземат данни от всеки лист.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Препратка към друг лист</h3><div class="fx"><code>=Цени!B2</code><small>клетка B2 от лист „Цени“</small></div><div class="fx"><code>='Продажби 2026'!C5</code><small>ако името има интервал – в единични кавички</small></div><div class="fx"><code>=SUM(Януари!E2:E100)</code><small>сума от друг лист</small></div><p>Най-лесно: пишете „=“, щраквате другия лист, клетката и <kbd>Enter</kbd>.</p></div><div class="card fn gr"><h3>3D препратка – през няколко листа</h3><div class="fx"><code>=SUM(Януари:Декември!E2)</code><small>сбор на E2 от всички листове между Януари и Декември</small></div><p><b>Къде:</b> годишен отчет от 12 еднакви месечни листа.</p></div><div class="card fn or"><h3>Друг файл</h3><div class="fx"><code>='[Ценоразпис.xlsx]Цени'!$B$2</code><small>клетка от друга работна книга</small></div><p>Когато файлът се отвори, Excel пита дали да обнови връзките (Data → Edit Links).</p></div><div class="card fn rd"><h3>Грешки и IFERROR</h3><p><b>#N/A</b> – търсената стойност я няма. <b>#REF!</b> – номерът на колона е по-голям от броя колони в таблицата.</p><div class="fx"><code>=IFERROR(VLOOKUP(A2;Ценоразпис;3;FALSE); "Няма код")</code><small>вместо грешка показва съобщение</small></div></div></div><div class="ex"><b class="t">Пример: лист „Поръчки“ взима цени от лист „Продукти“</b><p>Лист <b>Продукти</b>: A2:C200 (код, име, цена). Лист <b>Поръчки</b>: в A2 е кодът.</p><div class="fx"><code>=VLOOKUP(A2; Продукти!$A$2:$C$200; 3; FALSE)</code><small>$ заключва таблицата, за да не се измести при копиране надолу</small></div></div>
+  </div>
+</section>
+
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитайте да решите задачите сами – в тетрадка или в Excel, – преди да видите отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>От таблицата с продукти (A2:D5) намерете с VLOOKUP наличността на продукт с код P02.</p><div class="hint">Подсказка: наличността е 4-та колона</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=VLOOKUP("P02"; A2:D5; 4; FALSE)</code></div></div></div></div><div class="task"><div class="num">2</div><div class="b"><p>В лист „Поръчки“ в A2 е код, а продуктите са в лист „Продукти“, A2:C200 (код, име, цена). Напишете формулата за цената, която може да се копира надолу.</p><div class="hint">Подсказка: име на лист + ! + абсолютна област</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=VLOOKUP(A2; Продукти!$A$2:$C$200; 3; FALSE)</code></div></div></div></div><div class="task"><div class="num">3</div><div class="b"><p>Защо =VLOOKUP("Папка"; A2:D5; 1; FALSE) дава #N/A, въпреки че „Папка“ я има в таблицата?</p><div class="hint">Подсказка: в коя колона търси VLOOKUP</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>VLOOKUP търси само в <b>първата колона</b> на таблицата (кодовете). „Папка“ е в колона B. Трябва таблицата да започва от B: <code>=VLOOKUP("Папка"; B2:D5; 2; FALSE)</code> или да ползвате XLOOKUP/INDEX+MATCH.</p></div></div></div><div class="task"><div class="num">4</div><div class="b"><p>Точките на ученик са в B2. Праговете са в G2:H6 (0 → 2, 30 → 3, 50 → 4, 70 → 5, 85 → 6). Напишете формула за оценката.</p><div class="hint">Подсказка: приблизително търсене</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=VLOOKUP(B2; $G$2:$H$6; 2; TRUE)</code></div></div></div></div><div class="task"><div class="num">5</div><div class="b"><p>Таблица с месеци в ред 1 (B1:M1) и „Приход“ в ред 2. Намерете прихода за „Май“.</p><div class="hint">Подсказка: HLOOKUP</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=HLOOKUP("Май"; B1:M2; 2; FALSE)</code></div></div></div></div><div class="task"><div class="num">6</div><div class="b"><p>Намерете кода (колона A) на продукта „Химикалка“ (колона B). Дайте решение с XLOOKUP и с INDEX/MATCH.</p><div class="hint">Подсказка: търсене наляво</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=XLOOKUP("Химикалка"; B2:B5; A2:A5)</code></div><div class="fx"><code>=INDEX(A2:A5; MATCH("Химикалка"; B2:B5; 0))</code></div></div></div></div><div class="task"><div class="num">7</div><div class="b"><p>Направете формулата за цена да показва „Невалиден код“, ако кодът в A2 не съществува.</p><div class="hint">Подсказка: IFERROR</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=IFERROR(VLOOKUP(A2; Ценоразпис; 3; FALSE); "Невалиден код")</code></div></div></div></div><div class="task"><div class="num">8</div><div class="b"><p>Имате 12 листа Януари…Декември с еднакъв вид. Общата сума за всеки месец е в F20. Как ще съберете годината в лист „Година“?</p><div class="hint">Подсказка: 3D препратка</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=SUM(Януари:Декември!F20)</code></div></div></div></div><div class="task"><div class="num">9</div><div class="b"><p>В A2:A30 са имена, в B1:M1 – месеци, а в B2:M30 – оценки. Как ще намерите оценката на „Мария“ за „Октомври“?</p><div class="hint">Подсказка: INDEX с два MATCH</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=INDEX(B2:M30; MATCH("Мария"; A2:A30; 0); MATCH("Октомври"; B1:M1; 0))</code></div></div></div></div><div class="task"><div class="num">10</div><div class="b"><p>Напишете препратка към клетка D4 от лист с име „Отчет 2026“.</p><div class="hint">Подсказка: интервал в името</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>='Отчет 2026'!D4</code></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">11 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-5-imena-na-oblasti.html"><small>← Урок 5</small>Имена на области и приложения</a><a class="nx" href="urok-7-zashtita.html"><small>Урок 7 →</small>Защита на данните в електронни таблици</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=5;
+/* плаващи думи във фона според темата */
+window.LESSON_BG=["=VLOOKUP()", "=HLOOKUP()", "=XLOOKUP()", "=INDEX()", "=MATCH()", "FALSE", "#N/A", "'Лист2'!A1", "Sheet1!B2", "=IFERROR()", "col_index", "lookup_value", "🔍"];</script>
+<script src="danni.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.getElementById("zadachi").addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["В коя колона търси VLOOKUP?", ["в посочената с номер", "във всяка", "в първата колона на таблицата", "в последната"], 2, "Търси в първата колона, а връща от col_index_num."], ["Какво означава FALSE в края на VLOOKUP?", ["без грешки", "приблизително съвпадение", "търсене наляво", "точно съвпадение"], 3, "FALSE (0) = точно съвпадение."], ["=VLOOKUP(\"P03\";A2:D5;3;FALSE) за таблицата от урока връща:", ["45", "Линия", "1.80", "P03"], 2, "Третата колона е Цена – 1.80."], ["Какво означава #N/A при VLOOKUP?", ["деление на нула", "грешно име на функция", "търсената стойност не е намерена", "тясна колона"], 2, "Not Available – няма такава стойност."], ["Кога се ползва TRUE (приблизително търсене)?", ["при интервали – оценки по точки, отстъпки по сума", "никога", "при кодове", "при текст"], 0, "Намира най-близкия по-малък праг; колоната трябва да е сортирана."], ["HLOOKUP търси:", ["в първата колона", "в първия ред", "в последния ред", "навсякъде"], 1, "H = horizontal, търси в първия ред."], ["Какво връща =MATCH(\"Линия\";B2:B5;0)?", ["1.80", "B4", "Линия", "3"], 3, "MATCH връща позицията – 3."], ["Какво е предимството на XLOOKUP пред VLOOKUP?", ["по-кратко име", "работи само с числа", "няма предимство", "може да търси и наляво, по подразбиране е точно"], 3, "XLOOKUP има отделни области за търсене и връщане."], ["Как се пише препратка към A1 в лист „Продажби 2026“?", ["=\"Продажби 2026\"!A1", "='Продажби 2026'!A1", "=[Продажби 2026]A1", "=Продажби 2026!A1"], 1, "Име с интервал се огражда с единични кавички."], ["Какво прави =SUM(Яну:Дек!B5)?", ["сумира B5 само в Яну и Дек", "грешка", "сумира колона B", "сумира B5 във всички листове от Яну до Дек"], 3, "3D препратка през поредица от листове."], ["Какво прави IFERROR(формула; \"Няма\")?", ["изтрива грешките от листа", "проверява за празни клетки", "показва „Няма“ винаги", "показва „Няма“, ако формулата дава грешка"], 3, "При грешка връща втория аргумент."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>

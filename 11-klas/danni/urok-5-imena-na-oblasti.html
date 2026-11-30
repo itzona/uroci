@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 5: Имена на области и приложения – Обработка и анализ на данни, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="danni.css?v=20261230">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 5 · Обработка и анализ на данни · 11 клас</span>
+      <h1>Имена на области и приложения</h1>
+      <p>Вместо =SUM(B2:B13)*$H$1 пишем =SUM(Приходи)*ДДС. Имената правят формулите разбираеми, а падащите списъци – въвеждането без грешки.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🏷️</div><span class="w" style="left:6%;top:8%">ДДС</span><span class="w" style="left:64%;top:2%">Приходи</span><span class="w" style="left:76%;top:44%">Name Box</span><span class="w" style="left:0;top:58%">Ctrl+F3</span><span class="w" style="left:56%;top:84%">Списък ▼</span><span class="w" style="left:30%;top:36%">=SUM(Оценки)</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#ime">Какво е име</a><a href="#syzdavane">Създаване</a><a href="#prilozhenie">Приложения</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="ime">
+  <div class="wrap">
+    <h2>Какво е име на област</h2>
+    <p class="muted">Име (Name) е дума, която заменя адрес на клетка или област. Excel помни, че <b>ДДС</b> е <b>$H$1</b>, а <b>Оценки</b> е <b>$C$2:$C$27</b>.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Защо имена</h3><ul><li><b>Разбираеми формули:</b> =Цена*Брой вместо =B2*C2.</li><li><b>Винаги абсолютни:</b> не е нужен $ – името сочи едно и също място.</li><li><b>Бърза навигация:</b> избирате името от Name Box и Excel отива там.</li><li><b>Работят от всеки лист</b> на книгата.</li></ul></div><div class="card fn rd"><h3>Правила за имена</h3><ul><li>Започва с буква или _ (не с цифра).</li><li><b>Без интервали</b> – ползвайте _ или главни букви: Общ_приход, ОбщПриход.</li><li>Не може да прилича на адрес: A1, B12, R2C3.</li><li>Главни/малки букви не се различават.</li><li>Може и на кирилица: Приходи, Курс.</li></ul></div><div class="card fn bl"><h3>Обхват (Scope)</h3><p><b>Workbook</b> – името важи в цялата книга (по подразбиране).<br><b>Sheet</b> – само в един лист. Така два листа може да имат собствено име „Общо“.</p></div></div><div class="ex"><b class="t">Пример: едно и също – с адреси и с имена</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td class="h">Месец</td><td class="h">Приход</td><td class="h"></td><td class="h">ДДС:</td><td class="y h">20%</td></tr><tr><th>2</th><td>Януари</td><td class="n">1200</td><td></td><td></td><td></td></tr><tr><th>3</th><td>Февруари</td><td class="n">1500</td><td></td><td></td><td></td></tr><tr><th>4</th><td>Март</td><td class="n">1800</td><td></td><td></td><td></td></tr></table></div><div class="fx"><code>=SUM(B2:B4)*$E$1</code><small>с адреси – трябва да помним какво е B2:B4 и E1</small></div><div class="fx"><code>=SUM(Приходи)*ДДС</code><small>с имена – формулата се чете като изречение; резултат 900</small></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="syzdavane">
+  <div class="wrap">
+    <h2>Как се създава име</h2>
+    <p class="muted">Има три начина. Изберете този, който ви е най-удобен.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>1. Name Box</h3><p>Маркирайте областта (B2:B4) → щракнете в полето <b>Name Box</b> вляво от лентата за формули (там пише B2) → напишете <b>Приходи</b> → <kbd>Enter</kbd>.</p><div class="tip">💡 Най-бързият начин! Без Enter името не се записва.</div></div><div class="card fn or"><h3>2. Define Name</h3><p><b>Formulas → Define Name</b>. Попълвате име, обхват, коментар и адрес (Refers to). Тук името може да сочи и <b>константа</b>: Refers to: <code>=0.2</code> – тогава ДДС е просто числото 0.2, без клетка.</p></div><div class="card fn bl"><h3>3. Create from Selection</h3><p>Маркирайте таблицата <b>заедно със заглавията</b> → Formulas → <b>Create from Selection</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd>) → Top row. Всяка колона получава име по заглавието си: Месец, Приход… Бързо за много колони.</p></div></div><div class="mid stack2"><div class="card fn rd"><h3>Name Manager (Ctrl+F3)</h3><p><b>Formulas → Name Manager</b> показва всички имена – откъде сочат и каква е стойността. Оттук се <b>редактират</b> (Edit), <b>трият</b> (Delete) и се откриват грешни имена (#REF!, ако областта е изтрита).</p><div class="tip">💡 В формула натиснете <kbd>F3</kbd> – появява се списък с имената за вмъкване.</div></div></div>
+  </div>
+</section>
+
+<section class="band" id="prilozhenie">
+  <div class="wrap">
+    <h2>Приложения на имената</h2>
+    <p class="muted">Ето къде имената наистина помагат.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Във формули</h3><div class="fx"><code>=AVERAGE(Оценки)</code><small>средна оценка на класа</small></div><div class="fx"><code>=Цена*(1-Отстъпка)</code><small>цена след отстъпка</small></div><div class="fx"><code>=COUNTIF(Град; "Плевен")</code><small>брой клиенти от Плевен</small></div><div class="fx"><code>=Сума/Курс_EUR</code><small>превръщане във валута</small></div></div><div class="card fn or"><h3>Падащ списък (Data Validation)</h3><ol><li>На отделен лист напишете възможните стойности (Математика, БЕЛ, Английски…) и им дайте име <b>Предмети</b>.</li><li>Маркирайте клетките за въвеждане → <b>Data → Data Validation</b>.</li><li>Allow: <b>List</b>, Source: <code>=Предмети</code> → OK.</li></ol><p>Сега в клетката има стрелка ▼ и не може да се напише нещо извън списъка.</p></div><div class="card fn bl"><h3>Връзки между листове</h3><p>Име, създадено на лист „Цени“, се ползва направо в лист „Поръчки“: <code>=VLOOKUP(A2; ЦенаСписък; 2; FALSE)</code> – не е нужно да пишем 'Цени'!$A$2:$B$50.</p></div><div class="card fn rd"><h3>Динамично име</h3><p>Ако данните се увеличават, превърнете ги в <b>таблица</b> (Ctrl+T). Колоните ѝ имат имена от вида <code>Продажби[Сума]</code> и сами растат с новите редове:</p><div class="fx"><code>=SUM(Продажби[Сума])</code></div></div></div><div class="ex"><b class="t">Пример: свързани (зависими) падащи списъци</b><p>Лист „Списъци“: колона <b>Плодове</b> (Ябълка, Круша) и колона <b>Зеленчуци</b> (Домат, Краставица), всяка с име като заглавието си. В A2 има списък с категориите (Плодове, Зеленчуци). В B2 Data Validation → List → Source:</p><div class="fx"><code>=INDIRECT(A2)</code><small>INDIRECT превръща текста „Плодове“ в името Плодове – списъкът в B2 зависи от избора в A2</small></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитайте да решите задачите сами – в тетрадка или в Excel, – преди да видите отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Дайте име <b>Курс</b> на клетка F1 по най-бързия начин.</p><div class="hint">Подсказка: полето вляво от лентата за формули</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Щракнете F1 → в <b>Name Box</b> напишете Курс → <kbd>Enter</kbd>.</p></div></div></div><div class="task"><div class="num">2</div><div class="b"><p>Кои имена са НЕвалидни: <code>Общо приходи</code>, <code>ДДС</code>, <code>2026</code>, <code>B12</code>, <code>_цена</code>?</p><div class="hint">Подсказка: интервал, цифра в началото, адрес</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Невалидни: „Общо приходи“ (интервал), „2026“ (започва с цифра), „B12“ (прилича на адрес). Валидни: ДДС, _цена.</p></div></div></div><div class="task"><div class="num">3</div><div class="b"><p>Оценките на класа са в C2:C27 с име <b>Оценки</b>. Напишете формули за средната оценка и броя на шестиците.</p><div class="hint">Подсказка: AVERAGE, COUNTIF</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=AVERAGE(Оценки)</code></div><div class="fx"><code>=COUNTIF(Оценки; 6)</code></div></div></div></div><div class="task"><div class="num">4</div><div class="b"><p>Таблица има заглавия Продукт, Цена, Брой в A1:C1 и данни до ред 40. Как с едно действие да дадете име на всяка колона?</p><div class="hint">Подсказка: Create from Selection</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Маркирайте A1:C40 → Formulas → <b>Create from Selection</b> → отметка Top row → OK. Получавате имената Продукт, Цена, Брой.</p></div></div></div><div class="task"><div class="num">5</div><div class="b"><p>След горната задача напишете формула за общата стойност на всички стоки (цена × брой за всеки ред, събрано).</p><div class="hint">Подсказка: SUMPRODUCT умножава двойките и ги събира</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=SUMPRODUCT(Цена; Брой)</code></div></div></div></div><div class="task"><div class="num">6</div><div class="b"><p>Направете падащ списък за колона „Клас“ с възможности 8а, 8б, 9а, 9б, като стойностите са на лист „Списъци“ в A1:A4.</p><div class="hint">Подсказка: Data Validation → List</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Дайте на Списъци!A1:A4 име <b>Класове</b>. Маркирайте клетките за въвеждане → Data → Data Validation → Allow: List → Source: <code>=Класове</code> → OK.</p></div></div></div><div class="task"><div class="num">7</div><div class="b"><p>Искате ДДС да е константа 20%, без да е записано в клетка. Как?</p><div class="hint">Подсказка: Define Name → Refers to</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Formulas → Define Name → Name: ДДС → Refers to: <code>=0.2</code> → OK. Сега <code>=B2*(1+ДДС)</code> работи.</p></div></div></div><div class="task"><div class="num">8</div><div class="b"><p>В Name Manager едно име показва Refers to: =#REF!. Какво се е случило и какво правите?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Областта, към която сочи, е изтрита. Изберете името → <b>Edit</b> и задайте нова област или <b>Delete</b>, ако не трябва.</p></div></div></div><div class="task"><div class="num">9</div><div class="b"><p>В A2 се избира категория (Плодове/Зеленчуци). Каква е Source на списъка в B2, така че да показва само артикулите от избраната категория?</p><div class="hint">Подсказка: функция, която превръща текст в препратка</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=INDIRECT(A2)</code></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">10 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-4-uslovno-formatirane.html"><small>← Урок 4</small>Условно форматиране</a><a class="nx" href="urok-6-tarsene-i-prepratki.html"><small>Урок 6 →</small>Функции за търсене и препратки. Връзки между листове</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=4;
+/* плаващи думи във фона според темата */
+window.LESSON_BG=["Name Box", "Ctrl+F3", "Name Manager", "=SUM(Приходи)", "ДДС", "Курс", "Оценки", "Цени", "▼", "=INDIRECT()", "Data Validation", "List", "Scope", "Workbook"];</script>
+<script src="danni.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.getElementById("zadachi").addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Кое е валидно име?", ["C5", "Общ_приход", "1Квартал", "Общ приход"], 1, "Без интервали, не започва с цифра и не е адрес."], ["Как се създава име най-бързо?", ["написва се в Name Box и Enter", "Insert → Name", "Data → Sort", "Ctrl+T"], 0, "Name Box вляво от лентата за формули."], ["Коя комбинация отваря Name Manager?", ["Ctrl+N", "F4", "Ctrl+Shift+L", "Ctrl+F3"], 3, "Ctrl+F3 = Formulas → Name Manager."], ["Името ДДС сочи $H$1. При копиране на =B2*ДДС надолу се получава:", ["=B2*ДДС", "грешка", "=B3*H2", "=B3*ДДС"], 3, "Името е винаги абсолютно; B2 е относителен и става B3."], ["Какво прави Create from Selection?", ["създава имена от заглавията на редове/колони", "сортира", "изтрива имената", "създава таблица"], 0, "Използва текста от заглавията като имена."], ["Какво е Scope = Workbook?", ["името важи в цялата книга", "името е заключено", "името е временно", "името важи само на един лист"], 0, "Workbook – в цялата работна книга."], ["Какво прави =INDIRECT(\"Плодове\")?", ["брои плодовете", "грешка", "връща областта с име Плодове", "връща текста „Плодове“"], 2, "INDIRECT превръща текст в препратка."], ["В Data Validation → List → Source пише =Предмети. Това значи:", ["клетката е формула", "клетката има падащ списък със стойностите от името Предмети", "клетката е защитена", "клетката е сортирана"], 1, "Списъкът взима стойностите от именуваната област."], ["Може ли име да сочи константа, а не клетка?", ["само текст", "да, напр. Refers to: =0.2", "само в таблица", "не"], 1, "Define Name позволява константа."], ["Кой клавиш в формула показва списък с имената?", ["F3", "F12", "F5", "F1"], 0, "F3 – Paste Name."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>

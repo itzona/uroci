@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 8: Обобщаващи таблици и диаграми – Обработка и анализ на данни, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="danni.css?v=20261230">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 8 · Обработка и анализ на данни · 11 клас</span>
+      <h1>Обобщаващи таблици и диаграми</h1>
+      <p>Хиляди редове продажби се превръщат в кратка таблица „град × месец“ с няколко щраквания – и в диаграма, която се обновява сама.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🧊</div><span class="w" style="left:6%;top:8%">PivotTable</span><span class="w" style="left:64%;top:2%">Rows</span><span class="w" style="left:76%;top:44%">Columns</span><span class="w" style="left:0;top:58%">Values</span><span class="w" style="left:56%;top:84%">Slicer</span><span class="w" style="left:30%;top:36%">PivotChart</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#pivot">Какво е</a><a href="#nastroiki">Настройки</a><a href="#diagrami">Обобщаващи диаграми</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="pivot">
+  <div class="wrap">
+    <h2>Какво е обобщаваща таблица</h2>
+    <p class="muted">Обобщаващата таблица (<b>PivotTable</b>) групира и обобщава големи данни, без да пишем нито една формула. Сменяме изгледа с влачене на полета.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Изходни данни</h3><p>Трябва да са <b>списък</b>: заглавия в първия ред, без празни редове и обединени клетки, един запис на ред. Най-добре – превърнати в таблица (<kbd>Ctrl</kbd>+<kbd>T</kbd>), за да се включват новите редове.</p></div><div class="card fn gr"><h3>Създаване</h3><ol><li>Щракнете в данните.</li><li><b>Insert → PivotTable</b>.</li><li>Изберете New Worksheet → OK.</li><li>Вдясно е панелът <b>PivotTable Fields</b> – влачете полетата в четирите зони.</li></ol></div><div class="card fn or"><h3>Четирите зони</h3><div class="scroll"><table><tr><th>Зона</th><th>Какво прави</th></tr><tr><td><b>Rows</b></td><td>стойностите стават редове (напр. Град)</td></tr><tr><td><b>Columns</b></td><td>стойностите стават колони (напр. Месец)</td></tr><tr><td><b>Values</b></td><td>какво се пресмята (Sum of Сума)</td></tr><tr><td><b>Filters</b></td><td>филтър за цялата таблица (напр. Година)</td></tr></table></div></div></div><div class="ex"><b class="t">Пример: от 1200 реда продажби към отговор</b><p>Изходни данни (откъс):</p><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td class="h">Дата</td><td class="h">Град</td><td class="h">Продукт</td><td class="h">Продавач</td><td class="h">Сума</td></tr><tr><th>2</th><td class="n">03.01</td><td>Плевен</td><td>Лаптоп</td><td>Иво</td><td class="n">2400</td></tr><tr><th>3</th><td class="n">05.01</td><td>София</td><td>Мишка</td><td>Ема</td><td class="n">375</td></tr><tr><th>4</th><td class="n">12.02</td><td>Плевен</td><td>Мишка</td><td>Иво</td><td class="n">200</td></tr><tr><th>5</th><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr></table></div><p>Rows: <b>Град</b>, Columns: <b>Продукт</b>, Values: <b>Sum of Сума</b> →</p><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td class="h">Sum of Сума</td><td class="h">Лаптоп</td><td class="h">Мишка</td><td class="h">Grand Total</td></tr><tr><th>2</th><td>Варна</td><td class="n">36 000</td><td class="n">3 100</td><td class="g n">39 100</td></tr><tr><th>3</th><td>Плевен</td><td class="n">52 800</td><td class="n">4 900</td><td class="g n">57 700</td></tr><tr><th>4</th><td>София</td><td class="n">81 600</td><td class="n">7 250</td><td class="g n">88 850</td></tr><tr><th>5</th><td class="g">Grand Total</td><td class="g n">170 400</td><td class="g n">15 250</td><td class="y n">185 650</td></tr></table></div><p>Веднага виждаме: София продава най-много, а лаптопите носят 92% от приходите.</p></div>
+  </div>
+</section>
+
+<section class="band alt" id="nastroiki">
+  <div class="wrap">
+    <h2>Настройки на обобщаващата таблица</h2>
+    <p class="muted">Обобщаващата таблица може да пресмята не само суми.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Summarize Values By</h3><p>Щракнете полето във Values → <b>Value Field Settings</b>:</p><ul><li><b>Sum</b> – сума (за числа по подразбиране);</li><li><b>Count</b> – брой (за текст по подразбиране) – колко продажби;</li><li><b>Average</b> – средно;</li><li><b>Max / Min</b>.</li></ul></div><div class="card fn or"><h3>Show Values As</h3><ul><li><b>% of Grand Total</b> – дял от общото;</li><li><b>% of Column/Row Total</b>;</li><li><b>Difference From</b> – разлика спрямо предходен месец;</li><li><b>Running Total</b> – натрупана сума;</li><li><b>Rank</b> – класиране.</li></ul></div><div class="card fn bl"><h3>Групиране</h3><p>Десен бутон върху дати → <b>Group</b> → Months, Quarters, Years – по месеци/тримесечия. Числа (възраст) → групи през 10: 10–19, 20–29…</p></div><div class="card fn rd"><h3>Обновяване!</h3><p>Обобщаващата таблица <b>не</b> се обновява сама при промяна в данните. Натиснете <b>Refresh</b> (PivotTable Analyze → Refresh, или <kbd>Alt</kbd>+<kbd>F5</kbd>). Ако сте добавили редове извън областта – Change Data Source (или ползвайте таблица Ctrl+T).</p></div></div><div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Slicer – бутони за филтър</h3><p>PivotTable Analyze → <b>Insert Slicer</b> → изберете поле (Продавач). Появяват се бутони – щракате „Иво“ и таблицата показва само неговите продажби. Удобно за табла (dashboards).</p></div><div class="card fn or"><h3>Timeline</h3><p>Insert Timeline – плъзгач за период от време (месеци, тримесечия) за полета с дати.</p></div><div class="card fn bl"><h3>Детайли (Drill down)</h3><p>Двойно щракване върху число (напр. 52 800) отваря нов лист с всички редове, от които е получено. Така проверяваме откъде идва сумата.</p></div></div><div class="ex"><b class="t">Още примери: какви въпроси решава</b><div class="scroll"><table><tr><th>Въпрос</th><th>Rows</th><th>Columns</th><th>Values</th></tr><tr><td>Колко продажби има всеки продавач?</td><td>Продавач</td><td></td><td>Count of Сума</td></tr><tr><td>Каква е средната оценка по предмет и клас?</td><td>Предмет</td><td>Клас</td><td>Average of Оценка</td></tr><tr><td>Как се менят приходите по месеци?</td><td>Дата (Group: Months)</td><td></td><td>Sum of Сума</td></tr><tr><td>Какъв % от бюджета е всяка категория разходи?</td><td>Категория</td><td></td><td>Sum, Show as % of Grand Total</td></tr></table></div></div>
+  </div>
+</section>
+
+<section class="band" id="diagrami">
+  <div class="wrap">
+    <h2>Обобщаващи диаграми (PivotChart)</h2>
+    <p class="muted">PivotChart е диаграма, свързана с обобщаваща таблица. Когато сменим полетата или филтъра в таблицата, диаграмата се сменя също.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Създаване</h3><p>Щракнете в обобщаващата таблица → <b>PivotTable Analyze → PivotChart</b> → изберете вид. Или направо: Insert → <b>PivotChart</b> от изходните данни (създава и таблицата).</p><p>В диаграмата има бутони за полета (▼), с които се филтрира направо.</p></div><div class="card fn or"><h3>Кой вид диаграма?</h3><div class="scroll"><table><tr><th>Цел</th><th>Вид</th></tr><tr><td>сравнение между категории</td><td>Column / Bar</td></tr><tr><td>промяна във времето</td><td>Line</td></tr><tr><td>дял от цялото (до 5–6 части)</td><td>Pie / Doughnut</td></tr><tr><td>две категории наведнъж</td><td>Clustered / Stacked Column</td></tr></table></div></div></div><div class="ex"><b class="t">Пример: Sum of Сума по Град (Clustered Column)</b><div style="display:flex;gap:18px;align-items:flex-end;justify-content:center;height:170px;padding:10px"><div style="text-align:center;font-size:13px"><div style="width:56px;height:58px;background:#3b6fd4;border-radius:6px 6px 0 0"></div>Варна<br><b>39 100</b></div><div style="text-align:center;font-size:13px"><div style="width:56px;height:86px;background:#2a8f6f;border-radius:6px 6px 0 0"></div>Плевен<br><b>57 700</b></div><div style="text-align:center;font-size:13px"><div style="width:56px;height:132px;background:#e8860a;border-radius:6px 6px 0 0"></div>София<br><b>88 850</b></div></div><p>Добавим ли Slicer „Продукт“ и изберем „Мишка“, стълбовете се преизчисляват само за мишките.</p></div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитайте да решите задачите сами – в тетрадка или в Excel, – преди да видите отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Имате 2000 реда с колони Дата, Магазин, Категория, Сума. Как ще получите общата сума за всеки магазин?</p><div class="hint">Подсказка: Insert → PivotTable</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Insert → PivotTable → New Worksheet. <b>Rows: Магазин</b>, <b>Values: Sum of Сума</b>.</p></div></div></div><div class="task"><div class="num">2</div><div class="b"><p>Същата таблица – искате магазините по редове и категориите по колони. Какво променяте?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Довлачете <b>Категория</b> в зоната <b>Columns</b>.</p></div></div></div><div class="task"><div class="num">3</div><div class="b"><p>Трябва ви броят на покупките (не сумата) за всеки магазин. Как?</p><div class="hint">Подсказка: Value Field Settings</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Щракнете „Sum of Сума“ → Value Field Settings → <b>Count</b>.</p></div></div></div><div class="task"><div class="num">4</div><div class="b"><p>Искате да видите какъв процент от общия оборот е всеки магазин.</p><div class="hint">Подсказка: Show Values As</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Value Field Settings → <b>Show Values As → % of Grand Total</b>.</p></div></div></div><div class="task"><div class="num">5</div><div class="b"><p>В колона Дата има дни. Как да видите сумите по месеци и тримесечия?</p><div class="hint">Подсказка: Group</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Сложете Дата в Rows → десен бутон върху дата → <b>Group</b> → изберете Months и Quarters.</p></div></div></div><div class="task"><div class="num">6</div><div class="b"><p>Променихте суми в изходните данни, но обобщаващата таблица показва старите числа. Защо и какво правите?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Тя не се преизчислява автоматично. Натиснете <b>Refresh</b> (<kbd>Alt</kbd>+<kbd>F5</kbd>).</p></div></div></div><div class="task"><div class="num">7</div><div class="b"><p>Учителят иска бутони, с които бързо да избира клас (11а, 11б, 11в) и да вижда средните оценки само за него.</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>PivotTable Analyze → <b>Insert Slicer</b> → Клас.</p></div></div></div><div class="task"><div class="num">8</div><div class="b"><p>Една сума в обобщаващата таблица изглежда подозрително голяма. Как да видите от кои редове е получена?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Щракнете два пъти върху числото – Excel създава лист с всички редове зад него (drill down).</p></div></div></div><div class="task"><div class="num">9</div><div class="b"><p>Каква обобщаваща диаграма ще изберете, за да покажете как се менят приходите по месеци през годината?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>Line</b> (линейна) – най-добре показва промяна във времето.</p></div></div></div><div class="task"><div class="num">10</div><div class="b"><p>Направете обобщаваща таблица за средна оценка по предмет (редове) и клас (колони) от списък Ученик, Клас, Предмет, Оценка.</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Rows: <b>Предмет</b>, Columns: <b>Клас</b>, Values: <b>Оценка</b> → Value Field Settings → <b>Average</b>.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">10 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-7-zashtita.html"><small>← Урок 7</small>Защита на данните в електронни таблици</a><a class="nx" href="urok-9-finansovi-funkcii.html"><small>Урок 9 →</small>Вградени функции за финансови данни</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=7;
+/* плаващи думи във фона според темата */
+window.LESSON_BG=["PivotTable", "PivotChart", "Rows", "Columns", "Values", "Filters", "Σ Sum", "Count", "Slicer", "Refresh", "Group", "% of Total", "Grand Total", "📊"];</script>
+<script src="danni.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.getElementById("zadachi").addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Коя команда създава обобщаваща таблица?", ["Home → Format as Table", "Data → Subtotal", "Data → Filter", "Insert → PivotTable"], 3, "Insert → PivotTable."], ["В коя зона се слага полето, което се пресмята (напр. Сума)?", ["Rows", "Filters", "Values", "Columns"], 2, "Values съдържа пресмятаните стойности."], ["Каква е функцията по подразбиране за числово поле във Values?", ["Sum", "Max", "Count", "Average"], 0, "За числа – Sum; за текст – Count."], ["Какво трябва да направите след промяна в изходните данни?", ["Refresh", "Ctrl+Z", "нищо", "да изтриете таблицата"], 0, "Обобщаващата таблица се обновява с Refresh."], ["Какво е Slicer?", ["бутони за бърз филтър", "защита", "формула", "вид диаграма"], 0, "Визуален филтър с бутони."], ["Как се показват сумите като процент от общото?", ["Filters", "Group", "Show Values As → % of Grand Total", "Sort"], 2, "Show Values As."], ["Какво става при двойно щракване върху число в обобщаваща таблица?", ["отваря се лист с редовете, от които е получено", "сменя се на процент", "нищо", "изтрива се"], 0, "Drill down показва детайлите."], ["PivotChart се различава от обикновена диаграма, защото:", ["не може да се филтрира", "е само кръгова", "е свързана с обобщаваща таблица и се мени с нея", "не се обновява"], 2, "Свързана е с PivotTable."], ["Как да видите сумите по месеци, ако имате дати?", ["Slicer", "Group → Months", "Count", "Sort"], 1, "Групиране на датите."], ["За дял от цялото (4 категории) е най-подходяща:", ["Line", "Scatter", "Area", "Pie"], 3, "Кръговата диаграма показва части от цялото."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>
