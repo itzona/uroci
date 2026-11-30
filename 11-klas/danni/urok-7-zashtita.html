@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 7: Защита на данните в електронни таблици – Обработка и анализ на данни, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="danni.css?v=20261230">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 7 · Обработка и анализ на данни · 11 клас</span>
+      <h1>Защита на данните в електронни таблици</h1>
+      <p>Как да не позволим на никого (и на себе си по погрешка) да изтрие формула, да въведе грешна стойност или да отвори файл с лични данни.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🔒</div><span class="w" style="left:6%;top:8%">Protect Sheet</span><span class="w" style="left:64%;top:2%">Locked</span><span class="w" style="left:76%;top:44%">Парола</span><span class="w" style="left:0;top:58%">Data Validation</span><span class="w" style="left:56%;top:84%">🔒</span><span class="w" style="left:30%;top:36%">Read-only</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#niva">Нива на защита</a><a href="#validation">Проверка на данните</a><a href="#list">Защита на лист</a><a href="#drugi">Други мерки</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="niva">
+  <div class="wrap">
+    <h2>Защо и на какви нива</h2>
+    <p class="muted">Защитата пази данните от <b>случайни грешки</b> (изтрита формула), от <b>грешно въвеждане</b> (оценка 8) и от <b>непозволен достъп</b> (заплати, ЕГН). В Excel има няколко нива – всяко пази различно нещо.</p>
+<div class="scroll"><table><tr><th>Ниво</th><th>Какво пази</th><th>Къде</th></tr><tr><td>Проверка на данните</td><td>въвеждат се само позволени стойности</td><td>Data → Data Validation</td></tr><tr><td>Заключени клетки + защита на лист</td><td>клетки и формули не могат да се променят</td><td>Review → Protect Sheet</td></tr><tr><td>Защита на работна книга</td><td>листовете не могат да се добавят, трият, преименуват, скриват</td><td>Review → Protect Workbook</td></tr><tr><td>Парола за отваряне</td><td>файлът не може да се отвори без парола (криптиране)</td><td>File → Info → Protect Workbook → Encrypt with Password</td></tr><tr><td>Само за четене</td><td>отваря се, но промените не се записват в оригинала</td><td>File → Save As → Tools → General Options</td></tr></table></div>
+  </div>
+</section>
+
+<section class="band alt" id="validation">
+  <div class="wrap">
+    <h2>Проверка на данните (Data Validation)</h2>
+    <p class="muted">Ограничава какво може да се въведе в клетка. Първата защита – грешката изобщо не стига до таблицата.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Настройки (Settings)</h3><p><b>Allow:</b></p><ul><li><b>Whole number</b> – цяло число, напр. между 1 и 6;</li><li><b>Decimal</b> – дробно, напр. 2.00…6.00;</li><li><b>List</b> – от падащ списък;</li><li><b>Date</b> – дата в интервал;</li><li><b>Text length</b> – дължина, напр. ЕГН точно 10 знака;</li><li><b>Custom</b> – по формула.</li></ul></div><div class="card fn or"><h3>Съобщения</h3><p><b>Input Message</b> – подсказка, когато клетката е избрана: „Въведете оценка от 2 до 6“.</p><p><b>Error Alert</b> – при грешна стойност:</p><ul><li><b>Stop</b> – не позволява въвеждането;</li><li><b>Warning</b> – пита „Продължаване?“;</li><li><b>Information</b> – само съобщава.</li></ul></div><div class="card fn bl"><h3>Custom – с формула</h3><div class="fx"><code>=COUNTIF($A$2:$A$500; A2)=1</code><small>не позволява повтарящ се номер/имейл</small></div><div class="fx"><code>=ISNUMBER(B2)</code><small>само числа</small></div><div class="fx"><code>=B2&lt;=C2</code><small>отстъпката да не е по-голяма от цената</small></div></div></div><div class="ex"><b class="t">Пример: дневник с проверки</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td class="h">Ученик</td><td class="h">Клас (списък ▼)</td><td class="h">Оценка (2–6)</td><td class="h">Дата</td></tr><tr><th>2</th><td>Ани</td><td>11а</td><td class="n">6</td><td class="n">12.11.2026</td></tr><tr><th>3</th><td>Борис</td><td>11б</td><td class="r">7 ✘</td><td class="n">15.11.2026</td></tr></table></div><p>За C2:C30: Allow <b>Whole number</b>, between <b>2</b> and <b>6</b>, Error Alert <b>Stop</b> – стойността 7 не се приема. <b>Circle Invalid Data</b> (Data Validation ▼) огражда с червено старите грешни стойности.</p></div>
+  </div>
+</section>
+
+<section class="band" id="list">
+  <div class="wrap">
+    <h2>Заключени клетки и защита на лист</h2>
+    <p class="muted">По подразбиране <b>всички</b> клетки са маркирани като заключени (Locked), но това действа едва след <b>Protect Sheet</b>. Затова редът е: първо отключваме клетките за попълване, после защитаваме листа.</p>
+<div class="mid stack2"><div class="card fn gr"><h3>Стъпки</h3><ol><li>Маркирайте клетките, които потребителят ТРЯБВА да попълва (напр. B2:B20).</li><li><kbd>Ctrl</kbd>+<kbd>1</kbd> → раздел <b>Protection</b> → махнете отметката <b>Locked</b> → OK.</li><li>(По желание) маркирайте клетките с формули → Protection → <b>Hidden</b> – формулата няма да се вижда в лентата.</li><li><b>Review → Protect Sheet</b> → парола (по желание) → изберете какво е позволено (Select unlocked cells, Format cells, Sort, Use AutoFilter…) → OK.</li></ol><div class="tip">💡 Махане на защитата: Review → <b>Unprotect Sheet</b> (иска паролата). Загубена парола трудно се възстановява – запишете я!</div></div></div><div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Allow Edit Ranges</h3><p>Review → <b>Allow Edit Ranges</b> – различни области с различни пароли. Пример: учителят по математика редактира колона „Математика“, а учителят по БЕЛ – колона „БЕЛ“.</p></div><div class="card fn or"><h3>Защита на работната книга</h3><p>Review → <b>Protect Workbook</b> (Structure) – не могат да се добавят, трият, местят, преименуват или показват скрити листове. Самите клетки <b>не</b> са защитени – за тях е Protect Sheet.</p></div><div class="card fn rd"><h3>Парола за файла</h3><p>File → Info → <b>Protect Workbook → Encrypt with Password</b>. Без паролата файлът не може да се отвори – подходящо за лични данни (ЕГН, заплати, здравни данни).</p><p>Mark as Final – файлът се отваря само за четене (лесно се маха, само предупреждение).</p></div></div><div class="ex"><b class="t">Пример: бланка за поръчка</b><p>В бланката клиентът попълва само <b>Код</b> и <b>Брой</b> (отключени, жълти клетки). Цената, стойността и общата сума са формули – заключени и скрити. Листът е защитен с позволено само „Select unlocked cells“ – с <kbd>Tab</kbd> курсорът прескача само между полетата за попълване.</p></div>
+  </div>
+</section>
+
+<section class="band alt" id="drugi">
+  <div class="wrap">
+    <h2>Други мерки за сигурност на данните</h2>
+    <p class="muted">Защитата в Excel е само част от грижата за данните.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Резервни копия</h3><p>Правилото <b>3-2-1</b>: 3 копия, на 2 различни носителя, 1 извън дома/офиса (облак). Version History в OneDrive връща стара версия на файла.</p></div><div class="card fn bl"><h3>Лични данни (GDPR)</h3><p>Таблици с ЕГН, адреси, телефони се пазят с парола и се дават само на хора, които имат нужда. Когато е възможно – премахнете или скрийте личните колони преди споделяне.</p></div><div class="card fn rd"><h3>Ограничения</h3><p>Защитата на лист <b>не е криптиране</b> – тя пази от случайни промени, но не от опитен потребител. За истинска тайна – парола за отваряне на файла.</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитайте да решите задачите сами – в тетрадка или в Excel, – преди да видите отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>В C2:C30 се въвеждат оценки. Позволете само цели числа от 2 до 6 и покажете съобщение „Оценката е от 2 до 6“ при грешка.</p><div class="hint">Подсказка: Data Validation – Whole number, Error Alert</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Маркирайте C2:C30 → Data → Data Validation → Settings: Allow <b>Whole number</b>, between, Minimum 2, Maximum 6 → Error Alert: Style <b>Stop</b>, Error message „Оценката е от 2 до 6“ → OK.</p></div></div></div><div class="task"><div class="num">2</div><div class="b"><p>Направете в колона B падащ списък с „Да“ и „Не“ без отделна област.</p><div class="hint">Подсказка: Source може да е написан с ;</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Data Validation → Allow: <b>List</b> → Source: <code>Да;Не</code> (при английски настройки <code>Да,Не</code>).</p></div></div></div><div class="task"><div class="num">3</div><div class="b"><p>ЕГН трябва да е точно 10 знака. Каква проверка ползвате?</p><div class="hint">Подсказка: Text length</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Allow: <b>Text length</b> → equal to → 10. (Форматирайте колоната като Text, за да не се губят водещите нули.)</p></div></div></div><div class="task"><div class="num">4</div><div class="b"><p>Не позволявайте един и същ имейл да се въведе два пъти в A2:A500. Напишете формулата за Custom.</p><div class="hint">Подсказка: COUNTIF да е 1</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=COUNTIF($A$2:$A$500; A2)=1</code></div></div></div></div><div class="task"><div class="num">5</div><div class="b"><p>Защитихте листа, но вече никой не може да попълва и полетата за въвеждане. Каква стъпка е пропусната?</p><div class="hint">Подсказка: Locked</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Преди Protect Sheet трябваше да маркирате клетките за попълване → <kbd>Ctrl</kbd>+<kbd>1</kbd> → Protection → да махнете <b>Locked</b>.</p></div></div></div><div class="task"><div class="num">6</div><div class="b"><p>Как да скриете формулите, така че при защитен лист да не се виждат в лентата за формули?</p><div class="hint">Подсказка: Hidden</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Маркирайте клетките с формули → <kbd>Ctrl</kbd>+<kbd>1</kbd> → Protection → отметка <b>Hidden</b> → после Review → Protect Sheet.</p></div></div></div><div class="task"><div class="num">7</div><div class="b"><p>Колегите не трябва да изтриват или преименуват листовете в книгата, но могат да пишат в клетките. Коя защита?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Review → <b>Protect Workbook</b> (Structure). Листовете остават незащитени.</p></div></div></div><div class="task"><div class="num">8</div><div class="b"><p>Файл със заплати трябва да не може да се отвори от външен човек. Какво правите?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>File → Info → Protect Workbook → <b>Encrypt with Password</b> и задавате силна парола.</p></div></div></div><div class="task"><div class="num">9</div><div class="b"><p>В стара таблица вече има въведени грешни оценки (например 0 и 9). Как да ги откриете бързо, след като добавите проверка 2–6?</p><div class="hint">Подсказка: Circle Invalid Data</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Data → Data Validation ▼ → <b>Circle Invalid Data</b> – грешните стойности се ограждат с червено.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">10 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-6-tarsene-i-prepratki.html"><small>← Урок 6</small>Функции за търсене и препратки. Връзки между листове</a><a class="nx" href="urok-8-obobshtavashti-tablici.html"><small>Урок 8 →</small>Обобщаващи таблици и диаграми</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=6;
+/* плаващи думи във фона според темата */
+window.LESSON_BG=["🔒", "🔑", "Protect Sheet", "Protect Workbook", "Locked", "Hidden", "Password", "Data Validation", "1–6", "Encrypt", "Read-only", "Allow Edit Ranges", "Stop", "Warning"];</script>
+<script src="danni.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.getElementById("zadachi").addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Какво трябва да направите, за да действа отметката Locked?", ["нищо", "да защитите листа (Protect Sheet)", "да скриете листа", "да запишете файла"], 1, "Locked действа само при защитен лист."], ["По подразбиране клетките в Excel са:", ["заключени (Locked), но листът не е защитен", "отключени", "защитени с парола", "скрити"], 0, "Всички са Locked, но защитата не е включена."], ["Кой вид Error Alert НЕ позволява грешна стойност?", ["Stop", "Input Message", "Information", "Warning"], 0, "Stop блокира въвеждането."], ["Как се създава падащ списък?", ["Review → List", "Home → Format", "Insert → List", "Data Validation → Allow: List"], 3, "Allow: List и Source."], ["Какво пази Protect Workbook (Structure)?", ["файла от отваряне", "клетките", "формулите", "листовете от добавяне, триене, преименуване"], 3, "Защитава структурата на книгата."], ["Кое прави файла невъзможен за отваряне без парола?", ["Encrypt with Password", "Hidden", "Mark as Final", "Protect Sheet"], 0, "Криптиране с парола."], ["Какво прави отметката Hidden при защитен лист?", ["скрива клетката", "скрива формулата в лентата за формули", "скрива листа", "скрива реда"], 1, "Стойността се вижда, формулата – не."], ["Проверка „Text length = 10“ е подходяща за:", ["дата", "оценка", "ЕГН", "цена"], 2, "ЕГН има точно 10 цифри."], ["Как се откриват вече въведени невалидни стойности?", ["Clear", "Find", "Circle Invalid Data", "Sort"], 2, "Огражда ги с червено."], ["Защитата на лист е:", ["резервно копие", "антивирус", "криптиране", "защита от случайни промени, не истинско криптиране"], 3, "Тя пази от грешки, не от опитен нарушител."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>

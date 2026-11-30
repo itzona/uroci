@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 15: Обобщителен тест: електронни таблици за обработка на големи обеми от данни – Обработка и анализ на данни, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="danni.css?v=20261230">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 15 · Обработка и анализ на данни · 11 клас</span>
+      <h1>Обобщителен тест: електронни таблици за обработка на големи обеми от данни</h1>
+      <p>Провери какво помниш от целия раздел – от формулите и адресирането до обобщаващите таблици, сценариите и Solver.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🏁</div><span class="w" style="left:6%;top:8%">Тест</span><span class="w" style="left:64%;top:2%">=VLOOKUP()</span><span class="w" style="left:76%;top:44%">PivotTable</span><span class="w" style="left:0;top:58%">=PMT()</span><span class="w" style="left:56%;top:84%">Goal Seek</span><span class="w" style="left:30%;top:36%">SUMIFS</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#pregovor">Преговор</a></div></details><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="pregovor">
+  <div class="wrap">
+    <h2>Кратък преговор: кой инструмент за какво</h2>
+    <p class="muted">Преди теста прегледай таблицата. Ако нещо не помниш – щракни урока.</p>
+<div class="scroll"><table><tr><th>Задача</th><th>Инструмент</th><th>Урок</th></tr><tr><td>стойност да не се мени при копиране на формула</td><td>абсолютен адрес $A$1 (F4)</td><td><a href="urok-1-et-osnovni.html">1</a></td></tr><tr><td>подреждане, скриване на редове, суми по групи</td><td>Sort, Filter, Subtotal, SUMIF/COUNTIF</td><td><a href="urok-2-spravki.html">2</a></td></tr><tr><td>различен резултат според условие</td><td>IF, AND, OR, NOT, CHOOSE</td><td><a href="urok-3-logicheski-funkcii.html">3</a></td></tr><tr><td>цвят според стойността</td><td>Conditional Formatting</td><td><a href="urok-4-uslovno-formatirane.html">4</a></td></tr><tr><td>разбираеми формули, падащ списък</td><td>имена на области, Data Validation → List</td><td><a href="urok-5-imena-na-oblasti.html">5</a></td></tr><tr><td>цена по код, данни от друг лист</td><td>VLOOKUP, XLOOKUP, INDEX/MATCH, Лист!A1</td><td><a href="urok-6-tarsene-i-prepratki.html">6</a></td></tr><tr><td>да не се трият формули, само позволени стойности</td><td>Locked + Protect Sheet, Data Validation</td><td><a href="urok-7-zashtita.html">7</a></td></tr><tr><td>обобщение на хиляди редове без формули</td><td>PivotTable, PivotChart, Slicer</td><td><a href="urok-8-obobshtavashti-tablici.html">8</a></td></tr><tr><td>вноска, спестявания, срок, лихва</td><td>PMT, FV, PV, NPER, RATE</td><td><a href="urok-9-finansovi-funkcii.html">9</a></td></tr><tr><td>средно, медиана, разсейване, класиране</td><td>AVERAGE, MEDIAN, MODE, STDEV, RANK, CORREL</td><td><a href="urok-10-statisticheski-funkcii.html">10</a></td></tr><tr><td>„какво ще стане, ако…“</td><td>Scenario Manager, Goal Seek, Data Table</td><td><a href="urok-11-scenarii.html">11</a></td></tr><tr><td>данни от CSV, уеб, база данни</td><td>Get Data, Power Query, Refresh</td><td><a href="urok-12-vanshni-iztochnici.html">12</a></td></tr><tr><td>условия по няколко колони, уникални стойности</td><td>SUMIFS, COUNTIFS, UNIQUE, FILTER, SORT</td><td><a href="urok-13-golemi-obemi.html">13</a></td></tr><tr><td>най-добро решение при ограничения</td><td>Solver, етапи на проект, табло</td><td><a href="urok-14-slozhni-problemi.html">14</a></td></tr></table></div>
+  </div>
+</section>
+
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Обобщителен тест</h2>
+    <p class="muted">25 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-14-slozhni-problemi.html"><small>← Урок 14</small>Големи обеми от данни за решаване на сложни проблеми</a><a class="nx" href="index.html"><small>Към модула →</small>Всички уроци</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=14;
+/* плаващи думи във фона според темата */
+window.LESSON_BG=["✔", "✘", "?", "=SUM()", "=IF()", "=VLOOKUP()", "=SUMIFS()", "=PMT()", "=AVERAGE()", "PivotTable", "Goal Seek", "Solver", "$A$1", "Power Query", "🏁"];</script>
+<script src="danni.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Формулата =B2*$E$1 е копирана от C2 в C5. Каква е тя в C5?", ["=E5*$E$1", "=B5*$E$4", "=B5*$E$1", "=B2*$E$1"], 2, "B2 е относителен (→ B5), $E$1 – абсолютен."], ["Какво връща =COUNTA(A1:A10), ако 7 клетки са попълнени (3 с текст и 4 с числа)?", ["7", "4", "3", "10"], 0, "COUNTA брои всички непразни клетки."], ["Какво означава грешката #N/A?", ["тясна колона", "деление на нула", "грешно име на функция", "търсената стойност не е намерена"], 3, "Типична при VLOOKUP/XLOOKUP/MATCH."], ["Каква е функцията на SUBTOTAL(9;…) при филтрирана таблица?", ["сумира всички редове", "сумира само видимите редове", "брои редове", "намира максимума"], 1, "SUBTOTAL пропуска скритите от филтъра редове."], ["=IF(AND(B2&gt;=3;C2&gt;=3);\"Да\";\"Не\") при B2=5 и C2=2 връща:", ["Да", "Не", "FALSE", "грешка"], 1, "C2 &lt; 3, затова AND е FALSE."], ["=CHOOSE(3;\"А\";\"Б\";\"В\";\"Г\") връща:", ["В", "А", "Г", "Б"], 0, "Третата стойност в списъка."], ["За да оцветите целия ред по стойността в колона E (област A2:H50), правилото е:", ["=E$2&gt;5", "=E2&gt;5", "=$E$2&gt;5", "=$E2&gt;5"], 3, "Колоната е заключена, редът – не."], ["Кое име на област е валидно?", ["Общо приходи", "2Квартал", "A10", "Курс_EUR"], 3, "Без интервали, не с цифра, не прилича на адрес."], ["Какво връща =VLOOKUP(\"P02\";A2:D5;2;FALSE), ако в реда на P02 е „Химикалка“ в колона B?", ["Химикалка", "#N/A", "2", "P02"], 0, "Втората колона на таблицата."], ["Коя функция може да търси и наляво от колоната за търсене?", ["CHOOSE", "XLOOKUP", "HLOOKUP", "VLOOKUP"], 1, "XLOOKUP има отделни области за търсене и връщане (също INDEX/MATCH)."], ["Как се пише препратка към C3 в лист „Отчет 2026“?", ["=\"Отчет 2026\"!C3", "=[Отчет 2026]C3", "='Отчет 2026'!C3", "=Отчет 2026!C3"], 2, "Име с интервал – в единични кавички."], ["Защитихте листа, но никой не може да попълва полетата. Какво е пропуснато?", ["Data Validation", "Protect Workbook", "Refresh", "махане на Locked от клетките за попълване"], 3, "Преди Protect Sheet се отключват клетките за въвеждане."], ["Кой вид Error Alert в Data Validation забранява грешната стойност?", ["Stop", "Information", "Input Message", "Warning"], 0, "Stop не позволява въвеждането."], ["В обобщаваща таблица полето за пресмятане се слага в зона:", ["Columns", "Filters", "Rows", "Values"], 3, "Values."], ["Обобщаващата таблица не показва новите данни. Какво правите?", ["Sort", "Ctrl+Z", "Freeze Panes", "Refresh"], 3, "Тя се обновява ръчно с Refresh."], ["Кредит 12 000 € за 4 години при 6% годишно, месечни вноски. Коя формула е вярна?", ["=PMT(6%;4;-12000)", "=PMT(6%/12;4*12;-12000)", "=FV(6%/12;48;-12000)", "=PMT(6%*12;48;12000)"], 1, "Лихвата /12, периодите *12."], ["Коя функция пресмята колко ще съберем при редовни вноски?", ["FV", "PV", "NPER", "RATE"], 0, "FV – бъдеща стойност."], ["Заплати: 1000, 1100, 1200, 1300, 9000. Коя мярка описва най-добре типичната заплата?", ["AVERAGE", "MAX", "SUM", "MEDIAN"], 3, "Медианата (1200) не се влияе от крайната стойност."], ["CORREL = 0.95 означава:", ["грешка", "силна права връзка", "няма връзка", "силна обратна връзка"], 1, "Близо до 1 – двете величини растат заедно."], ["„Каква цена на билет дава приход точно 2000 €?“ – кой инструмент?", ["Data Table", "Goal Seek", "Solver с Max", "Scenario Manager"], 1, "Една входна клетка, точна цел."], ["Инструментът, който сравнява няколко именувани набора от входни стойности в отчет, е:", ["Data Table", "Scenario Manager", "Goal Seek", "Text to Columns"], 1, "Scenario Manager → Summary."], ["При внасяне на CSV кирилицата е нечетима. Какво сменяте?", ["разделителя", "шрифта", "File Origin (кодировката)", "формата на числата"], 2, "Кодировка UTF-8 или 1251."], ["Първият аргумент на SUMIFS е:", ["броят условия", "областта за проверка", "условието", "областта за сумиране"], 3, "За разлика от SUMIF."], ["Какво връща =UNIQUE({\"А\";\"Б\";\"А\";\"В\"})?", ["А, Б, В", "Б, В", "А, Б, А, В", "3"], 0, "Стойностите без повторения."], ["Кога се ползва Solver вместо Goal Seek?", ["при внасяне на данни", "при една клетка и точна цел", "при сортиране", "при няколко променливи клетки, максимум/минимум и ограничения"], 3, "Solver е за оптимизация с ограничения."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>

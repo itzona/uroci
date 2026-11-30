@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 1: Електронни таблици – основни функционални характеристики – Обработка и анализ на данни, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="danni.css?v=20261230">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 1 · Обработка и анализ на данни · 11 клас</span>
+      <h1>Електронни таблици – основни функционални характеристики</h1>
+      <p>Клетки, формули, функции и адресиране – основата, върху която стоят всички следващи уроци. С много примери от училище, магазин и бюджет.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">▦</div><span class="w" style="left:6%;top:8%">A1</span><span class="w" style="left:64%;top:2%">$B$2</span><span class="w" style="left:76%;top:44%">=SUM()</span><span class="w" style="left:0;top:58%">Σ</span><span class="w" style="left:56%;top:84%">Ctrl+1</span><span class="w" style="left:30%;top:36%">=ROUND()</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#osnovi">Какво е ЕТ</a><a href="#formuli">Формули</a><a href="#adres">Адресиране</a><a href="#funkcii">Основни функции</a><a href="#format">Форматиране и грешки</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="osnovi">
+  <div class="wrap">
+    <h2>Какво е електронна таблица</h2>
+    <p class="muted">Електронната таблица (ЕТ) е мрежа от клетки, в които пишем данни и формули. Когато сменим едно число, всички резултати се преизчисляват сами.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Работна книга, лист, клетка</h3><p><b>Работна книга</b> е целият файл (.xlsx). В нея има <b>листове</b> (Sheet1, Sheet2…). Всеки лист е мрежа от <b>колони</b> (A, B, C…) и <b>редове</b> (1, 2, 3…). Пресечната точка е <b>клетка</b> – тя има адрес, напр. <b>B3</b> = колона B, ред 3.</p><div class="tip">💡 В Excel 365 един лист има 16 384 колони (до XFD) и 1 048 576 реда.</div></div><div class="card fn gr"><h3>Видове данни</h3><p>В клетка може да има:</p><ul><li><b>число</b> – 25, 3.14, 15% (подравнява се вдясно);</li><li><b>текст</b> – „Иван“, „гр. Плевен“ (вляво);</li><li><b>дата/час</b> – 15.09.2026 (вътрешно е число – брой дни от 1.1.1900);</li><li><b>логическа стойност</b> – TRUE / FALSE;</li><li><b>формула</b> – започва със знака <b>=</b>.</li></ul></div><div class="card fn or"><h3>Област (диапазон)</h3><p>Група съседни клетки се записва с първата и последната клетка, разделени с двоеточие.</p><div class="fx"><code>A1:A10</code><small>10 клетки в колона A</small></div><div class="fx"><code>B2:D5</code><small>правоъгълник: 3 колони × 4 реда = 12 клетки</small></div><div class="fx"><code>A1:A5; C1:C5</code><small>две отделни области (с ; между тях)</small></div></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="formuli">
+  <div class="wrap">
+    <h2>Формули и оператори</h2>
+    <p class="muted">Формулата започва със „=“ и съдържа числа, адреси на клетки, оператори и функции. В клетката се вижда резултатът, а в лентата за формули – самата формула.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn or"><h3>Аритметични оператори</h3><div class="scroll"><table><tr><th>Оператор</th><th>Значение</th><th>Пример</th><th>Резултат</th></tr><tr><td>+</td><td>събиране</td><td>=5+3</td><td>8</td></tr><tr><td>-</td><td>изваждане</td><td>=10-4</td><td>6</td></tr><tr><td>*</td><td>умножение</td><td>=6*7</td><td>42</td></tr><tr><td>/</td><td>деление</td><td>=20/4</td><td>5</td></tr><tr><td>^</td><td>степен</td><td>=2^3</td><td>8</td></tr><tr><td>%</td><td>процент</td><td>=200*15%</td><td>30</td></tr></table></div><div class="tip">💡 Редът на действията е като в математиката: първо ^, после * и /, накрая + и -. Скобите сменят реда: =(2+3)*4 е 20, а =2+3*4 е 14.</div></div><div class="card fn gr"><h3>Оператори за сравнение и текст</h3><p>Сравненията връщат TRUE или FALSE и се ползват в IF, условно форматиране, филтри.</p><div class="scroll"><table><tr><th>Знак</th><th>Значение</th></tr><tr><td>=</td><td>равно</td></tr><tr><td>&lt;&gt;</td><td>различно</td></tr><tr><td>&gt;  &lt;</td><td>по-голямо / по-малко</td></tr><tr><td>&gt;=  &lt;=</td><td>по-голямо или равно / по-малко или равно</td></tr><tr><td>&amp;</td><td>слепване на текст</td></tr></table></div><div class="fx"><code>=A2&amp;" "&amp;B2</code><small>Ако A2 е „Иван“, а B2 – „Петров“, резултатът е „Иван Петров“.</small></div></div></div><div class="ex"><b class="t">Пример: сметка в магазин</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td class="h">Стока</td><td class="h">Цена</td><td class="h">Брой</td><td class="h">Стойност</td></tr><tr><th>2</th><td>Тетрадка</td><td class="n">2.50</td><td class="n">4</td><td class="f">=B2*C2</td></tr><tr><th>3</th><td>Химикалка</td><td class="n">1.20</td><td class="n">10</td><td class="f">=B3*C3</td></tr><tr><th>4</th><td>Папка</td><td class="n">3.80</td><td class="n">2</td><td class="f">=B4*C4</td></tr><tr><th>5</th><td></td><td></td><td>Общо:</td><td class="f">=SUM(D2:D4)</td></tr></table></div><p>Формулата в D2 умножава цена по брой. Резултатите са 10.00, 12.00 и 7.60, а общо – <b>29.60</b>. Ако цената на тетрадката стане 3.00, Excel сам преизчислява D2 и D5.</p></div>
+  </div>
+</section>
+
+<section class="band" id="adres">
+  <div class="wrap">
+    <h2>Относителни, абсолютни и смесени адреси</h2>
+    <p class="muted">Когато копираме формула (с дръпване на малкото квадратче долу вдясно – <b>маркера за попълване</b>), Excel променя адресите в нея. Знакът $ „заковава“ колоната или реда.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Относителен адрес: A1</h3><p>Променя се при копиране. Копираме =B2*C2 надолу → =B3*C3, =B4*C4… Това е най-честият случай – една формула за всеки ред.</p></div><div class="card fn rd"><h3>Абсолютен адрес: $A$1</h3><p>Не се променя при копиране. Ползва се, когато всички редове трябва да сочат <b>една и съща</b> клетка – курс, ДДС, отстъпка.</p><div class="fx"><code>=B2*$F$1</code><small>При копиране надолу става =B3*$F$1, =B4*$F$1 – $F$1 остава.</small></div></div><div class="card fn or"><h3>Смесен адрес: $A1 и A$1</h3><p>$A1 – колоната е заключена, редът се мени. A$1 – редът е заключен, колоната се мени. Удобно за таблици като таблицата за умножение.</p><div class="tip">💡 Клавиш <kbd>F4</kbd> сменя вида: A1 → $A$1 → A$1 → $A1 → A1.</div></div></div><div class="ex"><b class="t">Пример 1: цена с ДДС (абсолютен адрес)</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>1</th><td class="h">Стока</td><td class="h">Цена без ДДС</td><td class="h">Цена с ДДС</td><td class="h"></td><td class="h">ДДС:</td><td class="y h">20%</td></tr><tr><th>2</th><td>Лаптоп</td><td class="n">1000</td><td class="f">=B2*(1+$F$1)</td><td></td><td></td><td></td></tr><tr><th>3</th><td>Мишка</td><td class="n">25</td><td class="f">=B3*(1+$F$1)</td><td></td><td></td><td></td></tr><tr><th>4</th><td>Монитор</td><td class="n">300</td><td class="f">=B4*(1+$F$1)</td><td></td><td></td><td></td></tr></table></div><p>Ставката 20% е в клетка F1. Пишем формулата само в C2 и я копираме надолу. Ако ставката се промени, сменяме само F1. <b>Без $</b> формулата в C3 щеше да сочи F2 (празна) и да даде грешна цена.</p></div><div class="ex"><b class="t">Пример 2: таблица за умножение (смесени адреси)</b><p>В B1:J1 са числата 1…9, в A2:A10 – също 1…9. В B2 пишем:</p><div class="fx"><code>=$A2*B$1</code><small>копираме в целия квадрат B2:J10 – колоната A и редът 1 остават заключени</small></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="funkcii">
+  <div class="wrap">
+    <h2>Основни вградени функции</h2>
+    <p class="muted">Функцията е готова формула с име и аргументи в скоби. Вмъква се с бутона <b>fx</b>, с <b>Σ AutoSum</b> или се пише ръчно. Аргументите се разделят с „;“ (при английски регионални настройки – със „,“).</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>SUM – сума</h3><div class="fx"><code>=SUM(B2:B30)</code><small>сбор на всички числа в областта</small></div><div class="fx"><code>=SUM(B2:B30; D2:D30)</code><small>сбор на две области</small></div><p><b>Къде:</b> общ оборот, общо точки, сума на разходите за месеца.</p></div><div class="card fn bl"><h3>AVERAGE – средно аритметично</h3><div class="fx"><code>=AVERAGE(C2:C26)</code><small>средна оценка на класа</small></div><p>Празните клетки се пропускат, но нулите се броят!</p></div><div class="card fn or"><h3>MAX и MIN</h3><div class="fx"><code>=MAX(D2:D50)</code><small>най-висока температура / най-скъп продукт</small></div><div class="fx"><code>=MIN(D2:D50)</code><small>най-ниска стойност</small></div></div><div class="card fn rd"><h3>COUNT, COUNTA, COUNTBLANK</h3><div class="fx"><code>=COUNT(B2:B30)</code><small>брой клетки с ЧИСЛА</small></div><div class="fx"><code>=COUNTA(A2:A30)</code><small>брой НЕпразни клетки (и текст)</small></div><div class="fx"><code>=COUNTBLANK(C2:C30)</code><small>брой празни клетки – напр. кой не е предал</small></div></div><div class="card fn gr"><h3>ROUND – закръгляне</h3><div class="fx"><code>=ROUND(A2; 2)</code><small>до 2 знака след десетичната запетая: 3.14159 → 3.14</small></div><div class="fx"><code>=ROUND(A2; 0)</code><small>до цяло число: 4.5 → 5</small></div><p>ROUNDUP винаги нагоре, ROUNDDOWN – винаги надолу. Форматът само <i>показва</i> по-малко цифри, а ROUND наистина сменя стойността.</p></div><div class="card fn bl"><h3>TODAY и NOW, дати</h3><div class="fx"><code>=TODAY()</code><small>днешна дата, обновява се сама</small></div><div class="fx"><code>=TODAY()-B2</code><small>колко дни са минали от датата в B2</small></div><div class="fx"><code>=YEAR(TODAY())-C2</code><small>възраст по година на раждане в C2</small></div></div></div><div class="ex"><b class="t">Пример: дневник на класа</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td class="h">Ученик</td><td class="h">Тест 1</td><td class="h">Тест 2</td><td class="h">Тест 3</td><td class="h">Средно</td></tr><tr><th>2</th><td>Ани</td><td class="n">5</td><td class="n">6</td><td class="n">6</td><td class="f">=ROUND(AVERAGE(B2:D2);2)</td></tr><tr><th>3</th><td>Борис</td><td class="n">4</td><td class="n">3</td><td class="n">5</td><td class="f">=ROUND(AVERAGE(B3:D3);2)</td></tr><tr><th>4</th><td>Вики</td><td class="n">6</td><td></td><td class="n">5</td><td class="f">=ROUND(AVERAGE(B4:D4);2)</td></tr><tr><th>5</th><td>Най-висока:</td><td class="f">=MAX(B2:B4)</td><td></td><td></td><td></td></tr><tr><th>6</th><td>Брой предали:</td><td class="f">=COUNT(C2:C4)</td><td></td><td></td><td></td></tr></table></div><p>Средните са 5.67, 4.00 и 5.50 (на Вики празната клетка не се брои). MAX за тест 1 е 6, а COUNT(C2:C4) връща 2 – един ученик не е писал тест 2.</p></div>
+  </div>
+</section>
+
+<section class="band" id="format">
+  <div class="wrap">
+    <h2>Форматиране и чести грешки</h2>
+    <p class="muted">Форматът сменя само как изглежда числото, не самото число. Отваря се с <kbd>Ctrl</kbd>+<kbd>1</kbd> (Format Cells).</p>
+<div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Числови формати</h3><div class="scroll"><table><tr><th>Формат</th><th>Стойност</th><th>Изглежда</th></tr><tr><td>Number, 2 знака</td><td>3.14159</td><td>3.14</td></tr><tr><td>Currency (лв./€)</td><td>1250</td><td>1 250,00 €</td></tr><tr><td>Percentage</td><td>0.15</td><td>15%</td></tr><tr><td>Date</td><td>46280</td><td>15.09.2026</td></tr><tr><td>Text</td><td>00123</td><td>00123 (запазва нулите)</td></tr></table></div></div><div class="card fn or"><h3>Автоматично попълване</h3><ul><li>Напишете „Понеделник“ и дръпнете маркера – Excel попълва дните.</li><li>Напишете 1 и 2 в две клетки, маркирайте ги и дръпнете – 3, 4, 5…</li><li><b>Flash Fill</b> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) разпознава шаблон: от „Иван Петров“ взима само „Иван“.</li></ul></div><div class="card fn rd"><h3>Съобщения за грешки</h3><div class="scroll"><table><tr><th>Грешка</th><th>Причина</th></tr><tr><td>#DIV/0!</td><td>деление на нула или празна клетка</td></tr><tr><td>#VALUE!</td><td>текст там, където трябва число</td></tr><tr><td>#NAME?</td><td>грешно име на функция: =SUMM()</td></tr><tr><td>#REF!</td><td>изтрита клетка, към която сочи формулата</td></tr><tr><td>#N/A</td><td>търсената стойност не е намерена</td></tr><tr><td>######</td><td>колоната е тясна – разширете я</td></tr></table></div></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитайте да решите задачите сами – в тетрадка или в Excel, – преди да видите отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>В B2 е цената на продукт, а в C2 – количеството. Каква формула ще пресметне стойността в D2?</p><div class="hint">Подсказка: умножение</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=B2*C2</code></div></div></div></div><div class="task"><div class="num">2</div><div class="b"><p>В клетка F1 е курсът на долара (напр. 1.75). В B2:B20 има цени в долари. Напишете формулата за C2, която дава цената в лева и може да се копира надолу.</p><div class="hint">Подсказка: курсът трябва да остане същата клетка при копиране</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=B2*$F$1</code><small>$F$1 е абсолютен адрес и не се мени при копиране.</small></div></div></div></div><div class="task"><div class="num">3</div><div class="b"><p>Формулата в D2 е =B2*C2. Каква ще стане, ако я копирате в D5? А ако я копирате в E2?</p><div class="hint">Подсказка: относителните адреси се местят толкова, колкото и формулата</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>В D5: <b>=B5*C5</b> (3 реда надолу). В E2: <b>=C2*D2</b> (една колона вдясно).</p></div></div></div><div class="task"><div class="num">4</div><div class="b"><p>Колко клетки има в областта C3:F8?</p><div class="hint">Подсказка: колони × редове</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Колони C, D, E, F = 4; редове 3…8 = 6. Общо <b>24</b> клетки.</p></div></div></div><div class="task"><div class="num">5</div><div class="b"><p>В A2:A31 са дневните температури за септември. Напишете формули за средната, най-високата и най-ниската температура.</p><div class="hint">Подсказка: AVERAGE, MAX, MIN</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=AVERAGE(A2:A31)</code></div><div class="fx"><code>=MAX(A2:A31)</code></div><div class="fx"><code>=MIN(A2:A31)</code></div></div></div></div><div class="task"><div class="num">6</div><div class="b"><p>В колона B (B2:B28) са записани оценките от контролно. Някои ученици са отсъствали и клетката им е празна. Как ще преброите колко са писали и колко са отсъствали?</p><div class="hint">Подсказка: COUNT брои числа, COUNTBLANK – празни</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=COUNT(B2:B28)</code><small>писали</small></div><div class="fx"><code>=COUNTBLANK(B2:B28)</code><small>отсъствали</small></div></div></div></div><div class="task"><div class="num">7</div><div class="b"><p>Средната оценка в E2 е 4.6666… Напишете формула, която я закръгля до 2 знака.</p><div class="hint">Подсказка: ROUND</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=ROUND(E2; 2)</code></div></div></div></div><div class="task"><div class="num">8</div><div class="b"><p>В A2 е името, в B2 – фамилията. Слепете ги с интервал между тях.</p><div class="hint">Подсказка: оператор &</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=A2&amp;" "&amp;B2</code></div></div></div></div><div class="task"><div class="num">9</div><div class="b"><p>Защо формулата =B2/C2 дава #DIV/0! и как да я поправите така, че вместо грешка да се вижда празно?</p><div class="hint">Подсказка: C2 е празна или 0; функция IFERROR</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>C2 е 0 или празна. Поправка:</p><div class="fx"><code>=IFERROR(B2/C2; "")</code><small>ако има грешка, показва празен текст</small></div></div></div></div><div class="task"><div class="num">10</div><div class="b"><p>Направете таблица за умножение: в B1:J1 и A2:A10 са числата 1…9. Каква формула пишете в B2, за да я копирате в целия квадрат?</p><div class="hint">Подсказка: заключете колона A и ред 1</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=$A2*B$1</code></div></div></div></div><div class="task"><div class="num">11</div><div class="b"><p>В C2 е годината на раждане. Напишете формула за възрастта, която се обновява всяка година сама.</p><div class="hint">Подсказка: TODAY и YEAR</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=YEAR(TODAY())-C2</code></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">12 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="index.html"><small>← Към модула</small>Обработка и анализ на данни</a><a class="nx" href="urok-2-spravki.html"><small>Урок 2 →</small>Изготвяне на справки: сортиране, филтриране, междинни суми</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=0;
+/* плаващи думи във фона според темата */
+window.LESSON_BG=["A1", "$A$1", "A$1", "=SUM()", "=AVERAGE()", "=MAX()", "=MIN()", "=COUNT()", "Σ", "%", "#DIV/0!", "=ROUND()", "Ctrl+1", "F4", "B2:D9", "+", "×"];</script>
+<script src="danni.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.getElementById("zadachi").addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["С какъв знак започва всяка формула в Excel?", ["=", "$", "#", "+"], 0, "Формулата винаги започва със знака =."], ["Какво означава адресът D7?", ["колона D, ред 7", "7 клетки в колона D", "ред D, колона 7", "лист D, клетка 7"], 0, "Първо е буквата на колоната, после номерът на реда."], ["Колко клетки има в областта A1:B5?", ["10", "7", "5", "2"], 0, "2 колони × 5 реда = 10 клетки."], ["Формулата =A1*$B$1 се копира една клетка надолу. Как ще изглежда?", ["=A1*$B$1", "=A2*$B$1", "=A2*$B$2", "=B1*$B$1"], 1, "A1 е относителен и става A2, а $B$1 е абсолютен и не се мени."], ["Кой клавиш превключва A1 → $A$1 → A$1 → $A1?", ["F4", "Ctrl+1", "F2", "F9"], 0, "F4 сменя вида на адреса, докато курсорът е в него."], ["Какво връща =2+3*4?", ["24", "9", "14", "20"], 2, "Първо се умножава: 3*4=12, после 2+12=14."], ["Коя функция брои само клетките с числа?", ["COUNTBLANK", "COUNTA", "SUM", "COUNT"], 3, "COUNT брои числа; COUNTA брои всички непразни клетки."], ["Какво означава грешката #DIV/0!?", ["грешно име на функция", "деление на нула", "изтрита клетка", "тясна колона"], 1, "#DIV/0! се появява при деление на 0 или на празна клетка."], ["В клетка се вижда ######. Какво трябва да направите?", ["да разширите колоната", "да смените функцията", "да изтриете формулата", "да натиснете F4"], 0, "Числото не се побира – разширете колоната."], ["Каква е разликата между формата „2 десетични знака“ и =ROUND(A1;2)?", ["форматът изтрива цифрите", "форматът само показва по-малко цифри, ROUND сменя стойността", "няма разлика", "ROUND само сменя вида"], 1, "Форматът сменя само изгледа, а ROUND реално закръглява числото."], ["Какво връща =\"Мария\"&amp;\" \"&amp;\"Иванова\"?", ["\"Мария\" \"Иванова\"", "МарияИванова", "#VALUE!", "Мария Иванова"], 3, "Операторът &amp; слепва текстовете, а \" \" добавя интервал."], ["Средната на 6, празна клетка и 4 с AVERAGE е:", ["10", "3.33", "5", "грешка"], 2, "AVERAGE пропуска празните клетки: (6+4)/2 = 5."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 13: Функции за работа с големи обеми от данни – Обработка и анализ на данни, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="danni.css?v=20261230">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 13 · Обработка и анализ на данни · 11 клас</span>
+      <h1>Функции за работа с големи обеми от данни</h1>
+      <p>Когато редовете са десетки хиляди: функции с няколко условия, динамични масиви UNIQUE, SORT, FILTER, текстови функции за почистване и бързи похвати за навигация.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🗄️</div><span class="w" style="left:6%;top:8%">SUMIFS</span><span class="w" style="left:64%;top:2%">COUNTIFS</span><span class="w" style="left:76%;top:44%">UNIQUE</span><span class="w" style="left:0;top:58%">FILTER</span><span class="w" style="left:56%;top:84%">SUMPRODUCT</span><span class="w" style="left:30%;top:36%">TRIM</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#ifs">Функции с много условия</a><a href="#sumproduct">SUMPRODUCT</a><a href="#dinamichni">Динамични масиви</a><a href="#pochistvane">Почистване на данни</a><a href="#pohvati">Бързи похвати</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="ifs">
+  <div class="wrap">
+    <h2>SUMIFS, COUNTIFS, AVERAGEIFS, MAXIFS</h2>
+    <p class="muted">Разширение на SUMIF/COUNTIF – с <b>няколко</b> условия едновременно (всички трябва да са изпълнени). Ще ползваме таблицата с продажби (A1:F7, в реалността – 50 000 реда).</p>
+<div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>1</th><td class="h">Дата</td><td class="h">Регион</td><td class="h">Продавач</td><td class="h">Продукт</td><td class="h">Брой</td><td class="h">Сума</td></tr><tr><th>2</th><td class="n">02.04</td><td>Север</td><td>Иво</td><td>Лаптоп</td><td class="n">2</td><td class="n">2400</td></tr><tr><th>3</th><td class="n">02.04</td><td>Юг</td><td>Ема</td><td>Таблет</td><td class="n">4</td><td class="n">1600</td></tr><tr><th>4</th><td class="n">03.04</td><td>Север</td><td>Ема</td><td>Лаптоп</td><td class="n">1</td><td class="n">1200</td></tr><tr><th>5</th><td class="n">05.04</td><td>Юг</td><td>Иво</td><td>Таблет</td><td class="n">3</td><td class="n">1200</td></tr><tr><th>6</th><td class="n">06.04</td><td>Север</td><td>Иво</td><td>Таблет</td><td class="n">5</td><td class="n">2000</td></tr><tr><th>7</th><td class="n">07.04</td><td>Юг</td><td>Ема</td><td>Лаптоп</td><td class="n">2</td><td class="n">2400</td></tr></table></div><div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>SUMIFS</h3><div class="fx"><code>=SUMIFS(сумирай; област1; условие1; област2; условие2; …)</code><small>ВНИМАНИЕ: тук областта за сумиране е ПЪРВА</small></div><div class="fx"><code>=SUMIFS(F2:F7; B2:B7; "Север"; D2:D7; "Лаптоп")</code><small>сума на лаптопите в Север → 3600</small></div><div class="fx"><code>=SUMIFS(F2:F7; C2:C7; "Иво"; F2:F7; "&gt;1500")</code><small>продажбите на Иво над 1500 → 4400</small></div></div><div class="card fn or"><h3>COUNTIFS</h3><div class="fx"><code>=COUNTIFS(B2:B7; "Юг"; D2:D7; "Таблет")</code><small>брой продажби на таблети в Юг → 2</small></div><div class="fx"><code>=COUNTIFS(A2:A7; "&gt;="&amp;DATE(2026;4;3); A2:A7; "&lt;="&amp;DATE(2026;4;6))</code><small>брой продажби от 3 до 6 април → 3; датата се слепва към знака с &</small></div></div><div class="card fn bl"><h3>AVERAGEIFS, MAXIFS, MINIFS</h3><div class="fx"><code>=AVERAGEIFS(F2:F7; C2:C7; "Ема")</code><small>средна продажба на Ема → 1733.33</small></div><div class="fx"><code>=MAXIFS(F2:F7; D2:D7; "Таблет")</code><small>най-голяма продажба на таблет → 2000</small></div><div class="fx"><code>=MINIFS(E2:E7; B2:B7; "Север")</code><small>най-малък брой в Север → 1</small></div></div></div><div class="ex"><b class="t">Пример: справка „регион × продукт“ с формули</b><div class="scroll"><table class="sh"><tr><th></th><th>H</th><th>I</th><th>J</th></tr><tr><th>1</th><td class="h"></td><td class="h">Лаптоп</td><td class="h">Таблет</td></tr><tr><th>2</th><td>Север</td><td class="f">=SUMIFS($F$2:$F$7;$B$2:$B$7;$H2;$D$2:$D$7;I$1)</td><td></td></tr><tr><th>3</th><td>Юг</td><td></td><td></td></tr></table></div><p>Една формула в I2, копирана в I2:J3, попълва цялата справка: Север/Лаптоп 3600, Север/Таблет 2000, Юг/Лаптоп 2400, Юг/Таблет 2800. Смесените адреси ($H2, I$1) взимат региона от колоната и продукта от реда.</p></div>
+  </div>
+</section>
+
+<section class="band alt" id="sumproduct">
+  <div class="wrap">
+    <h2>SUMPRODUCT – универсалната функция</h2>
+    <p class="muted">Умножава съответните елементи на областите и събира произведенията. С условия в скоби става „SUMIFS с всякакви условия“.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Сума от произведения</h3><div class="fx"><code>=SUMPRODUCT(B2:B100; C2:C100)</code><small>Σ цена × брой за всички редове – без помощна колона</small></div><p><b>Къде:</b> обща стойност на склад, претеглена оценка, сметка.</p></div><div class="card fn or"><h3>С условия</h3><div class="fx"><code>=SUMPRODUCT((B2:B7="Север")*(E2:E7)*(F2:F7&gt;1500))</code><small>брой продадени бройки в Север при сделки над 1500 → 7</small></div><p>Всяко условие в скоби дава TRUE/FALSE (1/0); умножението е „И“, събирането (+) – „ИЛИ“.</p></div><div class="card fn bl"><h3>Брой по сложно условие</h3><div class="fx"><code>=SUMPRODUCT(--(MONTH(A2:A5000)=4))</code><small>брой продажби през април – SUMIFS не може да пресмята MONTH вътре</small></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="dinamichni">
+  <div class="wrap">
+    <h2>Динамични масиви: UNIQUE, SORT, FILTER (Excel 365)</h2>
+    <p class="muted">Една формула връща цяла таблица, която се „разлива“ (spill) в съседните клетки и се обновява сама.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>UNIQUE – без повторения</h3><div class="fx"><code>=UNIQUE(C2:C7)</code><small>→ Иво, Ема (списък на продавачите)</small></div><div class="fx"><code>=COUNTA(UNIQUE(C2:C50000))</code><small>колко различни продавачи има</small></div></div><div class="card fn or"><h3>SORT и SORTBY</h3><div class="fx"><code>=SORT(A2:F7; 6; -1)</code><small>цялата таблица, сортирана по 6-та колона (Сума) низходящо</small></div><div class="fx"><code>=SORT(UNIQUE(D2:D7))</code><small>уникалните продукти по азбучен ред</small></div></div><div class="card fn bl"><h3>FILTER</h3><div class="fx"><code>=FILTER(A2:F7; F2:F7&gt;=2000; "Няма")</code><small>само сделките за поне 2000 → 3 реда</small></div><div class="fx"><code>=FILTER(A2:F7; (C2:C7="Ема")*(D2:D7="Лаптоп"))</code><small>Ема И Лаптоп</small></div></div><div class="card fn rd"><h3>#SPILL! и препратка към масив</h3><p><b>#SPILL!</b> – резултатът няма място, защото отдолу/вдясно има данни. Изчистете клетките.</p><div class="fx"><code>=SUM(H2#)</code><small>знакът # означава „целият разлят резултат от H2“</small></div></div></div><div class="ex"><b class="t">Пример: автоматичен отчет за продавачите</b><div class="scroll"><table class="sh"><tr><th></th><th>H</th><th>I</th></tr><tr><th>1</th><td class="h">Продавач</td><td class="h">Сума</td></tr><tr><th>2</th><td class="f">=SORT(UNIQUE(C2:C7))</td><td class="f">=SUMIFS(F2:F7;C2:C7;H2#)</td></tr><tr><th>3</th><td>(Ема)</td><td>(5200)</td></tr><tr><th>4</th><td>(Иво)</td><td>(5600)</td></tr></table></div><p>Само две формули. Появи ли се нов продавач в данните – той влиза в отчета сам. (В скоби е какво се появява под формулите; SORT подрежда имената по азбучен ред.)</p></div>
+  </div>
+</section>
+
+<section class="band alt" id="pochistvane">
+  <div class="wrap">
+    <h2>Почистване на данни с текстови функции</h2>
+    <p class="muted">Големите данни почти винаги са „мръсни“: излишни интервали, главни и малки букви, слепени полета. Преди анализ ги почистваме.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>TRIM, CLEAN, PROPER</h3><div class="fx"><code>=TRIM("  Иван   Петров ")</code><small>→ „Иван Петров“ – маха излишните интервали</small></div><div class="fx"><code>=PROPER("иВАН пЕТРОВ")</code><small>→ „Иван Петров“; UPPER – всички главни, LOWER – всички малки</small></div><div class="fx"><code>=CLEAN(A2)</code><small>маха невидимите управляващи знаци</small></div></div><div class="card fn or"><h3>LEFT, RIGHT, MID, LEN</h3><div class="fx"><code>=LEFT("BG-PL-0042"; 2)</code><small>→ BG</small></div><div class="fx"><code>=MID("BG-PL-0042"; 4; 2)</code><small>→ PL (от 4-ти знак, 2 знака)</small></div><div class="fx"><code>=RIGHT("BG-PL-0042"; 4)</code><small>→ 0042</small></div><div class="fx"><code>=LEN(A2)</code><small>брой знаци – напр. проверка на ЕГН = 10</small></div></div><div class="card fn bl"><h3>FIND, SUBSTITUTE, TEXTJOIN</h3><div class="fx"><code>=LEFT(A2; FIND(" "; A2)-1)</code><small>първата дума (името) от „Иван Петров“</small></div><div class="fx"><code>=SUBSTITUTE(A2; "."; ",")</code><small>сменя точките със запетаи</small></div><div class="fx"><code>=TEXTJOIN(", "; TRUE; H2:H10)</code><small>слепва списък в един текст</small></div></div><div class="card fn rd"><h3>Числа като текст и дати</h3><div class="fx"><code>=VALUE(A2)</code><small>текст „125“ → число 125</small></div><div class="fx"><code>=DATE(C2; B2; A2)</code><small>дата от ден, месец, година в отделни колони</small></div><p>Бърз начин: Data → Text to Columns → Finish превръща текстовите числа в числа.</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="pohvati">
+  <div class="wrap">
+    <h2>Инструменти и похвати за големи таблици</h2>
+    <p class="muted">Когато таблицата не се събира на екрана.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Навигация</h3><div class="scroll"><table><tr><th>Клавиши</th><th>Действие</th></tr><tr><td><kbd>Ctrl</kbd>+<kbd>↓</kbd></td><td>до края на данните в колоната</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>↓</kbd></td><td>маркира до края</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Home</kbd> / <kbd>End</kbd></td><td>началото / последната клетка</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>маркира цялата таблица</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd> → Special</td><td>празни клетки, формули, грешки</td></tr></table></div></div><div class="card fn or"><h3>Freeze Panes</h3><p><b>View → Freeze Panes → Freeze Top Row</b> – заглавният ред остава видим при превъртане на 10 000 реда. Freeze First Column – първата колона. Freeze Panes – всичко над и вляво от активната клетка.</p></div><div class="card fn bl"><h3>Remove Duplicates</h3><p><b>Data → Remove Duplicates</b> → изберете колоните, по които се сравнява. Изтрива повторените редове – работете върху копие!</p></div><div class="card fn rd"><h3>Таблици и производителност</h3><ul><li>Ctrl+T – формулите и форматите се прилагат за новите редове.</li><li>Избягвайте цели колони (A:A) в тежки формули и прекалено много условно форматиране.</li><li>Над 1 048 576 реда – Power Query / Power Pivot (Data Model) или база данни.</li></ul></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитайте да решите задачите сами – в тетрадка или в Excel, – преди да видите отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>От таблицата в урока: сумата на продажбите на Ема в регион Юг.</p><div class="hint">Подсказка: SUMIFS – сумата е първият аргумент</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=SUMIFS(F2:F7; C2:C7; "Ема"; B2:B7; "Юг")</code><small>→ 4000</small></div></div></div></div><div class="task"><div class="num">2</div><div class="b"><p>Брой продажби на лаптопи с брой ≥ 2.</p><div class="hint">Подсказка: COUNTIFS</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=COUNTIFS(D2:D7; "Лаптоп"; E2:E7; "&gt;=2")</code><small>→ 2</small></div></div></div></div><div class="task"><div class="num">3</div><div class="b"><p>Най-голямата сума, продадена от Иво.</p><div class="hint">Подсказка: MAXIFS</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=MAXIFS(F2:F7; C2:C7; "Иво")</code><small>→ 2400</small></div></div></div></div><div class="task"><div class="num">4</div><div class="b"><p>Цените са в B2:B500, бройките – в C2:C500. Пресметнете общата стойност на склада с една формула без помощна колона.</p><div class="hint">Подсказка: SUMPRODUCT</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=SUMPRODUCT(B2:B500; C2:C500)</code></div></div></div></div><div class="task"><div class="num">5</div><div class="b"><p>Получете списък на всички различни продукти, подредени по азбучен ред.</p><div class="hint">Подсказка: UNIQUE + SORT</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=SORT(UNIQUE(D2:D7))</code></div></div></div></div><div class="task"><div class="num">6</div><div class="b"><p>Покажете в нова област само редовете на регион „Север“, подредени по сума низходящо.</p><div class="hint">Подсказка: SORT около FILTER</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=SORT(FILTER(A2:F7; B2:B7="Север"); 6; -1)</code></div></div></div></div><div class="task"><div class="num">7</div><div class="b"><p>В колона A имената са с излишни интервали и разбъркани букви („  пЕТЪР иванов“). Каква формула ги почиства?</p><div class="hint">Подсказка: TRIM и PROPER</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=PROPER(TRIM(A2))</code></div></div></div></div><div class="task"><div class="num">8</div><div class="b"><p>Кодовете са от вида „SF-2026-0153“. Извадете годината (2026).</p><div class="hint">Подсказка: MID от 4-ти знак, 4 знака</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=MID(A2; 4; 4)</code></div></div></div></div><div class="task"><div class="num">9</div><div class="b"><p>Формулата =UNIQUE(C2:C7) показва #SPILL!. Защо?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Клетките, в които трябва да се „разлее“ резултатът, не са празни. Изчистете ги или преместете формулата.</p></div></div></div><div class="task"><div class="num">10</div><div class="b"><p>Таблица с 30 000 реда: при превъртане заглавията изчезват. Как да останат видими?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>View → <b>Freeze Panes → Freeze Top Row</b>.</p></div></div></div><div class="task"><div class="num">11</div><div class="b"><p>Пресметнете колко продажби има през април, ако датите са в A2:A5000 (истински дати).</p><div class="hint">Подсказка: SUMPRODUCT с MONTH</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=SUMPRODUCT(--(MONTH(A2:A5000)=4))</code></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">11 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-12-vanshni-iztochnici.html"><small>← Урок 12</small>Четене на данни от външни източници</a><a class="nx" href="urok-14-slozhni-problemi.html"><small>Урок 14 →</small>Големи обеми от данни за решаване на сложни проблеми</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=12;
+/* плаващи думи във фона според темата */
+window.LESSON_BG=["=SUMIFS()", "=COUNTIFS()", "=AVERAGEIFS()", "=MAXIFS()", "=UNIQUE()", "=SORT()", "=FILTER()", "=SUMPRODUCT()", "=TRIM()", "=LEFT()", "=TEXTJOIN()", "Ctrl+↓", "Freeze Panes", "1 048 576", "#SPILL!"];</script>
+<script src="danni.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.getElementById("zadachi").addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Кой е първият аргумент на SUMIFS?", ["областта за сумиране", "първото условие", "броят условия", "областта за проверка"], 0, "За разлика от SUMIF, в SUMIFS областта за сумиране е първа."], ["Кога COUNTIFS брои един ред?", ["ако всички условия са изпълнени", "ако поне едно условие е изпълнено", "ако няма празни клетки", "винаги"], 0, "Условията се комбинират с И."], ["=SUMIFS(F2:F7;B2:B7;\"Север\";D2:D7;\"Лаптоп\") за таблицата от урока е:", ["1200", "5600", "3600", "2400"], 2, "2400 + 1200 = 3600."], ["Какво прави UNIQUE?", ["сортира", "филтрира по условие", "връща стойностите без повторения", "брои"], 2, "Премахва дублираните стойности."], ["Какво означава грешката #SPILL!?", ["няма място за разливане на резултата", "грешно име", "деление на нула", "липсваща стойност"], 0, "Изчистете клетките на пътя."], ["Какво връща =LEFT(\"Excel\";2)?", ["xc", "el", "2", "Ex"], 3, "Първите 2 знака."], ["Какво прави TRIM?", ["брои знаци", "сменя главните букви", "маха излишните интервали", "реже текста"], 2, "Оставя по един интервал между думите."], ["Какво пресмята =SUMPRODUCT(B2:B4;C2:C4)?", ["сума на B", "B2*C2+B3*C3+B4*C4", "средно", "B2+C4"], 1, "Сума от произведенията по двойки."], ["Как заглавният ред остава видим при превъртане?", ["Hide", "Filter", "Group", "Freeze Top Row"], 3, "View → Freeze Panes → Freeze Top Row."], ["Какво значи H2# в =SUM(H2#)?", ["колона H", "целият разлят масив, започващ от H2", "грешка", "клетка H2"], 1, "Препратка към динамичен масив."], ["Коя функция връща най-голямата стойност по условие?", ["LARGE", "SUMIFS", "MAX", "MAXIFS"], 3, "MAXIFS(област; област_усл; условие)."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>

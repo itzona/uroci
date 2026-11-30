@@ -2,10 +2,30 @@
    Всеки урок е отделен файл в тази папка. Преди този скрипт страницата задава
    CUR – номер на урока, броен от 0 (-1 за началната страница на модула).
    Нов урок: добавете ред в P и номера му в r на съответния раздел в G. */
-const G=[{n:"Електронни таблици",ic:"🧮",full:"Обработка на данни в електронни таблици",r:[0]}];
+const G=[
+ {n:"Основи и справки",ic:"🧮",full:"Основни възможности, справки, логика и форматиране",r:[0,1,2,3,4]},
+ {n:"Търсене и обобщаване",ic:"🔎",full:"Търсене, защита, обобщаващи таблици",r:[5,6,7]},
+ {n:"Финанси и статистика",ic:"💰",full:"Финансови и статистически функции",r:[8,9]},
+ {n:"Анализ и външни данни",ic:"🔮",full:"Сценарии и данни от външни източници",r:[10,11]},
+ {n:"Големи обеми данни",ic:"🗄️",full:"Работа с големи обеми от данни",r:[12,13,14]}
+];
 /* Файл и заглавие на всеки урок (по реда на номерата) */
 const P=[
- ["urok-1-logicheski-funkcii.html","Логически функции, вложен IF и CHOOSE в Excel"]
+ ["urok-1-et-osnovni.html","Електронни таблици – основни функционални характеристики"],
+ ["urok-2-spravki.html","Изготвяне на справки: сортиране, филтриране, междинни суми"],
+ ["urok-3-logicheski-funkcii.html","Логически функции, вложен IF и CHOOSE в Excel"],
+ ["urok-4-uslovno-formatirane.html","Условно форматиране"],
+ ["urok-5-imena-na-oblasti.html","Имена на области и приложения"],
+ ["urok-6-tarsene-i-prepratki.html","Функции за търсене и препратки. Връзки между листове"],
+ ["urok-7-zashtita.html","Защита на данните в електронни таблици"],
+ ["urok-8-obobshtavashti-tablici.html","Обобщаващи таблици и диаграми"],
+ ["urok-9-finansovi-funkcii.html","Вградени функции за финансови данни"],
+ ["urok-10-statisticheski-funkcii.html","Вградени функции за статистически данни"],
+ ["urok-11-scenarii.html","Сценарии: какво ще стане, ако…"],
+ ["urok-12-vanshni-iztochnici.html","Четене на данни от външни източници"],
+ ["urok-13-golemi-obemi.html","Функции за работа с големи обеми от данни"],
+ ["urok-14-slozhni-problemi.html","Големи обеми от данни за решаване на сложни проблеми"],
+ ["urok-15-test.html","Обобщителен тест: електронни таблици за големи обеми от данни"]
 ];
 const cur=typeof CUR=="number"?CUR:-1;
 /* go(-1) – към началната страница на модула, go(i) – към урок i */
@@ -48,7 +68,7 @@ function navLesson(){
     /* горна част: модулът и класът (както на началните страници, но без рисунките) */
     if(!window.ITZ_HDR){window.ITZ_HDR={title:"Модул 1: Обработка и анализ на данни",sub:"Профилираната подготовка по информационни технологии (ИТ) за 11. клас",home:"index.html",type:"data",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261201";document.head.appendChild(hs)}
     /* плаващи думи във фона според темата на урока */
-    {const LB={};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["=IF()", "AND", "OR", "NOT", "CHOOSE()", "TRUE", "FALSE", "%", "Σ", "A1:B9", "<", ">", "≥", "≤", "="];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261211";document.head.appendChild(bs)}
+    {const LB={};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["=SUM()","=IF()","VLOOKUP","Σ","A1:B9","$A$1","%","AVERAGE","TRUE","FALSE","<",">","≥","≤","="];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261211";document.head.appendChild(bs)}
   }
   bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/">🏠 Начало</a><a class="itzb-g" href="../index.html">🎓 11. клас</a><a class="itzb-g" href="index.html">📊 Обработка и анализ на данни</a>'+G.map((g,gi)=>
     `<div class="itzb-dd"><button class="itzb-g ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.ic} ${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("")+'</div>';

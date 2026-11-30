@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 10: Вградени функции за статистически данни – Обработка и анализ на данни, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="danni.css?v=20261230">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 10 · Обработка и анализ на данни · 11 клас</span>
+      <h1>Вградени функции за статистически данни</h1>
+      <p>Средно, медиана, мода, разсейване, класиране, корелация – как да разберем какво казват числата за класа, магазина или спортния отбор.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">📈</div><span class="w" style="left:6%;top:8%">AVERAGE</span><span class="w" style="left:64%;top:2%">MEDIAN</span><span class="w" style="left:76%;top:44%">MODE</span><span class="w" style="left:0;top:58%">STDEV</span><span class="w" style="left:56%;top:84%">RANK</span><span class="w" style="left:30%;top:36%">CORREL</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#sredni">Средни стойности</a><a href="#razseivane">Разсейване</a><a href="#klasirane">Класиране</a><a href="#broene">Броене и честота</a><a href="#vrazki">Връзка между данни</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="sredni">
+  <div class="wrap">
+    <h2>Средни стойности: AVERAGE, MEDIAN, MODE</h2>
+    <p class="muted">Трите показват „типичната“ стойност, но всяка по различен начин. Ще ползваме оценките на 10 ученика (B2:B11).</p>
+<div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td class="h">Ученик</td><td class="h">Оценка</td></tr><tr><th>2</th><td>Ани</td><td class="n">5</td></tr><tr><th>3</th><td>Борис</td><td class="n">6</td></tr><tr><th>4</th><td>Вики</td><td class="n">4</td></tr><tr><th>5</th><td>Галин</td><td class="n">6</td></tr><tr><th>6</th><td>Деси</td><td class="n">3</td></tr><tr><th>7</th><td>Емо</td><td class="n">5</td></tr><tr><th>8</th><td>Жени</td><td class="n">5</td></tr><tr><th>9</th><td>Зори</td><td class="n">2</td></tr><tr><th>10</th><td>Иво</td><td class="n">5</td></tr><tr><th>11</th><td>Йоана</td><td class="n">4</td></tr></table></div><div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>AVERAGE – средно аритметично</h3><div class="fx"><code>=AVERAGE(B2:B11)</code><small>сбор / брой = 45 / 10 = 4.5</small></div><p>Най-известната средна. <b>Минус:</b> влияе се силно от крайни стойности.</p></div><div class="card fn or"><h3>MEDIAN – медиана</h3><div class="fx"><code>=MEDIAN(B2:B11)</code><small>средната по ред стойност → 5</small></div><p>Подреждаме: 2 3 4 4 <b>5 5</b> 5 5 6 6 – по средата е 5. Не се влияе от крайни стойности.</p></div><div class="card fn bl"><h3>MODE.SNGL – мода</h3><div class="fx"><code>=MODE.SNGL(B2:B11)</code><small>най-често срещаната стойност → 5 (4 пъти)</small></div><p><b>Къде:</b> кой номер обувки се продава най-много, кой отговор е най-чест в анкета.</p></div></div><div class="ex"><b class="t">Защо медианата понякога е по-честна</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td class="h">Служител</td><td class="h">Заплата</td></tr><tr><th>2</th><td class="n">1</td><td class="n">1200</td></tr><tr><th>3</th><td class="n">2</td><td class="n">1300</td></tr><tr><th>4</th><td class="n">3</td><td class="n">1400</td></tr><tr><th>5</th><td class="n">4</td><td class="n">1500</td></tr><tr><th>6</th><td>Директор</td><td class="y n">12000</td></tr></table></div><p>AVERAGE = <b>3480</b> – никой от четиримата не получава толкова! MEDIAN = <b>1400</b> – описва по-добре „типичната“ заплата. Затова статистиката за доходи и цени на жилища ползва медиана.</p></div><div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Средно с условие и претеглено</h3><div class="fx"><code>=AVERAGEIF(C2:C11; "11а"; B2:B11)</code><small>средна оценка само на 11а</small></div><div class="fx"><code>=SUMPRODUCT(B2:B4; C2:C4)/SUM(C2:C4)</code><small>претеглено средно: оценки в B, тежести (кредити) в C</small></div></div><div class="card fn bl"><h3>TRIMMEAN</h3><div class="fx"><code>=TRIMMEAN(B2:B20; 20%)</code><small>средно, като се махат 20% от крайните стойности (10% отгоре, 10% отдолу)</small></div><p><b>Къде:</b> оценки на съдии в спорта – най-високата и най-ниската не се броят.</p></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="razseivane">
+  <div class="wrap">
+    <h2>Разсейване: MIN, MAX, размах, STDEV, VAR</h2>
+    <p class="muted">Две групи може да имат еднакво средно, но едната е „равномерна“, а другата – с големи разлики. Разсейването показва колко са разпръснати данните.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn or"><h3>Размах</h3><div class="fx"><code>=MAX(B2:B11)-MIN(B2:B11)</code><small>6 − 2 = 4</small></div></div><div class="card fn gr"><h3>STDEV.S – стандартно отклонение</h3><div class="fx"><code>=STDEV.S(B2:B11)</code><small>≈ 1.27 – средно колко се отклоняват оценките от 4.5</small></div><p>Малко отклонение → данните са близо до средното. Голямо → разпилени.</p><p><b>STDEV.S</b> – за извадка (част от хората); <b>STDEV.P</b> – за цялата съвкупност (≈ 1.20).</p></div><div class="card fn bl"><h3>VAR.S – дисперсия</h3><div class="fx"><code>=VAR.S(B2:B11)</code><small>≈ 1.61 – квадратът на стандартното отклонение</small></div></div></div><div class="ex"><b class="t">Пример: два класа със същото средно</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td class="h"></td><td class="h">11а</td><td class="h">11б</td></tr><tr><th>2</th><td>Оценки</td><td class="n">4, 4, 5, 5</td><td class="n">2, 4, 6, 6</td></tr><tr><th>3</th><td>AVERAGE</td><td class="n">4.5</td><td class="n">4.5</td></tr><tr><th>4</th><td>STDEV.S</td><td class="n">0.58</td><td class="n">1.91</td></tr></table></div><p>11а е „равномерен“ клас, а в 11б има и много слаби, и отлични – на учителя му трябва различен подход.</p></div>
+  </div>
+</section>
+
+<section class="band" id="klasirane">
+  <div class="wrap">
+    <h2>Класиране и позиции: RANK, LARGE, SMALL, PERCENTILE</h2>
+    <p class="muted">Кой е на кое място и кои са най-добрите.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>RANK.EQ – място</h3><div class="fx"><code>=RANK.EQ(B2; $B$2:$B$11)</code><small>място на Ани в класирането (0 или пропуснато = низходящо)</small></div><p>Еднаквите стойности получават еднакво място: двете шестици са на 1-во място, следващият е 3-ти. За време в спорта (по-малко = по-добре): <code>=RANK.EQ(B2; $B$2:$B$11; 1)</code>.</p></div><div class="card fn or"><h3>LARGE и SMALL</h3><div class="fx"><code>=LARGE(B2:B11; 1)</code><small>най-голямата → 6</small></div><div class="fx"><code>=LARGE(B2:B11; 3)</code><small>третата по големина → 5</small></div><div class="fx"><code>=SMALL(B2:B11; 1)</code><small>най-малката → 2</small></div><p><b>Къде:</b> топ 3 резултата, трите най-евтини оферти.</p></div><div class="card fn bl"><h3>QUARTILE и PERCENTILE</h3><div class="fx"><code>=QUARTILE.INC(B2:B11; 1)</code><small>първи квартил – 25% са под тази стойност → 4</small></div><div class="fx"><code>=PERCENTILE.INC(B2:B11; 0.9)</code><small>90-ти перцентил → 6</small></div><p><b>Къде:</b> „Резултатът ти е по-добър от 90% от участниците“ – матури, PISA, растеж на деца.</p></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="broene">
+  <div class="wrap">
+    <h2>Броене и честотно разпределение</h2>
+    <p class="muted">Колко пъти се среща нещо и как се разпределят стойностите по интервали.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>COUNT, COUNTIF, COUNTIFS</h3><div class="fx"><code>=COUNTIF(B2:B11; "&gt;=5")</code><small>брой с оценка 5 и 6 → 6</small></div><div class="fx"><code>=COUNTIFS(B2:B11; "&gt;=4"; B2:B11; "&lt;5")</code><small>брой с оценка от 4 до под 5 → 2</small></div><div class="fx"><code>=COUNTIF(B2:B11; 6)/COUNT(B2:B11)</code><small>дял на шестиците → 20%</small></div></div><div class="card fn or"><h3>FREQUENCY</h3><p>Брои колко стойности попадат във всеки интервал. В D2:D5 са горните граници 2, 3, 4, 5.</p><div class="fx"><code>=FREQUENCY(B2:B11; D2:D5)</code><small>връща 5 числа: ≤2 → 1, ≤3 → 1, ≤4 → 2, ≤5 → 4, над 5 → 2</small></div><p>От резултата лесно се прави <b>хистограма</b> (Insert → Chart → Histogram).</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="vrazki">
+  <div class="wrap">
+    <h2>Връзка между две величини: CORREL и тренд</h2>
+    <p class="muted">Растат ли продажбите, когато расте рекламата? Учат ли повече тези с по-добри оценки?</p>
+<div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>CORREL – коефициент на корелация</h3><div class="fx"><code>=CORREL(A2:A7; B2:B7)</code><small>число от −1 до 1</small></div><div class="scroll"><table><tr><th>r</th><th>Значение</th></tr><tr><td>близо до 1</td><td>силна права връзка – едното расте, другото също</td></tr><tr><td>около 0</td><td>няма връзка</td></tr><tr><td>близо до −1</td><td>силна обратна връзка – едното расте, другото намалява</td></tr></table></div></div><div class="card fn gr"><h3>Тренд и прогноза</h3><div class="fx"><code>=FORECAST.LINEAR(7; B2:B7; A2:A7)</code><small>прогноза за x = 7 по права линия</small></div><div class="fx"><code>=SLOPE(B2:B7; A2:A7)</code><small>наклон – с колко расте y при +1 за x</small></div><p>В диаграма: десен бутон върху точките → <b>Add Trendline</b>.</p></div></div><div class="ex"><b class="t">Пример: часове учене и оценка</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td class="h">Часове (x)</td><td class="h">Оценка (y)</td></tr><tr><th>2</th><td class="n">2</td><td class="n">3.20</td></tr><tr><th>3</th><td class="n">3</td><td class="n">3.80</td></tr><tr><th>4</th><td class="n">5</td><td class="n">5.10</td></tr><tr><th>5</th><td class="n">1</td><td class="n">2.90</td></tr><tr><th>6</th><td class="n">4</td><td class="n">4.40</td></tr><tr><th>7</th><td class="n">6</td><td class="n">5.60</td></tr></table></div><div class="fx"><code>=CORREL(A2:A7; B2:B7)</code><small>≈ 0.995 – много силна права връзка</small></div><div class="fx"><code>=FORECAST.LINEAR(7; B2:B7; A2:A7)</code><small>≈ 6.15 → на практика 6 – прогноза за 7 часа учене</small></div><div class="tip">💡 Корелация не значи причина! Продажбите на сладолед и броят изгаряния растат заедно – но причината и за двете е лятото.</div></div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитайте да решите задачите сами – в тетрадка или в Excel, – преди да видите отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Температурите за седмица са 18, 21, 19, 25, 22, 20, 21 (в A2:A8). Намерете средната, медианата и модата.</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=AVERAGE(A2:A8)</code><small>→ 20.86</small></div><div class="fx"><code>=MEDIAN(A2:A8)</code><small>→ 21</small></div><div class="fx"><code>=MODE.SNGL(A2:A8)</code><small>→ 21</small></div></div></div></div><div class="task"><div class="num">2</div><div class="b"><p>Цените на 5 апартамента са 80 000, 85 000, 90 000, 95 000 и 400 000 €. Коя средна описва по-добре типичната цена и защо?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Медианата – <b>90 000 €</b>. Средното аритметично е 150 000 € заради един много скъп апартамент.</p></div></div></div><div class="task"><div class="num">3</div><div class="b"><p>Какво място е резултатът в C5 от всички резултати в C2:C30 (по-голям резултат = по-добро място)?</p><div class="hint">Подсказка: RANK.EQ и абсолютна област</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=RANK.EQ(C5; $C$2:$C$30)</code></div></div></div></div><div class="task"><div class="num">4</div><div class="b"><p>В бягане на 100 м времената са в B2:B12. Как ще класирате, така че най-малкото време да е 1-во място?</p><div class="hint">Подсказка: трети аргумент 1</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=RANK.EQ(B2; $B$2:$B$12; 1)</code></div></div></div></div><div class="task"><div class="num">5</div><div class="b"><p>Намерете трите най-високи резултата в D2:D50 (три формули).</p><div class="hint">Подсказка: LARGE</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=LARGE(D2:D50; 1)</code></div><div class="fx"><code>=LARGE(D2:D50; 2)</code></div><div class="fx"><code>=LARGE(D2:D50; 3)</code></div></div></div></div><div class="task"><div class="num">6</div><div class="b"><p>Два отбора имат еднакъв среден брой точки. Как ще разберете кой играе по-постоянно?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Сравнете <b>стандартното отклонение</b> (STDEV.S) – по-малкото значи по-постоянни резултати.</p></div></div></div><div class="task"><div class="num">7</div><div class="b"><p>Колко процента от учениците в B2:B28 имат оценка поне 5.50?</p><div class="hint">Подсказка: COUNTIF / COUNT</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=COUNTIF(B2:B28; "&gt;=5.5")/COUNT(B2:B28)</code></div></div></div></div><div class="task"><div class="num">8</div><div class="b"><p>Съдиите дават оценки в B2:B8. Пресметнете средната, като най-високата и най-ниската не се броят.</p><div class="hint">Подсказка: TRIMMEAN или сума − max − min</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=(SUM(B2:B8)-MAX(B2:B8)-MIN(B2:B8))/5</code></div><div class="fx"><code>=TRIMMEAN(B2:B8; 2/7)</code><small>махаме 2 от 7 стойности</small></div></div></div></div><div class="task"><div class="num">9</div><div class="b"><p>В A2:A13 е разходът за реклама по месеци, в B2:B13 – продажбите. Как проверявате дали са свързани?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=CORREL(A2:A13; B2:B13)</code><small>близо до 1 → силна права връзка</small></div></div></div></div><div class="task"><div class="num">10</div><div class="b"><p>Точките от тест са в B2:B60. Разпределете ги по интервали 0–20, 21–40, 41–60, 61–80, 81–100.</p><div class="hint">Подсказка: FREQUENCY с горни граници</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>В D2:D5 напишете 20, 40, 60, 80. Маркирайте 5 клетки E2:E6 и въведете:</p><div class="fx"><code>=FREQUENCY(B2:B60; D2:D5)</code><small>в Excel 365 резултатът се разлива сам; в по-стари версии – Ctrl+Shift+Enter</small></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">11 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-9-finansovi-funkcii.html"><small>← Урок 9</small>Вградени функции за финансови данни</a><a class="nx" href="urok-11-scenarii.html"><small>Урок 11 →</small>Сценарии: какво ще стане, ако…</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=9;
+/* плаващи думи във фона според темата */
+window.LESSON_BG=["=AVERAGE()", "=MEDIAN()", "=MODE()", "=STDEV.S()", "=VAR.S()", "=RANK.EQ()", "=LARGE()", "=SMALL()", "=CORREL()", "=QUARTILE()", "=FREQUENCY()", "x̄", "σ", "Σ", "r"];</script>
+<script src="danni.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.getElementById("zadachi").addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Медианата на 3, 8, 1, 9, 4 е:", ["5", "3", "8", "4"], 3, "Подредени: 1 3 4 8 9 – по средата е 4."], ["Коя функция връща най-често срещаната стойност?", ["MODE.SNGL", "MEDIAN", "MAX", "AVERAGE"], 0, "Мода = най-честата стойност."], ["Коя средна се влияе най-силно от една много голяма стойност?", ["средно аритметично", "медиана", "никоя", "мода"], 0, "AVERAGE се „дърпа“ от крайните стойности."], ["Какво показва стандартното отклонение?", ["най-голямата стойност", "колко са разпръснати данните около средното", "средното", "броя стойности"], 1, "Мярка за разсейване."], ["=LARGE(A1:A10;2) връща:", ["втората по големина стойност", "сбор на 2 най-големи", "втората клетка", "2"], 0, "k-тата най-голяма стойност."], ["За класиране на времена в бягане (по-малко = по-добре) в RANK.EQ третият аргумент е:", ["-1", "TRUE", "1", "0"], 2, "1 = възходящ ред."], ["CORREL = −0.9 означава:", ["силна права връзка", "няма връзка", "силна обратна връзка", "грешка"], 2, "Близо до −1 – когато едното расте, другото намалява."], ["Какво прави FREQUENCY?", ["сортира", "брои стойностите по интервали", "изчислява процент", "намира модата"], 1, "Честотно разпределение по зададени граници."], ["Какво значи 90-ти перцентил?", ["средното на 90%", "90% от стойностите са под него", "90 точки", "90-тата стойност"], 1, "Перцентил – процентът стойности под него."], ["Каква е разликата между STDEV.S и STDEV.P?", ["S е за извадка, P – за цялата съвкупност", "няма", "P е по-старо", "S е за текст"], 0, "S = sample, P = population."], ["Висока корелация между продажби на сладолед и изгаряния означава, че:", ["грешни данни", "двете растат заедно, но не значи, че едното причинява другото", "сладоледът причинява изгаряния", "няма връзка"], 1, "Корелация ≠ причинно-следствена връзка."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>

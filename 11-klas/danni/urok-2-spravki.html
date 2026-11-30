@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 2: Изготвяне на справки: сортиране, филтриране, междинни суми – Обработка и анализ на данни, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="danni.css?v=20261230">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 2 · Обработка и анализ на данни · 11 клас</span>
+      <h1>Изготвяне на справки: сортиране, филтриране, междинни суми</h1>
+      <p>Как от стотици редове бързо да получим отговор на въпрос: кои са най-добрите, колко е продадено в София, каква е сумата по месеци.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">⇅</div><span class="w" style="left:6%;top:8%">Sort</span><span class="w" style="left:64%;top:2%">Filter</span><span class="w" style="left:76%;top:44%">A→Я</span><span class="w" style="left:0;top:58%">Subtotal</span><span class="w" style="left:56%;top:84%">SUMIF</span><span class="w" style="left:30%;top:36%">COUNTIF</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#spravka">Какво е справка</a><a href="#sort">Сортиране</a><a href="#filtar">Филтриране</a><a href="#mezhdinni">Междинни суми</a><a href="#uslovni">SUMIF и COUNTIF</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="spravka">
+  <div class="wrap">
+    <h2>Какво е справка</h2>
+    <p class="muted">Справката е отговор на конкретен въпрос, получен от таблица с данни. За да работят инструментите, данните трябва да са подредени като <b>списък</b>.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Правила за добър списък</h3><ul><li>Първият ред съдържа <b>заглавия</b> на колоните.</li><li>Всяка колона съдържа <b>един вид</b> данни (само дати, само суми…).</li><li>Всеки ред е <b>един запис</b> (една продажба, един ученик).</li><li>Без празни редове и колони вътре в таблицата.</li><li>Без обединени (Merge) клетки.</li></ul></div><div class="card fn gr"><h3>Таблица в Excel (Ctrl+T)</h3><p>Маркирайте списъка и натиснете <kbd>Ctrl</kbd>+<kbd>T</kbd> (Insert → Table). Получавате:</p><ul><li>бутони за филтър във всяко заглавие;</li><li>редуващи се цветове на редовете;</li><li>нови редове автоматично влизат в таблицата и формулите;</li><li>ред „Total Row“ със сума/средно с един клик.</li></ul></div><div class="card fn or"><h3>Примерни въпроси</h3><ul><li>Кои 5 продукта носят най-много пари? → <b>сортиране</b></li><li>Кои продажби са в София? → <b>филтър</b></li><li>Колко е общата сума за всеки град? → <b>междинни суми</b> или <b>SUMIF</b></li><li>Колко ученици имат отличен? → <b>COUNTIF</b></li></ul></div></div><div class="ex"><b class="t">Таблицата, с която ще работим в урока</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td class="h">Дата</td><td class="h">Град</td><td class="h">Продукт</td><td class="h">Брой</td><td class="h">Сума</td></tr><tr><th>2</th><td class="n">03.03</td><td>Плевен</td><td>Лаптоп</td><td class="n">2</td><td class="n">2400</td></tr><tr><th>3</th><td class="n">03.03</td><td>София</td><td>Мишка</td><td class="n">15</td><td class="n">375</td></tr><tr><th>4</th><td class="n">04.03</td><td>Плевен</td><td>Мишка</td><td class="n">8</td><td class="n">200</td></tr><tr><th>5</th><td class="n">05.03</td><td>Варна</td><td>Лаптоп</td><td class="n">1</td><td class="n">1200</td></tr><tr><th>6</th><td class="n">05.03</td><td>София</td><td>Лаптоп</td><td class="n">3</td><td class="n">3600</td></tr><tr><th>7</th><td class="n">06.03</td><td>Варна</td><td>Мишка</td><td class="n">5</td><td class="n">125</td></tr></table></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="sort">
+  <div class="wrap">
+    <h2>Сортиране</h2>
+    <p class="muted">Сортирането пренарежда редовете по стойностите в една или няколко колони. Целите редове се местят заедно, затова данните не се объркват.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Просто сортиране</h3><p>Застанете в клетка от колоната и изберете <b>Data → Sort A→Z</b> (възходящо) или <b>Z→A</b> (низходящо).</p><ul><li>Текст: по азбучен ред А→Я.</li><li>Числа: от малко към голямо.</li><li>Дати: от стара към нова.</li></ul></div><div class="card fn or"><h3>Сортиране по няколко нива</h3><p><b>Data → Sort</b> → Add Level. Пример: първо по <b>Град</b> (А→Я), после по <b>Сума</b> (от голяма към малка). Така в групата на всеки град най-големите продажби са най-горе.</p></div><div class="card fn bl"><h3>Специални сортирания</h3><ul><li><b>По цвят</b> на клетката или шрифта.</li><li><b>Custom List</b> – по свой ред, напр. Понеделник, Вторник… или Януари, Февруари…, а не по азбучен.</li><li><b>Функция SORT</b> (Excel 365): <code>=SORT(A2:E7; 5; -1)</code> – нова, сортирана по 5-та колона низходящо копие.</li></ul></div></div><div class="ex"><b class="t">Пример: сортиране по Град, после по Сума ↓</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td class="h">Дата</td><td class="h">Град</td><td class="h">Продукт</td><td class="h">Брой</td><td class="h">Сума</td></tr><tr><th>2</th><td class="n">05.03</td><td>Варна</td><td>Лаптоп</td><td class="n">1</td><td class="n">1200</td></tr><tr><th>3</th><td class="n">06.03</td><td>Варна</td><td>Мишка</td><td class="n">5</td><td class="n">125</td></tr><tr><th>4</th><td class="n">03.03</td><td>Плевен</td><td>Лаптоп</td><td class="n">2</td><td class="n">2400</td></tr><tr><th>5</th><td class="n">04.03</td><td>Плевен</td><td>Мишка</td><td class="n">8</td><td class="n">200</td></tr><tr><th>6</th><td class="n">05.03</td><td>София</td><td>Лаптоп</td><td class="n">3</td><td class="n">3600</td></tr><tr><th>7</th><td class="n">03.03</td><td>София</td><td>Мишка</td><td class="n">15</td><td class="n">375</td></tr></table></div><p>Варна е преди Плевен и София (азбучно), а вътре във всеки град е първо по-голямата сума.</p></div><div class="tip">💡 Маркирайте <b>цялата</b> таблица или само една клетка в нея. Ако маркирате само една колона, Excel пита „Expand the selection?“ – отговорете „Да“, иначе редовете ще се разбъркат!</div>
+  </div>
+</section>
+
+<section class="band" id="filtar">
+  <div class="wrap">
+    <h2>Филтриране</h2>
+    <p class="muted">Филтърът <b>скрива</b> временно редовете, които не отговарят на условие. Данните не се изтриват – махнете филтъра и всичко се появява отново.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>Автофилтър</h3><p><b>Data → Filter</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>). В заглавията се появяват стрелки ▼. От стрелката избирате кои стойности да се виждат.</p><p><b>Пример:</b> в „Град“ оставяте само „София“ → виждат се 2 реда.</p></div><div class="card fn or"><h3>Числови и текстови филтри</h3><ul><li><b>Number Filters</b>: Greater Than 1000, Between 100 и 500, Top 10, Above Average.</li><li><b>Text Filters</b>: Begins With „Л“, Contains „мишк“.</li><li><b>Date Filters</b>: This Month, Last Week, Between…</li></ul></div><div class="card fn bl"><h3>Няколко условия наведнъж</h3><p>Филтрите в различни колони се комбинират с <b>И</b>: Град = Плевен <b>и</b> Продукт = Лаптоп → 1 ред.</p><p>За сложни условия с <b>ИЛИ</b> между колони има <b>Advanced Filter</b> (Data → Advanced) с отделна област с критерии.</p></div></div><div class="ex"><b class="t">Пример: филтър „Сума > 1000“</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td class="h">Дата</td><td class="h">Град</td><td class="h">Продукт</td><td class="h">Брой</td><td class="h">Сума</td></tr><tr><th>2</th><td class="n">03.03</td><td>Плевен</td><td>Лаптоп</td><td class="n">2</td><td class="n">2400</td></tr><tr><th>5</th><td class="n">05.03</td><td>Варна</td><td>Лаптоп</td><td class="n">1</td><td class="n">1200</td></tr><tr><th>6</th><td class="n">05.03</td><td>София</td><td>Лаптоп</td><td class="n">3</td><td class="n">3600</td></tr></table></div><p>Редове 3, 4 и 7 са скрити – личи по прескочените номера (в Excel номерата на видимите редове стават сини). Сборът на видимите е 7200.</p></div><div class="ex"><b class="t">Пример: функцията FILTER (Excel 365)</b><div class="fx"><code>=FILTER(A2:E7; B2:B7="София")</code><small>връща само редовете, в които градът е София; резултатът се „разлива“ в съседните клетки</small></div><div class="fx"><code>=FILTER(A2:E7; (B2:B7="Плевен")*(E2:E7&gt;1000))</code><small>две условия с И – умножаваме ги</small></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="mezhdinni">
+  <div class="wrap">
+    <h2>Междинни суми и SUBTOTAL</h2>
+    <p class="muted">Междинните суми групират данните и пресмятат сбор, брой или средно за всяка група.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn or"><h3>Data → Subtotal</h3><ol><li><b>Сортирайте</b> по колоната за групиране (напр. Град).</li><li>Data → <b>Subtotal</b>.</li><li>At each change in: <b>Град</b>; Use function: <b>Sum</b>; Add subtotal to: <b>Сума</b>.</li><li>OK – след всяка група се добавя ред „Плевен Total“ и накрая „Grand Total“.</li></ol><p>Бутоните <b>1 2 3</b> вляво свиват/разгъват групите.</p></div><div class="card fn gr"><h3>Функцията SUBTOTAL</h3><div class="fx"><code>=SUBTOTAL(9; E2:E7)</code><small>9 = сума, само на ВИДИМИТЕ редове</small></div><div class="fx"><code>=SUBTOTAL(1; E2:E7)</code><small>1 = средно</small></div><div class="fx"><code>=SUBTOTAL(3; A2:A7)</code><small>3 = брой непразни (COUNTA)</small></div><p>Разликата с SUM: когато филтрирате, SUBTOTAL пресмята само показаните редове.</p></div></div><div class="ex"><b class="t">Пример: резултат от Subtotal по Град</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td class="h">Град</td><td class="h">Сума</td></tr><tr><th>2</th><td>Варна</td><td class="n">1200</td></tr><tr><th>3</th><td>Варна</td><td class="n">125</td></tr><tr><th>4</th><td class="g">Варна Total</td><td class="g n">1325</td></tr><tr><th>5</th><td>Плевен</td><td class="n">2400</td></tr><tr><th>6</th><td>Плевен</td><td class="n">200</td></tr><tr><th>7</th><td class="g">Плевен Total</td><td class="g n">2600</td></tr><tr><th>8</th><td>София</td><td class="n">375</td></tr><tr><th>9</th><td>София</td><td class="n">3600</td></tr><tr><th>10</th><td class="g">София Total</td><td class="g n">3975</td></tr><tr><th>11</th><td class="y">Grand Total</td><td class="y n">7900</td></tr></table></div></div>
+  </div>
+</section>
+
+<section class="band" id="uslovni">
+  <div class="wrap">
+    <h2>Функции с условие: SUMIF, COUNTIF, AVERAGEIF</h2>
+    <p class="muted">Когато искаме справката да е формула, която се обновява сама, използваме функциите с условие.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>COUNTIF – брой по условие</h3><div class="fx"><code>=COUNTIF(област; условие)</code></div><div class="fx"><code>=COUNTIF(B2:B7; "София")</code><small>брой продажби в София → 2</small></div><div class="fx"><code>=COUNTIF(E2:E7; "&gt;1000")</code><small>брой продажби над 1000 → 3</small></div><div class="fx"><code>=COUNTIF(C2:C30; 6)</code><small>брой шестици в дневника</small></div></div><div class="card fn or"><h3>SUMIF – сума по условие</h3><div class="fx"><code>=SUMIF(област_за_проверка; условие; област_за_сумиране)</code></div><div class="fx"><code>=SUMIF(B2:B7; "Плевен"; E2:E7)</code><small>сума на продажбите в Плевен → 2600</small></div><div class="fx"><code>=SUMIF(C2:C7; "Мишка"; D2:D7)</code><small>брой продадени мишки → 28</small></div></div><div class="card fn bl"><h3>AVERAGEIF – средно по условие</h3><div class="fx"><code>=AVERAGEIF(C2:C7; "Лаптоп"; E2:E7)</code><small>средна сума на продажба на лаптоп → 2400</small></div><div class="fx"><code>=AVERAGEIF(B2:B30; "&gt;=3")</code><small>средно само на положителните оценки</small></div></div></div><div class="tip">💡 Условието се пише в кавички: <code>">1000"</code>, <code>"&lt;&gt;София"</code> (различно от София), <code>"Л*"</code> (започва с Л; * = произволен текст). Може да е и клетка: <code>=COUNTIF(B2:B7; G1)</code> или <code>"&gt;"&amp;G1</code>.</div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитайте да решите задачите сами – в тетрадка или в Excel, – преди да видите отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Имате списък с 300 ученика и колона „Среден успех“. Как ще намерите първите 10 по успех?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Застанете в колоната „Среден успех“ → Data → <b>Sort Z→A</b> (от голямо към малко). Първите 10 реда са отговорът. Друг начин: Filter → Number Filters → <b>Top 10</b>.</p></div></div></div><div class="task"><div class="num">2</div><div class="b"><p>Таблицата трябва да се подреди по Клас (8, 9, 10…), а в рамките на всеки клас – по Фамилия по азбучен ред. Как?</p><div class="hint">Подсказка: сортиране на няколко нива</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Data → <b>Sort</b> → Sort by: Клас, Smallest to Largest → <b>Add Level</b> → Then by: Фамилия, A to Z → OK.</p></div></div></div><div class="task"><div class="num">3</div><div class="b"><p>Колона с месеци („Януари“, „Февруари“…) се подрежда по азбучен ред (Август, Април…). Как да е по календарен ред?</p><div class="hint">Подсказка: Custom List</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Data → Sort → Order → <b>Custom List…</b> → изберете списъка Януари, Февруари, …, Декември.</p></div></div></div><div class="task"><div class="num">4</div><div class="b"><p>Покажете само продажбите в Плевен за лаптопи от таблицата в урока. Колко реда остават?</p><div class="hint">Подсказка: филтри в две колони</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Filter: Град = Плевен и Продукт = Лаптоп. Остава <b>1 ред</b> (03.03, 2 бр., 2400).</p></div></div></div><div class="task"><div class="num">5</div><div class="b"><p>Напишете формула, която брои колко продажби в E2:E7 са по-малки от 500.</p><div class="hint">Подсказка: COUNTIF с условие в кавички</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=COUNTIF(E2:E7; "&lt;500")</code></div></div></div></div><div class="task"><div class="num">6</div><div class="b"><p>Напишете формула за общата сума на продажбите в София (града е в B2:B7, сумите – в E2:E7).</p><div class="hint">Подсказка: SUMIF(проверка; условие; сумиране)</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=SUMIF(B2:B7; "София"; E2:E7)</code></div></div></div></div><div class="task"><div class="num">7</div><div class="b"><p>В B2:B200 е полът на клиентите („М“ или „Ж“), в C2:C200 – възрастта. Пресметнете средната възраст на жените.</p><div class="hint">Подсказка: AVERAGEIF</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=AVERAGEIF(B2:B200; "Ж"; C2:C200)</code></div></div></div></div><div class="task"><div class="num">8</div><div class="b"><p>Филтрирали сте таблицата. Защо =SUM(E2:E7) показва 7900, а искате сумата само на видимите редове? Каква формула ползвате?</p><div class="hint">Подсказка: функцията, която пропуска скритите редове</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=SUBTOTAL(9; E2:E7)</code><small>9 означава сума; SUBTOTAL пресмята само видимите редове.</small></div></div></div></div><div class="task"><div class="num">9</div><div class="b"><p>Как ще получите сбор на сумите за всеки град като отделни редове в самата таблица, с бутони за свиване?</p><div class="hint">Подсказка: Data → Subtotal</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>1) Сортирайте по Град. 2) Data → <b>Subtotal</b>: At each change in = Град, Function = Sum, Add subtotal to = Сума. 3) OK.</p></div></div></div><div class="task"><div class="num">10</div><div class="b"><p>В G1 потребителят пише име на град. Напишете формула, която показва сумата за въведения град.</p><div class="hint">Подсказка: условието може да е клетка</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=SUMIF(B2:B7; G1; E2:E7)</code></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">11 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-1-et-osnovni.html"><small>← Урок 1</small>Електронни таблици – основни функционални характеристики</a><a class="nx" href="urok-3-logicheski-funkcii.html"><small>Урок 3 →</small>Логически функции, вложен IF и CHOOSE в Excel</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=1;
+/* плаващи думи във фона според темата */
+window.LESSON_BG=["Sort", "Filter", "A→Я", "Я→A", "▼", "Subtotal", "=SUBTOTAL()", "=SUMIF()", "=COUNTIF()", "=AVERAGEIF()", "Σ", "Ctrl+T", "Ctrl+Shift+L", "Top 10", ">1000", "*"];</script>
+<script src="danni.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.getElementById("zadachi").addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Какво прави филтърът с редовете, които не отговарят на условието?", ["скрива ги временно", "мести ги в нов лист", "изтрива ги", "оцветява ги"], 0, "Филтърът само скрива редовете; данните остават."], ["Кое НЕ е правило за добър списък?", ["един запис на ред", "един вид данни в колона", "заглавия в първия ред", "празни редове между групите"], 3, "Празните редове „чупят“ таблицата – сортирането и филтрите спират до тях."], ["Каква е клавишната комбинация за превръщане на област в таблица?", ["Ctrl+F", "Ctrl+S", "Ctrl+T", "Ctrl+1"], 2, "Ctrl+T = Insert → Table."], ["Преди Data → Subtotal данните трябва да са:", ["сортирани по колоната за групиране", "в нов лист", "филтрирани", "защитени"], 0, "Subtotal добавя ред при всяка смяна на стойността, затова групите трябва да са подредени една до друга."], ["Какво връща =COUNTIF(B2:B7;\"София\") за таблицата от урока?", ["3", "1", "2", "3975"], 2, "В таблицата има 2 продажби в София."], ["Какво връща =SUMIF(B2:B7;\"Плевен\";E2:E7)?", ["2400", "2600", "200", "2"], 1, "2400 + 200 = 2600."], ["По какво се различава SUBTOTAL(9;…) от SUM?", ["SUM работи само с филтър", "няма разлика", "SUBTOTAL пропуска скритите от филтър редове", "SUBTOTAL брои клетки"], 2, "SUBTOTAL пресмята само видимите редове."], ["Искате месеците по календарен, а не по азбучен ред. Какво ползвате?", ["Sort A→Z", "Subtotal", "Filter", "Custom List"], 3, "Custom List задава собствен ред на сортиране."], ["Какво означава условието \"Л*\" в COUNTIF?", ["съдържа Л и звезда", "започва с Л", "точно „Л“", "завършва с Л"], 1, "Звездичката замества произволен текст – „започва с Л“."], ["Филтър Град=Плевен и филтър Продукт=Лаптоп показват редовете, в които:", ["е изпълнено поне едно условие", "нито едно не е изпълнено", "само първото", "са изпълнени и двете условия"], 3, "Филтрите в различни колони се комбинират с И."], ["Как се пише условието „различно от София“?", ["\"НЕ София\"", "\"≠София\"", "\"!София\"", "\"&lt;&gt;София\""], 3, "Операторът за различно е &lt;&gt;."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>

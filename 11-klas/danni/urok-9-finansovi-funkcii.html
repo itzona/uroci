@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 9: Вградени функции за финансови данни – Обработка и анализ на данни, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/danni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="danni.css?v=20261230">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 9 · Обработка и анализ на данни · 11 клас</span>
+      <h1>Вградени функции за финансови данни</h1>
+      <p>Колко ще е месечната вноска по кредит, колко ще спестя за 5 години, за колко месеца ще изплатя телефона – с функциите PMT, FV, PV, NPER и RATE.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">💰</div><span class="w" style="left:6%;top:8%">=PMT()</span><span class="w" style="left:64%;top:2%">=FV()</span><span class="w" style="left:76%;top:44%">=PV()</span><span class="w" style="left:0;top:58%">=NPER()</span><span class="w" style="left:56%;top:84%">=RATE()</span><span class="w" style="left:30%;top:36%">лихва %</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#ponyatia">Основни понятия</a><a href="#pmt">PMT – вноска</a><a href="#fv">FV и PV</a><a href="#nper">NPER и RATE</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="ponyatia">
+  <div class="wrap">
+    <h2>Основни понятия</h2>
+    <p class="muted">Финансовите функции пресмятат пари във времето: кредити, спестявания, лизинг. Всички ползват едни и същи аргументи – научете ги веднъж.</p>
+<div class="scroll"><table><tr><th>Аргумент</th><th>Значение</th><th>Пример</th></tr><tr><td><b>rate</b></td><td>лихва за <b>един период</b></td><td>6% годишно, вноски месечно → <code>6%/12</code></td></tr><tr><td><b>nper</b></td><td>брой периоди (вноски)</td><td>3 години месечно → <code>3*12</code> = 36</td></tr><tr><td><b>pmt</b></td><td>вноска всеки период (еднаква)</td><td>-200 (плащам 200 на месец)</td></tr><tr><td><b>pv</b></td><td>настояща стойност – сумата сега</td><td>10 000 € кредит</td></tr><tr><td><b>fv</b></td><td>бъдеща стойност – сумата в края</td><td>0 при изплатен кредит; целта при спестяване</td></tr><tr><td><b>type</b></td><td>0 – плащане в края на периода (по подразбиране), 1 – в началото</td><td>0</td></tr></table></div><div class="grid" style="margin-top:20px"><div class="card fn rd"><h3>Правило 1: един и същ период</h3><p>Ако вноските са <b>месечни</b>, лихвата се дели на 12, а годините се умножават по 12. Годишно → без промяна. Тримесечно → /4 и *4.</p></div><div class="card fn or"><h3>Правило 2: знакът показва посоката</h3><p>Парите, които <b>получавате</b>, са положителни (+10 000 кредит), а тези, които <b>давате</b>, са отрицателни (-304 вноска). Затова PMT често връща отрицателно число – това е нормално. За положителен резултат сложете минус пред pv.</p></div><div class="card fn gr"><h3>Проста и сложна лихва</h3><p><b>Проста:</b> лихвата се смята само върху началната сума.<br><b>Сложна:</b> лихвата се добавя към сумата и следващия период носи лихва и тя – „лихва върху лихвата“. Финансовите функции ползват сложна лихва.</p><div class="fx"><code>=1000*(1+5%)^10</code><small>1000 € при 5% годишно за 10 г. → 1628.89 €</small></div></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="pmt">
+  <div class="wrap">
+    <h2>PMT – колко е вноската</h2>
+    <p class="muted">PMT пресмята еднаквата вноска по кредит или колко трябва да внасяме, за да съберем сума.</p>
+<div class="mid stack2"><div class="card fn gr"><h3>Синтаксис</h3><div class="fx"><code>=PMT(rate; nper; pv; [fv]; [type])</code></div></div></div><div class="ex"><b class="t">Пример 1: кредит за кола</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td class="h">Параметър</td><td class="h">Стойност</td></tr><tr><th>2</th><td>Сума на кредита</td><td class="n">10000</td></tr><tr><th>3</th><td>Годишна лихва</td><td class="n">6%</td></tr><tr><th>4</th><td>Срок (години)</td><td class="n">3</td></tr><tr><th>5</th><td>Месечна вноска</td><td class="f">=PMT(B3/12; B4*12; -B2)</td></tr></table></div><p>Резултат: <b>304.22 €</b> на месец. Общо ще платим 304.22 × 36 = <b>10 951.90 €</b>, т.е. 951.90 € лихва.</p></div><div class="ex"><b class="t">Пример 2: жилищен кредит</b><div class="fx"><code>=PMT(3.5%/12; 20*12; -120000)</code><small>120 000 € за 20 години при 3.5% → 695.95 € на месец</small></div></div><div class="ex"><b class="t">Пример 3: спестяване за цел</b><div class="fx"><code>=PMT(4%/12; 24; 0; -3000)</code><small>колко да отделям месечно, за да имам 3000 € след 2 години при 4% → около 120.27 €</small></div></div><div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>IPMT и PPMT – от какво е вноската</h3><p>Всяка вноска = лихва + главница. В началото лихвата е по-голяма.</p><div class="fx"><code>=IPMT(6%/12; 1; 36; -10000)</code><small>лихва в 1-вата вноска → 50.00</small></div><div class="fx"><code>=PPMT(6%/12; 1; 36; -10000)</code><small>главница в 1-вата вноска → 254.22</small></div></div><div class="card fn or"><h3>Погасителен план</h3><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>1</th><td class="h">Месец</td><td class="h">Лихва</td><td class="h">Главница</td><td class="h">Остатък</td></tr><tr><th>2</th><td class="n">1</td><td class="n">50.00</td><td class="n">254.22</td><td class="n">9745.78</td></tr><tr><th>3</th><td class="n">2</td><td class="n">48.73</td><td class="n">255.49</td><td class="n">9490.29</td></tr><tr><th>4</th><td class="n">3</td><td class="n">47.45</td><td class="n">256.77</td><td class="n">9233.52</td></tr></table></div><p>Лихвата намалява, главницата расте, вноската остава 304.22.</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="fv">
+  <div class="wrap">
+    <h2>FV и PV – бъдеща и настояща стойност</h2>
+    <p class="muted">Колко ще имам след време и колко струват бъдещите пари днес.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn gr"><h3>FV – колко ще събера</h3><div class="fx"><code>=FV(rate; nper; pmt; [pv]; [type])</code></div><div class="fx"><code>=FV(3%/12; 5*12; -100)</code><small>внасям по 100 € на месец 5 години при 3% → 6464.67 €</small></div><div class="fx"><code>=FV(5%; 10; 0; -5000)</code><small>влог 5000 € за 10 години при 5% годишно → 8144.47 €</small></div></div><div class="card fn bl"><h3>PV – колко струва сега</h3><div class="fx"><code>=PV(rate; nper; pmt; [fv]; [type])</code></div><div class="fx"><code>=PV(5%/12; 60; -200)</code><small>мога да плащам 200 € месечно 5 години при 5% – какъв кредит мога да взема? → 10 598.14 €</small></div><p><b>Къде:</b> сравняване на оферти, „колко максимум мога да изтегля“.</p></div></div><div class="ex"><b class="t">Пример: сравнение на две предложения за спестяване</b><div class="scroll"><table class="sh"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td class="h">Банка</td><td class="h">Лихва</td><td class="h">Месечна вноска</td><td class="h">Години</td><td class="h">Ще събера</td></tr><tr><th>2</th><td>Банка А</td><td class="n">3%</td><td class="n">100</td><td class="n">5</td><td class="f">=FV(B2/12;D2*12;-C2)</td></tr><tr><th>3</th><td>Банка Б</td><td class="n">4%</td><td class="n">90</td><td class="n">5</td><td class="f">=FV(B3/12;D3*12;-C3)</td></tr></table></div><p>Резултати: А → 6464.67 €, Б → 5966.91 €. Въпреки по-високата лихва, Б носи по-малко, защото вноската е по-малка.</p></div>
+  </div>
+</section>
+
+<section class="band alt" id="nper">
+  <div class="wrap">
+    <h2>NPER и RATE – колко време и каква лихва</h2>
+    <p class="muted">Когато знаем вноската, но търсим срока или лихвата.</p>
+<div class="grid" style="margin-top:20px"><div class="card fn or"><h3>NPER – брой периоди</h3><div class="fx"><code>=NPER(rate; pmt; pv; [fv])</code></div><div class="fx"><code>=NPER(5%/12; -500; 15000)</code><small>кредит 15 000 €, плащам по 500 € → около 32.1 месеца (33 вноски)</small></div><div class="fx"><code>=NPER(2%/12; -200; 0; 5000)</code><small>събирам 5000 € по 200 € на месец при 2% → около 24.5 месеца</small></div></div><div class="card fn rd"><h3>RATE – каква е лихвата</h3><div class="fx"><code>=RATE(nper; pmt; pv)</code></div><div class="fx"><code>=RATE(24; -500; 10800)*12</code><small>телефон/лаптоп „на изплащане“: 10 800 сега или 24 вноски по 500 → годишна лихва ≈ 10.33%</small></div><div class="tip">💡 RATE връща лихвата за ЕДИН период – умножете по 12 за годишна.</div></div></div><div class="ex"><b class="t">Къде се ползват финансовите функции</b><div class="scroll"><table><tr><th>Ситуация</th><th>Функция</th></tr><tr><td>Каква е вноската по кредит/лизинг?</td><td>PMT</td></tr><tr><td>Колко ще събера, ако спестявам?</td><td>FV</td></tr><tr><td>Колко мога да изтегля при вноска, която мога да си позволя?</td><td>PV</td></tr><tr><td>За колко време ще изплатя / ще събера?</td><td>NPER</td></tr><tr><td>Каква е реалната лихва при покупка на изплащане?</td><td>RATE</td></tr><tr><td>Каква част от вноската е лихва?</td><td>IPMT / PPMT</td></tr></table></div></div>
+  </div>
+</section>
+
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитайте да решите задачите сами – в тетрадка или в Excel, – преди да видите отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Кредит 20 000 € за 5 години при 8% годишна лихва, месечни вноски. Напишете формулата за вноската.</p><div class="hint">Подсказка: лихвата /12, годините *12, минус пред сумата за положителен резултат</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=PMT(8%/12; 5*12; -20000)</code><small>→ 405.53 € на месец</small></div></div></div></div><div class="task"><div class="num">2</div><div class="b"><p>Колко общо ще платите по кредита от задача 1 и колко от това е лихва?</p><div class="hint">Подсказка: вноска × брой вноски</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>405.53 × 60 = <b>24 331.67 €</b>; лихва = 24 331.67 − 20 000 = <b>4 331.67 €</b>.</p></div></div></div><div class="task"><div class="num">3</div><div class="b"><p>Внасяте по 50 € месечно 3 години в сметка с 4% годишна лихва. Колко ще имате накрая?</p><div class="hint">Подсказка: FV</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=FV(4%/12; 36; -50)</code><small>→ 1909.08 €</small></div></div></div></div><div class="task"><div class="num">4</div><div class="b"><p>Можете да плащате най-много 200 € на месец за 5 години при 5% лихва. Каква е максималната сума на кредита?</p><div class="hint">Подсказка: PV</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=PV(5%/12; 60; -200)</code><small>→ 10 598.14 €</small></div></div></div></div><div class="task"><div class="num">5</div><div class="b"><p>Кредит 15 000 € при 5% годишно. Ако плащате по 500 € месечно, за колко месеца ще го изплатите?</p><div class="hint">Подсказка: NPER</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=NPER(5%/12; -500; 15000)</code><small>→ ≈ 32.1, т.е. 33 вноски</small></div></div></div></div><div class="task"><div class="num">6</div><div class="b"><p>Лаптоп струва 10 800 € в брой или 24 вноски по 500 €. Каква е годишната лихва?</p><div class="hint">Подсказка: RATE × 12</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=RATE(24; -500; 10800)*12</code><small>→ ≈ 10.33%</small></div></div></div></div><div class="task"><div class="num">7</div><div class="b"><p>Защо =PMT(6%; 36; 10000) дава грешен (много голям) резултат за кредит с месечни вноски?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>6% е годишна лихва, а периодите са месеци. Трябва <code>6%/12</code>. Иначе Excel смята 6% на всеки месец.</p></div></div></div><div class="task"><div class="num">8</div><div class="b"><p>Колко е лихвата в първата вноска на кредит 10 000 € за 3 г. при 6% (месечно)?</p><div class="hint">Подсказка: IPMT с period = 1</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=IPMT(6%/12; 1; 36; -10000)</code><small>→ 50.00 € (10 000 × 0.5%)</small></div></div></div></div><div class="task"><div class="num">9</div><div class="b"><p>Направете таблица: в B1 сума, в B2 годишна лихва, в B3 години. Напишете в B4 формула за месечната вноска с препратки към клетките.</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=PMT(B2/12; B3*12; -B1)</code></div></div></div></div><div class="task"><div class="num">10</div><div class="b"><p>1000 € са вложени за 10 години при 5% годишно (сложна лихва, без допълнителни вноски). Колко ще станат? Решете с формула и с FV.</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=1000*(1+5%)^10</code></div><div class="fx"><code>=FV(5%; 10; 0; -1000)</code><small>и двете → 1628.89 €</small></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">11 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-8-obobshtavashti-tablici.html"><small>← Урок 8</small>Обобщаващи таблици и диаграми</a><a class="nx" href="urok-10-statisticheski-funkcii.html"><small>Урок 10 →</small>Вградени функции за статистически данни</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=8;
+/* плаващи думи във фона според темата */
+window.LESSON_BG=["=PMT()", "=FV()", "=PV()", "=NPER()", "=RATE()", "=IPMT()", "=PPMT()", "лихва", "%", "€", "кредит", "вноска", "rate/12", "nper", "pv", "fv"];</script>
+<script src="danni.js?v=20261230"></script>
+<script>
+/* „Покажи отговора“ в задачите */
+document.getElementById("zadachi").addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Коя функция пресмята месечната вноска по кредит?", ["NPER", "PMT", "PV", "FV"], 1, "PMT = payment."], ["При месечни вноски и 6% годишна лихва аргументът rate е:", ["6%", "6%/12", "6%*12", "0.6"], 1, "Лихвата трябва да е за един месец."], ["Кредит за 4 години с месечни вноски – nper е:", ["4/12", "12", "48", "4"], 2, "4 × 12 = 48 вноски."], ["Защо PMT връща отрицателно число?", ["кредитът е изплатен", "парите, които плащаме, са със знак минус", "лихвата е отрицателна", "грешка"], 1, "Отрицателно = пари, които излизат от нас."], ["Коя функция отговаря „колко ще имам след 5 години спестяване“?", ["PV", "IPMT", "FV", "RATE"], 2, "FV = future value."], ["Коя функция отговаря „за колко месеца ще изплатя“?", ["RATE", "PV", "PMT", "NPER"], 3, "NPER = number of periods."], ["RATE връща лихвата:", ["общата", "в евро", "винаги годишна", "за един период"], 3, "За месечни вноски умножете по 12."], ["Какво пресмята IPMT?", ["главницата във вноската", "общата сума", "лихвата в определена вноска", "броя вноски"], 2, "IPMT = interest payment."], ["Какво е PV?", ["настояща стойност – сумата сега", "вноската", "лихвата", "бъдеща стойност"], 0, "Present value."], ["При сложна лихва:", ["лихвата се смята само върху началната сума", "лихвата намалява", "няма лихва", "лихвата се добавя и също носи лихва"], 3, "Лихва върху лихвата."], ["В погасителен план с еднакви вноски с времето:", ["лихвата расте", "главницата намалява", "и двете са еднакви", "лихвата намалява, главницата расте"], 3, "Остатъкът намалява, затова лихвата върху него – също."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>
