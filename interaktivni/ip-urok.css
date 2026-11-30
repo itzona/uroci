@@ -201,3 +201,7 @@ footer{background:var(--deep);color:#cfd8ff;text-align:center;padding:26px 16px;
 .pager a.nx{text-align:right}
 /* цвят на хедъра според инструмента */
 .hero.slido{background:#1b7a4c}.hero.kahoot{background:#46178f}.hero.aha{background:#c2410c}
+/* два телефона един до друг: на тесен екран – един под друг; телефонът не е по-широк от мястото си */
+.phone{max-width:100%}
+@media(max-width:560px){figure.ph2{grid-template-columns:minmax(0,1fr)!important}}
+.qz legend,.qz label{overflow-wrap:anywhere}
