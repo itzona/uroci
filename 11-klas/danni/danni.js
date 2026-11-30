@@ -39,39 +39,21 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&og!=-1){og=-1;nav()}
 const items=g=>g.r.map(i=>`<a class="${i==cur?'on':''}" href="${P[i][0]}"${i==cur?' aria-current="page"':''}><span class="n">${i+1}.</span><span class="t">${P[i][1]}</span></a>`).join("");
 
 /* Началната страница на модула ползва общия стил (style.css). */
-function navIndex(){
-  document.getElementById("nav").innerHTML='<a class="grp home" href="https://itzona.github.io/">🏠 Начало</a><a class="grp cls" href="../index.html">🎓 11. клас</a>'+G.map((g,gi)=>
+/* менюто – еднакво на началната страница на модула и в уроците */
+const menuHTML=()=>'<a class="grp home" href="https://itzona.github.io/">🏠 Начало</a><a class="grp cls" href="../index.html">🎓 11. клас</a>'+G.map((g,gi)=>
     `<div class="dd"><button class="grp ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.ic} ${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("");
-}
+function navIndex(){document.getElementById("nav").innerHTML=menuHTML()}
 
 /* Уроците имат собствено оформление, затова лентата с менютата носи свой стил (с префикс itzb-),
    а цветовете взема от променливите на урока (--card, --line, --ink, --acc). */
+/* Уроците: горната част (заглавие и менюта) я рисува lesson-hdr.js с оформлението на началната страница */
+let lessonInit=false;
 function navLesson(){
-  let bar=document.getElementById("itzbar");
-  if(!bar){
-    const st=document.createElement("style");
-    st.textContent=`#itzbar{background:var(--card);border-bottom:1px solid var(--line);font-family:Inter,Manrope,system-ui,sans-serif;position:relative;z-index:20}
-#itzbar .itzb-in{max-width:1140px;margin:0 auto;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#itzbar .itzb-g{font-family:inherit;font-weight:700;font-size:14px;line-height:1;color:var(--ink);background:none;border:1px solid var(--line);border-radius:9px;padding:10px 14px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-#itzbar .itzb-g:hover{background:var(--line)}
-#itzbar .itzb-g.on{background:var(--acc);border-color:var(--acc);color:#fff}
-#itzbar .itzb-dd{position:relative}
-#itzbar .menu{position:absolute;top:calc(100% + 6px);left:0;width:min(420px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 14px 34px -14px rgba(0,0,0,.35)}
-#itzbar .mh{padding:8px 12px 6px;font-size:12px;color:var(--mute);font-weight:700;border-bottom:1px solid var(--line);margin-bottom:4px}
-#itzbar .menu a{display:flex;gap:8px;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
-#itzbar .menu a:hover{background:var(--line)}
-#itzbar .menu a.on{color:var(--acc);font-weight:700}
-#itzbar .menu .n{flex:0 0 1.5em;color:var(--mute)}`;
-    document.head.appendChild(st);
-    bar=document.createElement("div");bar.id="itzbar";bar.setAttribute("role","navigation");bar.setAttribute("aria-label","Менюта на модула");
-    document.body.prepend(bar);
-    /* горна част: модулът и класът (както на началните страници, но без рисунките) */
-    if(!window.ITZ_HDR){window.ITZ_HDR={title:"Модул 1: Обработка и анализ на данни",sub:"Профилираната подготовка по информационни технологии (ИТ) за 11. клас",home:"index.html",type:"data",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261201";document.head.appendChild(hs)}
-    /* плаващи думи във фона според темата на урока */
+  if(!lessonInit){lessonInit=true;
+    if(!window.ITZ_HDR){window.ITZ_HDR={render:()=>nav(),title:"Модул 1: Обработка и анализ на данни",sub:"Профилираната подготовка по информационни технологии (ИТ) за 11. клас",home:"index.html",type:"data",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261231";document.head.appendChild(hs)}
     {const LB={};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["=SUM()","=IF()","VLOOKUP","Σ","A1:B9","$A$1","%","AVERAGE","TRUE","FALSE","<",">","≥","≤","="];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261211";document.head.appendChild(bs)}
   }
-  bar.innerHTML='<div class="itzb-in"><a class="itzb-g" href="https://itzona.github.io/">🏠 Начало</a><a class="itzb-g" href="../index.html">🎓 11. клас</a><a class="itzb-g" href="index.html">📊 Обработка и анализ на данни</a>'+G.map((g,gi)=>
-    `<div class="itzb-dd"><button class="itzb-g ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.ic} ${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("")+'</div>';
+  const el=document.getElementById("itznav");if(el)el.innerHTML=menuHTML();
 }
 function nav(){cur<0?navIndex():navLesson()}
 nav();

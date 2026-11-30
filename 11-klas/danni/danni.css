@@ -17,3 +17,74 @@ body{--acc:#1d6f42}
 .fn table th,.fn table td{padding:8px 10px}
 .ex p{max-width:none}
 .qz legend,.qz label{overflow-wrap:anywhere}
+/* ---------- Нагледен прозорец на Excel (.xlw) ---------- */
+.xlw{margin:18px auto;max-width:860px;border:1px solid #b9c7be;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 10px 28px -14px rgba(0,0,0,.35);font:13px "Segoe UI",Inter,system-ui,sans-serif;color:#222;text-align:left}
+.xl-title{background:#1d6f42;color:#fff;padding:6px 12px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.xl-title i{font-style:normal;opacity:.8;letter-spacing:6px}
+.xl-tabs{background:#1d6f42;display:flex;flex-wrap:wrap;gap:2px;padding:0 8px}
+.xl-tabs span{color:#e6f3ea;padding:5px 10px;border-radius:5px 5px 0 0}
+.xl-tabs span.on{background:#f3f3f3;color:#1d6f42;font-weight:700}
+.xl-rib{background:#f3f3f3;border-bottom:1px solid #d6d6d6;display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px}
+.xl-grp{display:flex;flex-direction:column;align-items:center;padding:0 8px;border-right:1px solid #dadada}
+.xl-grp:last-child{border-right:0}
+.xl-btns{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.xl-b{position:relative;display:inline-block;padding:4px 7px;border:1px solid transparent;border-radius:4px;white-space:nowrap;font-size:12px}
+.xl-b.hi{background:#fff4c2;border-color:#e0a800;box-shadow:0 0 0 2px #ffd34d;font-weight:700}
+.xl-gn{font-size:10.5px;color:#777;margin-top:2px}
+.xl-m{position:absolute;top:-9px;right:-9px;width:18px;height:18px;border-radius:50%;background:#d93f3f;color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center;font-style:normal;z-index:2}
+.xl-menu{background:#fff;border:1px solid #c8c8c8;margin:0 8px 6px auto;max-width:300px;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);padding:4px 0;border-radius:4px}
+.xl-menu div{padding:5px 14px}.xl-menu div.hi{background:#fff4c2;font-weight:700}
+.xl-menu .mh{font-size:11px;color:#777;border-bottom:1px solid #eee}
+.xl-fb{display:flex;align-items:stretch;border-bottom:1px solid #d6d6d6;background:#fff}
+.xl-nb{position:relative;flex:none;width:92px;padding:5px 8px;border-right:1px solid #d6d6d6;font-weight:600}
+.xl-fx{flex:none;padding:5px 10px;color:#666;font-style:italic;border-right:1px solid #d6d6d6}
+.xl-f{position:relative;flex:1;min-width:0;padding:5px 10px;font:600 13px "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;overflow-wrap:anywhere;color:#0f4a2a}
+.xl-grid{overflow-x:auto}
+.xl-grid table{border-collapse:collapse;width:auto;min-width:0;border-radius:0;background:#fff;margin:0}
+.xl-grid th,.xl-grid td{border:1px solid #e1e1e1;padding:3px 9px;font-size:12.5px;white-space:nowrap;vertical-align:middle;text-align:left;height:22px}
+.xl-grid th{background:#f0f0f0;color:#555;font:600 11.5px "Segoe UI",Inter,sans-serif;text-align:center;min-width:26px}
+.xl-grid th.on{background:#d3e7da;color:#1d6f42;border-bottom:2px solid #1d6f42}
+.xl-grid td.n{text-align:right}
+.xl-grid td.h{font-weight:700}
+.xl-grid td.rg{background:#e3f1e8}
+.xl-grid td.sel{outline:2px solid #1d6f42;outline-offset:-2px;background:#fff}
+.xl-grid td.y{background:#fff3c4}.xl-grid td.g{background:#c6efce;color:#006100}.xl-grid td.r{background:#ffc7ce;color:#9c0006}
+.xl-grid td.b{border:2px dashed #3b6fd4}
+.xl-sheets{display:flex;flex-wrap:wrap;gap:2px;background:#f0f0f0;border-top:1px solid #d6d6d6;padding:3px 8px;font-size:12px}
+.xl-sheets span{padding:3px 12px;color:#444}.xl-sheets span.on{background:#fff;color:#1d6f42;font-weight:700;border-bottom:2px solid #1d6f42}
+.xlw figcaption,.xdl+figcaption{background:#f7faf8;border-top:1px solid #dfe8e2;padding:9px 14px;font:14px/1.5 "Nunito Sans",sans-serif;color:#33443a}
+.xlw figcaption b.k{display:inline-block;width:18px;height:18px;border-radius:50%;background:#d93f3f;color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center;margin-right:4px}
+/* диалогов прозорец */
+.xdw{margin:18px auto;max-width:520px}
+.xdl{border:1px solid #9aa7a0;border-radius:8px;background:#f5f5f5;box-shadow:0 12px 30px -12px rgba(0,0,0,.45);font:13px "Segoe UI",Inter,system-ui,sans-serif;color:#222;overflow:hidden;text-align:left}
+.xdl .t{background:#fff;padding:8px 12px;font-weight:700;display:flex;justify-content:space-between;border-bottom:1px solid #ddd}
+.xdl .t i{font-style:normal;color:#777}
+.xdl .tb{display:flex;flex-wrap:wrap;gap:2px;padding:6px 10px 0;border-bottom:1px solid #ccc}
+.xdl .tb span{padding:4px 10px;border:1px solid transparent;border-bottom:0;border-radius:4px 4px 0 0}
+.xdl .tb span.on{background:#fff;border-color:#ccc;font-weight:700;margin-bottom:-1px}
+.xdl .bd{padding:10px 14px;display:grid;gap:7px}
+.xdl .r{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px;align-items:center}
+.xdl .in{position:relative;background:#fff;border:1px solid #9a9a9a;border-radius:3px;padding:3px 8px;min-height:24px;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;overflow-wrap:anywhere}
+.xdl .in.hi,.xdl .ck.hi{box-shadow:0 0 0 2px #ffd34d;border-color:#e0a800}
+.xdl .ck{position:relative;display:block;padding:2px 4px;border:1px solid transparent;border-radius:3px}
+.xdl .sec{font-weight:700;color:#1d6f42;margin-top:4px}
+.xdl .ft{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:8px 14px 12px}
+.xdl .ft span{position:relative;border:1px solid #8a8a8a;background:#fdfdfd;border-radius:3px;padding:4px 16px}
+.xdl .ft span.hi{background:#1d6f42;color:#fff;border-color:#1d6f42;font-weight:700}
+.xdl .zn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xdl .zn div{background:#fff;border:1px solid #bbb;border-radius:3px;min-height:52px;padding:4px 6px}
+.xdl .zn b{display:block;font-size:11px;color:#666;font-weight:600}
+.xdl .zn em{display:block;font-style:normal;background:#e3f1e8;border:1px solid #9fcfb0;border-radius:3px;padding:1px 6px;margin-top:3px}
+.xdl table{width:100%;border-radius:0;font-size:12px}.xdl th,.xdl td{padding:3px 6px}
+.xdw figcaption{background:none;border:0;padding:8px 4px;text-align:center;font:14px/1.5 "Nunito Sans",sans-serif;color:#33443a}
+/* практика с файл */
+.dl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;background:#eaf7ef;border:1px solid #bfe3cb;border-radius:16px;padding:16px 18px;margin:18px auto;max-width:900px}
+.dl .ic{font-size:40px}.dl .tx{flex:1;min-width:220px}.dl .tx b{display:block;font-size:17px}.dl .tx small{color:#3d6650}
+.dl a.btn{text-decoration:none}
+.xl-nb .xl-m,.xl-f .xl-m{top:4px;right:4px}
+.xl-f{padding-right:28px}
+@media(max-width:640px){.xl-grp:not(.has){display:none}.xl-rib.nohi{display:none}.xl-grp.has{border:0}.xl-rib::before{content:"…";color:#999;align-self:center}.xl-tabs span{padding:4px 7px;font-size:12px}}
+.grid2>*{min-width:0}.xlw,.xdw{min-width:0;width:100%;box-sizing:border-box}
+.xl-nb .xl-m,.xl-f .xl-m{position:static;display:inline-block;margin-left:8px;vertical-align:1px}
+.xl-f{padding-right:10px}
+.xl-menu{margin:4px 8px 8px}
