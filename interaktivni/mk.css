@@ -192,7 +192,7 @@ ol.lx{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;counter-res
 ol.lx li{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;margin:0}
 ol.lx li::before{content:"ред " attr(data-l);display:inline-block;font:800 12px Nunito,sans-serif;color:#a4373a;background:#fde9e2;border-radius:99px;padding:1px 9px;margin-right:8px}
 ol.lx li.on{border-left-color:#ffc23d;background:#fffbea}
-ol.lx code,p code,li code,td code{font:13.5px Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+ol.lx code,p code,li code,td code{font:13.5px Consolas,monospace;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px}
 
 /* малки интерактивни упражнения */
 .lab{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}

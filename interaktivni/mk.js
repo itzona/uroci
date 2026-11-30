@@ -185,7 +185,9 @@ function assign(o={}){
 const ctrlDrop=o=>`<div class="dh">Контроли за формуляри</div><div class="dg"><span class="${H('ctl:btn',o)} nohand" title="Бутон">▭</span><span>☑</span><span>◉</span><span>▤</span><span>▾</span><span>⇕</span><span>Aa</span><span>⬚</span></div><div class="dh">ActiveX контроли</div><div class="dg"><span>▭</span><span>☑</span><span>abl</span><span>▤</span><span>▾</span><span>◉</span></div>`;
 
 /* ---------- мащабиране на сцените ---------- */
-function fit(){$$('.stage').forEach(s=>{const w=s.parentElement.clientWidth;if(w)s.style.zoom=Math.min(1.4,w/760)})}
+/* мащабът следва ширината на родителя (и когато тя се промени след зареждането – шрифтове, хедър, телефон) */
+const fitRO=window.ResizeObserver?new ResizeObserver(()=>fit()):null;
+function fit(){$$('.stage').forEach(s=>{const p=s.parentElement,w=p.clientWidth;if(w)s.style.zoom=Math.min(1.4,w/760);if(fitRO&&!p._fit){p._fit=1;fitRO.observe(p)}})}
 addEventListener('resize',fit);
 function put(id,html){const el=$(`[data-mk="${id}"]`);if(!el)return;el.innerHTML=`<div class="stage">${html}</div>`;fit()}
 

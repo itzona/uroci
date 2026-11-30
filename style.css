@@ -448,6 +448,10 @@ body.theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-
 .theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-data) table.t th{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left}
 .theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-data) table.t th{background:var(--soft);color:var(--ink);font-weight:600}
 .theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-data) table.t tr:last-child td{border-bottom:0}
+/* телефон: таблицата не излиза извън екрана – ако е по-широка, се плъзга настрани в рамката си */
+@media(max-width:640px){.theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-data) table.t{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-data) table.t>tbody{display:table;width:100%}
+.theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-data) table.t :is(td,th){padding:8px 10px}}
 /* ---------- Начална страница ---------- */
 .theme-12klas:where(.page-index,.page-web,.page-ikt,.page-mm,.page-ip,.page-data) .hero{position:relative;overflow:hidden;text-align:center;border-radius:14px;
   padding:clamp(40px,6vw,76px) clamp(24px,5vw,60px);
