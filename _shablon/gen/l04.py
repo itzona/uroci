@@ -95,7 +95,8 @@ base = datetime.date(2026, 11, 2)
 zd = [["Задача", "Краен срок", "Готово"]] + [[f"Задача {i}", base + datetime.timedelta(days=R.randint(0, 50)), R.choice(["Да", "", "Да", ""])] for i in range(1, 21)]
 ref = datetime.date(2026, 11, 30)
 late = sum(1 for r in zd[1:] if r[1] < ref and r[2] == "")
-em = [f"{n.lower()}{R.randint(1,9)}@mail.bg" for n in NM[:22]]
+LAT = dict(zip("абвгдежзийклмнопрстуфхцчшщъьюя", ["a","b","v","g","d","e","zh","z","i","y","k","l","m","n","o","p","r","s","t","u","f","h","ts","ch","sh","sht","a","y","yu","ya"]))
+em = [f"{''.join(LAT.get(c, c) for c in n.lower())}{R.randint(1,9)}@mail.bg" for n in NM[:22]]
 em += [R.choice(em) for _ in range(6)]
 R.shuffle(em)
 dups = sum(1 for e in em if em.count(e) > 1)
