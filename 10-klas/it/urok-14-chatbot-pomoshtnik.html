@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261128">
-<link rel="stylesheet" href="it.css?v=20261128">
+<link rel="stylesheet" href="it.css?v=20261212">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s3">
@@ -87,12 +87,24 @@
       <div><h3>Изисквания – точно в този ред</h3><ol class="req"><li>Избери проблем: технически (от урок 12–13) или грешка в програма на Python (напр. <code>IndentationError</code>, <code>TypeError</code>).</li><li>Напиши <b>слаб промпт</b> (едно изречение) и запиши отговора.</li><li>Напиши <b>добър промпт</b> с всичките 6 части и сравни отговора.</li><li>Направи поне <b>2 уточняващи съобщения</b> според резултата.</li><li>Провери предложеното решение в надежден източник и опиши дали проработи.</li><li>Напиши 3–4 изречения: какво научи за писането на промптове и кога не бива да се доверяваш на чатбота.</li></ol></div>
       <div><div class="card"><h3>Какво предаваш</h3><ul><li>Екранни снимки или копие на разговора (без лични данни)</li><li>Таблица: промпт → отговор → полезен ли беше</li><li>Извода</li></ul><p class="note">Предаваш там, където каже учителят (напр. Google Classroom).</p></div></div>
     </div>
+  <div class="sol-wrap"><button class="btn ghost sol-tg" type="button" aria-expanded="false">💡 Покажи примерно решение</button>
+<div class="sol" hidden>
+<p class="lead">Това е <b>един възможен</b> вариант. Твоето решение може да изглежда различно и пак да е вярно – първо опитай сам!</p><h3>Проблем: грешка в програма на Python</h3><pre class="pyc" data-title="Кодът с грешката">
+vazrast = input(&quot;Възраст: &quot;)
+if vazrast &gt;= 18:
+    print(&quot;Пълнолетен&quot;)
+</pre><pre class="out">TypeError: &#x27;&gt;=&#x27; not supported between instances of &#x27;str&#x27; and &#x27;int&#x27;</pre><h3>Слаб промпт</h3><p>„Кодът ми не работи, оправи го.“ → Чатботът пита кой код и каква е грешката – отговорът не помага.</p><h3>Добър промпт (6 части)</h3><p>🎭 „Действай като търпелив учител по програмиране. 📋 Уча Python в 10. клас и пиша в Thonny. ❗ Програмата ми дава грешка <code>TypeError: '>=' not supported between instances of 'str' and 'int'</code> на ред 2. Ето кода: … ✅ Проверих, че съм написал 18 като число. 🎯 Обясни ми защо се получава грешката и как да я поправя. 📐 Обяснявай просто, с кратък пример.“</p><p><b>Отговор (накратко):</b> <code>input()</code> винаги връща текст, а текст не може да се сравнява с число. Трябва да превърнеш входа в число с <code>int()</code>.</p><pre class="pyc" data-title="Поправеният код">
+vazrast = int(input(&quot;Възраст: &quot;))
+if vazrast &gt;= 18:
+    print(&quot;Пълнолетен&quot;)
+</pre><h3>Уточняващи съобщения</h3><ol><li>„Какво става, ако въведа 17.5?“ → <code>int()</code> дава ValueError; за дробни числа се ползва <code>float()</code>.</li><li>„Как да не спира програмата, ако въведа буква?“ → показва <code>try/except</code> и обяснява какво прави.</li></ol><div class="tw"><table><thead><tr><th>Промпт</th><th>Отговор</th><th>Полезен ли беше</th></tr></thead><tbody><tr><td>„Кодът ми не работи, оправи го.“</td><td>Общ въпрос обратно</td><td>Не</td></tr><tr><td>Добрият промпт с 6-те части</td><td>Обяснение + поправен код</td><td>Да – проработи</td></tr><tr><td>Въпрос за 17.5</td><td>Обяснение за float()</td><td>Да</td></tr></tbody></table></div><h3>Проверка и извод</h3><p>Проверих в официалната документация на Python (docs.python.org, функцията <code>input()</code>), че тя наистина връща текст – решението проработи. Научих, че с точна грешка, код и контекст чатботът отговаря веднага и по същество. Не бива да му се доверявам сляпо при команди, които променят системата, или когато дава източници, които не мога да отворя. Винаги пускам кода и проверявам сам.</p>
+</div></div>
   </div>
 </section>
 <section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
-    <p class="muted">6 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
+    <p class="muted">6 въпроса. Избери отговор – веднага ще видиш дали е верен, и обяснение. „Провери“ показва общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
   </div>
@@ -124,7 +136,7 @@
 </footer>
 
 <script>const CUR=16;</script>
-<script src="it.js?v=20261205"></script>
+<script src="it.js?v=20261212"></script>
 <script src="../../interaktivni/mk.js?v=20261128"></script>
 <script>
 {

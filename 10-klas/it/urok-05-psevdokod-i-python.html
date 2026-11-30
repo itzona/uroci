@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261128">
-<link rel="stylesheet" href="it.css?v=20261128">
+<link rel="stylesheet" href="it.css?v=20261212">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s2">
@@ -200,12 +200,60 @@ print(&quot;Старт!&quot;)
       <div><h3>Изисквания – точно в този ред</h3><ol class="req"><li><b>Задача 1 (линейна):</b> въведи цена на продукт и брой – изведи общата сума.</li><li><b>Задача 2 (разклонена):</b> въведи възраст – изведи „може да гласува“ (≥ 18) или колко години остават.</li><li><b>Задача 3 (циклична):</b> изведи таблицата за умножение с 7 (7 × 1 … 7 × 10).</li><li>За всяка – псевдокод, Python, два проверени примера.</li><li>Бонус: в задача 3 въведи число n и изведи таблицата за n.</li></ol></div>
       <div><div class="card"><h3>Какво предаваш</h3><ul><li>Файл с псевдокода и кода (или връзка към online-python/replit)</li><li>Екранни снимки на изпълнението</li></ul><p class="note">Предаваш там, където каже учителят (напр. Google Classroom).</p></div></div>
     </div>
+  <div class="sol-wrap"><button class="btn ghost sol-tg" type="button" aria-expanded="false">💡 Покажи примерно решение</button>
+<div class="sol" hidden>
+<p class="lead">Това е <b>един възможен</b> вариант. Твоето решение може да изглежда различно и пак да е вярно – първо опитай сам!</p><h3>Задача 1 (линейна): обща сума</h3><pre class="psc" data-title="Псевдокод">
+НАЧАЛО
+    ВЪВЕДИ cena
+    ВЪВЕДИ broi
+    suma ← cena * broi
+    ИЗВЕДИ suma
+КРАЙ
+</pre><pre class="pyc" data-title="Python">
+cena = float(input(&quot;Цена: &quot;))
+broi = int(input(&quot;Брой: &quot;))
+suma = cena * broi
+print(&quot;Общо:&quot;, suma, &quot;лв.&quot;)
+</pre><p>Примери: цена 2.5, брой 4 → <b>Общо: 10.0 лв.</b>; цена 1.2, брой 3 → <b>Общо: 3.6 лв.</b> (Python може да покаже 3.5999999999999996 – закръгли с <code>round(suma, 2)</code>).</p><h3>Задача 2 (разклонена): може ли да гласува</h3><pre class="psc" data-title="Псевдокод">
+НАЧАЛО
+    ВЪВЕДИ vazrast
+    АКО vazrast &gt;= 18 ТО
+        ИЗВЕДИ „Може да гласува“
+    ИНАЧЕ
+        ИЗВЕДИ „Остават“, 18 - vazrast, „години“
+    КРАЙ_АКО
+КРАЙ
+</pre><pre class="pyc" data-title="Python">
+vazrast = int(input(&quot;Възраст: &quot;))
+if vazrast &gt;= 18:
+    print(&quot;Може да гласува&quot;)
+else:
+    print(&quot;Остават&quot;, 18 - vazrast, &quot;години&quot;)
+</pre><p>Примери: 20 → <b>Може да гласува</b>; 15 → <b>Остават 3 години</b>.</p><h3>Задача 3 (циклична): таблицата за умножение със 7</h3><pre class="psc" data-title="Псевдокод">
+НАЧАЛО
+    ЗА i ОТ 1 ДО 10
+        ИЗВЕДИ 7, „ × “, i, „ = “, 7 * i
+    КРАЙ_ЗА
+КРАЙ
+</pre><pre class="pyc" data-title="Python">
+for i in range(1, 11):
+    print(7, &quot;×&quot;, i, &quot;=&quot;, 7 * i)
+</pre><pre class="out">7 × 1 = 7
+7 × 2 = 14
+7 × 3 = 21
+…
+7 × 10 = 70</pre><h3>Бонус: таблицата за въведено число n</h3><pre class="pyc" data-title="Python">
+n = int(input(&quot;Число: &quot;))
+for i in range(1, 11):
+    print(n, &quot;×&quot;, i, &quot;=&quot;, n * i)
+</pre><p class="note"><code>range(1, 11)</code> дава числата от 1 до 10 – последното число (11) не се включва.</p>
+</div></div>
   </div>
 </section>
 <section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
-    <p class="muted">8 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
+    <p class="muted">8 въпроса. Избери отговор – веднага ще видиш дали е верен, и обяснение. „Провери“ показва общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
   </div>
@@ -237,7 +285,7 @@ print(&quot;Старт!&quot;)
 </footer>
 
 <script>const CUR=6;</script>
-<script src="it.js?v=20261205"></script>
+<script src="it.js?v=20261212"></script>
 <script src="../../interaktivni/mk.js?v=20261128"></script>
 <script>
 {

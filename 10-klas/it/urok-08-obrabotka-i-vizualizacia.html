@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261128">
-<link rel="stylesheet" href="it.css?v=20261128">
+<link rel="stylesheet" href="it.css?v=20261212">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s2">
@@ -176,6 +176,48 @@ print(&quot;Ученици:&quot;, len(df))
         <div class="card"><h3>Провери се</h3><label class="chk"><input type="checkbox"> Задачи 1–4 – числата са изведени</label><label class="chk"><input type="checkbox"> Задача 5 – колонна диаграма със заглавие</label><label class="chk"><input type="checkbox"> Задача 6 – хистограма</label><label class="chk"><input type="checkbox"> Задача 7 – точкова диаграма и корелация</label><label class="chk"><input type="checkbox"> Написах 3 извода с изречения</label></div>
       </div>
     </div>
+  <div class="sol-wrap"><button class="btn ghost sol-tg" type="button" aria-expanded="false">💡 Покажи примерно решение</button>
+<div class="sol" hidden>
+<p class="lead">Това е <b>един възможен</b> вариант. Твоето решение може да изглежда различно и пак да е вярно – първо опитай сам!</p><pre class="pyc" data-title="Решение на упражнението">
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv(&#x27;anketa.csv&#x27;)
+# 1.
+print(&quot;Ученици:&quot;, len(df))
+# 2.
+df = df.dropna()
+print(&quot;След dropna:&quot;, len(df))
+# 3.
+nai = df.loc[df[&quot;uspeh&quot;].idxmax()]
+print(&quot;Най-висок успех:&quot;, nai[&quot;ime&quot;], nai[&quot;uspeh&quot;])
+# 4.
+print(&quot;Спортуват поне 4 дни:&quot;, len(df[df[&quot;sport_dni&quot;] &gt;= 4]))
+# 5.
+san = df.groupby(&quot;klas&quot;)[&quot;san_chasa&quot;].mean()
+san.plot(kind=&quot;bar&quot;, color=&quot;#6d2f8e&quot;)
+plt.title(&quot;Среден сън по класове&quot;)
+plt.xlabel(&quot;Клас&quot;)
+plt.ylabel(&quot;Часове сън&quot;)
+plt.show()
+# 6.
+plt.hist(df[&quot;telefon_chasa&quot;], bins=6, color=&quot;#0e9f6e&quot;)
+plt.title(&quot;Часове с телефон на ден&quot;)
+plt.xlabel(&quot;Часове&quot;)
+plt.ylabel(&quot;Брой ученици&quot;)
+plt.show()
+# 7.
+plt.scatter(df[&quot;sport_dni&quot;], df[&quot;uspeh&quot;])
+plt.title(&quot;Спорт и успех&quot;)
+plt.xlabel(&quot;Дни спорт седмично&quot;)
+plt.ylabel(&quot;Успех&quot;)
+plt.show()
+print(&quot;Корелация:&quot;, round(df[&quot;sport_dni&quot;].corr(df[&quot;uspeh&quot;]), 2))
+</pre><h3>Изход</h3><pre class="out">Ученици: 30
+След dropna: 29
+Най-висок успех: Георги 6.0
+Спортуват поне 4 дни: 11
+Корелация: 0.08</pre><h3>Три извода</h3><ol><li>Средният сън в трите класа е почти еднакъв – между 7,4 и 7,7 часа.</li><li>Повечето ученици прекарват с телефона между 4 и 5 часа на ден.</li><li>Корелацията между спорта и успеха е 0,08 – почти нула, т.е. в тези данни няма връзка между двете.</li></ol><p class="note"><code>idxmax()</code> дава номера на реда с най-голяма стойност, а <code>df.loc[…]</code> взима целия този ред. Ако двама имат 6.0, се показва първият.</p>
+</div></div>
   </div>
 </section>
 <section class="band" id="zadacha">
@@ -186,12 +228,45 @@ print(&quot;Ученици:&quot;, len(df))
       <div><h3>Изисквания – точно в този ред</h3><ol class="req"><li>Формулирай 2 въпроса (напр. „В кой клас се спи най-много?“, „Свързани ли са спортът и успехът?“).</li><li>За всеки въпрос: код с <b>филтриране, групиране или сортиране</b>.</li><li>За всеки въпрос – <b>подходяща диаграма</b> със заглавие и надписи на осите.</li><li>Под всяка диаграма – <b>2 изречения извод</b>.</li><li>Отбележи едно <b>ограничение</b> на данните (малко записи, измислени данни, липсващи стойности).</li></ol></div>
       <div><div class="card"><h3>Какво предаваш</h3><ul><li>Кода и диаграмите (или Google Colab връзка)</li><li>Изводите</li></ul><p class="note">Предаваш там, където каже учителят (напр. Google Classroom).</p></div></div>
     </div>
+  <div class="sol-wrap"><button class="btn ghost sol-tg" type="button" aria-expanded="false">💡 Покажи примерно решение</button>
+<div class="sol" hidden>
+<p class="lead">Това е <b>един възможен</b> вариант. Твоето решение може да изглежда различно и пак да е вярно – първо опитай сам!</p><h3>Въпрос 1: В кой клас се спи най-много?</h3><pre class="pyc" data-title="Групиране и колонна диаграма">
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv(&#x27;anketa.csv&#x27;).dropna()
+
+san = df.groupby(&quot;klas&quot;)[&quot;san_chasa&quot;].mean().sort_values(ascending=False)
+print(san.round(2))
+san.plot(kind=&quot;bar&quot;, color=&quot;#6d2f8e&quot;)
+plt.title(&quot;Среден сън по класове&quot;)
+plt.xlabel(&quot;Клас&quot;)
+plt.ylabel(&quot;Часове сън на нощ&quot;)
+plt.show()
+</pre><pre class="out">klas
+10В    7.65
+10А    7.55
+10Б    7.44</pre><p><b>Извод:</b> Най-много се спи в 10 В – средно 7,65 часа. Разликата с другите класове е само около 10–15 минути, така че сънят на практика е еднакъв.</p><h3>Въпрос 2: Учениците, които използват повече телефона, имат ли по-нисък успех?</h3><pre class="pyc" data-title="Филтриране и точкова диаграма">
+mnogo = df[df[&quot;telefon_chasa&quot;] &gt;= 5]
+malko = df[df[&quot;telefon_chasa&quot;] &lt; 5]
+print(&quot;Успех при 5+ часа телефон:&quot;, round(mnogo[&quot;uspeh&quot;].mean(), 2))
+print(&quot;Успех при под 5 часа:&quot;, round(malko[&quot;uspeh&quot;].mean(), 2))
+print(&quot;Корелация:&quot;, round(df[&quot;telefon_chasa&quot;].corr(df[&quot;uspeh&quot;]), 2))
+
+plt.scatter(df[&quot;telefon_chasa&quot;], df[&quot;uspeh&quot;], color=&quot;#0e9f6e&quot;)
+plt.title(&quot;Телефон и успех&quot;)
+plt.xlabel(&quot;Часове с телефон на ден&quot;)
+plt.ylabel(&quot;Успех&quot;)
+plt.show()
+</pre><pre class="out">Успех при 5+ часа телефон: 4.64
+Успех при под 5 часа: 5.26
+Корелация: -0.76</pre><p><b>Извод:</b> Учениците с 5 и повече часа телефон имат среден успех 4,64, а останалите – 5,26. Корелацията е −0,76 (силна обратна връзка), но тя не доказва, че телефонът е причината – може да има и друга причина.</p><h3>Ограничение на данните</h3><p>Записите са само 30 (а след <code>dropna</code> – 29) и данните са измислени за урока, затова изводите не важат за всички ученици.</p>
+</div></div>
   </div>
 </section>
 <section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
-    <p class="muted">8 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
+    <p class="muted">8 въпроса. Избери отговор – веднага ще видиш дали е верен, и обяснение. „Провери“ показва общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
   </div>
@@ -223,7 +298,7 @@ print(&quot;Ученици:&quot;, len(df))
 </footer>
 
 <script>const CUR=9;</script>
-<script src="it.js?v=20261205"></script>
+<script src="it.js?v=20261212"></script>
 <script src="../../interaktivni/mk.js?v=20261128"></script>
 <script>
 {

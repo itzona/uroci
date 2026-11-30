@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261128">
-<link rel="stylesheet" href="it.css?v=20261128">
+<link rel="stylesheet" href="it.css?v=20261212">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s2">
@@ -133,12 +133,39 @@ print(&quot;Най-активен ден:&quot;, nai, stapki[nai])
       <div><h3>Изисквания – точно в този ред</h3><ol class="req"><li>Запиши данните в <b>списък</b> (7 числа) и дните в друг списък или в <b>речник</b>.</li><li>Изведи <b>сбор</b>, <b>средно</b> (закръглено до 1 знак), <b>максимум</b> и <b>минимум</b>.</li><li>С цикъл и условие преброй дните над избрана цел (напр. над 8 часа сън).</li><li>Изведи кой е най-добрият ден.</li><li>Напиши 2–3 изречения извод: какво показват данните ти?</li></ol></div>
       <div><div class="card"><h3>Какво предаваш</h3><ul><li>Кода (файл .py или връзка)</li><li>Изхода от програмата</li><li>Извода</li></ul><p class="note">Предаваш там, където каже учителят (напр. Google Classroom).</p></div></div>
     </div>
+  <div class="sol-wrap"><button class="btn ghost sol-tg" type="button" aria-expanded="false">💡 Покажи примерно решение</button>
+<div class="sol" hidden>
+<p class="lead">Това е <b>един възможен</b> вариант. Твоето решение може да изглежда различно и пак да е вярно – първо опитай сам!</p><h3>Данни: часове сън за една седмица</h3><pre class="pyc" data-title="Python">
+dni = [&quot;Пон&quot;, &quot;Вт&quot;, &quot;Ср&quot;, &quot;Чет&quot;, &quot;Пет&quot;, &quot;Съб&quot;, &quot;Нед&quot;]
+san = [7.5, 6.5, 8, 7, 6, 9.5, 9]
+
+print(&quot;Сбор:&quot;, sum(san), &quot;часа&quot;)
+print(&quot;Средно:&quot;, round(sum(san) / len(san), 1), &quot;часа&quot;)
+print(&quot;Максимум:&quot;, max(san))
+print(&quot;Минимум:&quot;, min(san))
+
+cel = 8
+broi = 0
+for chasa in san:
+    if chasa &gt;= cel:
+        broi = broi + 1
+print(&quot;Дни с поне&quot;, cel, &quot;часа сън:&quot;, broi)
+
+nai = san.index(max(san))
+print(&quot;Най-добър ден:&quot;, dni[nai])
+</pre><h3>Изход</h3><pre class="out">Сбор: 53.5 часа
+Средно: 7.6 часа
+Максимум: 9.5
+Минимум: 6
+Дни с поне 8 часа сън: 3
+Най-добър ден: Съб</pre><h3>Извод</h3><p>Средно спя 7,6 часа, а препоръката за моята възраст е 8–10 часа. Само в 3 от 7 дни съм стигнал целта – и те са главно в края на седмицата. В делничните дни трябва да си лягам по-рано, особено в петък.</p><p class="note"><code>san.index(max(san))</code> намира на коя позиция е най-голямото число; със същата позиция взимаме името на деня от <code>dni</code>.</p>
+</div></div>
   </div>
 </section>
 <section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
-    <p class="muted">8 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
+    <p class="muted">8 въпроса. Избери отговор – веднага ще видиш дали е верен, и обяснение. „Провери“ показва общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
   </div>
@@ -170,7 +197,7 @@ print(&quot;Най-активен ден:&quot;, nai, stapki[nai])
 </footer>
 
 <script>const CUR=7;</script>
-<script src="it.js?v=20261205"></script>
+<script src="it.js?v=20261212"></script>
 <script src="../../interaktivni/mk.js?v=20261128"></script>
 <script>
 {

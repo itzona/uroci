@@ -117,3 +117,29 @@ span.chip{display:inline-block;cursor:default;min-height:0;padding:5px 9px;font-
 .lessons-list a:hover{border-color:var(--acc)}
 .lessons-list .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font:900 15px/34px Nunito,sans-serif;text-align:center}
 .hero{overflow:hidden}.hart .w{max-width:48%;overflow:hidden;text-overflow:ellipsis}
+/* тест – мигновена проверка */
+.qz.answered .why{display:block}
+.qz .why:empty{display:none!important}
+.qz label:has(input:disabled){cursor:default}
+.qz .verdict{margin:10px 6px 0;font:800 16px Nunito,sans-serif}
+.qz .verdict.yes{color:light-dark(#0b6b35,#6ee7a0)}
+.qz .verdict.no{color:light-dark(#b3260e,#ff9b85)}
+.qz .verdict b{font-family:"JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;font-weight:700}
+/* задачи – примерно решение */
+.sol-wrap{margin-top:26px;text-align:center}
+.sol-tg{font-size:16px}
+.sol{text-align:left;margin-top:16px;background:var(--paper,#fff);border:2px dashed var(--acc);border-radius:18px;padding:20px 22px}
+.sol[hidden]{display:none}
+.sol>h3:first-child{margin-top:0}
+.sol h3{margin:18px 0 8px}
+.sol .note{margin-top:12px}
+.sol table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.sol th,.sol td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+.sol th{background:var(--card)}
+.sol .tw{overflow-x:auto}
+.sol ol,.sol ul{padding-left:1.3em}
+.sol li{margin:3px 0}
+@media(max-width:600px){.sol{padding:16px 14px}.sol table{font-size:13.5px}}
+.sol pre.out{background:#0f172a;color:#e2e8f0;font:600 14px/1.5 "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;border-radius:12px;padding:12px 14px;white-space:pre-wrap;margin:8px 0 14px}
+.sol .lead{background:var(--card);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.sol .vba-box{margin:8px 0 16px}

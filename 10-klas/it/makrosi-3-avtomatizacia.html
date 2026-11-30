@@ -341,6 +341,58 @@ End If
         <div class="card" style="margin-top:20px"><h3>⭐ Бонус</h3><ul><li>Диаграма в отчета: <code>ws.Shapes.AddChart2(201, xlColumnClustered).Chart.SetSourceData Sheets("Оценки").Range("B1:C" &amp; posleden)</code></li><li><code>Workbook_BeforeClose</code> с напомняне да се запише.</li></ul></div>
       </div>
     </div>
+  <div class="sol-wrap"><button class="btn ghost sol-tg" type="button" aria-expanded="false">💡 Покажи примерно решение</button>
+<div class="sol" hidden>
+<p class="lead">Това е <b>един възможен</b> вариант. Твоето решение може да изглежда различно и пак да е вярно – първо опитай сам!</p><h3>Лист1 (Оценки) – двете правила в едно събитие</h3><pre class="vba" data-title="Лист1 (Оценки)">
+Option Explicit
+
+Private Sub Worksheet_Change(ByVal Target As Range)
+    If Target.Count &gt; 1 Then Exit Sub
+    If Target.Row = 1 Then Exit Sub
+
+    &#x27; Правило 1: оценки (колона C)
+    If Target.Column = 3 Then
+        If IsEmpty(Target.Value) Then
+            Target.Interior.ColorIndex = xlNone
+        ElseIf Target.Value &lt; 3 Then
+            Target.Interior.Color = RGB(255, 199, 206)
+        ElseIf Target.Value &gt;= 5.5 Then
+            Target.Interior.Color = RGB(198, 239, 206)
+        Else
+            Target.Interior.ColorIndex = xlNone
+        End If
+    End If
+
+    &#x27; Правило 2: отсъствия (колона D)
+    If Target.Column = 4 Then
+        Target.Font.Bold = (Target.Value &gt; 10)
+    End If
+End Sub
+</pre><h3>ThisWorkbook – поздрав при отваряне</h3><pre class="vba" data-title="ThisWorkbook">
+Option Explicit
+
+Private Sub Workbook_Open()
+    Dim broi As Long
+    Sheets(&quot;Оценки&quot;).Activate
+    Range(&quot;A1&quot;).Select
+    broi = Cells(Rows.Count, 1).End(xlUp).Row - 1
+    MsgBox &quot;Добре дошли в дневника на класа!&quot; &amp; vbCrLf &amp; _
+        &quot;Ученици: &quot; &amp; broi, vbInformation
+End Sub
+</pre><h3>Module1</h3><p>Най-горе <code>Option Explicit</code>, после <code>Sortirai</code>, <code>Izchisti</code>, <code>VPdf</code> (като в урока), <code>DobaviUchenik</code> (от урок 2) и <code>Otchet</code>. Отчетът в урока вече има 4 показателя; може да се добави и пети:</p><pre class="vba" data-title="Добавка в Otchet – общо отсъствия">
+    ws.Range(&quot;A7&quot;).Value = &quot;Общо отсъствия&quot;
+    ws.Range(&quot;B7&quot;).Value = WorksheetFunction.Sum( _
+        Sheets(&quot;Оценки&quot;).Range(&quot;D2:D&quot; &amp; posleden))
+</pre><h3>Бутони</h3><p>„🔽 Сортирай“, „📊 Отчет“, „📄 PDF“, „➕ Нов ученик“, „🧹 Изчисти“ – подредени вдясно от таблицата.</p><h3>Отговор на въпроса</h3><p>Макросът в <b>Module1</b> се пуска, когато потребителят поиска – с бутон, клавиш или <kbd>Alt</kbd>+<kbd>F8</kbd>. Събитието в <b>Лист1</b> се пуска <b>само</b>, когато се случи нещо на този лист (например промяна на клетка) – името му трябва да е точно <code>Worksheet_Change</code> и то получава в <code>Target</code> клетката, която е променена.</p><h3>Бонус: диаграма в отчета</h3><pre class="vba" data-title="Добавка в Otchet – диаграма">
+    Dim gr As Shape
+    Set gr = ws.Shapes.AddChart2(201, xlColumnClustered)
+    gr.Chart.SetSourceData Sheets(&quot;Оценки&quot;).Range(&quot;B1:C&quot; &amp; posleden)
+    gr.Chart.HasTitle = True
+    gr.Chart.ChartTitle.Text = &quot;Оценки&quot;
+    gr.Left = ws.Range(&quot;D2&quot;).Left
+    gr.Top = ws.Range(&quot;D2&quot;).Top
+</pre>
+</div></div>
   </div>
 </section>
 
@@ -384,7 +436,7 @@ End If
 <section class="band" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
-    <p class="muted">10 въпроса. Избери отговор на всеки и натисни „Провери“.</p>
+    <p class="muted">10 въпроса. Избери отговор – веднага ще видиш дали е верен. „Провери“ показва общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
   </div>
@@ -416,7 +468,7 @@ End If
 </footer>
 
 <script>const CUR=23;</script>
-<script src="it.js?v=20261205"></script>
+<script src="it.js?v=20261212"></script>
 <script src="../../interaktivni/mk.js?v=20261128"></script>
 <script>
 {

@@ -351,6 +351,44 @@ End Sub
         <div class="card" style="margin-top:20px"><h3>⭐ Бонус</h3><ul><li>Запиши макрос, който фиксира заглавния ред (<b>Изглед → Фиксиране на прозорците → Фиксиране на горния ред</b>) и сортира по Оценка (Данни → Сортиране). Разгледай кода.</li></ul></div>
       </div>
     </div>
+  <div class="sol-wrap"><button class="btn ghost sol-tg" type="button" aria-expanded="false">💡 Покажи примерно решение</button>
+<div class="sol" hidden>
+<p class="lead">Това е <b>един възможен</b> вариант. Твоето решение може да изглежда различно и пак да е вярно – първо опитай сам!</p><h3>Макрос FormatTablica2 (почистен)</h3><pre class="vba" data-title="FormatTablica2">
+Sub FormatTablica2()
+    With Range(&quot;A1:D1&quot;)
+        .Font.Bold = True
+        .Font.Color = RGB(255, 255, 255)
+        .Interior.Color = RGB(33, 115, 70)
+        .HorizontalAlignment = xlCenter
+    End With
+    Range(&quot;A1:D9&quot;).Borders.LineStyle = xlContinuous
+    Columns(&quot;A:D&quot;).AutoFit
+End Sub
+</pre><p>Записаният <code>FormatTablica</code> е около 45 реда (рекордерът записва всяка рамка поотделно – <code>Borders(xlEdgeLeft)</code>, <code>Borders(xlEdgeTop)</code>…, плюс много <code>Select</code> и свойства по подразбиране). Почистеният е <b>10 реда</b>: махнахме <code>Select</code>/<code>Selection</code>, <code>TintAndShade</code>, <code>PatternColorIndex</code> и сложихме всички рамки с един ред <code>Borders.LineStyle</code>.</p><h3>Макрос IzchistiFormat (записан)</h3><pre class="vba" data-title="IzchistiFormat">
+Sub IzchistiFormat()
+&#x27;
+&#x27; IzchistiFormat Макрос
+&#x27; Изчиства оформлението на таблицата
+&#x27;
+&#x27; Клавишна комбинация: Ctrl+Shift+X
+&#x27;
+    Range(&quot;A1:D9&quot;).Select
+    Selection.ClearFormats
+    Range(&quot;A1&quot;).Select
+End Sub
+</pre><h3>Относителен макрос Obshto</h3><pre class="vba" data-title="Obshto (почистен)">
+Sub Obshto()
+    ActiveCell.Value = &quot;Общо:&quot;
+    ActiveCell.Offset(0, 1).Formula = &quot;=COUNTA($B$2:$B$9)&quot;
+End Sub
+</pre><p class="note">Защо <code>$B$2:$B$9</code>? При относителен запис рекордерът записва и формулата относително (<code>FormulaR1C1</code>), затова при пускане от друга клетка диапазонът „се мести“. С абсолютни препратки винаги се броят учениците от B2:B9.</p><h3>Бутони</h3><p>Разработчик → Вмъкване → Бутон (контрола за формуляр) → начертай → избери <code>FormatTablica</code> → десен бутон → Редактиране на текст: „🎨 Оформи“. Същото за „🧹 Изчисти“ с <code>IzchistiFormat</code>.</p><h3>Бонус: фиксиране на заглавния ред</h3><pre class="vba" data-title="FiksirajZaglavie">
+Sub FiksirajZaglavie()
+    ActiveWindow.FreezePanes = False
+    Range(&quot;A2&quot;).Select
+    ActiveWindow.FreezePanes = True
+End Sub
+</pre>
+</div></div>
   </div>
 </section>
 
@@ -392,7 +430,7 @@ End Sub
 <section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
-    <p class="muted">10 въпроса. Избери отговор на всеки и натисни „Провери“.</p>
+    <p class="muted">10 въпроса. Избери отговор – веднага ще видиш дали е верен. „Провери“ показва общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
   </div>
@@ -424,7 +462,7 @@ End Sub
 </footer>
 
 <script>const CUR=21;</script>
-<script src="it.js?v=20261205"></script>
+<script src="it.js?v=20261212"></script>
 <script src="../../interaktivni/mk.js?v=20261128"></script>
 <script>
 {

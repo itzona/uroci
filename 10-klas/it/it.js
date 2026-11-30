@@ -222,3 +222,27 @@ function chat(id,o){const el=document.getElementById(id);if(!el)return;el.classL
 const init=()=>{codes();pyRunners()};
 return{hl,hlp,codes,classify,order,trace,pyRunners,chat,init,esc,shuffle};
 })();
+
+/* ---------- тест: верен или грешен отговор веднага след избора ---------- */
+(()=>{const form=document.getElementById("quiz");if(!form)return; /* QUIZ се задава по-късно в страницата */
+  const sc=document.getElementById("score");
+  const upd=()=>{if(!sc||typeof QUIZ=="undefined")return;const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(typeof QUIZ=="undefined"||inp.type!=="radio"||!/^q\d+$/.test(inp.name))return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    if(!q||!box||box.classList.contains("answered"))return;
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");v.setAttribute("role","status");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    const why=box.querySelector(".why");why?why.before(v):box.querySelector("fieldset").append(v);
+    box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  const ag=document.getElementById("again");if(ag)ag.addEventListener("click",()=>{if(sc)sc.textContent=""});
+})();
+
+/* ---------- задачи: бутон „Покажи примерно решение“ ----------
+   <div class="sol-wrap"><button class="btn ghost sol-tg" type="button" aria-expanded="false">💡 Покажи примерно решение</button>
+   <div class="sol" hidden>…</div></div> */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".sol-tg");if(!b)return;
+  const a=b.parentElement.querySelector(".sol");if(!a)return;a.hidden=!a.hidden;
+  b.textContent=a.hidden?"💡 Покажи примерно решение":"🙈 Скрий решението";b.setAttribute("aria-expanded",!a.hidden)});

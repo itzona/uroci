@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261128">
-<link rel="stylesheet" href="it.css?v=20261128">
+<link rel="stylesheet" href="it.css?v=20261212">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s2">
@@ -104,12 +104,16 @@
       <div><h3>Изисквания – точно в този ред</h3><ol class="req"><li>Избери 3 класа: жестове (👍 ✋ ✌️), предмети (химикалка, гума, ключ) или звуци.</li><li>За всеки клас запиши <b>поне 50 примера</b> с различен фон и ъгъл.</li><li>Обучи (<b>Train Model</b>) и тествай в <b>Preview</b> с <b>10 нови опита за всеки клас</b>. Запиши колко са верни – това е точността.</li><li><b>Експеримент с пристрастие:</b> направи един клас само с 10 примера. Как се промени точността?</li><li>Напиши 4–5 изречения: от какво зависи качеството на модела и какво общо има това с истинските системи с ИИ.</li></ol></div>
       <div><div class="card"><h3>Какво предаваш</h3><ul><li>Таблица с резултатите от тестовете</li><li>Екранна снимка на модела в Preview</li><li>Изводите</li></ul><p class="note">Предаваш там, където каже учителят (напр. Google Classroom).</p></div></div>
     </div>
+  <div class="sol-wrap"><button class="btn ghost sol-tg" type="button" aria-expanded="false">💡 Покажи примерно решение</button>
+<div class="sol" hidden>
+<p class="lead">Това е <b>един възможен</b> вариант. Твоето решение може да изглежда различно и пак да е вярно – първо опитай сам!</p><h3>Модел: жестове 👍 ✋ ✌️ (по 60 примера за клас)</h3><div class="tw"><table><thead><tr><th>Клас</th><th>Примери</th><th>Верни от 10 опита</th></tr></thead><tbody><tr><td>👍 Палец</td><td>60</td><td>9</td></tr><tr><td>✋ Длан</td><td>60</td><td>10</td></tr><tr><td>✌️ Победа</td><td>60</td><td>8</td></tr><tr><td><b>Общо</b></td><td></td><td><b>27 от 30 → точност 90%</b></td></tr></tbody></table></div><p>Грешките бяха при ✌️, когато ръката е под ъгъл – моделът я бърка с ✋.</p><h3>Експеримент с пристрастие (✌️ само с 10 примера)</h3><div class="tw"><table><thead><tr><th>Клас</th><th>Примери</th><th>Верни от 10 опита</th></tr></thead><tbody><tr><td>👍 Палец</td><td>60</td><td>9</td></tr><tr><td>✋ Длан</td><td>60</td><td>10</td></tr><tr><td>✌️ Победа</td><td><b>10</b></td><td><b>4</b></td></tr><tr><td><b>Общо</b></td><td></td><td><b>23 от 30 → точност 77%</b></td></tr></tbody></table></div><p>Моделът започна да „предпочита“ класовете с повече примери – ✌️ често го разпознава като ✋.</p><h3>Извод</h3><p>Качеството на модела зависи най-вече от данните – колко примера има и колко са разнообразни (фон, светлина, ъгъл). Когато един клас има много по-малко примери, моделът греши за него много по-често. Същото се случва и при истинските системи с ИИ: ако в данните има малко снимки на някоя група хора, системата разпознава тази група по-зле. Затова е важно данните за обучение да са балансирани и да се тества с нови примери, които моделът не е виждал.</p><p class="note">Твоите числа ще са други – важното е да сравниш двата опита и да обясниш разликата.</p>
+</div></div>
   </div>
 </section>
 <section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
-    <p class="muted">8 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
+    <p class="muted">8 въпроса. Избери отговор – веднага ще видиш дали е верен, и обяснение. „Провери“ показва общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
   </div>
@@ -141,7 +145,7 @@
 </footer>
 
 <script>const CUR=10;</script>
-<script src="it.js?v=20261205"></script>
+<script src="it.js?v=20261212"></script>
 <script src="../../interaktivni/mk.js?v=20261128"></script>
 <script>
 {

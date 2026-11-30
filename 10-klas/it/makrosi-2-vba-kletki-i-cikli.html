@@ -413,6 +413,46 @@ Next i
         <div class="card" style="margin-top:20px"><h3>⭐ Бонус</h3><ul><li><code>Nomeriraj</code> – преномерира колона A от 1 (полезно след изтриване на ученик).</li><li>В <code>DobaviUchenik</code> поискай и отсъствията.</li></ul></div>
       </div>
     </div>
+  <div class="sol-wrap"><button class="btn ghost sol-tg" type="button" aria-expanded="false">💡 Покажи примерно решение</button>
+<div class="sol" hidden>
+<p class="lead">Това е <b>един възможен</b> вариант. Твоето решение може да изглежда различно и пак да е вярно – първо опитай сам!</p><p>Макросите <code>OcvetiOcenki</code>, <code>Slovom</code> и <code>DobaviUchenik</code> са като в урока. Ето новите части:</p><h3>Otsastvia</h3><pre class="vba" data-title="Otsastvia">
+Sub Otsastvia()
+    Dim posleden As Long, i As Long
+    posleden = Cells(Rows.Count, 1).End(xlUp).Row
+    For i = 2 To posleden
+        If Cells(i, 4).Value &gt; 10 Then
+            Cells(i, 2).Font.Bold = True
+            Cells(i, 2).Font.Color = RGB(192, 0, 0)
+        Else
+            Cells(i, 2).Font.Bold = False
+            Cells(i, 2).Font.Color = RGB(0, 0, 0)
+        End If
+    Next i
+End Sub
+</pre><h3>Sredno – със среден успех и най-висока оценка</h3><pre class="vba" data-title="Sredno">
+Sub Sredno()
+    Dim posleden As Long, sr As Double, nai As Double
+    posleden = Cells(Rows.Count, 1).End(xlUp).Row
+    sr = WorksheetFunction.Average(Range(&quot;C2:C&quot; &amp; posleden))
+    nai = WorksheetFunction.Max(Range(&quot;C2:C&quot; &amp; posleden))
+    MsgBox &quot;Среден успех: &quot; &amp; Format(sr, &quot;0.00&quot;) &amp; vbCrLf &amp; _
+        &quot;Най-висока оценка: &quot; &amp; Format(nai, &quot;0.00&quot;), vbInformation
+End Sub
+</pre><h3>Отговор на въпроса</h3><p>Ако напишем <code>For i = 2 To 11</code>, макросът ще обработва винаги само 10 ученика. Когато добавим ученик с <code>DobaviUchenik</code>, новите редове няма да се оцветят, а ако махнем ученик – цикълът ще обработва празни редове. С <code>Cells(Rows.Count, 1).End(xlUp).Row</code> макросът сам намира последния ред и работи за произволен брой ученици.</p><h3>Бонус: Nomeriraj и отсъствия в DobaviUchenik</h3><pre class="vba" data-title="Nomeriraj">
+Sub Nomeriraj()
+    Dim posleden As Long, i As Long
+    posleden = Cells(Rows.Count, 2).End(xlUp).Row   &#x27; по колона B – там има имена
+    For i = 2 To posleden
+        Cells(i, 1).Value = i - 1
+    Next i
+End Sub
+</pre><pre class="vba" data-title="В DobaviUchenik – след оценката">
+    Dim ots As Long
+    ots = Application.InputBox(&quot;Брой отсъствия:&quot;, &quot;Нов ученик&quot;, 0, Type:=1)
+    &#x27; ... след като е намерен редът nov:
+    Cells(nov, 4).Value = ots
+</pre>
+</div></div>
   </div>
 </section>
 
@@ -455,7 +495,7 @@ Next i
 <section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
-    <p class="muted">10 въпроса. Избери отговор на всеки и натисни „Провери“.</p>
+    <p class="muted">10 въпроса. Избери отговор – веднага ще видиш дали е верен. „Провери“ показва общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
   </div>
@@ -487,7 +527,7 @@ Next i
 </footer>
 
 <script>const CUR=22;</script>
-<script src="it.js?v=20261205"></script>
+<script src="it.js?v=20261212"></script>
 <script src="../../interaktivni/mk.js?v=20261128"></script>
 <script>
 {

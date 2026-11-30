@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261128">
-<link rel="stylesheet" href="it.css?v=20261128">
+<link rel="stylesheet" href="it.css?v=20261212">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s2">
@@ -173,12 +173,22 @@ print(df.isna().sum())
       <div><h3>Изисквания – точно в този ред</h3><ol class="req"><li>Намери набор на data.egov.bg, nsi.bg, Евростат или Our World in Data и го свали като CSV.</li><li>Запиши: <b>заглавие, източник (връзка), дата, лиценз</b>.</li><li>Опиши <b>какво е записът</b> (един ред) и <b>какво означава всяка колона</b> (с единиците).</li><li>Зареди го в Excel/Google Таблици или с pandas: колко са <b>редовете и колоните</b>?</li><li>Намери поне <b>два проблема на качеството</b> (липсващи стойности, странни стойности, различни записи).</li><li>Формулирай <b>два въпроса</b>, на които данните могат да отговорят (ще ти трябват в урок 8 и в проекта).</li></ol></div>
       <div><div class="card"><h3>Какво предаваш</h3><ul><li>„Досието“ (документ)</li><li>Екранна снимка на заредената таблица</li></ul><p class="note">Предаваш там, където каже учителят (напр. Google Classroom).</p></div></div>
     </div>
+  <div class="sol-wrap"><button class="btn ghost sol-tg" type="button" aria-expanded="false">💡 Покажи примерно решение</button>
+<div class="sol" hidden>
+<p class="lead">Това е <b>един възможен</b> вариант. Твоето решение може да изглежда различно и пак да е вярно – първо опитай сам!</p><h3>Досие на набор от данни</h3><div class="tw"><table><thead><tr><th>Поле</th><th>Описание</th></tr></thead><tbody><tr><td>Заглавие</td><td>CO₂ emissions per capita (емисии на CO₂ на човек)</td></tr><tr><td>Източник</td><td>Our World in Data – ourworldindata.org (по данни на Global Carbon Project)</td></tr><tr><td>Дата</td><td>Датата на последното обновяване, която пише на страницата</td></tr><tr><td>Лиценз</td><td>CC BY 4.0 – може да се използва свободно, с посочване на източника</td></tr><tr><td>Един запис (ред)</td><td>Една държава (или регион) в една година</td></tr><tr><td>Колони</td><td><code>Entity</code> – държава/регион; <code>Code</code> – трибуквен код (BGR); <code>Year</code> – година; <code>CO₂ per capita</code> – тонове CO₂ на човек за година</td></tr><tr><td>Размер</td><td>Зареден с pandas: <code>df.shape</code> показва броя редове и колони (тук – десетки хиляди редове и 4 колони)</td></tr></tbody></table></div><pre class="pyc" data-title="Python">
+import pandas as pd
+df = pd.read_csv(&quot;co2-per-capita.csv&quot;)
+print(df.shape)          # (редове, колони)
+print(df.head())         # първите 5 реда
+print(df.isna().sum())   # липсващи стойности по колони
+</pre><h3>Проблеми на качеството</h3><ul><li><b>Липсващи стойности:</b> колоната <code>Code</code> е празна за региони като „Africa“ или „Europe“.</li><li><b>Различни видове записи:</b> в една колона има и държави, и групи („World“, „High-income countries“) – при сравнение на държави трябва да се махнат.</li><li><b>Неравномерни години:</b> за някои държави данните започват много по-късно от другите.</li></ul><h3>Два въпроса към данните</h3><ol><li>Как са се променили емисиите на човек в България от 1990 г. до днес?</li><li>Кои 5 държави от ЕС имат най-високи емисии на човек в последната година?</li></ol>
+</div></div>
   </div>
 </section>
 <section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
-    <p class="muted">8 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
+    <p class="muted">8 въпроса. Избери отговор – веднага ще видиш дали е верен, и обяснение. „Провери“ показва общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
   </div>
@@ -210,7 +220,7 @@ print(df.isna().sum())
 </footer>
 
 <script>const CUR=8;</script>
-<script src="it.js?v=20261205"></script>
+<script src="it.js?v=20261212"></script>
 <script src="../../interaktivni/mk.js?v=20261128"></script>
 <script>
 {
