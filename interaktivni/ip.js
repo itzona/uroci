@@ -38,7 +38,7 @@ let lessonInit=false;
 function navLesson(){
   if(!lessonInit){lessonInit=true;
     if(!window.ITZ_HDR){window.ITZ_HDR={render:()=>nav(),title:"ИУЧ: Интерактивни презентации",sub:"Избираеми учебни часове (ИУЧ) по информационни технологии за 11. и 12. клас",home:"index.html",type:"ip",base:"../"};const hs=document.createElement("script");hs.src="../lesson-hdr.js?v=20261231";document.head.appendChild(hs)}
-    {const LB={"0": ["Mentimeter", "Poll", "Word cloud", "Q&A", "Анкета", "Scale", "Live"], "1": ["Slido", "Q&A", "Poll", "Google Slides", "Quiz", "#"], "2": ["Kahoot!", "PIN", "Quiz", "⏱", "🏆", "Точки", "Podium"], "3": ["AhaSlides", "Spinner", "Quiz", "PDF", "PPTX", "Rank"], "4": ["Sub", "End Sub", "MsgBox", "InputBox", ".pptm", "VBA", "Developer"], "5": ["If", "Then", "Else", "Dim", "score", "MsgBox", "VBA"], "6": ["For Each", "Next", "Slide", "Shape", "Font", "F8", "VBA"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["Poll", "Quiz", "Q&A", "Vote", "%", "QR", "Live", "🏆"];const bs=document.createElement("script");bs.src="../lesson-bg.js?v=20261230";document.head.appendChild(bs)}
+    {const LB={"0": ["Mentimeter", "Poll", "Word cloud", "Q&A", "Анкета", "Scale", "Live"], "1": ["Slido", "Q&A", "Poll", "Google Slides", "Quiz", "#"], "2": ["Kahoot!", "PIN", "Quiz", "⏱", "🏆", "Точки", "Podium"], "3": ["AhaSlides", "Spinner", "Quiz", "PDF", "PPTX", "Rank"], "4": ["Sub", "End Sub", "MsgBox", "InputBox", ".pptm", "VBA", "Developer"], "5": ["If", "Then", "Else", "Dim", "score", "MsgBox", "VBA"], "6": ["For Each", "Next", "Slide", "Shape", "Font", "F8", "VBA"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["Poll", "Quiz", "Q&A", "Vote", "%", "QR", "Live", "🏆"];const bs=document.createElement("script");bs.src="../lesson-bg.js?v=20261230b";document.head.appendChild(bs)}
   }
   const el=document.getElementById("itznav");if(el)el.innerHTML=menuHTML();
 }
@@ -73,4 +73,4 @@ quizInit();
 
 /* Началната страница на модула: същите плаващи думи като в уроците – в хедъра (зад учителката и учениците)
    и отстрани, вместо неподвижните думи от style.css. В уроците хедърът е същият, само без рисунките. */
-if(cur<0){window.MODULE_BG=window.MODULE_BG||["Poll", "Quiz", "Q&A", "Vote", "%", "QR", "Live", "🏆"];const ns=document.createElement("style");ns.textContent="body.theme-12klas::before,body.theme-12klas::after{display:none}";document.head.appendChild(ns);const bs=document.createElement("script");bs.src="../lesson-bg.js?v=20261230";document.head.appendChild(bs)}
+if(cur<0){window.MODULE_BG=window.MODULE_BG||["Poll", "Quiz", "Q&A", "Vote", "%", "QR", "Live", "🏆"];const ns=document.createElement("style");ns.textContent="body.theme-12klas::before,body.theme-12klas::after{display:none}";document.head.appendChild(ns);const bs=document.createElement("script");bs.src="../lesson-bg.js?v=20261230b";document.head.appendChild(bs)}

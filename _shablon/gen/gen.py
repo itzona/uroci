@@ -3,7 +3,7 @@
 import html, json, sys, importlib, os, datetime
 from xlui import xl, dlg, pivotpanel
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../11-klas/danni/")
-VCSS = "20261231"; VJS = "20261230h"
+VCSS = "20261231"; VJS = "20261230k"
 E = lambda s: html.escape(s, quote=False)
 
 # ---------- помощни функции за съдържанието ----------

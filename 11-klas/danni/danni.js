@@ -51,7 +51,7 @@ let lessonInit=false;
 function navLesson(){
   if(!lessonInit){lessonInit=true;
     if(!window.ITZ_HDR){window.ITZ_HDR={render:()=>nav(),title:"Модул 1: Обработка и анализ на данни",sub:"Профилираната подготовка по информационни технологии (ИТ) за 11. клас",home:"index.html",type:"data",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261231";document.head.appendChild(hs)}
-    {const LB={};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["=SUM()","=IF()","VLOOKUP","Σ","A1:B9","$A$1","%","AVERAGE","TRUE","FALSE","<",">","≥","≤","="];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261230";document.head.appendChild(bs)}
+    {const LB={};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["=SUM()","=IF()","VLOOKUP","Σ","A1:B9","$A$1","%","AVERAGE","TRUE","FALSE","<",">","≥","≤","="];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261230b";document.head.appendChild(bs)}
   }
   const el=document.getElementById("itznav");if(el)el.innerHTML=menuHTML();
 }
@@ -60,4 +60,4 @@ nav();
 
 /* Началната страница на модула: същите плаващи думи като в уроците – в хедъра (зад учителката и учениците)
    и отстрани, вместо неподвижните думи от style.css. В уроците хедърът е същият, само без рисунките. */
-if(cur<0){window.MODULE_BG=window.MODULE_BG||["=SUM()","=IF()","VLOOKUP","Σ","A1:B9","$A$1","%","AVERAGE","TRUE","FALSE","<",">","≥","≤","=","COUNT","MIN","XLSX","chart"];const ns=document.createElement("style");ns.textContent="body.theme-12klas::before,body.theme-12klas::after{display:none}";document.head.appendChild(ns);const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261230";document.head.appendChild(bs)}
+if(cur<0){window.MODULE_BG=window.MODULE_BG||["=SUM()","=IF()","VLOOKUP","Σ","A1:B9","$A$1","%","AVERAGE","TRUE","FALSE","<",">","≥","≤","=","COUNT","MIN","XLSX","chart"];const ns=document.createElement("style");ns.textContent="body.theme-12klas::before,body.theme-12klas::after{display:none}";document.head.appendChild(ns);const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261230b";document.head.appendChild(bs)}

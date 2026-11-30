@@ -55,7 +55,6 @@ body.lbg-box{background:#eef1f8}
   /* хедърът (в уроците го рисува lesson-hdr.js, понякога след този скрипт) */
   let hw=-1;
   function head(){
-    if(window.LBG_HDR===false)return; /* 10. клас: без думи в хедъра */
     const h=document.querySelector(".itz-lhdr header,body.theme-12klas>header");if(!h)return;
     let f=h.querySelector(":scope>.hfl");const w=h.clientWidth;
     if(f){f.style.setProperty("--hh",h.offsetHeight+"px");if(w===hw)return}hw=w;

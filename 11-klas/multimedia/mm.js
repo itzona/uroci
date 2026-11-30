@@ -32,7 +32,7 @@ let lessonInit=false;
 function navLesson(){
   if(!lessonInit){lessonInit=true;
     if(!window.ITZ_HDR){window.ITZ_HDR={render:()=>nav(),title:"Модул 2: Мултимедия",sub:"Профилираната подготовка по информационни технологии (ИТ) за 11. клас",home:"index.html",type:"mm",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261231";document.head.appendChild(hs)}
-    {const LB={"0": ["px", "Пиксел", "Растер", "Вектор", "RGB", "CMYK", "dpi", "ppi", "24 bit", "#FF8000", "PNG", "JPG", "GIF", "SVG"], "1": ["GIMP", "Слоеве", "Маска", "Levels", "Crop", "Blur", "Opacity", "XCF", "PNG", "Shift+M", "Ctrl+Z", "Fuzzy Select"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["px", "RGB", "PNG", "JPG", "GIMP"];const ns=document.createElement("style");ns.textContent="body::before,body::after{display:none}";document.head.appendChild(ns);const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261230";document.head.appendChild(bs)}
+    {const LB={"0": ["px", "Пиксел", "Растер", "Вектор", "RGB", "CMYK", "dpi", "ppi", "24 bit", "#FF8000", "PNG", "JPG", "GIF", "SVG"], "1": ["GIMP", "Слоеве", "Маска", "Levels", "Crop", "Blur", "Opacity", "XCF", "PNG", "Shift+M", "Ctrl+Z", "Fuzzy Select"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["px", "RGB", "PNG", "JPG", "GIMP"];const ns=document.createElement("style");ns.textContent="body::before,body::after{display:none}";document.head.appendChild(ns);const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261230b";document.head.appendChild(bs)}
   }
   const el=document.getElementById("itznav");if(el)el.innerHTML=menuHTML();
 }
@@ -67,4 +67,4 @@ quizInit();
 
 /* Началната страница на модула: същите плаващи думи като в уроците – в хедъра (зад учителката и учениците)
    и отстрани, вместо неподвижните думи от style.css. В уроците хедърът е същият, само без рисунките. */
-if(cur<0){window.MODULE_BG=window.MODULE_BG||["px", "RGB", "PNG", "JPG", "GIMP", "SVG", "MP4", "dpi", "#FF8000", "🎬", "🎵"];const ns=document.createElement("style");ns.textContent="body.theme-12klas::before,body.theme-12klas::after{display:none}";document.head.appendChild(ns);const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261230";document.head.appendChild(bs)}
+if(cur<0){window.MODULE_BG=window.MODULE_BG||["px", "RGB", "PNG", "JPG", "GIMP", "SVG", "MP4", "dpi", "#FF8000", "🎬", "🎵"];const ns=document.createElement("style");ns.textContent="body.theme-12klas::before,body.theme-12klas::after{display:none}";document.head.appendChild(ns);const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261230b";document.head.appendChild(bs)}
