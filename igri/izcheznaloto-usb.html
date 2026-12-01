@@ -40,7 +40,9 @@ section{display:none}section.on{display:block}
 .req li span{white-space:nowrap;color:var(--red);font-weight:600}
 .req li[data-rq]{cursor:pointer;border-radius:6px}.req li[data-rq]:hover{background:var(--bg)}
 .req li.on::before{background:var(--ok);border-color:var(--ok)}.req li.on::after{content:"✓";position:absolute;left:6px;top:7px;color:#fff;font-weight:700;font-size:14px}
-.tlock{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin:6px 0 12px}.mem input{width:100%}
+#pOut th,#pOut td{white-space:normal}#pOut .pck{list-style:none;padding:0}#pOut .pck li{padding:4px 0;border-bottom:1px dashed var(--line)}#pOut .pck li b{color:var(--red);white-space:nowrap}#pOut h1{font-size:24px}
+.pbtn{min-height:36px!important;font-size:14px!important;padding:0 12px!important}
 .ck{border-top:1px solid var(--line);padding:6px 0}.ck summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center;gap:6px}.ck summary b{margin-left:auto;white-space:nowrap;font-family:"PT Mono",monospace}
 .ck label{display:flex;gap:10px;align-items:flex-start;padding:7px 0 7px 4px;border-bottom:1px dashed var(--line);cursor:pointer}.ck label:last-child{border-bottom:0}
 .ck input{width:22px;height:22px;min-height:0;padding:0;flex:none;margin-top:1px;accent-color:var(--ok)}.ck .p{margin-left:auto;padding-left:8px;color:var(--red);font-weight:600;white-space:nowrap}
@@ -96,7 +98,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
   <div class="stamp">ДОСИЕ № 11-МЛТ · СТРОГО СЕКРЕТНО</div>
   <h1>Случаят „Изчезналото USB“</h1>
   <p class="story">Утре е премиерата на филма на 11 клас за училищния фестивал. Единственото копие на монтажа беше на синя флашка в кабинета по мултимедия (каб. 21). Снощи флашката изчезна. Охранителната камера е заснела нещо, но кадърът е почти черен. Имате 80 минути, четири улики и четирима заподозрени.</p>
-  <div class="panel"><span>Отбор: <b id="pTeam">—</b></span><span>Точки: <b id="pScore">0</b>/100</span><span>Време: <b id="pTime">00:00</b></span><span title="Изпратете този код на учителя, когато предавате файловете">Код за учителя: <b id="pCode" class="kod">—</b></span></div>
+  <div class="panel"><span>Отбор: <b id="pTeam">—</b></span><span>Точки: <b id="pScore">0</b>/100</span><span>Време: <b id="pTime">00:00</b></span><button class="b alt pbtn" id="protoTop" hidden>⬇ Свали протокола</button></div>
  </div>
  <svg class="bag" viewBox="0 0 400 300" role="img" aria-label="Плик за веществени доказателства с флашка">
   <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs>
@@ -122,7 +124,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <section id="brief" class="on">
  <div class="card brief"><h2>Брифинг</h2>
   <p>Всеки отбор е следствен екип. Всяка мисия ви дава улика и <b>кодова дума</b>. Въведете кодовата дума и се отключва следващата мисия. Няма инструкции „клик по клик“: криминалистите сами избират инструментите. Ако закъсате, можете да отворите подсказка, но тя <b>струва точки</b>.</p>
-  <div class="row"><label for="teamIn"><b>Име на отбора:</b></label><input id="teamIn" maxlength="30" placeholder="напр. Шерлоците"><button class="b" id="startBtn">Започни разследването</button></div>
+  <div class="row"><label for="teamIn"><b>Име на отбора:</b></label><input id="teamIn" maxlength="30" placeholder="напр. Шерлоците"></div>
+  <p style="margin:12px 0 0"><b>Участници</b> (име и фамилия):</p>
+  <div class="mem"><input data-mem="0" maxlength="40" placeholder="Участник 1" aria-label="Участник 1"><input data-mem="1" maxlength="40" placeholder="Участник 2" aria-label="Участник 2"><input data-mem="2" maxlength="40" placeholder="Участник 3" aria-label="Участник 3"><input data-mem="3" maxlength="40" placeholder="Участник 4 (ако има)" aria-label="Участник 4"></div>
+  <button class="b" id="startBtn">Започни разследването</button>
   <p class="msg" id="startMsg"></p>
  </div>
  <div class="grid2">
@@ -137,8 +142,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
   </div>
   <div class="card"><h3 style="margin-top:0">Точкуване</h3>
    <div class="pts"><span>Мисия 1 · Тъмният кадър</span><span>15</span><span>Мисия 2 · Дневникът на входа</span><span>20</span><span>Мисия 3 · Скъсаната бележка</span><span>25</span><span>Мисия 4 · Докладът</span><span>20</span><span>Финален тест</span><span>20</span><span><b>Общо</b></span><span><b>100</b></span></div>
-   <p class="note">Всеки верен код носи 5 т. автоматично. Останалото оценява учителят, като гледа файловете и отмята изпълнените изисквания. Подсказки: −1, −2, −3 т. Грешно обвинение: −3 т.</p>
-   <p class="note">Когато предавате файловете (в папката на отбора или в Classroom), изпратете и <b>кода за учителя</b> от горната лента. Той се променя, докато играете – пратете последния.</p>
+   <p class="note">Всеки верен код носи 5 т. автоматично. Изискванията във всяка мисия <b>отмятате сами</b>, честно. Подсказки: −1, −2, −3 т. Грешно обвинение: −3 т.</p>
+   <p class="note">Накрая натиснете <b>„Свали протокола“</b> и пратете файла на учителя. В него са отборът, участниците, кодовите думи, отметките и теста. После учителят ще поиска и файловете ви (снимки, Excel, презентация), за да сравни дали отметките са верни.</p>
   </div>
  </div>
 </section>
@@ -176,7 +181,7 @@ const STR="0IYHxvVgtBxyO5tNYa5tQ8YVUokB17NWY3zaftFm/9XYAuC6BFQ28D/h10r55Zq7pVEpg
 const QK=[911618325, 2201900373, 3494554263, 491054936, 1781336984, 3073990874, 70491547, 1361959516, 2653427485, 3944895454];
 
 /* ---------- state ---------- */
-const blank=()=>({team:'',start:0,open:0,hints:{1:0,2:0,3:0,4:0},codes:{1:0,2:0,3:0},m4ok:0,wrong:0,accused:0,ans:[],chk:{1:[],2:[],3:[],4:[]},times:{}});
+const blank=()=>({team:'',start:0,open:0,hints:{1:0,2:0,3:0,4:0},codes:{1:0,2:0,3:0},m4ok:0,wrong:0,accused:0,ans:[],chk:{1:[],2:[],3:[],4:[]},words:{},members:['','','',''],times:{}});
 let S=blank();
 try{const j=localStorage.getItem('usbcase');if(j)S=Object.assign(blank(),JSON.parse(j))}catch(e){}
 const save=()=>{try{localStorage.setItem('usbcase',JSON.stringify(S))}catch(e){}};
@@ -189,19 +194,10 @@ const gsum=(chk,n)=>M[n].req.reduce((a,[,p],i)=>a+(chk&&chk[n]&&chk[n][i]?p:0),0
 const gtot=chk=>[1,2,3,4].reduce((a,n)=>a+gsum(chk,n),0);
 const mark=t=>t>=90?'Отличен 6':t>=75?'Мн. добър 5':t>=60?'Добър 4':t>=45?'Среден 3':'Слаб 2';
 const score=()=>Math.max(0,(S.codes[1]+S.codes[2]+S.codes[3])*5+gtot(S.chk)+testPts()-hintPen()-S.wrong*3);
-/* код за учителя: напредъкът на отбора в 8 знака, проверен с името на отбора */
-const AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const corr=ans=>ans.reduce((a,v,i)=>a+(ok(i,v)?1:0),0);
 const m4code=team=>String(1000+H('m4#'+team+'#usb')%9000);
-function pcode(){if(!S.team)return '—';const mins=S.times[5]?Math.min(127,Math.round(S.times[5]/60000)):0;
- let p=S.codes[1]|S.codes[2]<<1|S.codes[3]<<2|S.m4ok<<3|S.accused<<4|S.hints[1]<<5|S.hints[2]<<7|S.hints[3]<<9|S.hints[4]<<11|Math.min(7,S.wrong)<<13|corr(S.ans)<<16|Math.min(10,S.ans.length)<<20|mins<<24;
- p=(p^(H('x'+S.team)&0x7fffffff))>>>0;let v=p*512+H(S.team+':'+p)%512,o='';for(let i=0;i<8;i++){o=AL[v%32]+o;v=Math.floor(v/32)}return o.slice(0,4)+'-'+o.slice(4)}
-function pdecode(team,code){const s=String(code).toUpperCase().replace(/[^0-9A-Z]/g,'');if(s.length!==8)return null;let v=0;for(const c of s){const k=AL.indexOf(c);if(k<0)return null;v=v*32+k}
- const p=Math.floor(v/512);if(H(team+':'+p)%512!==v%512)return null;const q=(p^(H('x'+team)&0x7fffffff))>>>0;
- return {codes:(q&1)+(q>>1&1)+(q>>2&1),m4:q>>3&1,acc:q>>4&1,hints:[q>>5&3,q>>7&3,q>>9&3,q>>11&3],wrong:q>>13&7,corr:q>>16&15,done:q>>20&15,mins:q>>24&127}}
-const autoPts=d=>d.codes*5+d.corr*2-d.hints.reduce((a,n)=>a+[0,1,3,6][n],0)-d.wrong*3;
 const fmt=ms=>{const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
-function panel(){$('#pTeam').textContent=S.team||'—';$('#pScore').textContent=score();$('#pCode').textContent=pcode();}
+function panel(){$('#pTeam').textContent=S.team||'—';$('#pScore').textContent=score();$('#protoTop').hidden=!S.start;}
 setInterval(()=>{$('#pTime').textContent=S.start?fmt(Date.now()-S.start):'00:00'},1000);
 
 /* ---------- modal ---------- */
@@ -308,26 +304,24 @@ const M={
 function mission(n){const m=M[n],el=$('#m'+n);
  el.innerHTML=`<div class="card"><h2>${m.t}</h2><p class="brief">${m.story}</p><p><b>Задача:</b> ${m.goal}</p></div>
  <div class="card"><h3 style="margin-top:0">Улики</h3>${m.ev}</div>
- <div class="grid2"><div class="card"><h3 style="margin-top:0">Какво проверява учителят</h3><ul class="req" id="rq${n}"></ul>${m.code?'<p class="note">+5 т. за верния код.</p>':''}<p class="note">Учителят отмята изпълненото (с ПИН) – тук или от своя компютър.</p><div class="tlock" id="tl${n}" hidden><span class="note">🔓 Отметките са отключени</span><button class="b alt" data-lock="1">Заключи</button></div></div>
+ <div class="grid2"><div class="card"><h3 style="margin-top:0">Какво проверява учителят</h3><ul class="req" id="rq${n}"></ul>${m.code?'<p class="note">+5 т. за верния код.</p>':''}<p class="note">Отметнете сами всичко, което сте изпълнили. Учителят ще го сравни с файловете ви.</p></div>
  <div class="card"><h3 style="margin-top:0">Подсказки</h3><div class="hints" id="h${n}"></div></div></div>
  <div class="card code">${m.code?`<h3 style="margin-top:0">Кодова дума</h3><div class="row"><input id="c${n}" maxlength="12" autocomplete="off" aria-label="Кодова дума"><button class="b" data-code="${n}">Провери</button></div><p class="msg" id="cm${n}"></p>`:
  `<h3 style="margin-top:0">Готови ли сте?</h3><p>Покажете презентацията на учителя. Той въвежда ПИН или ви казва кода за мисия 4 и така се отключва обвинението.</p><button class="b" id="m4done">Учителят потвърждава</button><p class="msg" id="cm4"></p>`}</div>`;
  reqList(n);hints(n);if(m.code&&S.codes[n])solvedMsg(n);if(!m.code&&S.m4ok)$('#cm4').textContent='Потвърдено ✓';}
-let tOn=0,tT=0;
-function setT(v){tOn=v;clearTimeout(tT);if(v)tT=setTimeout(()=>setT(0),180000);[1,2,3,4].forEach(n=>{const e=$('#tl'+n);if(e)e.hidden=!v})}
 function reqList(n){$('#rq'+n).innerHTML=M[n].req.map(([t,p],i)=>`<li data-rq="${n}:${i}" role="checkbox" tabindex="0" aria-checked="${!!S.chk[n][i]}" class="${S.chk[n][i]?'on':''}">${t} <span>${p} т.</span></li>`).join('')}
-function toggleReq(n,i){S.chk[n][i]=S.chk[n][i]?0:1;save();reqList(n);panel();setT(1);if(!$('#tBody').hidden)$('#tBody').querySelectorAll(`[data-ck="S:${n}:${i}"]`).forEach(c=>c.checked=!!S.chk[n][i]),sums()}
+function toggleReq(n,i){S.chk[n][i]=S.chk[n][i]?0:1;save();reqList(n);panel()}
 function hints(n){const k=S.hints[n],el=$('#h'+n);el.innerHTML=HINTS[n].slice(0,k).map((h,i)=>`<div class="hint"><b>Подсказка ${i+1}:</b> ${h}</div>`).join('')+(k<3?`<button class="b alt" data-hint="${n}">Отвори подсказка ${k+1} (−${k+1} т.)</button>`:'<p class="note">Няма повече подсказки.</p>');}
 function solvedMsg(n){const m=$('#cm'+n);m.className='msg good';m.textContent='Вярно! Следващата мисия е отключена.';$('#c'+n).disabled=true;}
 
 document.addEventListener('keydown',e=>{const li=e.target.closest&&e.target.closest('[data-rq]');if(li&&(e.key===' '||e.key==='Enter')){e.preventDefault();li.click()}});
 document.addEventListener('click',e=>{const t=e.target;
  const li=t.closest('[data-rq]');if(li){const [n,i]=li.dataset.rq.split(':').map(Number);
-  if(tOn)toggleReq(n,i);else ask('Отметки от учителя','Въведете ПИН, за да отмятате изпълненото:','<input id="pinIn" type="password" inputmode="numeric" style="width:10ch">',()=>{if(H($('#pinIn').value)!==PIN){$('#mText').textContent='Грешен ПИН.';return false}toggleReq(n,i)});return}
- if(t.dataset.lock){setT(0);return}
+  toggleReq(n,i);return}
+ if(t.id==='protoTop'||t.id==='protoEnd'){download();return}
  if(t.dataset.hint){const n=+t.dataset.hint;ask('Сигурни ли сте?',`Подсказка ${S.hints[n]+1} струва ${S.hints[n]+1} т.`,'',()=>{S.hints[n]++;save();hints(n);panel()})}
  if(t.dataset.code){const n=+t.dataset.code,inp=$('#c'+n),m=$('#cm'+n);
-  if(CODES[n].includes(H(inp.value))){S.codes[n]=1;S.open=Math.max(S.open,n+1);S.times[n]=Date.now()-S.start;save();solvedMsg(n);tabs();panel()}
+  if(CODES[n].includes(H(inp.value))){S.codes[n]=1;S.words[n]=inp.value.trim().toUpperCase();S.open=Math.max(S.open,n+1);S.times[n]=Date.now()-S.start;save();solvedMsg(n);tabs();panel()}
   else{m.className='msg bad';m.textContent='Грешен код. Разследвайте още.';inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')}}
  if(t.id==='m4done'){ask('Потвърждение от учителя','Въведете ПИН или кода за мисия 4, който учителят ви казва:','<input id="pinIn" type="password" inputmode="numeric" style="width:10ch">',()=>{const v=$('#pinIn').value.trim();if(H(v)!==PIN&&!(S.team&&v===m4code(S.team))){$('#mText').textContent='Грешен код.';return false}S.m4ok=1;S.open=Math.max(S.open,5);S.times[4]=Date.now()-S.start;save();$('#cm4').className='msg good';$('#cm4').textContent='Потвърдено ✓ Обвинението е отключено.';tabs();panel()})}
  if(t.id==='copyLog'){const done=()=>$('#copyMsg').textContent='Копирано! Поставете в Excel, в клетка A1.';navigator.clipboard?.writeText(TSV).then(done,()=>{$('#logTxt').select();document.execCommand('copy');done()})}
@@ -362,55 +356,61 @@ function final(){const el=$('#final');
  const t=S.times;el.innerHTML=`<div class="card solved"><div class="stamp">СЛУЧАЯТ Е РАЗКРИТ!</div><h2 style="margin-top:20px">${esc(S.team||'Отборът')}</h2>
  <p class="brief">${dec(FIN,H("acc:"+S.acc))}</p></div>
  <div class="card"><h3 style="margin-top:0">Протокол на отбора</h3><div class="pts typed">
- <span>Кодове (3 × 5)</span><span>${(S.codes[1]+S.codes[2]+S.codes[3])*5}</span><span>Оценка от учителя</span><span>${gtot(S.chk)} / 65</span>
+ <span>Кодове (3 × 5)</span><span>${(S.codes[1]+S.codes[2]+S.codes[3])*5}</span><span>Отметки (самооценка)</span><span>${gtot(S.chk)} / 65</span>
  <span>Тест</span><span>${testPts()} / 20</span><span>Подсказки</span><span>−${hintPen()}</span><span>Грешни обвинения</span><span>−${S.wrong*3}</span>
  <span><b>Общо</b></span><span><b>${score()} / 100</b></span><span>Време общо</span><span>${t[5]?fmt(t[5]):'—'}</span></div>
- <p>Код за учителя: <b class="kod">${pcode()}</b></p><p class="note">Изпратете кода на учителя заедно с файловете. Ако учителят отмята изискванията на този компютър, резултатът тук се обновява веднага; ако оценява от своя компютър, крайният резултат е в неговата таблица.</p></div>`;}
+ <p style="margin-top:16px"><button class="b" id="protoEnd">⬇ Свали протокола</button></p><p class="note">Пратете файла на учителя. Ако сте сменили отметки, свалете го пак – той винаги е с последното състояние.</p></div>`;}
 
 /* ---------- teacher ---------- */
-let T={teams:[]};
-try{const j=localStorage.getItem('usbteacher');if(j)T=Object.assign({teams:[]},JSON.parse(j))}catch(e){}
-const saveT=()=>{try{localStorage.setItem('usbteacher',JSON.stringify(T))}catch(e){}};
-const ckl=(chk,key)=>[1,2,3,4].map(n=>`<details class="ck"><summary>Мисия ${n} · ${M[n].t.split('· ')[1]} <b data-sum="${key}:${n}">${gsum(chk,n)} / ${MAXG[n]}</b></summary>${M[n].req.map(([t,p],i)=>`<label><input type="checkbox" data-ck="${key}:${n}:${i}"${chk[n]&&chk[n][i]?' checked':''}><span>${t}</span><span class="p">${p} т.</span></label>`).join('')}</details>`).join('');
-function teamTot(t){const d=pdecode(t.name,t.code);return d?Math.max(0,autoPts(d)+gtot(t.chk)):gtot(t.chk)}
-function teamCard(t,k){const d=pdecode(t.name,t.code),tot=teamTot(t);
- return `<div class="tm"><div class="tmh"><h4>${esc(t.name)}</h4><span class="note">Код за мисия 4: <b class="kod">${m4code(t.name)}</b></span><span class="tot" data-tot="${k}">${tot} / 100 · ${mark(tot)}</span></div>
- <p class="note">${d?`Кодове ${d.codes}/3 (${d.codes*5} т.) · мисия 4 ${d.m4?'✓':'—'} · обвинение ${d.acc?'✓':'—'} · тест ${d.corr}/${d.done} (${d.corr*2} т.) · подсказки ${d.hints.map((h,i)=>'М'+(i+1)+': '+h).join(', ')} · грешни обвинения ${d.wrong} · време ${d.mins?d.mins+' мин':'—'}`:'Още няма код от отбора – засега се броят само отметките.'}</p>
- ${ckl(t.chk,k)}
- <div class="row" style="margin-top:8px"><input data-upd="${k}" placeholder="нов код XXXX-XXXX" aria-label="Нов код на отбора ${esc(t.name)}" style="width:16ch;font-family:'PT Mono',monospace;text-transform:uppercase"><button class="b alt" data-updb="${k}">Обнови кода</button><button class="b alt" data-del="${k}">Изтрий</button></div><p class="msg bad" id="um${k}"></p></div>`}
-function sums(){const b=$('#tBody');b.querySelectorAll('[data-sum]').forEach(e=>{const [k,n]=e.dataset.sum.split(':');const chk=k==='S'?S.chk:T.teams[+k].chk;e.textContent=`${gsum(chk,+n)} / ${MAXG[n]}`});
- b.querySelectorAll('[data-tot]').forEach(e=>{const k=e.dataset.tot;const tot=k==='S'?score():teamTot(T.teams[+k]);e.textContent=`${tot} / 100 · ${mark(tot)}`})}
-function classList(){$('#tTeams').innerHTML=T.teams.length?T.teams.map(teamCard).join(''):'<p class="note">Още няма добавени отбори.</p>'}
+/* ---------- протокол (файл) ---------- */
+const CHKS=n=>M[n].req.map(([t])=>t.replace(/<[^>]+>/g,''));
+function protoData(){return {v:1,team:S.team,members:S.members.filter(x=>x.trim()),saved:new Date().toLocaleString('bg-BG'),start:S.start,times:S.times,words:S.words,codes:S.codes,hints:S.hints,chk:Object.fromEntries([1,2,3,4].map(n=>[n,M[n].req.map((_,i)=>S.chk[n][i]?1:0)])),m4ok:S.m4ok,accused:S.accused,acc:S.acc||'',wrong:S.wrong,ans:S.ans}}
+const sig=d=>{const x=JSON.stringify(d);return (H(x+'|usb-protokol')>>>0).toString(16).toUpperCase().padStart(8,'0')+'-'+(H('p|'+x.length+'|'+x)>>>0).toString(16).toUpperCase().padStart(8,'0')};
+function protoScore(d){const c=d.codes[1]+d.codes[2]+d.codes[3],t=corr(d.ans)*2,h=Object.values(d.hints).reduce((a,n)=>a+[0,1,3,6][n],0),g=gtot(d.chk);return {c:c*5,g,t,h,w:d.wrong*3,tot:Math.max(0,c*5+g+t-h-d.wrong*3)}}
+function protoBody(d){const sc=protoScore(d),a=(d.acc||'').split('|');
+ const row=(l,v)=>`<tr><th>${l}</th><td>${v}</td></tr>`;
+ const mis=[1,2,3,4].map(n=>`<h3>${M[n].t}</h3><table>
+ ${M[n].code?row('Кодова дума',d.codes[n]?`<b>${esc(d.words[n]||'вярна')}</b> ✔`:'не е отключена'):row('Презентацията',d.m4ok?'потвърдена от учителя ✔':'не е потвърдена')}
+ ${row('Подсказки',d.hints[n]?`${d.hints[n]} (−${[0,1,3,6][d.hints[n]]} т.)`:'няма')}</table>
+ <ul class="pck">${M[n].req.map(([t,p],i)=>`<li class="${d.chk[n]&&d.chk[n][i]?'y':'n'}"><span>${d.chk[n]&&d.chk[n][i]?'☑':'☐'}</span> ${t} <b>${p} т.</b></li>`).join('')}</ul>
+ <p class="sub">Отметнато: <b>${gsum(d.chk,n)} / ${MAXG[n]} т.</b></p>`).join('');
+ return `<h1>Протокол · Случаят „Изчезналото USB“</h1>
+ <table>${row('Отбор',`<b>${esc(d.team||'—')}</b>`)}${row('Участници',d.members.length?d.members.map(esc).join(', '):'—')}${row('Свален',esc(d.saved))}${row('Начало',d.start?new Date(d.start).toLocaleString('bg-BG'):'—')}${row('Време до обвинението',d.times[5]?fmt(d.times[5]):'—')}</table>
+ ${mis}
+ <h3>Обвинение</h3><table>${d.accused?row('Виновник',esc(SUS[a[0]]||''))+row('Къде е флашката',esc(PLC[a[1]]||''))+row('Мотив',esc(MOT[a[2]]||'')):row('Обвинение','още не е направено')}${row('Грешни обвинения',d.wrong?`${d.wrong} (−${d.wrong*3} т.)`:'0')}</table>
+ <h3>Финален тест</h3>${d.ans.length?`<ol class="qs">${d.ans.map((v,i)=>`<li>${Q[i][0]}<br><b>${String.fromCharCode(1072+v)}) ${Q[i][1][v]}</b> ${ok(i,v)?'✔':'✘'}</li>`).join('')}</ol>`:'<p>Тестът не е решаван.</p>'}
+ <h3>Точки</h3><table>${row('Кодове',sc.c)}${row('Отметки (самооценка)',sc.g+' / 65')}${row('Тест',sc.t+' / 20')}${row('Подсказки','−'+sc.h)}${row('Грешни обвинения','−'+sc.w)}${row('<b>Общо</b>',`<b>${sc.tot} / 100</b> · ${mark(sc.tot)}`)}</table>
+ <p class="sub">Отметките са самооценка на отбора. Учителят ги сравнява с предадените файлове.</p>`}
+const PCSS='body{font:15px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#1a2230;background:#fff}h1{font-size:24px}h3{margin:22px 0 6px;font-size:18px;border-bottom:2px solid #b3122b;padding-bottom:3px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:4px 8px;border-bottom:1px solid #ddd;vertical-align:top}th{width:34%;color:#4f5d6c;font-weight:600}.pck{list-style:none;padding:0;margin:8px 0}.pck li{padding:4px 0;border-bottom:1px dashed #ddd}.pck li span{font-size:18px;margin-right:4px}.pck li.y span{color:#22603a}.pck li b{color:#b3122b;white-space:nowrap}.sub{color:#4f5d6c;font-size:14px}.qs li{margin-bottom:6px}.sig{font-family:monospace;color:#4f5d6c;font-size:13px;margin-top:24px}';
+function download(){if(!S.members.some(x=>x.trim())){ask('Участници','Напишете имената на участниците в „Брифинг“, после свалете протокола.','',()=>{go('brief');$('[data-mem="0"]').focus()});return}
+ const d=protoData(),g=sig(d);
+ const html=`<!DOCTYPE html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Протокол – ${esc(d.team)}</title><style>${PCSS}</style></head><body>${protoBody(d)}<p class="sig">Контролен код: ${g}</p><script type="application/json" id="usbdata">${JSON.stringify({d,g}).replace(/</g,'\\u003c')}<\/script></body></html>`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+ const TR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sht',ъ:'a',ь:'y',ю:'yu',я:'ya'};
+ a.download='protokol-'+([...(d.team||'otbor').toLowerCase()].map(c=>TR[c]??c).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'otbor')+'.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
+/* ---------- teacher ---------- */
 function teacher(pin){const b=$('#tBody');b.hidden=false;$('#tLock').hidden=true;
- b.innerHTML=dec(TEACH,H('pin:'+pin))+`<h3 id="ocenka">Оценяване: не е нужно да обикаляте</h3>
- <p>Оценката от учителя (65 т.) се дава с <b>отметки</b> за всяко изискване – точките се смятат сами. Има два начина:</p>
- <ul><li><b>От вашия компютър или телефон (препоръчително).</b> Отборите предават файловете в Classroom или в общата папка и пращат <b>кода за учителя</b> от горната лента (8 знака, напр. 7KQ2-M9XA). Добавете отбора по-долу с името и кода: виждате кодовете, теста, подсказките и времето им, а вие отмятате изпълненото. Когато отборът продължи, пратете нов код и натиснете „Обнови кода“ – отметките остават. Презентацията (мисия 4) се показва на проектора; след нея кажете на отбора неговия <b>код за мисия 4</b> – с него отключват обвинението, без да ходите до компютъра им.</li>
- <li><b>На компютъра на отбора.</b> В мисиите щракнете върху квадратчето до изискването и въведете ПИН – отметките остават отключени 3 минути или до „Заключи“.</li></ul>
- ${S.start?`<div class="tm"><div class="tmh"><h4>Този компютър: „${esc(S.team||'—')}“</h4><span class="note">Код за мисия 4: <b class="kod">${S.team?m4code(S.team):'—'}</b></span><span class="tot" data-tot="S">${score()} / 100 · ${mark(score())}</span></div>${ckl(S.chk,'S')}</div>`:''}
- <h3>Отборите в класа</h3>
- <div class="row"><input id="tName" placeholder="Име на отбора" aria-label="Име на отбора" maxlength="30"><input id="tCode" placeholder="Код XXXX-XXXX" aria-label="Код на отбора" style="width:16ch;font-family:'PT Mono',monospace;text-transform:uppercase"><button class="b" id="tAdd">Добави</button></div>
- <p class="msg bad" id="tAddMsg"></p><p class="note">Името трябва да е същото като в играта (главни/малки букви и интервали няма значение). Без код също може – тогава се броят само отметките.</p>
- <div id="tTeams"></div>
- <div class="row"><button class="b alt" id="tCopy">Копирай таблицата за Excel</button><span class="note" id="tCopyMsg"></span></div>
- <p class="note">Подсказки: ${Object.entries(S.hints).map(([k,v])=>`М${k}: ${v}`).join(' · ')} · Грешни обвинения: ${S.wrong} · Време: ${Object.entries(S.times).map(([k,v])=>`етап ${k} – ${fmt(v)}`).join(', ')||'—'} (този компютър)</p>
- <p><button class="b alt" id="reset">Нулирай този компютър за нов клас</button> <button class="b alt" id="resetT">Изчисти списъка с отбори</button></p>`;
- classList();
+ b.innerHTML=dec(TEACH,H('pin:'+pin))+`<h3 id="ocenka">Оценяване по протоколите</h3>
+ <p>Учениците сами отмятат изискванията във всяка мисия. Накрая натискат <b>„Свали протокола“</b> и ви пращат файла (<i>protokol-….html</i>). Той се отваря във всеки браузър. В него са името на отбора, участниците, кодовите думи, подсказките, отметките, обвинението, отговорите от теста и точките. После поискайте и файловете им (m1_otbor.png, Excel, XCF/JPG, PowerPoint) и сравнете с отметките.</p>
+ <div class="tm"><h4>Проверка на протокол</h4><p class="note">Изберете получения файл: страницата показва какво е записала играта и дали файлът не е бил променян на ръка.</p>
+ <input type="file" id="pFile" accept=".html,text/html" multiple style="padding:8px"><div id="pOut"></div></div>
+ <div class="tm"><h4>Код за мисия 4</h4><p class="note">След като отборът представи презентацията, кажете им кода – с него отключват обвинението, без да ходите до компютъра им (или въведете ПИН там).</p>
+ <div class="row"><input id="m4n" placeholder="Име на отбора" aria-label="Име на отбора" maxlength="30"><b class="kod" id="m4o"></b></div></div>
+ <p><button class="b alt" id="reset">Нулирай този компютър за нов клас</button></p>`;
  camStages().forEach((u,k)=>b.querySelectorAll(`[data-gen=cam${k+1}]`).forEach(i=>i.src=u));const rc=recon();b.querySelectorAll('[data-gen=recon]').forEach(i=>i.src=rc);torn(1).then(u=>b.querySelectorAll('[data-gen=note]').forEach(i=>i.src=u));
- b.onchange=e=>{const c=e.target.dataset.ck;if(!c)return;const [k,n,i]=c.split(':');if(k==='S'){S.chk[n][+i]=e.target.checked?1:0;save();reqList(+n);panel()}else{const t=T.teams[+k];t.chk[n]=t.chk[n]||[];t.chk[n][+i]=e.target.checked?1:0;saveT()}sums()};
- b.onclick=e=>{const t=e.target;
-  if(t.id==='tAdd'){const nm=$('#tName').value.trim(),cd=$('#tCode').value.trim(),m=$('#tAddMsg');if(!nm){m.textContent='Въведете името на отбора.';return}
-   if(cd&&!pdecode(nm,cd)){m.textContent='Кодът не отговаря на това име. Проверете името и знаците.';return}
-   const ex=T.teams.find(x=>H(x.name)===H(nm));if(ex){if(cd)ex.code=cd}else T.teams.push({name:nm,code:cd,chk:{1:[],2:[],3:[],4:[]}});saveT();m.textContent='';$('#tName').value=$('#tCode').value='';classList()}
-  if(t.dataset.updb){const k=+t.dataset.updb,tm=T.teams[k],cd=b.querySelector(`[data-upd="${k}"]`).value.trim();if(!pdecode(tm.name,cd)){$('#um'+k).textContent='Кодът не отговаря на името на отбора.';return}tm.code=cd;saveT();classList()}
-  if(t.dataset.del){const k=+t.dataset.del;ask('Изтриване',`Да се изтрие ли отборът „${T.teams[k].name}“?`,'',()=>{T.teams.splice(k,1);saveT();classList()})}
-  if(t.id==='tCopy'){const rows=[['Отбор','Кодове','Тест','Подсказки','Грешни обв.','Мисия 1','Мисия 2','Мисия 3','Мисия 4','Общо','Оценка','Време (мин)']].concat(T.teams.map(tm=>{const d=pdecode(tm.name,tm.code),tot=teamTot(tm);return [tm.name,d?d.codes*5:'',d?d.corr*2:'',d?-d.hints.reduce((a,n)=>a+[0,1,3,6][n],0):'',d?-d.wrong*3:'',...[1,2,3,4].map(n=>gsum(tm.chk,n)),tot,mark(tot),d&&d.mins?d.mins:'']}));
-   const tsv=rows.map(r=>r.join('\t')).join('\n'),done=()=>$('#tCopyMsg').textContent='Копирано – поставете в Excel.';navigator.clipboard?.writeText(tsv).then(done,()=>{$('#tCopyMsg').textContent='Копирането не успя.'})}
-  if(t.id==='resetT')ask('Изчистване','Изтрива списъка с отбори и отметките в него.','',()=>{T={teams:[]};saveT();classList()});
-  if(t.id==='reset')ask('Нулиране','Изтрива целия напредък на отбора на този компютър.','',()=>{S=blank();save();location.reload()});};}
+ $('#m4n').oninput=e=>{const v=e.target.value.trim();$('#m4o').textContent=v?m4code(v):''};
+ $('#pFile').onchange=async e=>{const out=[];for(const f of e.target.files){const t=await f.text();let res;
+   try{const m=t.match(/<script type="application\/json" id="usbdata">([\s\S]*?)<\/script>/);const {d,g}=JSON.parse(m[1]);const okSig=sig(d)===g;
+    res=`<div class="card" style="margin-top:12px"><p class="msg ${okSig?'good':'bad'}">${esc(f.name)}: ${okSig?'✔ Файлът не е променян.':'✘ Данните не съвпадат с контролния код – файлът е редактиран.'}</p>${protoBody(d)}</div>`}
+   catch(err){res=`<p class="msg bad">${esc(f.name)}: това не е протокол от играта.</p>`}out.push(res)}$('#pOut').innerHTML=out.join('')};
+ $('#reset').onclick=()=>ask('Нулиране','Изтрива целия напредък на отбора на този компютър.','',()=>{S=blank();save();location.reload()});}
 $('#tBtn').onclick=()=>{if(H($('#tPin').value)===PIN)teacher($('#tPin').value.trim());else $('#tMsg').textContent='Грешен ПИН.'};
 
 /* ---------- start ---------- */
-$('#startBtn').onclick=()=>{const v=$('#teamIn').value.trim();if(!v){$('#startMsg').className='msg bad';$('#startMsg').textContent='Въведете име на отбора.';return}
+document.querySelectorAll('[data-mem]').forEach(i=>{i.value=S.members[+i.dataset.mem]||'';i.oninput=()=>{S.members[+i.dataset.mem]=i.value.trim();save()}});
+$('#startBtn').onclick=()=>{const v=$('#teamIn').value.trim(),m=$('#startMsg');m.className='msg bad';if(!v){m.textContent='Въведете име на отбора.';return}
+ if(S.members.filter(x=>x.trim()).length<2){m.textContent='Напишете имената на поне двама участници.';return}m.textContent='';
  S.team=v;if(!S.start)S.start=Date.now();S.open=Math.max(S.open,1);save();panel();go('m1')};
 $('#teamIn').value=S.team;
 [1,2,3,4].forEach(mission);final();
