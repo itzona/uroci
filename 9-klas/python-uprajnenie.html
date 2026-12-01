@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Модули, пакети и библиотеки в Python – упражнение – Уроци по ИТ, 9. клас</title>
+<link rel="stylesheet" href="../style.css?v=20261230t">
+<link rel="stylesheet" href="urok9.css?v=20261201">
+<link rel="icon" type="image/svg+xml" href="../icons/9-klas.svg">
+</head>
+<body class="theme-9klas">
+<div class="bg" id="bg" aria-hidden="true"></div>
+<nav class="top" id="menu" aria-label="Меню"><div class="nav-in"><a href="https://itzona.github.io/">Начало</a><a href="index.html">9. клас</a><a href="kompyutarni-mreji.html">1. Компютърни мрежи</a><a href="ustroystva-i-sredi.html">2. Устройства и среди</a><a href="konfigurirane-na-mreja.html">3. Конфигуриране на мрежа</a><a href="krastoslovica.html">Упражнения и задачи</a><a href="python-moduli.html">4. Модули в Python</a><a href="python-uprajnenie.html" class="on" aria-current="page">5. Python – упражнение</a><a href="proekt-v-ekip.html">6. Проект в екип</a><a href="proekt-uprajnenie.html">7. Проект – упражнение</a></div></nav>
+<header style="background-image:linear-gradient(90deg,rgba(20,38,61,.97) 35%,rgba(20,38,61,.5)),var(--hdimg)"><div class="head-in"><img src="лого.png" alt="Лого на 127. СУ „Иван Николаевич Денкоглу“" onerror="this.style.display='none'"><div><p class="kick">Информационни технологии · 9. клас · Създаване на съдържание · Упражнение</p><h1>Модули, пакети и библиотеки в Python – упражнение</h1></div></div></header><nav class="sub" aria-label="Съдържание"><div class="nav-in"><a class="up" href="#menu">↑ Меню</a><a href="#u1">1. Откриване на библиотеки</a><a href="#u2">2. Диаграма</a><a href="#u3">3. Таблица с rich</a><a href="#u4">4. Игра „Познай числото“</a><a href="#u5">5. Дроби</a><a href="#utasks">Задачи</a><a href="#utest">Тест</a></div></nav><main>
+
+<section id="u0"><h2>Какво ще упражниш</h2>
+<div class="grid2">
+<div class="box" style="margin:0"><b class="t">Вече знаеш</b>какво представляват модулите, пакетите и библиотеките в Python, как се инсталират и как се използват.</div>
+<div class="ex" style="margin:0"><b class="t">Предстои ти</b>да упражниш наученото, като откриваш нови модули и библиотеки и ги използваш за решаване на проблеми.</div>
+</div>
+<p>Всички задачи се решават в тетрадка на <b>kaggle.com</b> (или в Google Colab). Под всяка задача има интерактивен пример, с който да видиш какво трябва да се получи, преди да напишеш кода.</p>
+</section>
+
+<section id="u1"><h2>1. Откриване на нови модули и библиотеки</h2>
+<p class="lead">В много случаи съществуващите функционалности не са достатъчни и се налага да добавим нови. Как да намерим точната библиотека?</p>
+<ol class="steps">
+<li><b>Определи потребността.</b> Каква функционалност ти трябва – обработка на таблици с данни, графики, обработка на изображения, работа с текст, с дроби и др.?</li>
+<li><b>Потърси.</b> Безплатното хранилище <b>PyPI</b> (pypi.org) позволява търсене по ключова дума. Изкуственият интелект (<b>ИИ асистент</b>) също е добра отправна точка – може да предложи библиотеки и как се използват.</li>
+<li><b>Прецени.</b> Обикновено резултатите са много, затова е важно да се прецени кой пакет е най-подходящ.</li>
+<li><b>Изпробвай.</b> Инсталирай библиотеката, поискай примерен код и провери дали работи в твоята среда.</li>
+</ol>
+<div class="tablewrap"><table><tr><th>Критерий</th><th>Какво проверяваме</th></tr>
+<tr><td><b>Описание</b></td><td>Прави ли библиотеката точно това, което ни трябва?</td></tr>
+<tr><td><b>Документация</b></td><td>Има ли ясни обяснения и примери как се използва?</td></tr>
+<tr><td><b>Популярност</b></td><td>Колко пъти е изтеглена? Повече потребители – повече отговори на въпроси в интернет.</td></tr>
+<tr><td><b>Поддръжка</b></td><td>Кога е последната актуализация? Библиотека, която не е обновявана години наред, може да не работи с новите версии на Python.</td></tr>
+<tr><td><b>Съвместимост</b></td><td>Работи ли в избраната платформа (напр. Kaggle)?</td></tr></table></div>
+<div class="warn"><b class="t">Внимание</b>Инсталирай библиотеки само от надеждни източници (PyPI) и проверявай името внимателно – има фалшиви пакети с имена, много подобни на известните (напр. <i>matplotib</i> вместо <i>matplotlib</i>).</div>
+</section>
+
+<section id="u2"><h2>2. Задача 1. Диаграма на средния успех</h2>
+<div class="box"><b class="t">Задача 1</b>Създайте диаграма, която представя средния успех на всички девети класове на избрано училище.</div>
+<p><b>Решение.</b> Първата стъпка е да намерим подходящ модул за чертане на диаграми. При търсенето в хранилището е добре да знаем точното име на библиотеката, защото резултатите са много. Освен това библиотеката трябва да може да работи на избраната платформа kaggle.com. Затова е удобно да попитаме асистент с ИИ. На запитване за библиотека в Python за изчертаване на диаграми, която да може да работи на платформи като Kaggle, ChatGPT връща списък <b>Matplotlib</b>, <b>Seaborn</b>, <b>Plotly</b> и <b>Altair</b>, като за прости диаграми препоръчва първата. В Kaggle библиотеката <b>Matplotlib</b> е инсталирана по подразбиране.</p>
+<h3>Алгоритъм</h3>
+<ol class="steps">
+<li>Импортира се модулът <b>pyplot</b> на библиотеката <b>Matplotlib</b>.</li>
+<li>Описват се два списъка – първият съдържа класовете, вторият – средния успех на всеки клас.</li>
+<li>Посочва се видът диаграма – линейна (<code>plot</code>), стълбчеста (<code>bar</code>), хистограма (<code>hist</code>) и др.</li>
+<li>С функциите <code>xlabel</code>, <code>ylabel</code>, <code>title</code> се добавят надписи на осите и на цялата диаграма.</li>
+<li>Функцията <code>show</code> визуализира диаграмата.</li>
+</ol>
+<pre class="code">import matplotlib.pyplot as plt
+classes = ["9а", "9б", "9в", "9г", "9д"]
+scores = [4.29, 5.12, 4.64, 5.53, 4.85]
+plt.bar(classes, scores)
+plt.title("Среден успех по класове")
+plt.xlabel("Клас")
+plt.ylabel("Успех")
+plt.show()</pre>
+<details class="more"><summary aria-label="Покажи подробности: обяснение ред по ред" title="Покажи подробности: обяснение ред по ред">+</summary><ul>
+<li><code>import matplotlib.pyplot as plt</code> – от пакета <b>matplotlib</b> взимаме модула <b>pyplot</b> с краткото име <b>plt</b>. Така пишат почти всички програмисти.</li>
+<li><code>classes</code> и <code>scores</code> са <b>списъци</b> с еднакъв брой елементи – първият клас отговаря на първия успех и т.н.</li>
+<li><code>plt.bar(x, y)</code> – стълбчеста диаграма: по оста x са класовете, а височината на стълбовете е успехът.</li>
+<li><code>plt.show()</code> – показва готовата диаграма под клетката.</li></ul>
+<p>Стълбовете могат да се оцветят: <code>plt.bar(classes, scores, color="orange")</code>, а с <code>plt.ylim(2, 6)</code> оста y започва от 2 и завършва на 6.</p></details>
+<div class="lab"><h3>Опитай: промени данните и вида на диаграмата</h3>
+<div class="tablewrap"><table id="chtab"><tr><th>Клас</th><th>Среден успех</th></tr></table></div>
+<div class="row"><label>Вид <select id="chtype"><option value="bar">стълбчеста – plt.bar</option><option value="plot">линейна – plt.plot</option></select></label>
+<label>Цвят <select id="chcol"><option value="">по подразбиране</option><option value="orange">orange</option><option value="green">green</option><option value="purple">purple</option></select></label></div>
+<svg id="chsvg" viewBox="0 0 560 320" role="img" aria-label="Диаграма на средния успех по класове"></svg>
+<pre class="code" id="chcode"></pre></div>
+</section>
+
+<section id="u3"><h2>3. Задача 2. Таблица с библиотеката rich</h2>
+<div class="box"><b class="t">Задача 2</b>Създайте таблица, отразяваща средния успех на деветите класове от първа задача.</div>
+<p><b>Решение.</b> Вече познаваш библиотеката <b>prettytable</b>, затова сега ще използваш библиотеката <b>rich</b>, която позволява <b>цветен текст</b>, <b>красиви таблици</b> и <b>ленти за прогрес</b>.</p>
+<p>В отделна клетка въведи и изпълни:</p>
+<pre class="code">pip install rich</pre>
+<p>В следващата клетка въведи и изпълни кода:</p>
+<pre class="code">from rich.console import Console
+from rich.table import Table
+console = Console()
+table = Table(show_header=True, header_style="")
+table.add_column("Клас", justify="center")
+table.add_column("Среден успех", justify="center")
+table.add_row("9а", "4.29")
+table.add_row("9б", "5.12")
+table.add_row("9в", "4.64")
+table.add_row("9г", "5.53")
+table.add_row("9д", "4.85")
+console.print(table)</pre>
+<pre class="out">┏━━━━━━┳━━━━━━━━━━━━━━┓
+┃ Клас ┃ Среден успех ┃
+┡━━━━━━╇━━━━━━━━━━━━━━┩
+│  9а  │     4.29     │
+│  9б  │     5.12     │
+│  9в  │     4.64     │
+│  9г  │     5.53     │
+│  9д  │     4.85     │
+└──────┴──────────────┘</pre>
+<div class="tablewrap"><table><tr><th>Ред</th><th>Какво прави</th></tr>
+<tr><td><code>Console()</code></td><td>създава „конзола“, която може да печата цветно</td></tr>
+<tr><td><code>Table(show_header=True, …)</code></td><td>създава таблица с ред за заглавия</td></tr>
+<tr><td><code>add_column("Клас", justify="center")</code></td><td>добавя колона, текстът е центриран</td></tr>
+<tr><td><code>add_row("9а", "4.29")</code></td><td>добавя ред – стойностите са <b>текст</b> (в кавички)</td></tr>
+<tr><td><code>console.print(table)</code></td><td>извежда таблицата</td></tr></table></div>
+<h3>Проучи: как се задава друг цвят на текста</h3>
+<p>В rich цветът се задава с параметъра <b>style</b> или с <b>етикети</b> в квадратни скоби – подобно на HTML:</p>
+<pre class="code">from rich.console import Console
+from rich.table import Table
+console = Console()
+console.print("[bold red]Важно![/bold red] Тестът е в [green]петък[/green].")
+table = Table(header_style="bold magenta")
+table.add_column("Клас", style="cyan", justify="center")
+table.add_column("Среден успех", style="yellow", justify="center")
+table.add_row("9г", "[bold green]5.53[/bold green]")
+console.print(table)</pre>
+<p>Цветове, които rich разпознава: <code>red</code>, <code>green</code>, <code>blue</code>, <code>yellow</code>, <code>magenta</code>, <code>cyan</code>, <code>white</code>…; стилове: <code>bold</code> (удебелен), <code>italic</code> (наклонен), <code>underline</code> (подчертан).</p>
+<details class="more"><summary aria-label="Покажи подробности: лента за прогрес" title="Покажи подробности: лента за прогрес">+</summary><p>rich може да показва и лента за прогрес. Функцията <code>track</code> „обвива“ цикъла:</p>
+<pre class="code">import time
+from rich.progress import track
+for i in track(range(20), description="Зареждане..."):
+    time.sleep(0.1)</pre></details>
+</section>
+
+<section id="u4"><h2>4. Задача 3. Игра „Познай числото“</h2>
+<div class="box"><b class="t">Задача 3</b>Създайте програма, която изтегля случайно число от 1 до 1000 и подсеща потребителя да го познае. Играчът има право на 10 опита, като за всеки опит получава информация дали избраното число е нагоре или надолу от неговото предположение.</div>
+<pre class="code">import random
+number = random.randint(1, 1000)
+print("Намислих си число между 1 и 1000")
+attempts = 10
+attempt = 0
+for i in range(attempts):
+    attempt = attempt + 1
+    print("Опит:", attempt)
+    guess = int(input("Познай числото: "))
+    if guess == number:
+        print("Поздравления!")
+        break
+    elif guess &lt; number:
+        print("Нагоре!")
+    else:
+        print("Надолу!")
+else:
+    print("Играта свърши! Числото беше:", number)</pre>
+<div class="kan"><b class="t">Обърни внимание</b><ul style="margin:.3em 0">
+<li><code>random.randint(1, 1000)</code> включва и двете граници. В учебника е написано <code>randint(1, 1001)</code> – тогава може да се изтегли и 1001, което е извън обещания интервал.</li>
+<li><b>for … else</b>: частта <code>else</code> след цикъла се изпълнява само ако цикълът е завършил <b>без break</b> – тоест играчът не е познал в 10 опита.</li>
+<li><code>int(input(...))</code> превръща въведения текст в цяло число, за да може да се сравнява с <code>number</code>.</li></ul></div>
+<details class="more"><summary aria-label="Покажи подробности: стратегия за победа" title="Покажи подробности: стратегия за победа">+</summary><p>Най-добрата стратегия е <b>двоичното търсене</b>: всеки път казвай числото по средата на останалия интервал. Започни с 500. Ако отговорът е „Нагоре!“, интервалът става 501–1000 и казваш 750 и т.н. Всеки опит намалява интервала наполовина, а 2¹⁰ = 1024 &gt; 1000 – затова <b>10 опита винаги стигат</b>.</p></details>
+<div class="lab"><h3>Изиграй играта</h3>
+<pre class="out" id="gout" aria-live="polite"></pre>
+<div class="row"><label>Познай числото: <input type="number" id="gin" min="1" max="1000"></label><button type="button" class="btn" id="gbtn">Опитай</button><button type="button" class="btn alt" id="gnew">Нова игра</button></div></div>
+</section>
+
+<section id="u5"><h2>5. Задача 4. Действия с дроби</h2>
+<div class="box"><b class="t">Задача 4</b>Напишете програма, с която се въвеждат две рационални дроби и се изпълняват аритметичните операции събиране, изваждане, умножение и деление с тях.</div>
+<p><b>Решение.</b> <b>fractions</b> е модул от стандартната библиотека на Python, който съдържа класа <b>Fraction</b> за работа с рационални числа. Дробите се въвеждат във вида <b>числител/знаменател</b>, например <code>3/4</code>. Fraction сам съкращава резултата.</p>
+<pre class="code">from fractions import Fraction
+fr1 = Fraction(input("Въведи първа дроб (пример: 3/4): "))
+fr2 = Fraction(input("Въведи втора дроб (пример: 5/6): "))
+print("fr1 = ", fr1)
+print("fr2 = ", fr2)
+print("fr1 + fr2 = ", fr1 + fr2)
+print("fr1 - fr2 = ", fr1 - fr2)
+print("fr1 * fr2 = ", fr1 * fr2)
+print("fr1 / fr2 = ", fr1 / fr2)</pre>
+<div class="lab"><h3>Изпробвай</h3>
+<div class="row"><label>Първа дроб <input type="text" id="f1" value="5/6" size="8"></label><label>Втора дроб <input type="text" id="f2" value="4/5" size="8"></label></div>
+<pre class="out" id="fout"></pre></div>
+<details class="more"><summary aria-label="Покажи подробности: проверка на ръка" title="Покажи подробности: проверка на ръка">+</summary><p>5/6 + 4/5 = 25/30 + 24/30 = <b>49/30</b>; 5/6 − 4/5 = 25/30 − 24/30 = <b>1/30</b>; 5/6 · 4/5 = 20/30 = <b>2/3</b>; 5/6 : 4/5 = 5/6 · 5/4 = <b>25/24</b>.</p>
+<p>Ако използваш обикновени числа, <code>print(1/3 + 1/6)</code> дава <b>0.5</b>, а понякога и неточни резултати като <code>0.1 + 0.2</code> → <b>0.30000000000000004</b>. С Fraction сметките са точни.</p></details>
+</section>
+
+<section id="utasks"><h2>Допълнителни задачи</h2><p class="lead">За всяка задача първо реши коя библиотека ти трябва, после напиши кода в Kaggle. Отбелязвай изпълнените.</p>
+
+<div class="task"><h3>Задача 5. Линейна диаграма на температурите <span class="tag">matplotlib</span></h3>
+<p>Начертай линейна диаграма на средната дневна температура през една седмица (понеделник – неделя). Добави заглавие, надписи на осите и точки върху линията.</p>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Примерно решение</b><pre class="code">import matplotlib.pyplot as plt
+dni = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"]
+temp = [12, 14, 11, 9, 13, 16, 15]
+plt.plot(dni, temp, marker="o")
+plt.title("Температура през седмицата")
+plt.xlabel("Ден")
+plt.ylabel("°C")
+plt.show()</pre><p><code>marker="o"</code> рисува кръгче за всяка стойност.</p></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+
+<div class="task"><h3>Задача 6. Статистика на оценките <span class="tag">statistics</span></h3>
+<p>За списъка с оценки <code>[6, 5, 4, 6, 3, 5, 6, 4, 5, 6]</code> изведи средния успех, медианата и най-честата оценка. Използвай модула <b>statistics</b>.</p>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Решение</b><pre class="code">import statistics
+ocenki = [6, 5, 4, 6, 3, 5, 6, 4, 5, 6]
+print("Среден успех:", statistics.mean(ocenki))
+print("Медиана:", statistics.median(ocenki))
+print("Най-честа оценка:", statistics.mode(ocenki))</pre><pre class="out">Среден успех: 5
+Медиана: 5.0
+Най-честа оценка: 6</pre></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+
+<div class="task"><h3>Задача 7. Генератор на пароли <span class="tag">random, string</span></h3>
+<p>Напиши програма, която пита колко символа да е паролата и генерира случайна парола от латински букви, цифри и знаци.</p>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Решение</b><pre class="code">import random
+import string
+n = int(input("Дължина на паролата: "))
+simvoli = string.ascii_letters + string.digits + "!?#@$%"
+parola = ""
+for i in range(n):
+    parola = parola + random.choice(simvoli)
+print("Твоята парола:", parola)</pre><p><code>random.choice()</code> избира случаен елемент от текста.</p></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+
+<div class="task"><h3>Задача 8. Колко дни до ваканцията? <span class="tag">datetime</span></h3>
+<p>Изчисли колко дни остават от днес до 24 декември.</p>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Решение</b><pre class="code">from datetime import date
+dnes = date.today()
+vakancia = date(dnes.year, 12, 24)
+ostavat = vakancia - dnes
+print("До ваканцията остават", ostavat.days, "дни")</pre><p>Разликата между две дати е обект с поле <code>days</code> – броя дни. Ако датата е минала, числото ще е отрицателно.</p></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+
+<div class="task"><h3>Задача 9. Хвърляне на зар 600 пъти <span class="tag">random + matplotlib</span></h3>
+<p>Симулирай 600 хвърляния на зар и начертай стълбчеста диаграма колко пъти се е паднало всяко число. Около колко пъти очакваш да се падне всяко число?</p>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Решение</b><pre class="code">import random
+import matplotlib.pyplot as plt
+broi = [0, 0, 0, 0, 0, 0]
+for i in range(600):
+    zar = random.randint(1, 6)
+    broi[zar - 1] = broi[zar - 1] + 1
+print(broi)
+plt.bar(["1", "2", "3", "4", "5", "6"], broi)
+plt.title("600 хвърляния на зар")
+plt.show()</pre><p>Всяко число се очаква около <b>100 пъти</b> (600 : 6), но заради случайността ще има малки разлики.</p></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+
+<div class="task"><h3>Задача 10. Подобри играта <span class="tag">творческа</span></h3>
+<p>Промени играта „Познай числото“ така, че играчът да избира трудност: лесно (1–100, 7 опита) или трудно (1–1000, 10 опита). Накрая изведи колко опита е използвал.</p>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Примерно решение</b><pre class="code">import random
+nivo = input("Трудност (л/т): ")
+if nivo == "л":
+    gorna, attempts = 100, 7
+else:
+    gorna, attempts = 1000, 10
+number = random.randint(1, gorna)
+print("Намислих си число между 1 и", gorna)
+for i in range(1, attempts + 1):
+    guess = int(input("Опит " + str(i) + ": "))
+    if guess == number:
+        print("Поздравления! Позна от", i, "опита.")
+        break
+    elif guess &lt; number:
+        print("Нагоре!")
+    else:
+        print("Надолу!")
+else:
+    print("Играта свърши! Числото беше:", number)</pre></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+</section>
+
+<section id="utest"><h2>Тест</h2><p class="lead">10 въпроса. Отговорът се проверява веднага и получаваш обяснение.</p><div id="quiz"></div><div class="result" id="result" role="status"></div></section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>
+window.QUIZ=[
+{q:'Коя библиотека е инсталирана по подразбиране в Kaggle и е подходяща за прости диаграми?',o:['rich','Matplotlib','prettytable','turtle'],a:1,e:'Matplotlib е най-препоръчваната библиотека за прости диаграми и в Kaggle вече е инсталирана.'},
+{q:'Коя функция на pyplot чертае стълбчеста диаграма?',o:['plt.plot()','plt.hist()','plt.bar()','plt.show()'],a:2,e:'bar – стълбчеста, plot – линейна, hist – хистограма, show – показва диаграмата.'},
+{q:'Коя функция добавя заглавие на диаграмата?',o:['plt.xlabel()','plt.title()','plt.ylabel()','plt.name()'],a:1,e:'xlabel и ylabel са за надписите на осите, а title – за заглавието.'},
+{q:'Какво позволява библиотеката rich?',o:['Само изчисления с дроби','Цветен текст, красиви таблици и ленти за прогрес','Чертане с костенурка','Инсталиране на други библиотеки'],a:1,e:'rich прави изхода в конзолата по-красив и цветен.'},
+{q:'Как в rich се изписва думата „Внимание“ с червен удебелен шрифт?',o:['console.print("[bold red]Внимание[/bold red]")','console.print("Внимание", red)','print(red("Внимание"))','console.red("Внимание")'],a:0,e:'Стилът се задава с етикети в квадратни скоби.'},
+{q:'Какви числа може да върне random.randint(1, 10)?',o:['от 1 до 9','от 0 до 10','от 1 до 10 включително','само дробни числа'],a:2,e:'randint включва и двете граници.'},
+{q:'Кога се изпълнява else след цикъл for?',o:['Винаги','Когато цикълът завърши без break','Само при грешка','Никога'],a:1,e:'Ако играчът познае, break прекъсва цикъла и else не се изпълнява.'},
+{q:'Какво ще изведе кодът?',c:'from fractions import Fraction\nprint(Fraction(1, 2) + Fraction(1, 3))',o:['0.8333','2/5','5/6','1/6'],a:2,e:'1/2 + 1/3 = 3/6 + 2/6 = 5/6.'},
+{q:'Кой критерий НЕ е важен при избора на библиотека?',o:['Документацията','Датата на последната актуализация','Броят изтегляния','Цветът на логото ѝ'],a:3,e:'Важни са описанието, документацията, популярността и поддръжката.'},
+{q:'Колко опита стигат винаги, за да се познае число от 1 до 1000 с двоично търсене?',o:['5','10','100','500'],a:1,e:'Всеки опит разполовява интервала, а 2¹⁰ = 1024 > 1000.'}];
+document.addEventListener('DOMContentLoaded',function(){
+  /* диаграма */
+  var D=[['9а',4.29],['9б',5.12],['9в',4.64],['9г',5.53],['9д',4.85]],tab=document.getElementById('chtab');
+  D.forEach(function(r,i){var tr=document.createElement('tr');tr.innerHTML='<td><input type="text" aria-label="Клас '+(i+1)+'" value="'+r[0]+'"></td><td><input type="number" step="0.01" min="2" max="6" aria-label="Успех '+(i+1)+'" value="'+r[1]+'"></td>';tab.appendChild(tr);});
+  var COL={'':'#1f77b4',orange:'#ff7f0e',green:'#2ca02c',purple:'#9467bd'};
+  function draw(){
+    var rows=[].slice.call(tab.querySelectorAll('tr')).slice(1).map(function(tr){var i=tr.querySelectorAll('input');return [i[0].value,parseFloat(i[1].value)||0];});
+    var type=document.getElementById('chtype').value,col=document.getElementById('chcol').value,c=COL[col];
+    var x0=60,y0=270,w=470,h=210,mx=6,n=rows.length,bw=w/n,s='<text x="295" y="30" style="font-weight:700;font-size:16px">Среден успех по класове</text>';
+    for(var t=0;t<=6;t++){var yy=y0-h*t/mx;s+='<line x1="'+x0+'" x2="'+(x0+w)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e3e9f0"/><text x="'+(x0-10)+'" y="'+(yy+5)+'" style="text-anchor:end;font-size:13px">'+t+'</text>';}
+    var pts=[];
+    rows.forEach(function(r,i){var v=Math.max(0,Math.min(mx,r[1])),cx=x0+bw*i+bw/2,top=y0-h*v/mx;
+      if(type==='bar')s+='<rect x="'+(cx-bw*0.4)+'" y="'+top+'" width="'+(bw*0.8)+'" height="'+(y0-top)+'" fill="'+c+'"><title>'+r[0]+': '+r[1]+'</title></rect>';
+      pts.push(cx+','+top);
+      s+='<text x="'+cx+'" y="'+(y0+20)+'" style="font-size:13px">'+r[0].replace(/[<&]/g,'')+'</text>';});
+    if(type==='plot')s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="3"/>';
+    s+='<line x1="'+x0+'" x2="'+x0+'" y1="'+(y0-h)+'" y2="'+y0+'" stroke="#14263d"/><line x1="'+x0+'" x2="'+(x0+w)+'" y1="'+y0+'" y2="'+y0+'" stroke="#14263d"/>';
+    s+='<text x="295" y="312" style="font-size:14px">Клас</text><text x="18" y="165" transform="rotate(-90 18 165)" style="font-size:14px">Успех</text>';
+    document.getElementById('chsvg').innerHTML=s;
+    var code='import matplotlib.pyplot as plt\nclasses = ['+rows.map(function(r){return '"'+r[0]+'"';}).join(', ')+']\nscores = ['+rows.map(function(r){return r[1];}).join(', ')+']\nplt.'+type+'(classes, scores'+(col?', color="'+col+'"':'')+')\nplt.title("Среден успех по класове")\nplt.xlabel("Клас")\nplt.ylabel("Успех")\nplt.show()';
+    pySet(document.getElementById('chcode'),code);
+  }
+  tab.addEventListener('input',draw);document.getElementById('chtype').onchange=draw;document.getElementById('chcol').onchange=draw;draw();
+
+  /* игра */
+  var num,att,over,out=document.getElementById('gout'),gin=document.getElementById('gin');
+  function newGame(){num=1+Math.floor(Math.random()*1000);att=0;over=false;out.textContent='Намислих си число между 1 и 1000\n';gin.value='';}
+  function play(){
+    if(over){return;}var g=parseInt(gin.value,10);
+    if(isNaN(g)){out.textContent+='ValueError: въведи цяло число\n';return;}
+    att++;out.textContent+='Опит: '+att+'\nПознай числото: '+g+'\n';
+    if(g===num){out.textContent+='Поздравления!\n';over=true;}
+    else{out.textContent+=(g<num?'Нагоре!':'Надолу!')+'\n';if(att>=10){out.textContent+='Играта свърши! Числото беше: '+num+'\n';over=true;}}
+    gin.value='';gin.focus();out.scrollTop=out.scrollHeight;
+  }
+  document.getElementById('gbtn').onclick=play;document.getElementById('gnew').onclick=newGame;
+  gin.addEventListener('keydown',function(e){if(e.key==='Enter')play();});newGame();
+
+  /* дроби */
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a;}
+  function F(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d)||1;return [n/g,d/g];}
+  function parse(s){s=s.trim();var m=s.match(/^(-?\d+)\s*(?:\/\s*(-?\d+))?$/);if(!m)return null;var d=m[2]===undefined?1:parseInt(m[2],10);if(d===0)return 'z';return F(parseInt(m[1],10),d);}
+  function str(f){return f[1]===1?String(f[0]):f[0]+'/'+f[1];}
+  function calc(){
+    var a=parse(document.getElementById('f1').value),b=parse(document.getElementById('f2').value),o=document.getElementById('fout');
+    if(a==='z'||b==='z'){o.className='out err';o.textContent='ZeroDivisionError: Fraction(…, 0)';return;}
+    if(!a||!b){o.className='out err';o.textContent='ValueError: Invalid literal for Fraction – въведи дроб като 3/4';return;}
+    var s='Въведи първа дроб (пример: 3/4): '+str(a)+'\nВъведи втора дроб (пример: 5/6): '+str(b)+'\n';
+    s+='fr1 =  '+str(a)+'\nfr2 =  '+str(b)+'\n';
+    s+='fr1 + fr2 =  '+str(F(a[0]*b[1]+b[0]*a[1],a[1]*b[1]))+'\n';
+    s+='fr1 - fr2 =  '+str(F(a[0]*b[1]-b[0]*a[1],a[1]*b[1]))+'\n';
+    s+='fr1 * fr2 =  '+str(F(a[0]*b[0],a[1]*b[1]))+'\n';
+    s+=b[0]===0?'ZeroDivisionError: Fraction(…, 0)':'fr1 / fr2 =  '+str(F(a[0]*b[1],a[1]*b[0]));
+    o.className='out';o.textContent=s;
+  }
+  ['f1','f2'].forEach(function(i){document.getElementById(i).addEventListener('input',calc);});calc();
+});
+</script>
+<script src="urok9.js?v=20261201" defer></script>
+<script src="../totop.js?v=20261129" defer></script>
+</body>
+</html>
