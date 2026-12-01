@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Модули, пакети и библиотеки в Python – Уроци по ИТ, 9. клас</title>
+<link rel="stylesheet" href="../style.css?v=20261230t">
+<link rel="stylesheet" href="urok9.css?v=20261201">
+<link rel="icon" type="image/svg+xml" href="../icons/9-klas.svg">
+</head>
+<body class="theme-9klas">
+<div class="bg" id="bg" aria-hidden="true"></div>
+<nav class="top" id="menu" aria-label="Меню"><div class="nav-in"><a href="https://itzona.github.io/">Начало</a><a href="index.html">9. клас</a><a href="kompyutarni-mreji.html">1. Компютърни мрежи</a><a href="ustroystva-i-sredi.html">2. Устройства и среди</a><a href="konfigurirane-na-mreja.html">3. Конфигуриране на мрежа</a><a href="krastoslovica.html">Упражнения и задачи</a><a href="python-moduli.html" class="on" aria-current="page">4. Модули в Python</a><a href="python-uprajnenie.html">5. Python – упражнение</a><a href="proekt-v-ekip.html">6. Проект в екип</a><a href="proekt-uprajnenie.html">7. Проект – упражнение</a></div></nav>
+<header style="background-image:linear-gradient(90deg,rgba(20,38,61,.97) 35%,rgba(20,38,61,.5)),var(--hdimg)"><div class="head-in"><img src="лого.png" alt="Лого на 127. СУ „Иван Николаевич Денкоглу“" onerror="this.style.display='none'"><div><p class="kick">Информационни технологии · 9. клас · Създаване на съдържание</p><h1>Модули, пакети и библиотеки в Python</h1></div></div></header><nav class="sub" aria-label="Съдържание"><div class="nav-in"><a class="up" href="#menu">↑ Меню</a><a href="#p1">1. Модул, пакет, библиотека</a><a href="#p2">2. Стандартна библиотека</a><a href="#p3">3. Среда за работа</a><a href="#p4">4. Импортиране</a><a href="#p5">5. Собствен модул</a><a href="#p6">6. Инсталиране</a><a href="#ptasks">Задачи</a><a href="#ptest">Тест</a></div></nav><main>
+
+<section id="p0"><h2>Какво ще научиш</h2>
+<div class="grid2">
+<div class="box" style="margin:0"><b class="t">Вече знаеш</b>как да пишеш малки програми на скриптовия език <b>Python</b>. Можеш да чертаеш фигури с графичния курсор „костенурка“ (<code>turtle</code>) и да ползваш методи от стандартната библиотека.</div>
+<div class="ex" style="margin:0"><b class="t">Предстои ти</b>да научиш какво са <b>модул</b>, <b>пакет</b> и <b>библиотека</b>, къде да откриваш нови такива според нуждите си и как да ги инсталираш и използваш.</div>
+</div>
+</section>
+
+<section id="p1"><h2>1. Модули, пакети и библиотеки</h2>
+<p class="lead">Добрите програмисти не пишат всичко от нулата. Те използват готов, проверен код, написан от други хора – и го <b>включват</b> в своите програми.</p>
+<div class="box"><b class="t">Модул</b>Файл с разширение <b>.py</b>, който съдържа свързан код и може да бъде включен във всяка друга програма, за да се използва наготово неговата функционалност. На практика <b>всеки файл</b> в Python е модул. В един модул може да има <b>функции</b>, <b>класове</b>, <b>променливи</b> и изпълним код.</div>
+<p>Използването на модули е добра практика, защото <b>улеснява разработката</b> и <b>повишава ефективността</b>. Python предоставя много вградени модули и позволява да създаваме и собствени. Графичният курсор „костенурка“, с който чертаеш фигури, всъщност идва от вградения модул <b>turtle</b>.</p>
+<div class="grid2">
+<div class="box" style="margin:0"><b class="t">Пакет</b>Директория (папка), която съдържа <b>един или повече модули</b>. Пакетът е <b>колекция от модули</b>.</div>
+<div class="box" style="margin:0"><b class="t">Библиотека</b>Колекция от свързани модули и пакети, които предоставят по-широк набор от функционалности. Библиотеката е <b>колекция от пакети</b> и/или модули.</div>
+</div>
+<p>Често термините <b>библиотека</b> и <b>пакет</b> се използват взаимозаменяемо. Обикновено се приема, че <b>пакетът е колекция от модули, а библиотеката – колекция от пакети</b> (фиг. 1).</p>
+<figure><div class="flow" role="img" aria-label="Фиг. 1: Модул – един .py файл, Пакет – колекция от модули, Библиотека – колекция от пакети и/или модули">
+<div><b>Модул</b><span>един .py файл</span></div><i aria-hidden="true">→</i>
+<div><b>Пакет</b><span>колекция от модули</span></div><i aria-hidden="true">→</i>
+<div><b>Библиотека</b><span>колекция от пакети и/или модули</span></div>
+</div><figcaption>Фиг. 1. Модул, пакет и библиотека</figcaption></figure>
+<div class="kan"><b class="t">Представи си</b>Една <b>рецепта</b> е като модул – описва как се прави едно ястие. <b>Готварската книга „Супи“</b> е като пакет – събира много рецепти на една тема. А <b>цялата библиотека с готварски книги</b> е като библиотека в Python – в нея има книги за супи, десерти, салати… Когато ти трябва рецепта, не я измисляш – взимаш я от книгата.</div>
+<details class="more"><summary aria-label="Покажи подробности: как изглежда пакетът на диска" title="Покажи подробности: как изглежда пакетът на диска">+</summary>
+<p>Ето как може да изглежда един малък пакет <code>geometria</code> на диска. Всеки <code>.py</code> файл е модул, а папката е пакет:</p>
+<pre class="out">geometria/          ← пакет (папка)
+├── __init__.py     ← показва на Python, че папката е пакет
+├── kvadrat.py      ← модул с функции за квадрат
+└── krag.py         ← модул с функции за кръг</pre>
+<p>Тогава в програмата може да се напише <code>from geometria import krag</code> и да се използват функциите от файла <code>krag.py</code>.</p></details>
+</section>
+
+<section id="p2"><h2>2. Стандартната библиотека</h2>
+<p class="lead">Стандартната библиотека е <b>вградена</b> в езика Python и съдържа <b>повече от 200 модула</b>. Те дават достъп до основните му функционалности и не се инсталират – готови са за импортиране.</p>
+<div class="tablewrap"><table><tr><th>Модул</th><th>За какво служи</th><th>Пример</th></tr>
+<tr><td><b>math</b></td><td>математически функции и константи</td><td><code>math.sqrt(25)</code> → 5.0</td></tr>
+<tr><td><b>random</b></td><td>случайни числа и случаен избор</td><td><code>random.randint(1, 6)</code> → число от 1 до 6</td></tr>
+<tr><td><b>calendar</b></td><td>календари за месец и година</td><td><code>calendar.month(2026, 11)</code></td></tr>
+<tr><td><b>datetime</b></td><td>дати и часове, разлика между дати</td><td><code>datetime.date.today()</code></td></tr>
+<tr><td><b>statistics</b></td><td>средно аритметично, медиана, мода</td><td><code>statistics.mean([5, 6, 4])</code> → 5</td></tr>
+<tr><td><b>fractions</b></td><td>работа с обикновени дроби</td><td><code>Fraction(1, 3) + Fraction(1, 6)</code> → 1/2</td></tr>
+<tr><td><b>turtle</b></td><td>чертане с костенурка</td><td><code>turtle.forward(100)</code></td></tr>
+<tr><td><b>string</b></td><td>готови набори от символи</td><td><code>string.ascii_letters</code> – всички латински букви</td></tr>
+<tr><td><b>time</b></td><td>време, пауза в програмата</td><td><code>time.sleep(2)</code> – чака 2 секунди</td></tr></table></div>
+<p>В много случаи модулите и пакетите от стандартната библиотека не са достатъчни. Тогава се добавят нови, като се <b>инсталират външни библиотеки</b> (виж т. 6).</p>
+<details class="more"><summary aria-label="Покажи подробности: популярни външни библиотеки" title="Покажи подробности: популярни външни библиотеки">+</summary>
+<div class="tablewrap"><table><tr><th>Външна библиотека</th><th>За какво се използва</th></tr>
+<tr><td><b>matplotlib</b></td><td>диаграми и графики</td></tr>
+<tr><td><b>pandas</b></td><td>таблици с данни (като Excel в Python)</td></tr>
+<tr><td><b>numpy</b></td><td>бързи изчисления с много числа</td></tr>
+<tr><td><b>prettytable</b>, <b>rich</b></td><td>красиви таблици и цветен текст в конзолата</td></tr>
+<tr><td><b>pillow</b></td><td>обработка на изображения</td></tr>
+<tr><td><b>pygame</b></td><td>създаване на игри</td></tr>
+<tr><td><b>requests</b></td><td>изтегляне на данни от интернет</td></tr></table></div></details>
+</section>
+
+<section id="p3"><h2>3. Среда за работа</h2>
+<p class="lead">Кодът на Python може да се изпълнява в приложение, <b>инсталирано на компютъра</b>, или в <b>онлайн среда</b>.</p>
+<p>Някои приложения предлагат <b>интерактивна работна тетрадка (Jupyter Notebook)</b>. В нея може да се пише и текст, и код на Python. Кодът се изпълнява на онлайн сървър, а резултатите се показват в тетрадката, точно под клетката с кода.</p>
+<p>Примерите в урока могат да се изпълнят в онлайн средата <b>kaggle.com</b>, без да е необходима регистрация. Тя предоставя временна работна тетрадка, в която в рамките на <b>Draft Session</b> (текущата сесия) може да се тества кодът. След изтичане на времето на сесията тя може да се рестартира с бутона <b>⏻ Start Session</b> или чрез щракване върху бутона <b>▷ Execute cell</b> вляво от клетката. Ако се появи съобщение за влизане или регистрация, натисни клавиша <b>Esc</b>.</p>
+<figure><svg viewBox="0 0 640 150" role="img" aria-label="Фиг. 2: Тетрадка в Kaggle – лента с инструменти, клетка за код с бутон Execute cell и бутони + Code и + Markdown"><rect x="1" y="1" width="638" height="148" rx="10" fill="#fff" stroke="#c9d6e2"/><rect x="1" y="1" width="638" height="36" rx="10" fill="#f3f6f9"/><g font-size="13" fill="#14263d"><text x="20" y="24" style="text-anchor:start">✂  ⧉  ▷  ▷▷ Run All   Code ▾</text><text x="470" y="24" style="text-anchor:start">● Draft Session</text></g><circle cx="612" cy="19" r="11" fill="none" stroke="#c8101a" stroke-width="2"/><text x="612" y="24" font-size="13" fill="#c8101a">⏻</text><rect x="20" y="52" width="600" height="46" rx="6" fill="#f6f9fb" stroke="#c9d6e2"/><rect x="20" y="52" width="5" height="46" fill="#14263d"/><circle cx="48" cy="75" r="12" fill="#fff" stroke="#c8101a" stroke-width="2"/><path d="M44 69l9 6-9 6z" fill="#14263d"/><text x="70" y="80" font-family="Consolas,monospace" font-size="14" fill="#4f6377" style="text-anchor:start">print("Здравей!")</text><rect x="140" y="112" width="80" height="26" rx="13" fill="#fff" stroke="#9fb1c1"/><text x="180" y="130" font-size="12" fill="#14263d">+ Code</text><rect x="232" y="112" width="104" height="26" rx="13" fill="#fff" stroke="#9fb1c1"/><text x="284" y="130" font-size="12" fill="#14263d">+ Markdown</text></svg><figcaption>Фиг. 2. Клетка в тетрадка на Kaggle: вляво е бутонът ▷ Execute cell, горе вдясно – ⏻ Start Session</figcaption></figure>
+<h3>Подготовка на средата – алгоритъм</h3>
+<ol class="steps">
+<li>В браузъра се зарежда адресът <b>kaggle.com</b>.</li>
+<li>От навигационното меню се избира <b>Code</b> (в някои версии на сайта менюто е в групата <b>Data Hub</b>).</li>
+<li>С бутона <b>+ New Notebook</b> се създава нова тетрадка. Тя съдържа една клетка с коментари и код на Python – съдържанието може да се маркира и изтрие.</li>
+<li>Въведеният в клетката код се изпълнява с щракване върху бутона <b>▷ Execute cell</b> (или с клавишите <b>Shift + Enter</b>).</li>
+<li>Нова клетка се добавя с бутона <b>+ Code</b>.</li>
+</ol>
+<div class="ex"><b class="t">Опитай веднага</b>Напиши в първата клетка <code>print("Здравей, Python!")</code> и я изпълни. Под клетката трябва да се появи текстът <b>Здравей, Python!</b></div>
+<div class="box"><b class="t">Важно: други среди за Python</b><ul style="margin:.3em 0">
+<li><b>colab.research.google.com</b> – облачна услуга на Google с Jupyter Notebook (нужен е профил в Google).</li>
+<li><b>Anaconda</b> – популярна Python платформа за научни изчисления, анализ на данни, машинно обучение и изкуствен интелект. Инсталира се локално, има собствен пакетен мениджър и графичен интерфейс, включва стотици библиотеки и Jupyter Notebook.</li>
+<li><b>IDE PyCharm</b> – интегрирана среда за разработка, която се инсталира локално на компютъра. Изисква предварително инсталиране на езика Python.</li></ul></div>
+</section>
+
+<section id="p4"><h2>4. Импортиране на модули</h2>
+<p class="lead"><b>Импортирането на модул</b> е добавяне на един модул в друг. Така кодът на първия модул става достъпен във втория и разширява неговата функционалност.</p>
+<pre class="code">import имеНаМодул
+import имеНаМодул as новоИме</pre>
+<p>С ключовата дума <b>as</b> може да се зададе ново, по-кратко име (<b>псевдоним</b>) на модула. Псевдонимът заменя оригиналното име и то става недостъпно.</p>
+<p>Достъпът до функция от импортирания модул става чрез <b>името на модула</b> или псевдонима, <b>операция точка (.)</b> и <b>името на функцията</b>: <code>math.sqrt(16)</code>.</p>
+
+<h3>Пример 1. Импортиране на модула math</h3>
+<p>Модулът <b>math</b> е вграден в Python. Съдържа математически функции като <code>pow()</code> – степенуване, <code>sqrt()</code> – коренуване, <code>ceil()</code> / <code>floor()</code> – закръгляване към най-близкото по-голямо / по-малко цяло число, и др.</p>
+<pre class="code">import math
+print(math.pow(10, 3))
+print(math.ceil(2.4))</pre>
+<pre class="out">1000.0
+3</pre>
+<details class="more"><summary aria-label="Покажи подробности: защо 1000.0, а не 1000" title="Покажи подробности: защо 1000.0, а не 1000">+</summary><p><code>math.pow()</code> винаги връща <b>дробно число</b> (тип <code>float</code>), затова резултатът е <b>1000.0</b>. Ако искаш цяло число, използвай оператора <code>**</code>: <code>10 ** 3</code> дава <b>1000</b>.</p>
+<p><code>math.ceil(2.4)</code> закръгля <b>нагоре</b> – към 3, а <code>math.floor(2.4)</code> закръгля <b>надолу</b> – към 2. Внимание с отрицателните числа: <code>math.floor(-2.4)</code> е <b>-3</b>, защото -3 е по-малко от -2,4.</p></details>
+
+<div class="lab" id="mathlab"><h3>Изпробвай модула math</h3>
+<p>Избери функция и въведи число – ще видиш кода и какво ще изведе Python.</p>
+<div class="row"><label>Функция <select id="mfn"><option value="sqrt">math.sqrt(x) – корен</option><option value="pow">math.pow(x, y) – степен</option><option value="ceil">math.ceil(x) – нагоре</option><option value="floor">math.floor(x) – надолу</option><option value="fabs">math.fabs(x) – модул</option><option value="factorial">math.factorial(x) – факториел</option><option value="pi">math.pi – числото π</option></select></label>
+<label>x <input type="number" id="mx" value="16" step="any"></label><label id="myl">y <input type="number" id="my" value="2" step="any"></label></div>
+<pre class="code" id="mcode"></pre><pre class="out" id="mout"></pre></div>
+
+<h3>Пример 2. Импортиране на календар</h3>
+<p>Модулът <b>calendar</b> също е вграден. Тук той е импортиран с псевдонима <b>c</b>, затова функцията се извиква като <code>c.month()</code>, а не <code>calendar.month()</code>.</p>
+<pre class="code">import calendar as c
+print(c.month(2026, 11))</pre>
+<div class="lab"><h3>Календар за избран месец</h3>
+<div class="row"><label>Година <input type="number" id="cy" value="2026" min="1" max="9999"></label><label>Месец <input type="number" id="cm" value="11" min="1" max="12"></label></div>
+<pre class="code" id="ccode"></pre><pre class="out" id="cout"></pre>
+<p style="font-size:.92rem;color:var(--muted)">Python показва имената на месеците и дните на английски: Mo – понеделник, Tu – вторник, We – сряда, Th – четвъртък, Fr – петък, Sa – събота, Su – неделя.</p></div>
+
+<h3>Импортиране на отделни функции</h3>
+<p>Може да се импортира отделна функция или няколко функции, разделени със запетая. Може също да се импортират всички функции наведнъж, като вместо имената им се напише <b>*</b>. В тези случаи достъпът до функциите става <b>директно</b>, без името на модула.</p>
+<pre class="code">from имеНаМодул import имеНаФункция
+from имеНаМодул import функция1, функция2
+from имеНаМодул import *</pre>
+<div class="warn"><b class="t">Препоръка</b>Начинът с <b>*</b> е добре да се избягва – кодът става по-малко четим (не се вижда от кой модул идва функцията), а функция с едно и също име от два модула може да „скрие“ другата.</div>
+<h3>Пример 3. Импортиране на конкретна функция от math</h3>
+<pre class="code">from math import sqrt
+print(sqrt(16))</pre>
+<pre class="out">4.0</pre>
+<h3>Сравнение на четирите начина</h3>
+<div class="tablewrap"><table><tr><th>Как импортираме</th><th>Как извикваме</th><th>Кога е удобно</th></tr>
+<tr><td><code>import math</code></td><td><code>math.sqrt(16)</code></td><td>винаги се вижда откъде идва функцията</td></tr>
+<tr><td><code>import math as m</code></td><td><code>m.sqrt(16)</code></td><td>при дълги имена, напр. <code>import matplotlib.pyplot as plt</code></td></tr>
+<tr><td><code>from math import sqrt</code></td><td><code>sqrt(16)</code></td><td>трябват ни само една-две функции</td></tr>
+<tr><td><code>from math import *</code></td><td><code>sqrt(16)</code></td><td>по-добре да се избягва</td></tr></table></div>
+<h3>Чести грешки</h3>
+<div class="grid2">
+<div class="card"><div class="txt"><span class="badge">Грешно име</span><pre class="code">import Math</pre><pre class="out err">ModuleNotFoundError: No module named 'Math'</pre><p>Python различава малки и главни букви – модулът е <code>math</code>.</p></div></div>
+<div class="card"><div class="txt"><span class="badge">Без името на модула</span><pre class="code">import math
+print(sqrt(16))</pre><pre class="out err">NameError: name 'sqrt' is not defined</pre><p>При <code>import math</code> се пише <code>math.sqrt(16)</code>.</p></div></div>
+<div class="card"><div class="txt"><span class="badge">Старото име след as</span><pre class="code">import calendar as c
+print(calendar.month(2026, 11))</pre><pre class="out err">NameError: name 'calendar' is not defined</pre><p>След псевдонима оригиналното име е недостъпно – пише се <code>c.month</code>.</p></div></div>
+<div class="card"><div class="txt"><span class="badge">Невъзможно изчисление</span><pre class="code">import math
+print(math.sqrt(-4))</pre><pre class="out err">ValueError: math domain error</pre><p>Корен от отрицателно число не може да се изчисли с <code>math.sqrt</code>.</p></div></div>
+</div>
+</section>
+
+<section id="p5"><h2>5. Собствен модул</h2>
+<p class="lead">Щом всеки <code>.py</code> файл е модул, можеш да напишеш свой модул и да го използваш в други програми.</p>
+<p>В Kaggle (или Jupyter Notebook) командата <code>%%writefile</code> в началото на клетката записва съдържанието ѝ във файл. Така създаваме модула <b>moiat_modul.py</b>:</p>
+<pre class="code">%%writefile moiat_modul.py
+def pozdrav(ime):
+    return "Здравей, " + ime + "!"
+
+def lice_kvadrat(a):
+    return a * a</pre>
+<p>В следващата клетка го импортираме – точно както вградените модули. Името на модула е името на файла <b>без</b> <code>.py</code>:</p>
+<pre class="code">import moiat_modul
+print(moiat_modul.pozdrav("Мария"))
+print(moiat_modul.lice_kvadrat(5))</pre>
+<pre class="out">Здравей, Мария!
+25</pre>
+<div class="box"><b class="t">Защо е полезно?</b>Функциите се пишат <b>веднъж</b> и се използват в много програми. Ако откриеш грешка, я поправяш само на едно място – в модула.</div>
+</section>
+
+<section id="p6"><h2>6. Инсталиране на библиотеки</h2>
+<p class="lead"><b>Инсталирането на библиотеки</b> става с инструмент, наречен <b>мениджър на пакети</b>, който автоматизира процеса.</p>
+<p>Най-популярният мениджър на пакети за Python е <b>pip</b> („pip Install Packages“). Той изтегля и инсталира софтуер от безплатното хранилище <b>PyPI</b> (Python Package Index). Инсталирането става с <code>pip install</code> и името на библиотеката, а деинсталирането – с <code>pip uninstall</code>. След като една библиотека се инсталира, нейните модули са достъпни за импортиране и използване.</p>
+<div class="tablewrap"><table><tr><th>Команда</th><th>Какво прави</th></tr>
+<tr><td><code>pip install prettytable</code></td><td>инсталира библиотеката prettytable</td></tr>
+<tr><td><code>pip uninstall prettytable</code></td><td>премахва библиотеката</td></tr>
+<tr><td><code>pip list</code></td><td>показва инсталираните библиотеки</td></tr>
+<tr><td><code>pip show prettytable</code></td><td>показва версия и описание на библиотеката</td></tr></table></div>
+<details class="more"><summary aria-label="Покажи подробности: pip, !pip и %pip" title="Покажи подробности: pip, !pip и %pip">+</summary><p>В Jupyter Notebook и Kaggle командата може да се напише и като <code>!pip install prettytable</code> или <code>%pip install prettytable</code> – това казва на тетрадката, че това е команда към системата, а не код на Python. На компютъра pip се стартира от командния ред (Command Prompt / Terminal), а не в програма.</p></details>
+<h3>Пример 4. Библиотеката prettytable – таблица в конзолата</h3>
+<p>В отделна клетка въведи и изпълни:</p>
+<pre class="code">pip install prettytable</pre>
+<p>В следващата клетка въведи и изпълни кода:</p>
+<pre class="code">from prettytable import PrettyTable
+table = PrettyTable()
+table.field_names = ["Име, фамилия", "Брой точки"]
+table.add_row(["Ивайло Георгиев", 91])
+table.add_row(["Ана Димитрова", 89])
+table.add_row(["Станимир Стоянов", 86])
+print(table)</pre>
+<pre class="out">+------------------+------------+
+|   Име, фамилия   | Брой точки |
++------------------+------------+
+| Ивайло Георгиев  |     91     |
+|  Ана Димитрова   |     89     |
+| Станимир Стоянов |     86     |
++------------------+------------+</pre>
+<details class="more"><summary aria-label="Покажи подробности: обяснение ред по ред" title="Покажи подробности: обяснение ред по ред">+</summary>
+<ol><li><code>from prettytable import PrettyTable</code> – от библиотеката взимаме класа <b>PrettyTable</b>.</li>
+<li><code>table = PrettyTable()</code> – създаваме празна таблица.</li>
+<li><code>table.field_names = [...]</code> – задаваме заглавията на колоните.</li>
+<li><code>table.add_row([...])</code> – добавяме ред; стойностите са в същия ред като заглавията.</li>
+<li><code>print(table)</code> – извеждаме таблицата с рамка.</li></ol>
+<p>Опитай да добавиш и <code>table.sortby = "Брой точки"</code> преди <code>print</code> – редовете ще се подредят по точки.</p></details>
+</section>
+
+<section id="ptasks"><h2>Въпроси и задачи</h2><p class="lead">Отбелязвай задачите, които си свършил. Решавай ги в Kaggle, а след това провери с примерното решение.</p>
+
+<div class="task"><h3>Задача 1. Функцията randint <span class="tag">проучване</span></h3>
+<p>Проучи какво връща функцията <b>randint</b> от модула <b>random</b> от стандартната библиотека. Напиши програма, която симулира хвърляне на зар.</p>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Решение</b><p><code>random.randint(a, b)</code> връща <b>случайно цяло число</b> N, за което <b>a ≤ N ≤ b</b> – и двете граници са включени.</p><pre class="code">import random
+zar = random.randint(1, 6)
+print("Хвърли:", zar)</pre></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+
+<div class="task"><h3>Задача 2. Какво ще изведе? <span class="tag">тетрадка</span></h3>
+<p>Какъв ще е резултатът от изпълнението на кода? Напиши отговора и провери.</p>
+<pre class="code">print(math.floor(2.7))</pre><div class="guess" data-ans="2" data-why="floor закръгля надолу – към по-малкото цяло число."></div>
+<pre class="code">print(math.ceil(2.3))</pre><div class="guess" data-ans="3" data-why="ceil закръгля нагоре – към по-голямото цяло число."></div>
+<pre class="code">print(math.sqrt(81))</pre><div class="guess" data-ans="9.0" data-why="sqrt връща дробно число (float), затова е 9.0."></div>
+<pre class="code">print(math.pow(2, 5))</pre><div class="guess" data-ans="32.0" data-why="pow също връща float: 2⁵ = 32.0."></div>
+<pre class="code">print(round(math.pi, 2))</pre><div class="guess" data-ans="3.14" data-why="math.pi = 3.141592…, закръглено до 2 знака."></div>
+<label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+
+<div class="task"><h3>Задача 3. Хипотенуза <span class="tag">Kaggle</span></h3>
+<p>Напиши програма, която въвежда катетите <b>a</b> и <b>b</b> на правоъгълен триъгълник и извежда хипотенузата <b>c = √(a² + b²)</b>. Използвай <code>from math import sqrt</code>.</p>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Решение</b><pre class="code">from math import sqrt
+a = float(input("Катет a: "))
+b = float(input("Катет b: "))
+c = sqrt(a ** 2 + b ** 2)
+print("Хипотенузата е", c)</pre><p>При a = 3 и b = 4 програмата извежда <b>Хипотенузата е 5.0</b>.</p></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+
+<div class="task"><h3>Задача 4. Моят рожден месец <span class="tag">Kaggle</span></h3>
+<p>Импортирай модула <b>calendar</b> с псевдоним <b>cal</b> и изведи календара за месеца, в който е рожденият ти ден, през 2027 г. Изведи и целия календар за годината с <code>cal.calendar(2027)</code>.</p>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Решение (за рожден ден през март)</b><pre class="code">import calendar as cal
+print(cal.month(2027, 3))
+print(cal.calendar(2027))</pre></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+
+<div class="task"><h3>Задача 5. Намери грешката <span class="tag">тетрадка</span></h3>
+<p>Всяка програма дава грешка. Обясни защо и я поправи.</p>
+<pre class="code">from math import sqrt
+print(math.sqrt(49))</pre>
+<pre class="code">import random as r
+print(random.randint(1, 10))</pre>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Решение</b><ol><li>Импортирана е само функцията <code>sqrt</code>, а не модулът <code>math</code>. Поправка: <code>print(sqrt(49))</code>.</li><li>Модулът е с псевдоним <code>r</code>, затова името <code>random</code> не е достъпно. Поправка: <code>print(r.randint(1, 10))</code>.</li></ol></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+
+<div class="task"><h3>Задача 6. Собствен модул <span class="tag">Kaggle</span></h3>
+<p>Създай модул <b>geometria.py</b> с функции <code>perimetar_kvadrat(a)</code> и <code>lice_pravoagalnik(a, b)</code>. Импортирай го в следваща клетка и изчисли периметъра на квадрат със страна 7 и лицето на правоъгълник 4 × 9.</p>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Решение</b><pre class="code">%%writefile geometria.py
+def perimetar_kvadrat(a):
+    return 4 * a
+
+def lice_pravoagalnik(a, b):
+    return a * b</pre><pre class="code">from geometria import perimetar_kvadrat, lice_pravoagalnik
+print(perimetar_kvadrat(7))
+print(lice_pravoagalnik(4, 9))</pre><pre class="out">28
+36</pre></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+
+<div class="task"><h3>Задача 7. Класиране с prettytable <span class="tag">Kaggle</span></h3>
+<p>Инсталирай <b>prettytable</b> и направи таблица с колони „Отбор“, „Победи“, „Загуби“ за 4 отбора от любимия ти спорт. Подреди я по броя победи.</p>
+<p><button type="button" class="btn alt solbtn" aria-expanded="false">Покажи решението</button></p><div class="ans"><b class="t">Примерно решение</b><pre class="code">from prettytable import PrettyTable
+t = PrettyTable()
+t.field_names = ["Отбор", "Победи", "Загуби"]
+t.add_row(["Орлите", 7, 3])
+t.add_row(["Соколите", 9, 1])
+t.add_row(["Вълците", 5, 5])
+t.add_row(["Мечките", 6, 4])
+t.sortby = "Победи"
+t.reversesort = True
+print(t)</pre><p><code>reversesort = True</code> подрежда от най-много към най-малко победи.</p></div><label class="done"><input type="checkbox"><span>Изпълнена</span></label></div>
+</section>
+
+<section id="ptest"><h2>Тест</h2><p class="lead">12 въпроса. Отговорът се проверява веднага и получаваш обяснение.</p><div id="quiz"></div><div class="result" id="result" role="status"></div></section>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>
+window.QUIZ=[
+{q:'Какво е модул в Python?',o:['Папка с много програми','Файл с разширение .py, който може да се включи в друга програма','Програма за инсталиране на библиотеки','Онлайн среда за писане на код'],a:1,e:'Всеки .py файл е модул – в него може да има функции, класове, променливи и изпълним код.'},
+{q:'Какво е пакет?',o:['Един ред код','Директория (папка), която съдържа един или повече модули','Мениджър на пакети','Грешка при импортиране'],a:1,e:'Пакетът е колекция от модули, а библиотеката – колекция от пакети.'},
+{q:'Колко модула съдържа стандартната библиотека на Python?',o:['около 10','около 50','повече от 200','точно 1000'],a:2,e:'Стандартната библиотека е вградена в езика и съдържа повече от 200 модула.'},
+{q:'Какво ще изведе кодът?',c:'import math\nprint(math.floor(2.7))',o:['2','3','2.7','2.0'],a:0,e:'floor закръгля надолу към най-близкото по-малко цяло число.'},
+{q:'Какво ще изведе кодът?',c:'import math\nprint(math.ceil(2.3))',o:['2','2.3','3','3.0'],a:2,e:'ceil закръгля нагоре към най-близкото по-голямо цяло число.'},
+{q:'Какво ще изведе кодът?',c:'from math import sqrt\nprint(sqrt(16))',o:['4','4.0','16','256'],a:1,e:'sqrt връща дробно число (float), затова се извежда 4.0.'},
+{q:'За какво служи ключовата дума as?',o:['Да се инсталира модул','Да се зададе ново (кратко) име – псевдоним – на модула','Да се импортират всички функции','Да се изтрие модул'],a:1,e:'Например import calendar as c – след това се пише c.month(…).'},
+{q:'Как се извиква функцията след import calendar as c?',o:['calendar.month(2026, 11)','month(2026, 11)','c.month(2026, 11)','c->month(2026, 11)'],a:2,e:'След псевдонима оригиналното име calendar е недостъпно.'},
+{q:'Кой начин на импортиране е добре да се избягва, защото кодът става по-малко четим?',o:['import math','import math as m','from math import sqrt','from math import *'],a:3,e:'Със * не се вижда от кой модул идва всяка функция.'},
+{q:'Кой е най-популярният мениджър на пакети за Python?',o:['pip','PyPI','Kaggle','turtle'],a:0,e:'pip изтегля и инсталира библиотеки от хранилището PyPI.'},
+{q:'Какво е PyPI?',o:['Вграден модул за математика','Безплатно хранилище на пакети за Python','Среда за разработка','Команда за деинсталиране'],a:1,e:'PyPI (Python Package Index) е хранилището, от което pip изтегля библиотеките.'},
+{q:'Каква е командата за премахване на библиотеката prettytable?',o:['pip delete prettytable','pip remove prettytable','pip uninstall prettytable','import -prettytable'],a:2,e:'Инсталирането е с pip install, а деинсталирането – с pip uninstall.'}];
+document.addEventListener('DOMContentLoaded',function(){
+  var fn=document.getElementById('mfn'),x=document.getElementById('mx'),y=document.getElementById('my'),yl=document.getElementById('myl');
+  function pf(v){if(!isFinite(v))return 'inf';if(Number.isInteger(v)&&Math.abs(v)<1e16)return v+'.0';var s=String(v);return s.indexOf('e')>0?s.replace(/e\+?/,'e+').replace('e+-','e-'):s;}
+  function upd(){
+    var f=fn.value,a=parseFloat(x.value),b=parseFloat(y.value),code,out,err=false;
+    yl.style.display=f==='pow'?'':'none';x.parentNode.style.display=f==='pi'?'none':'';
+    if(isNaN(a))a=0;if(isNaN(b))b=0;
+    var as=String(a),bs=String(b);
+    if(f==='pi'){code='import math\nprint(math.pi)';out='3.141592653589793';}
+    else if(f==='pow'){code='import math\nprint(math.pow('+as+', '+bs+'))';var r=Math.pow(a,b);if(isNaN(r)){out='ValueError: math domain error';err=true;}else out=pf(r);}
+    else{code='import math\nprint(math.'+f+'('+as+'))';
+      if(f==='sqrt'){if(a<0){out='ValueError: math domain error';err=true;}else out=pf(Math.sqrt(a));}
+      else if(f==='ceil')out=String(Math.ceil(a));
+      else if(f==='floor')out=String(Math.floor(a));
+      else if(f==='fabs')out=pf(Math.abs(a));
+      else if(f==='factorial'){if(a<0||!Number.isInteger(a)){out=a<0?'ValueError: factorial() not defined for negative values':'TypeError: \'float\' object cannot be interpreted as an integer';err=true;}else if(a>20){out='(много голямо число – '+a+'! има повече от 18 цифри)';}else{var p=1;for(var i=2;i<=a;i++)p*=i;out=String(p);}}
+    }
+    pySet(document.getElementById('mcode'),code);var o=document.getElementById('mout');o.textContent=out;o.className='out'+(err?' err':'');
+  }
+  [fn,x,y].forEach(function(e){e.addEventListener('input',upd);});upd();
+
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function center(s,w){var p=w-s.length;if(p<=0)return s;var l=Math.floor(p/2);return ' '.repeat(l)+s+' '.repeat(p-l);}
+  function cal(){
+    var yy=parseInt(document.getElementById('cy').value,10),mm=parseInt(document.getElementById('cm').value,10),o=document.getElementById('cout');
+    pySet(document.getElementById('ccode'),'import calendar as c\nprint(c.month('+(isNaN(yy)?'':yy)+', '+(isNaN(mm)?'':mm)+'))');
+    if(isNaN(yy)||isNaN(mm)||mm<1||mm>12||yy<1||yy>9999){o.className='out err';o.textContent=(mm<1||mm>12)?'IllegalMonthError: bad month number '+mm+'; must be 1-12':'Въведи година и месец.';return;}
+    var d=new Date(Date.UTC(2000,0,1));d.setUTCFullYear(yy,mm-1,1);var first=(d.getUTCDay()+6)%7;
+    var e=new Date(Date.UTC(2000,0,1));e.setUTCFullYear(yy,mm,0);var n=e.getUTCDate();
+    var s=center(MN[mm-1]+' '+yy,20)+'\nMo Tu We Th Fr Sa Su\n',line=[],k;
+    for(k=0;k<first;k++)line.push('  ');
+    for(k=1;k<=n;k++){line.push((k<10?' ':'')+k);if(line.length===7){s+=line.join(' ')+'\n';line=[];}}
+    if(line.length)s+=line.join(' ')+'\n';
+    o.className='out';o.textContent=s;
+  }
+  ['cy','cm'].forEach(function(i){document.getElementById(i).addEventListener('input',cal);});cal();
+});
+</script>
+<script src="urok9.js?v=20261201" defer></script>
+<script src="../totop.js?v=20261129" defer></script>
+</body>
+</html>
