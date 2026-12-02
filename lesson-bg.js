@@ -1,75 +1,37 @@
-/* Плаващи елементи във фона на уроците – думи и знаци според темата, които бавно се издигат.
-   Думите се вземат (по ред): window.LESSON_BG (масив, зададен в урока) → етикетите в заглавната
-   лента на урока (.hart .w) → window.MODULE_BG (общи думи за модула, задава ги скриптът на модула).
-   Зарежда се от скрипта на модула (it.js, ip.js, danni.js, mm.js, web.js, ikt.js) в уроците и на
-   началните страници на модулите – горната част (хедърът) е еднаква, само в уроците е без учителката
-   и учениците. Думите плуват и в пастелния хедър (зад заглавието и рисунките).
-   Текстът е върху бял фон в кутии, а думите плуват само в празните полета отляво и отдясно на
-   основната част – никога под текста. Ако отстрани няма място (телефон), думи не се показват. */
+/* Общ вид на уроците (името е останало от времето, когато тук бяха плаващите думи във фона).
+   Скриптът на модула (it.js, ip.js, danni.js, mm.js, web.js, ikt.js) го зарежда във всеки урок; 12-klas/ikt/startap.html – сам.
+   Прави следното:
+   – зарежда urok-clean.css (светъл топъл фон, шрифт Inter, цветна заглавна лента с фина шарка, бели кутии със сянка);
+   – в уроците с ip-urok.css всеки section.band става бяла кутия (body.lbg-box);
+   – в уроците по уеб дизайн и ИКТ (body.theme-12klas) добавя и start.css – хедърът и менюто са като на началната страница;
+   – маха емоджитата от заглавията, бутоните, менюто и етикетите, а голямото емоджи в картинката на заглавната
+     лента (.hart .big) заменя с едноцветна икона с тънка линия.
+   Плаващи думи във фона вече няма. */
 (function(){
-  if(document.getElementById("lbg"))return;
-  const own=Array.isArray(window.LESSON_BG)?window.LESSON_BG:[...document.querySelectorAll(".hart .w")].map(e=>e.textContent.trim()).filter(Boolean);
-  const mod=Array.isArray(window.MODULE_BG)?window.MODULE_BG:[];
-  const W=[...new Set(own.concat(mod))];
-  if(!W.length)return;
-  const st=document.createElement("style");
-  st.textContent=`#lbg{position:fixed;inset:0;pointer-events:none;z-index:-1}
-#lbg .sd{position:absolute;top:0;bottom:0;overflow:hidden}
-#lbg span{position:absolute;bottom:-70px;font:800 var(--s) "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;color:var(--k);opacity:.32;white-space:nowrap;animation:lbgfl var(--d) linear infinite;will-change:transform}
-@keyframes lbgfl{to{transform:translate3d(var(--x),-125vh,0) rotate(var(--r))}}
-@media(prefers-reduced-motion:reduce){#lbg span{animation:none;bottom:auto;top:var(--t)}}
-/* плаващи думи в хедъра */
-header>.hfl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-header>.hfl span{position:absolute;top:100%;font:800 var(--s) "JetBrains Mono",Consolas,monospace;font-variant-ligatures:none;color:var(--k);opacity:.3;white-space:nowrap;animation:hflup var(--d) linear infinite;will-change:transform}
-header>.hfl span.mid{opacity:.15}
-@keyframes hflup{to{transform:translate3d(var(--x),calc(-1*var(--hh) - 60px),0) rotate(var(--r))}}
-@media(prefers-reduced-motion:reduce){header>.hfl span{animation:none;top:var(--t)}}
-@media print{#lbg,header>.hfl{display:none}}
-/* уроци с лентите от ip-urok.css: всеки раздел е в бяла кутия с обичайната ширина */
-body.lbg-box{background:#eef1f8}
-.lbg-box main>.band,.lbg-box>.band{background:transparent;padding-top:clamp(10px,1.6vw,18px);padding-bottom:clamp(10px,1.6vw,18px)}
-.lbg-box main>.band:first-child{padding-top:clamp(20px,3vw,34px)}
-.lbg-box main>.band>.wrap,.lbg-box>.band>.wrap{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,40px);box-shadow:0 12px 30px -22px rgba(20,30,80,.35)}
-.lbg-box>.band:has(.pager){padding-bottom:clamp(24px,3vw,40px)}`;
-  document.head.appendChild(st);
+  if(document.documentElement.classList.contains("uc"))return;
+  document.documentElement.classList.add("uc");
+  const me=document.currentScript,base=me&&me.src?me.src.replace(/lesson-bg\.js.*$/,""):"../../";
+  const css=(f,v)=>{if(document.querySelector('link[href*="'+f+'"]'))return;const l=document.createElement("link");l.rel="stylesheet";l.href=base+f+"?v="+v;document.head.appendChild(l)};
+  css("urok-clean.css","20261203a");
   if(document.querySelector('link[href*="ip-urok.css"]'))document.body.classList.add("lbg-box");
-  const box=document.createElement("div");box.id="lbg";box.setAttribute("aria-hidden","true");
-  const L=document.createElement("div"),R=document.createElement("div");L.className=R.className="sd";L.style.left="0";R.style.right="0";box.append(L,R);
-  const C=["var(--acc,#2347d6)","#3b6fd4","#e8860a","#2a8f6f","#8a5bd0"];
-  /* основната част с текста: кутиите на урока или голямата бяла карта */
-  const main=()=>document.querySelector(".lbg-box main>.band>.wrap")||document.querySelector("main>.band>.wrap")||document.querySelector("main");
-  let last=-1;
-  function draw(){
-    const m=main();if(!m)return;
-    const r=m.getBoundingClientRect(),gl=Math.floor(r.left)-8,gr=Math.floor(document.documentElement.clientWidth-r.right)-8,g=Math.min(gl,gr);
-    if(g===last)return;last=g;
-    L.innerHTML=R.innerHTML="";box.style.display=g<30?"none":"";if(g<30)return;
-    L.style.width=gl+"px";R.style.width=gr+"px";
-    const per=14,maxS=Math.min(30,Math.max(13,g/4));
-    [L,R].forEach((side,si)=>{for(let i=0;i<per;i++){
-      const e=document.createElement("span"),d=40+Math.random()*45,k=si*per+i;
-      e.textContent=W[k%W.length];
-      e.style.cssText=`${si?"right":"left"}:${Math.random()*Math.max(0,g*.35)}px;--t:${Math.random()*90}%;--s:${12+Math.random()*(maxS-12)}px;--d:${d}s;--x:${(Math.random()-.5)*20}px;--r:${(Math.random()-.5)*30}deg;--k:${C[k%C.length]};animation-delay:-${Math.random()*d}s`;
-      side.appendChild(e)}});
+  if(document.body.classList.contains("theme-12klas")){document.body.classList.add("clean");css("start.css","20261203a")}
+
+  const ICON={"compass": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 8h.01\"/>", "code": "<path d=\"m8 7-5 5 5 5M16 7l5 5-5 5\"/>", "shield": "<path d=\"M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z\"/><path d=\"m9 12 2 2 4-4\"/>", "table": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M3 15h18M9 4v16\"/>", "flag": "<path d=\"M5 21V4M5 4h11l-2 4 2 4H5\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M7 16v-4M12 16V8M17 16v-7\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-4.5-4.5L6 21\"/>", "brush": "<path d=\"M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 9.2 12z\"/><path d=\"M9 12.5c-2 0-3.5 1.5-3.5 3.5 0 1.5-1 2.5-2.5 3 1 1 2.5 2 4.5 2a4.5 4.5 0 0 0 4.5-4.5\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M3 15h18M9 3v18M15 3v18\"/>", "print": "<path d=\"M7 9V3h10v6\"/><rect x=\"3\" y=\"9\" width=\"18\" height=\"8\" rx=\"2\"/><path d=\"M7 14h10v7H7z\"/>", "file": "<path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\"/><path d=\"M14 3v6h6\"/>", "layers": "<path d=\"m12 3 9 5-9 5-9-5z\"/><path d=\"m3 13 9 5 9-5\"/>", "vote": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"10\" rx=\"2\"/><path d=\"M7 11V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v6\"/><path d=\"m10 8 1.5 1.5L14 7\"/>", "game": "<path d=\"M6 11h4M8 9v4M15 12h.01M18 10h.01\"/><path d=\"M17.3 5H6.7a4 4 0 0 0-4 3.6l-.6 5.9A3 3 0 0 0 5 18c1 0 1.9-.5 2.4-1.3L9 14h6l1.6 2.7c.5.8 1.4 1.3 2.4 1.3a3 3 0 0 0 2.9-3.5l-.6-5.9A4 4 0 0 0 17.3 5z\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>", "bulb": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z\"/>", "lock": "<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>", "phone": "<rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2\"/><path d=\"M11 18h2\"/>", "pencil": "<path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/>", "coin": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v12\"/>", "database": "<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "trophy": "<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "list": "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1\"/>", "book": "<path d=\"M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z\"/><path d=\"M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3\"/>", "cap": "<path d=\"m2 9 10-5 10 5-10 5z\"/><path d=\"M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6\"/>", "arrow": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>", "box": "<path d=\"m12 3 9 4.5v9L12 21l-9-4.5v-9z\"/><path d=\"m3 7.5 9 4.5 9-4.5M12 12v9\"/>", "flask": "<path d=\"M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3\"/><path d=\"M7 15h10\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "link": "<path d=\"M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5\"/><path d=\"M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5\"/>", "music": "<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>", "ruler": "<path d=\"M3 17 17 3l4 4L7 21z\"/><path d=\"m7 13 2 2M10 10l2 2M13 7l2 2\"/>", "home": "<path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-5h4v5\"/>"},EM={"🧭": "compass", "🎓": "cap", "📊": "chart", "📈": "chart", "📉": "chart", "🧮": "table", "📗": "table", "🔎": "search", "🔍": "search", "💰": "coin", "🗄️": "database", "💾": "database", "🎨": "image", "🖼️": "image", "🖌️": "brush", "🌐": "globe", "💻": "monitor", "🖥️": "monitor", "🧠": "bulb", "💡": "bulb", "🤖": "bulb", "🔒": "lock", "🛡️": "shield", "🔐": "lock", "📱": "phone", "📝": "pencil", "✍️": "pencil", "🎯": "target", "🏆": "trophy", "⏱️": "clock", "⏱": "clock", "📋": "list", "👥": "users", "🤝": "users", "⚙️": "gear", "🔧": "gear", "🛠️": "gear", "📚": "book", "📘": "book", "🚀": "arrow", "📦": "box", "🧪": "flask", "🎤": "mic", "❓": "help", "✅": "check", "📄": "file", "🔗": "link", "🎵": "music", "📐": "ruler", "🗳️": "vote", "🎮": "game", "🧩": "layers", "🏁": "flag", "🐍": "code", "</>": "code", "📢": "mic", "💬": "help", "🗂️": "list", "📅": "clock", "🌍": "globe", "🔢": "grid", "➗": "grid", "🧾": "file", "📑": "file", "🏫": "cap", "🎬": "image", "🧱": "box", "🎲": "game", "📸": "image", "📷": "image", "🔊": "music", "🎞️": "image"};
+  const svg=n=>'<svg class="ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[n]||ICON.book)+'</svg>';
+  const RE=/(?:[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{231A}-\u{23FF}](?:\uFE0F|\u200D[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?)*\uFE0F?)[ \u00a0]?/gu;
+  const KEEP=/^[✔✘▶➜]/;
+  function strip(root){
+    root.querySelectorAll("h1,h2,h3,h4,.tag,.ktag,button,summary,nav a,.grp,.badge,.btn,th").forEach(el=>{
+      if(el.closest("pre,code,.fx,.mock,svg,[data-keep-emoji],#quiz,.quiz,.q,.qz,[id*=quiz],[class*=quiz],.sim,canvas"))return;
+      const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;
+      while((t=w.nextNode())){const s=t.nodeValue,n=s.replace(RE,m=>KEEP.test(m)?m:"");if(n!==s)t.nodeValue=n}
+    });
+    root.querySelectorAll(".hart .big").forEach(b=>{
+      if(b.querySelector("svg"))return;const e=b.textContent.trim();if(!e||!RE.test(e)){RE.lastIndex=0;return}RE.lastIndex=0;
+      const k=Object.keys(EM).find(k=>e.replace(/\uFE0F/g,"").startsWith(k.replace(/\uFE0F/g,"")));
+      b.innerHTML=svg(k?EM[k]:"book");b.classList.add("has-ic")});
   }
-  /* хедърът (в уроците го рисува lesson-hdr.js, понякога след този скрипт) */
-  let hw=-1;
-  function head(){
-    const h=document.querySelector(".itz-lhdr header,body.theme-12klas>header");if(!h)return;
-    let f=h.querySelector(":scope>.hfl");const w=h.clientWidth;
-    if(f){f.style.setProperty("--hh",h.offsetHeight+"px");if(w===hw)return}hw=w;
-    if(!f){f=document.createElement("div");f.className="hfl";f.setAttribute("aria-hidden","true");h.prepend(f);
-      if(getComputedStyle(h).position=="static")h.style.position="relative";h.style.isolation="isolate"}
-    f.innerHTML="";f.style.setProperty("--hh",h.offsetHeight+"px");
-    const n=Math.max(8,Math.min(26,Math.round(w/55))),s0=Math.floor(Math.random()*W.length);
-    for(let i=0;i<n;i++){
-      const e=document.createElement("span"),d=14+Math.random()*14;
-      e.textContent=W[(i+s0)%W.length];
-      const x=(i+Math.random()*.8)/n*96;if(x>22&&x<74)e.className="mid";
-      e.style.cssText=`left:${x}%;--t:${8+Math.random()*80}%;--s:${12+Math.random()*(w<600?6:12)}px;--d:${d}s;--x:${(Math.random()-.5)*30}px;--r:${(Math.random()-.5)*30}deg;--k:${C[i%C.length]};animation-delay:-${Math.random()*d}s`;
-      f.appendChild(e)}
-  }
-  document.body.prepend(box);draw();head();
-  let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{draw();head()},200)});
-  [300,800,1500,3000].forEach(ms=>setTimeout(()=>{draw();head()},ms));
+  const run=()=>strip(document);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+  [400,1200].forEach(ms=>setTimeout(run,ms));
 })();
