@@ -120,6 +120,7 @@ footer.site-footer .sf-copy{margin:0;padding-top:26px;text-align:center;color:#a
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.thumbs canvas{width:100%;height:auto;display:block;border-radius:6px}
 @media(max-width:600px){.thumbs{grid-template-columns:repeat(2,1fr)}}
 .ev .dl{margin-right:8px}
+.nosave canvas{height:auto}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -129,7 +130,7 @@ footer.site-footer .sf-copy{margin:0;padding-top:26px;text-align:center;color:#a
   <div class="lessons"><a href="urok-2-gimp-stapka-po-stapka.html">← Урок 2 · GIMP стъпка по стъпка</a><span>Урок 3 · Упражнение</span><a href="index.html">Мултимедия</a></div>
   <p class="num">Мултимедия · 11 клас · GIMP 2.10 / 3.0 · упражнение</p>
   <h1>Упражнение в GIMP: поправете, почистете, преоразмерете</h1>
-  <p class="lead">Пет задачи. Използвате наученото в <a href="urok-2-gimp-stapka-po-stapka.html" style="color:var(--acc)">урок 2</a> (нива, изрязване, слоеве, премахване на фон, маска) и няколко нови инструмента: <b>почистване на излишни елементи</b>, <b>промяна на размера</b>, <b>текст</b> и <b>промяна на цвета</b>. Тук са само условията. Как се решава, ще разберете сами – в това е упражнението.</p>
+  <p class="lead">Пет задачи. Използвате наученото в <a href="urok-2-gimp-stapka-po-stapka.html" style="color:var(--acc)">урок 2</a> (нива, изрязване, слоеве, премахване на фон, маска) и няколко нови инструмента: <b>почистване на излишни елементи</b>, <b>промяна на размера</b>, <b>текст</b> и <b>промяна на цвета</b>. Тук са условията и образец на готовото изображение за сравнение. Как се решава, ще разберете сами – в това е упражнението.</p>
   <p class="small">Изтеглете файловете поотделно до всяка задача или всички наведнъж. Менютата са на английски, а в скоби – на български, както са в българския превод на GIMP.</p>
   <a class="dl" id="dAll" href="#" download="urok3_gimp_failove.zip">⬇ Изтегли всички файлове (.zip)</a>
  </div>
@@ -178,7 +179,8 @@ footer.site-footer .sf-copy{margin:0;padding-top:26px;text-align:center;color:#a
    <li>И двата инструмента искат първо да посочите <b>откъде</b> да взимат пиксели – с <kbd>Ctrl</kbd> + клик.</li></ul></div>
   <div class="hand"><b>📤 Предайте:</b> <i>snimka_vazstanovena.xcf</i> и <i>snimka_vazstanovena.png</i></div>
  </div>
- <div class="sticky"><div class="scr ev"><img id="i1" alt="Стара повредена снимка на къща"><a class="dl" id="d1" download="stara_snimka.png">Изтегли stara_snimka.png</a></div></div>
+ <div class="sticky"><div class="scr ev"><img id="i1" alt="Стара повредена снимка на къща"><a class="dl" id="d1" download="stara_snimka.png">Изтегли stara_snimka.png</a></div>
+  <div class="scr demo"><b>✅ Така трябва да изглежда готовото</b><div class="nosave"><canvas id="ok1" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#aaa;margin:6px 0 0">Образец за сравнение – не се изтегля. Направете го сами в GIMP.</p></div></div>
 </div></section>
 
 <section class="band ex" id="z2"><div class="wrap cols">
@@ -197,7 +199,8 @@ footer.site-footer .sf-copy{margin:0;padding-top:26px;text-align:center;color:#a
    <li>За да клонирате на празен слой, в настройките на Clone и Heal има отметка <b>Sample merged</b> <span class="tr">(Обединяване на образеца)</span>.</li></ul></div>
   <div class="hand"><b>📤 Предайте:</b> <i>ezero_chisto.xcf</i> и <i>ezero_chisto.jpg</i> (качество 90)</div>
  </div>
- <div class="sticky"><div class="scr ev"><img id="i2" alt="Езеро със стълб, жици, кофа за боклук и дата"><a class="dl" id="d2" download="ezero.jpg">Изтегли ezero.jpg</a></div></div>
+ <div class="sticky"><div class="scr ev"><img id="i2" alt="Езеро със стълб, жици, кофа за боклук и дата"><a class="dl" id="d2" download="ezero.jpg">Изтегли ezero.jpg</a></div>
+  <div class="scr demo"><b>✅ Така трябва да изглежда готовото</b><div class="nosave"><canvas id="ok2" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#aaa;margin:6px 0 0">Образец за сравнение – не се изтегля. Направете го сами в GIMP.</p></div></div>
 </div></section>
 
 <section class="band ex" id="z3"><div class="wrap cols">
@@ -225,7 +228,8 @@ footer.site-footer .sf-copy{margin:0;padding-top:26px;text-align:center;color:#a
    <li>Инструментът <b>Crop</b> <kbd>Shift+C</kbd> има настройка <b>Fixed: Aspect ratio</b> <span class="tr">(Фиксирано: Съотношение)</span>.</li></ul></div>
   <div class="hand"><b>📤 Предайте:</b> трите файла отгоре и <i>slanchogled.xcf</i> (с рамката)</div>
  </div>
- <div class="sticky"><div class="scr ev"><img id="i3" alt="Слънчоглед в поле, 3000 на 2000 пиксела"><a class="dl" id="d3" download="slanchogled.jpg">Изтегли slanchogled.jpg</a><p class="small" style="color:#aaa;margin:8px 0 0">Файлът е голям (3000 × 2000 px), изтеглянето може да отнеме малко време.</p></div></div>
+ <div><div class="scr ev"><img id="i3" alt="Слънчоглед в поле, 3000 на 2000 пиксела"><a class="dl" id="d3" download="slanchogled.jpg">Изтегли slanchogled.jpg</a><p class="small" style="color:#aaa;margin:8px 0 0">Файлът е голям (3000 × 2000 px), изтеглянето може да отнеме малко време.</p></div>
+  <div class="scr demo"><b>✅ Така трябва да изглежда готовото</b><p class="small" style="color:#ccc;margin:8px 0 4px">slanchogled_web.jpg · 1200 × 800</p><div class="nosave"><canvas id="ok3a" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#ccc;margin:8px 0 4px">slanchogled_avatar.png · 400 × 400</p><div class="nosave" style="max-width:240px"><canvas id="ok3b" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#ccc;margin:8px 0 4px">slanchogled_ramka.jpg · 1260 × 860</p><div class="nosave"><canvas id="ok3c" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#aaa;margin:6px 0 0">Образец за сравнение – не се изтегля. Направете го сами в GIMP.</p></div></div>
 </div></section>
 
 <section class="band ex" id="z4"><div class="wrap cols">
@@ -244,8 +248,9 @@ footer.site-footer .sf-copy{margin:0;padding-top:26px;text-align:center;color:#a
    <li><kbd>Filters → Light and Shadow → Drop Shadow</kbd> <span class="tr">(Филтри → Светлина и сянка → Хвърляне на сянка)</span> – прави сянка на слоя.</li></ul></div>
   <div class="hand"><b>📤 Предайте:</b> <i>kitara_bez_fon.png</i>, <i>plakat.xcf</i>, <i>plakat.png</i></div>
  </div>
- <div class="sticky"><div class="scr ev"><img id="i4" alt="Празна сцена със завеси и прожектори"><a class="dl" id="d4" download="stsena.jpg">Изтегли stsena.jpg</a></div>
-  <div class="scr ev" style="margin-top:16px"><img id="i5" alt="Китара на бял фон" style="max-height:420px;object-fit:contain;background:#fff"><a class="dl" id="d5" download="kitara.png">Изтегли kitara.png</a></div></div>
+ <div><div class="scr ev"><img id="i4" alt="Празна сцена със завеси и прожектори"><a class="dl" id="d4" download="stsena.jpg">Изтегли stsena.jpg</a></div>
+  <div class="scr ev" style="margin-top:16px"><img id="i5" alt="Китара на бял фон" style="max-height:420px;object-fit:contain;background:#fff"><a class="dl" id="d5" download="kitara.png">Изтегли kitara.png</a></div>
+  <div class="scr demo"><b>✅ Така трябва да изглежда готовото</b><p class="small" style="color:#ccc;margin:8px 0 4px">plakat.png</p><div class="nosave"><canvas id="ok4" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#aaa;margin:6px 0 0">Образец за сравнение – не се изтегля. Направете го сами в GIMP.</p></div></div>
 </div></section>
 
 <section class="band ex" id="z5"><div class="wrap cols">
@@ -263,7 +268,8 @@ footer.site-footer .sf-copy{margin:0;padding-top:26px;text-align:center;color:#a
    <li><kbd>Colors → Desaturate → Desaturate</kbd> <span class="tr">(Цветове → Обезцветяване)</span> – прави слоя черно-бял.</li></ul></div>
   <div class="hand"><b>📤 Предайте:</b> <i>kola_sinya.png</i>, <i>kola_akcent.xcf</i>, <i>kola_akcent.png</i></div>
  </div>
- <div class="sticky"><div class="scr ev"><img id="i6" alt="Червена кола на улица до червена пощенска кутия"><a class="dl" id="d6" download="kola.png">Изтегли kola.png</a></div></div>
+ <div><div class="scr ev"><img id="i6" alt="Червена кола на улица до червена пощенска кутия"><a class="dl" id="d6" download="kola.png">Изтегли kola.png</a></div>
+  <div class="scr demo"><b>✅ Така трябва да изглежда готовото</b><p class="small" style="color:#ccc;margin:8px 0 4px">Вариант А – kola_sinya.png</p><div class="nosave"><canvas id="ok5a" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#ccc;margin:8px 0 4px">Вариант Б – kola_akcent.png</p><div class="nosave"><canvas id="ok5b" aria-label="Образец на готовото изображение"></canvas></div><p class="small" style="color:#aaa;margin:6px 0 0">Образец за сравнение – не се изтегля. Направете го сами в GIMP.</p></div></div>
 </div></section>
 
 <section class="band ex" id="quiz"><div class="wrap">
@@ -312,6 +318,11 @@ U3.fonts().then(()=>{
   const order=['stara_snimka.png','ezero.jpg','slanchogled.jpg','stsena.jpg','kitara.png','kola.png'];
   files.sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]));
   const a=$('#dAll');a.href=URL.createObjectURL(U3.zip(files))},50);
+ /* образци на готовото – само за гледане, с надпис ОБРАЗЕЦ */
+ setTimeout(()=>{const show=(id,c)=>{const t=$('#'+id);t.width=c.width;t.height=c.height;t.getContext('2d').drawImage(c,0,0);U3.wm(t)};
+  show('ok1',U3.oldFixed());show('ok2',U3.lake(true));show('ok3a',U3.sunWeb());show('ok3b',U3.sunAvatar());show('ok3c',U3.sunFrame());
+  show('ok4',U3.poster());show('ok5a',U3.streetBlue());show('ok5b',U3.streetSplash());
+  document.querySelectorAll('.nosave').forEach(n=>{n.addEventListener('contextmenu',e=>e.preventDefault());n.addEventListener('dragstart',e=>e.preventDefault())})},100);
  $('#dAll').addEventListener('click',e=>{if($('#dAll').getAttribute('href')=='#')e.preventDefault()});
 });
 </script>
