@@ -99,3 +99,85 @@ body.clean footer.site-footer .sf-links a:hover{color:#1A1A1A}
 }
 @media (prefers-reduced-motion:reduce){body.theme-12klas.clean .sc,body.theme-12klas.clean .kcard,body.theme-12klas.clean .course{transition:none}}
 body.theme-12klas.clean nav>*,body.theme-12klas.clean #nav>*{flex:0 0 auto!important;width:auto!important}
+
+/* =====================================================================
+   Цвят и дълбочина (втора версия): всяка страница има свой цвят --m
+   (наситен), --m2 (за преливането в банера) и --ms (мек пастелен фон).
+   ===================================================================== */
+body.theme-12klas.clean{--m:#EA580C;--m2:#F97316;--ms:#FFEDD5;--mb:#FED7AA;
+  --shadow:0 1px 2px rgba(26,26,26,.05),0 6px 20px -8px rgba(26,26,26,.12);
+  --shadow-lg:0 2px 4px rgba(26,26,26,.05),0 18px 40px -14px rgba(26,26,26,.22)}
+body.theme-12klas.clean.page-klas.page-klas{--m:#1D4ED8;--m2:#3B82F6;--ms:#DBEAFE;--mb:#BFDBFE}
+body.theme-12klas.clean.page-mm{--m:#EA580C;--m2:#FB923C;--ms:#FFEDD5;--mb:#FED7AA}
+body.theme-12klas.clean.page-data{--m:#0F766E;--m2:#14B8A6;--ms:#CCFBF1;--mb:#99F6E4}
+body.theme-12klas.clean.page-web{--m:#6D28D9;--m2:#A855F7;--ms:#EDE9FE;--mb:#DDD6FE}
+body.theme-12klas.clean.page-ikt{--m:#BE123C;--m2:#F43F5E;--ms:#FFE4E6;--mb:#FECDD3}
+body.theme-12klas.clean.page-ip{--m:#0369A1;--m2:#0EA5E9;--ms:#E0F2FE;--mb:#BAE6FD}
+body.theme-12klas.clean.page-k11{--m:#4338CA;--m2:#6366F1;--ms:#E0E7FF;--mb:#C7D2FE}
+body.theme-12klas.clean.page-k12{--m:#7E22CE;--m2:#DB2777;--ms:#F3E8FF;--mb:#E9D5FF}
+body.theme-12klas.clean.page-igri{--m:#C2410C;--m2:#F59E0B;--ms:#FEF3C7;--mb:#FDE68A}
+
+/* хедър: цветна черта и цветно „Начало“ в менюто */
+body.theme-12klas.clean header .ht p::before{width:48px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--m),var(--m2))}
+body.theme-12klas.clean nav .grp.on,body.theme-12klas.clean nav .grp[aria-expanded="true"]{color:var(--m);background:var(--ms);border-color:var(--mb)}
+body.theme-12klas.clean nav>a:hover,body.theme-12klas.clean nav .grp:hover{color:var(--m);background:var(--ms)}
+
+/* наситен цветен банер с бял текст и контрастен бутон */
+body.theme-12klas.clean .hero,body.theme-12klas.clean .intro,body.theme-12klas.clean .khero{position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(135deg,var(--m) 0%,var(--m2) 100%)!important;color:#fff;border:0;border-radius:20px;
+  box-shadow:0 24px 48px -24px var(--m);padding:clamp(32px,5vw,56px)}
+body.theme-12klas.clean .hero::before,body.theme-12klas.clean .intro::before,body.theme-12klas.clean .khero::before{
+  content:"";display:block;position:absolute;z-index:-1;right:-80px;top:-120px;width:360px;height:360px;border-radius:50%;
+  background:rgba(255,255,255,.12);box-shadow:-120px 220px 0 -40px rgba(255,255,255,.08)}
+body.theme-12klas.clean .hero::after,body.theme-12klas.clean .intro::after,body.theme-12klas.clean .khero::after{
+  content:"";display:block;position:absolute;z-index:-1;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(100deg,transparent 45%,#000 100%);mask-image:linear-gradient(100deg,transparent 45%,#000 100%)}
+body.theme-12klas.clean .hero h2,body.theme-12klas.clean .intro h2,body.theme-12klas.clean .khero h2{color:#fff;font-weight:800;font-size:clamp(24px,3.4vw,36px);letter-spacing:-.025em;max-width:30ch}
+body.theme-12klas.clean .hero p,body.theme-12klas.clean .intro p,body.theme-12klas.clean .khero p{color:rgba(255,255,255,.9);font-size:17px}
+body.theme-12klas.clean .hero p b,body.theme-12klas.clean .intro p b,body.theme-12klas.clean .khero p b{color:#fff}
+body.theme-12klas.clean .hero a,body.theme-12klas.clean .intro a{color:#fff}
+body.theme-12klas.clean .khero .ktag{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);padding:7px 12px;border-radius:99px}
+body.theme-12klas.clean .hero button,body.theme-12klas.clean .kbtn{background:#fff;color:var(--m);font-weight:700;padding:14px 24px;border-radius:12px;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+body.theme-12klas.clean .hero button:hover,body.theme-12klas.clean .kbtn:hover{background:#fff;color:var(--m);transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(0,0,0,.45)}
+
+/* карти: сянка, цветно квадратче за иконата, цветна линия отгоре при посочване */
+body.theme-12klas.clean .sc,body.theme-12klas.clean .kcard,body.theme-12klas.clean .course{--c:var(--m);--cs:var(--ms);--cb:var(--mb);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+body.theme-12klas.clean .sc::before,body.theme-12klas.clean .kcard::before,body.theme-12klas.clean .course::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+body.theme-12klas.clean .sc[onclick]:hover,body.theme-12klas.clean .kcard:hover,body.theme-12klas.clean .course:hover{border-color:var(--cb);box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+body.theme-12klas.clean .sc[onclick]:hover::before,body.theme-12klas.clean .kcard:hover::before,body.theme-12klas.clean .course:hover::before{transform:scaleX(1)}
+body.theme-12klas.clean .sc .mk,body.theme-12klas.clean .kcard .kic,body.theme-12klas.clean .course .ic{display:inline-grid!important;place-items:center;justify-content:center!important;align-content:center!important;width:52px!important;height:52px!important;border-radius:14px!important;background:var(--cs)!important;color:var(--c)!important;margin-bottom:20px!important;transition:transform .2s}
+body.theme-12klas.clean .sc:not([onclick]) .mk{width:44px!important;height:44px!important;border-radius:12px!important}
+body.theme-12klas.clean .sc .mk svg.ln,body.theme-12klas.clean .kic svg.ln,body.theme-12klas.clean .course .ic svg.ln{width:26px;height:26px}
+body.theme-12klas.clean .sc[onclick]:hover .mk,body.theme-12klas.clean .kcard:hover .kic,body.theme-12klas.clean .course:hover .ic{transform:rotate(-6deg) scale(1.06)}
+body.theme-12klas.clean .sc .tx span[style*="font-weight"],body.theme-12klas.clean .kgo,body.theme-12klas.clean .course .go{color:var(--c)!important;font-weight:700}
+body.theme-12klas.clean .course .tags span{background:var(--cs);border-color:var(--cb);color:var(--c)}
+/* 10. клас: всеки раздел със свой цвят */
+body.theme-12klas.clean .kcard.s0{--c:#475569;--cs:#F1F5F9;--cb:#CBD5E1}
+body.theme-12klas.clean .kcard.s1{--c:#7C3AED;--cs:#EDE9FE;--cb:#DDD6FE}
+body.theme-12klas.clean .kcard.s2{--c:#2563EB;--cs:#DBEAFE;--cb:#BFDBFE}
+body.theme-12klas.clean .kcard.s3{--c:#16A34A;--cs:#DCFCE7;--cb:#BBF7D0}
+body.theme-12klas.clean .kcard.s5{--c:#0F766E;--cs:#CCFBF1;--cb:#99F6E4}
+body.theme-12klas.clean .kcard.s4{--c:#EA580C;--cs:#FFEDD5;--cb:#FED7AA}
+/* 11. и 12. клас: модулите в цвета си */
+body.theme-12klas.clean .course[href*="danni"]{--c:#0F766E;--cs:#CCFBF1;--cb:#99F6E4}
+body.theme-12klas.clean .course[href*="multimedia"]{--c:#EA580C;--cs:#FFEDD5;--cb:#FED7AA}
+body.theme-12klas.clean .course[href*="web"]{--c:#7C3AED;--cs:#EDE9FE;--cb:#DDD6FE}
+body.theme-12klas.clean .course[href*="ikt"]{--c:#E11D48;--cs:#FFE4E6;--cb:#FECDD3}
+body.theme-12klas.clean .course[href*="interaktivni"]{--c:#0284C7;--cs:#E0F2FE;--cb:#BAE6FD}
+/* „Какво ще можеш“: редуващи се цветове */
+body.theme-12klas.clean .sc:not([onclick]):nth-child(4n+1){--c:#2563EB;--cs:#DBEAFE}
+body.theme-12klas.clean .sc:not([onclick]):nth-child(4n+2){--c:#16A34A;--cs:#DCFCE7}
+body.theme-12klas.clean .sc:not([onclick]):nth-child(4n+3){--c:#D97706;--cs:#FEF3C7}
+body.theme-12klas.clean .sc:not([onclick]):nth-child(4n+4){--c:#DB2777;--cs:#FCE7F3}
+
+/* факти и бележки със сянка и цветен акцент */
+body.theme-12klas.clean .fact{border-radius:14px;box-shadow:var(--shadow);border-left:4px solid var(--m)}
+body.theme-12klas.clean .facts .fact{border-left:1px solid var(--line)}
+body.theme-12klas.clean .fact .yr{display:inline-block;background:var(--ms);color:var(--m);padding:4px 10px;border-radius:99px}
+body.theme-12klas.clean .facts .fact:nth-child(3n+2) .yr{background:#EDE9FE;color:#6D28D9}
+body.theme-12klas.clean .facts .fact:nth-child(3n) .yr{background:#DCFCE7;color:#15803D}
+body.theme-12klas.clean .knote{border-left:4px solid #F59E0B;background:#FFFBEB;border-color:#FDE68A}
+body.theme-12klas.clean main h3,body.theme-12klas.clean .sec-title{border-bottom:0;font-weight:800}
+body.theme-12klas.clean .profiles,body.theme-12klas.clean .kabout{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:clamp(22px,3vw,32px)}
+@media (prefers-reduced-motion:reduce){body.theme-12klas.clean .sc::before,body.theme-12klas.clean .kcard::before,body.theme-12klas.clean .course::before{transition:none}}
