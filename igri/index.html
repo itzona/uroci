@@ -24,6 +24,9 @@ body.page-index .site-footer{margin-top:auto}
 .klas-menu button:hover{border-color:#94a3b8}
 .klas-menu button[aria-pressed=true]{background:#1e293b;border-color:#1e293b;color:#fff}
 .course[hidden]{display:none}
+/* цвят на картите по класа: 11. клас – индиго, 12. клас – лилаво */
+body.theme-12klas.clean .course[data-klas="11"]{--c:#4338CA;--cs:#E0E7FF;--cb:#C7D2FE}
+body.theme-12klas.clean .course[data-klas="12"]{--c:#7E22CE;--cs:#F3E8FF;--cb:#E9D5FF}
 /* ===== плаващи елементи: игри и забавление (вместо кодовите тагове) ===== */
 body.page-igri::before,body.page-igri::after{content:none}
 .fun-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}

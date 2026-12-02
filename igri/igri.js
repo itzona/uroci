@@ -29,6 +29,15 @@
           : b.classList.contains('ig-agent') ? [q('main>header')]
           : [q('.w>header')];
     h.forEach(function (e) { if (e) e.classList.add('ig-banner'); });
+    // етикет с класа: „Изчезналото USB“ е за 11. клас, останалите игри – за 12. клас
+    var t = h[0], hd = t && (t.matches('h1') ? t : t.querySelector('h1'));
+    if (hd && !document.querySelector('.ig-klas')) {
+      var s = document.createElement('span');
+      s.className = 'ig-klas';
+      s.textContent = (b.classList.contains('ig-usb') ? '11' : '12') + ' клас · Игра';
+      if (b.classList.contains('ig-usb')) { var st = t.querySelector('.stamp'); (st || hd).insertAdjacentElement(st ? 'afterend' : 'beforebegin', s); }
+      else hd.insertBefore(s, hd.firstChild);
+    }
   }
   var pend = false;
   function run() { banner(); strip(document); }
