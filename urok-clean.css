@@ -89,3 +89,17 @@ html.uc body:not(.lbg-box):not(.clean) header.band>.wrap .num{display:inline-blo
 html.uc body:not(.lbg-box):not(.clean) main>.band>.wrap{border-radius:20px;box-shadow:var(--uc-shadow)}
 html.uc .itz-lhdr nav{display:flex!important;flex-direction:row!important}
 @media(max-width:640px){html.uc .itz-lhdr nav :is(a.grp,button.grp){padding:8px 8px;font-size:13px}html.uc .itz-lhdr header{padding:24px 16px 12px!important}html.uc .itz-lhdr.itz-same .wrap{padding:0 16px}}
+
+/* цветната заглавна лента – заоблена кутия с отстояние от краищата (както в 9. клас и Мултимедия), не до края на екрана */
+html.uc body.lbg-box .hero{width:min(1132px,calc(100% - 48px));margin:24px auto 0!important;border-radius:20px;
+  padding-left:clamp(22px,4vw,48px)!important;padding-right:clamp(22px,4vw,48px)!important;
+  box-shadow:0 24px 48px -24px var(--acc,#1D4ED8)}
+html.uc body.lbg-box .hero>.wrap{max-width:none}
+html.uc body.lbg-box .hero+nav,html.uc body.lbg-box .hero~nav:first-of-type{margin-top:16px}
+@media(max-width:640px){html.uc body.lbg-box .hero{width:calc(100% - 32px);margin-top:16px!important;border-radius:16px}}
+/* „Стартъп за 4 седмици“ (12-klas/ikt/startap.html) – цветният хедър също е кутия */
+html.uc body:not(.lbg-box):not(.clean)>header:not(.band){position:relative;isolation:isolate;overflow:hidden;width:min(1132px,calc(100% - 48px));margin:24px auto 0;border-radius:20px;
+  padding-left:clamp(22px,4vw,48px);padding-right:clamp(22px,4vw,48px);box-shadow:0 24px 48px -24px rgba(26,26,26,.5);
+  background-image:linear-gradient(135deg,transparent 0%,rgba(255,255,255,.16) 100%)}
+html.uc body:not(.lbg-box):not(.clean)>header:not(.band)>.wrap{max-width:none}
+@media(max-width:640px){html.uc body:not(.lbg-box):not(.clean)>header:not(.band){width:calc(100% - 32px);margin-top:16px;border-radius:16px}}
