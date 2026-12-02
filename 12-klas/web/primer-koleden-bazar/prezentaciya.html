@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Презентация – Коледен базар 2026</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f172a;font-family:Arial,Helvetica,sans-serif;color:#1e293b}
+.deck{position:relative;width:min(100vw,calc((100vh - 52px)*16/9));aspect-ratio:16/9;margin:0 auto;container-type:inline-size}
+.s{position:absolute;inset:0;background:#fff;display:none;padding:4.5cqw 5.5cqw;overflow:hidden}
+.s.on{display:flex;flex-direction:column}
+.s::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.2cqw;background:#b91c1c}
+h1{font-size:5.2cqw;margin:0 0 1.5cqw;color:#b91c1c}
+h2{font-size:3.4cqw;margin:0 0 2cqw;color:#b91c1c}
+p,li,td,th{font-size:1.9cqw;line-height:1.45}
+ul{margin:0;padding-left:2.4cqw}li{margin:.5cqw 0}
+.two{display:flex;gap:3cqw;align-items:flex-start;flex:1;min-height:0}
+.two>div{flex:1}
+.two img{width:58cqw;max-height:36cqw;object-fit:contain;object-position:left top;border:1px solid #cbd5e1;border-radius:.6cqw;box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.12)}
+.big{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.big img{max-width:100%;max-height:34cqw;border:1px solid #cbd5e1;border-radius:.6cqw}
+.cap{font-size:1.5cqw;color:#64748b;margin-top:1cqw;text-align:center}
+code,pre{font-family:Consolas,monospace;background:#f1f5f9;border-radius:.4cqw}
+code{padding:0 .4cqw;font-size:1.7cqw}
+pre{font-size:1.7cqw;padding:1.4cqw 2cqw;margin:0;line-height:1.5}
+table{border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:.6cqw 1.2cqw;text-align:left}th{background:#fee2e2}
+a{color:#1d4ed8}
+.title{justify-content:center;background:linear-gradient(135deg,#7f1d1d,#b91c1c 60%,#15803d)!important;color:#fff}
+.title::before{display:none}.title h1{color:#fff;font-size:6.5cqw}.title p{font-size:2.4cqw;margin:.4cqw 0}
+.num{position:absolute;right:2cqw;bottom:1.4cqw;font-size:1.4cqw;color:#94a3b8}
+.bar{display:flex;justify-content:center;align-items:center;gap:14px;height:52px}
+.bar button{font:inherit;font-size:15px;padding:7px 18px;border-radius:8px;border:0;background:#334155;color:#fff;cursor:pointer}
+.bar button:hover{background:#475569}.bar span{color:#cbd5e1;font-size:14px;min-width:60px;text-align:center}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="s title">
+  <h1>Коледен базар 2026</h1>
+  <p>Мини-уебсайт за училищната коледна инициатива</p>
+  <p style="margin-top:3cqw;opacity:.9">Агенция „Снежинка“ · Мира, Алекс, Ния, Борис · 12. клас</p>
+</section>
+
+<section class="s">
+  <h2>Екип и роли</h2>
+  <table>
+    <tr><th>Член на екипа</th><th>Роля</th><th>Задачи</th></tr>
+    <tr><td>Мира</td><td>Ръководител на проекта</td><td>Kanban дъска, структура на папките, index.html</td></tr>
+    <tr><td>Ния</td><td>Дизайнер и редактор</td><td>графичен модел, текстове, презентация</td></tr>
+    <tr><td>Алекс</td><td>Уеб разработчик</td><td>навигация, order.html (формуляр)</td></tr>
+    <tr><td>Борис</td><td>Уеб разработчик</td><td>program.html (таблици), contacts.html (карта)</td></tr>
+  </table>
+  <p style="margin-top:2cqw">Цел на сайта: да покани ученици и родители на базара и да събере поръчки и доброволци.</p>
+</section>
+
+<section class="s">
+  <h2>Графичен модел (направен в diagrams.net)</h2>
+  <div class="big"><img src="prezentaciya/mockup.svg" alt="Графичен модел на началната страница"></div>
+  <p class="cap">Скица на началната страница: заглавие, меню, снимка, текст и долен колонтитул. Връзка към модела: <a href="#">app.diagrams.net/…</a></p>
+</section>
+
+<section class="s">
+  <h2>Как организирахме работата – Kanban дъска</h2>
+  <div class="big"><img src="prezentaciya/kanban.svg" alt="Kanban дъска в средата на проекта"></div>
+  <p class="cap">Дъската на 10 декември. Учителят е добавен като член. Връзка към дъската: <a href="#">trello.com/b/…</a></p>
+</section>
+
+<section class="s">
+  <h2>Структура на сайта</h2>
+  <div class="two">
+    <div><pre>koleden-bazar/
+├── index.html
+├── program.html
+├── order.html
+├── contacts.html
+└── images/
+    └── elha.svg</pre></div>
+    <div><ul>
+      <li>4 страници, свързани с едно и също меню <code>&lt;nav&gt;</code></li>
+      <li>Само относителни пътища: <code>href="program.html"</code>, <code>src="images/elha.svg"</code></li>
+      <li>Имената на файловете са на латиница, без интервали</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="s">
+  <h2>1. Начало – index.html</h2>
+  <div class="two">
+    <img src="prezentaciya/index.png" alt="Скрийншот на началната страница">
+    <div><ul>
+      <li><code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code> – заглавия</li>
+      <li><code>&lt;p&gt;</code> – кога, къде и за каква кауза</li>
+      <li><code>&lt;img&gt;</code> с <code>alt</code></li>
+      <li><code>&lt;nav&gt;</code> – меню към всички страници</li>
+    </ul><p><a href="index.html" target="_blank">Отвори страницата</a></p></div>
+  </div>
+</section>
+
+<section class="s">
+  <h2>2. Програма – program.html</h2>
+  <div class="two">
+    <img src="prezentaciya/program.png" alt="Скрийншот на страницата с програмата">
+    <div><ul>
+      <li><code>&lt;ul&gt;</code> – какво ще се продава</li>
+      <li><code>&lt;ol&gt;</code> – стъпки за томболата</li>
+      <li><code>&lt;table&gt;</code> с <code>&lt;th&gt;</code> и <code>&lt;td&gt;</code> – програма и цени</li>
+      <li><code>&lt;caption&gt;</code> – надпис на таблицата</li>
+    </ul><p><a href="program.html" target="_blank">Отвори страницата</a></p></div>
+  </div>
+</section>
+
+<section class="s">
+  <h2>3. Поръчка – order.html</h2>
+  <div class="two">
+    <img src="prezentaciya/order.png" alt="Скрийншот на формуляра за поръчка">
+    <div><ul>
+      <li><code>&lt;form&gt;</code> с <code>&lt;label&gt;</code></li>
+      <li><code>&lt;input type="text"&gt;</code> и <code>type="email"</code></li>
+      <li><code>&lt;select&gt;</code> – какво иска потребителят</li>
+      <li>радио бутони за плащане и бутон „Изпрати“</li>
+    </ul><p><a href="order.html" target="_blank">Отвори страницата</a></p></div>
+  </div>
+</section>
+
+<section class="s">
+  <h2>4. Контакти – contacts.html</h2>
+  <div class="two">
+    <img src="prezentaciya/contacts.png" alt="Скрийншот на страницата с контакти">
+    <div><ul>
+      <li><code>mailto:</code> – отваря ново писмо</li>
+      <li><code>tel:</code> – набира номера от телефон</li>
+      <li><code>&lt;iframe&gt;</code> – вградена карта от Google Maps</li>
+    </ul><p><a href="contacts.html" target="_blank">Отвори страницата</a></p></div>
+  </div>
+</section>
+
+<section class="s">
+  <h2>Кръстосана проверка (Peer Review)</h2>
+  <table>
+    <tr><th>Какво намерихме</th><th>Как го поправихме</th></tr>
+    <tr><td>Връзката „Контакти“ водеше към <code>Contacts.html</code></td><td>поправихме името с малки букви</td></tr>
+    <tr><td>Снимката беше с път <code>C:\Users\…</code></td><td>сложихме я в <code>images/</code> с относителен път</td></tr>
+    <tr><td>Незатворен <code>&lt;/li&gt;</code> в program.html</td><td>валидаторът го показа – затворихме го</td></tr>
+    <tr><td>Радио бутоните с различно <code>name</code></td><td>дадохме им едно и също <code>name</code></td></tr>
+  </table>
+</section>
+
+<section class="s">
+  <h2>Какво научихме</h2>
+  <ul>
+    <li><b>Най-трудно:</b> вграждането на картата и пътищата до снимките.</li>
+    <li><b>Kanban дъската</b> ни помогна да виждаме кой по какво работи и какво остава.</li>
+    <li><b>Проверката</b> от друг член на екипа намери грешки, които авторът не беше видял.</li>
+    <li><b>Следващ път:</b> ще добавим CSS – цветове и снежинки.</li>
+  </ul>
+</section>
+
+<section class="s title">
+  <h1>Благодарим!</h1>
+  <p>Сайт: <a style="color:#fff" href="index.html" target="_blank">index.html</a> · Дъска: trello.com/b/… · Модел: app.diagrams.net/…</p>
+  <p style="margin-top:2cqw;opacity:.9">Въпроси?</p>
+</section>
+
+</div>
+<div class="bar"><button id="pr" aria-label="Предишен слайд">← Назад</button><span id="cn"></span><button id="nx" aria-label="Следващ слайд">Напред →</button></div>
+<script>
+const S=[...document.querySelectorAll('.s')];let i=0;
+S.forEach((s,k)=>{if(k){const n=document.createElement('div');n.className='num';n.textContent=k+1;s.appendChild(n)}});
+function show(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,j)=>s.classList.toggle('on',j==i));document.getElementById('cn').textContent=(i+1)+' / '+S.length}
+document.getElementById('pr').onclick=()=>show(i-1);document.getElementById('nx').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='PageDown'||e.key==' '){e.preventDefault();show(i+1)}if(e.key=='ArrowLeft'||e.key=='PageUp'){e.preventDefault();show(i-1)}});
+document.getElementById('deck').addEventListener('click',e=>{if(!e.target.closest('a'))show(i+1)});
+show(0);
+</script>
+</body>
+</html>

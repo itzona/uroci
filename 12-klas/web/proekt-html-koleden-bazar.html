@@ -26,7 +26,7 @@
   <main id="main">
 <h2>Екипен проект: сайт за училищен коледен базар</h2>
 <p>Работите в малки екипи по <b>3–4 души</b>. Всеки екип е <b>дигитална агенция</b>, която трябва да изгради мини-уебсайт от <b>4 свързани HTML страници</b> за коледна инициатива на училището – базар, благотворителна разпродажба или записване на доброволци.</p>
-<p>Проектът има две части: първо организирате работата си на <b>Kanban дъска</b>, а след това пишете кода с наученото досега по HTML. Към всяка част има <b>подсказки</b> с връзки към уроците, в които е обяснено как се прави.</p>
+<p>Проектът има две части: първо организирате работата си на <b>Kanban дъска</b> и правите <b>графичен модел</b> на страниците, а след това пишете кода с наученото досега по HTML. Накрая представяте работата си с <b>презентация</b>. Към всяка част има <b>подсказки</b> с връзки към уроците, в които е обяснено как се прави.</p>
 <div class="box"><b>Фокусът е върху чистия семантичен HTML.</b> Не е нужен сложен CSS – важни са правилната структура, работещите връзки и всички изискани елементи.</div>
 
 <h3 id="kanban">Част 1: Управление на проекта (Trello / Notion / Jira)</h3>
@@ -50,12 +50,34 @@
 <h3 id="kartichki">Задачи (тикети) за дъската</h3>
 <p>Ето задачите, които трябва да бъдат разпределени между членовете на екипа. Можете да ги разделите и на по-малки карти.</p>
 <table class="t"><tr><th>№</th><th>Задача</th><th>Подсказка</th></tr>
-<tr><td>1</td><td>Създаване на структурата на папките и <code>index.html</code></td><td><a href="#papki">Структура на папките</a> · <a href="urok-9-parva-html-stranica.html">Първата ми HTML страница</a></td></tr>
-<tr><td>2</td><td>Навигационно меню, което работи между всички страници</td><td><a href="#menu">Навигационно меню</a> · <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">Хипервръзки</a> · <a href="urok-15-semantichna-struktura.html#semantika">&lt;nav&gt;</a></td></tr>
-<tr><td>3</td><td>Събиране и оптимизиране на коледни изображения и текстове</td><td><a href="urok-12-izobrazheniya.html#img">Изображения</a> · <a href="urok-2-avtorski-prava.html#cc">Авторски права и Creative Commons</a></td></tr>
-<tr><td>4</td><td>Страница с програма/график (с <code>&lt;table&gt;</code>)</td><td><a href="#s2">Страница 2</a> · <a href="urok-13-tablici.html">Таблици</a></td></tr>
-<tr><td>5</td><td>Форма за поръчка или записване на доброволци (<code>&lt;form&gt;</code>)</td><td><a href="#s3">Страница 3</a> · <a href="urok-18-formulyari.html">Формуляри</a></td></tr>
-<tr><td>6</td><td>Кръстосана проверка (Peer Review) за счупени линкове и валиден HTML</td><td><a href="#review">Peer Review</a> · <a href="urok-9-parva-html-stranica.html#tagove">Двойни и единични тагове</a></td></tr></table>
+<tr><td>1</td><td>Графичен модел (wireframe / mockup) на 4-те страници</td><td><a href="#model">Графичен модел</a> · <a href="urok-6-wireframe-i-dostapnost.html">Wireframe</a> · <a href="urok-7-mockup-i-dizayn.html#etapi">Mockup</a></td></tr>
+<tr><td>2</td><td>Създаване на структурата на папките и <code>index.html</code></td><td><a href="#papki">Структура на папките</a> · <a href="urok-9-parva-html-stranica.html">Първата ми HTML страница</a></td></tr>
+<tr><td>3</td><td>Навигационно меню, което работи между всички страници</td><td><a href="#menu">Навигационно меню</a> · <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">Хипервръзки</a> · <a href="urok-15-semantichna-struktura.html#semantika">&lt;nav&gt;</a></td></tr>
+<tr><td>4</td><td>Събиране и оптимизиране на коледни изображения и текстове</td><td><a href="urok-12-izobrazheniya.html#img">Изображения</a> · <a href="urok-2-avtorski-prava.html#cc">Авторски права и Creative Commons</a></td></tr>
+<tr><td>5</td><td>Страница с програма/график (с <code>&lt;table&gt;</code>)</td><td><a href="#s2">Страница 2</a> · <a href="urok-13-tablici.html">Таблици</a></td></tr>
+<tr><td>6</td><td>Форма за поръчка или записване на доброволци (<code>&lt;form&gt;</code>)</td><td><a href="#s3">Страница 3</a> · <a href="urok-18-formulyari.html">Формуляри</a></td></tr>
+<tr><td>7</td><td>Кръстосана проверка (Peer Review) за счупени линкове и валиден HTML</td><td><a href="#review">Peer Review</a> · <a href="urok-9-parva-html-stranica.html#tagove">Двойни и единични тагове</a></td></tr>
+<tr><td>8</td><td>Подготовка на презентацията със скрийншоти и връзки</td><td><a href="#prezentaciya">Презентация</a> · <a href="#primer">Пример</a></td></tr></table>
+
+<h3 id="model">Графичен модел на сайта</h3>
+<p>Преди кода екипът прави <b>графичен модел</b> – как ще изглежда всяка страница: къде е заглавието, менюто, снимката, таблицата, формулярът. Така всички в екипа работят по една и съща идея.</p>
+<ul>
+<li><b>Wireframe (схема)</b> на всяка от 4-те страници – с правоъгълници и надписи кой HTML елемент къде е.</li>
+<li><b>Mockup (графичен модел)</b> поне на началната страница – с цветове, шрифт и истински текст.</li>
+<li>Връзка към модела или изображение от него се слага в описанието на картата в дъската и в презентацията.</li>
+</ul>
+<table class="t"><tr><th>Инструмент</th><th>За какво е подходящ</th></tr>
+<tr><td><a href="https://app.diagrams.net/" target="_blank" rel="noopener">diagrams.net (draw.io)</a></td><td>безплатен, без регистрация; има готови фигури за wireframe (Other → Mockups); запазва се в Google Drive или на компютъра</td></tr>
+<tr><td><a href="https://www.figma.com/" target="_blank" rel="noopener">Figma</a></td><td>професионален инструмент за дизайн; целият екип работи едновременно по един файл; безплатен с образователен акаунт</td></tr>
+<tr><td><a href="https://penpot.app/" target="_blank" rel="noopener">Penpot</a></td><td>безплатна алтернатива на Figma с отворен код, работи в браузъра</td></tr>
+<tr><td><a href="https://excalidraw.com/" target="_blank" rel="noopener">Excalidraw</a></td><td>бърза скица „на ръка“ – удобна за първия wireframe</td></tr>
+<tr><td><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a></td><td>лесен за mockup с цветове и снимки; там може да се направи и презентацията</td></tr></table>
+<div class="box">Може и на <b>хартия</b> – тогава снимайте скицата и я качете в дъската и в презентацията.</div>
+<details><summary>Подсказка: как се прави wireframe и mockup</summary><ul>
+<li>Какво е wireframe и какво съдържа – <a href="urok-6-wireframe-i-dostapnost.html">„Схема на уеб страница (wireframe) и достъпност“</a>.</li>
+<li>Етапи при създаване на графичен модел – <a href="urok-7-mockup-i-dizayn.html#etapi">„Графичен модел (mockup)“</a>; избор на цветове – <a href="urok-7-mockup-i-dizayn.html#cvetove">Цветова схема</a>; подредба – <a href="urok-7-mockup-i-dizayn.html#podredba">Подредба и секции</a>.</li>
+<li>Как изглежда готов модел – виж слайд 3 от <a href="#primer">примерната презентация</a>.</li>
+</ul></details>
 
 <h3 id="papki">Структура на папките</h3>
 <p>Всички файлове на сайта са в <b>една папка</b>. Снимките се събират в подпапка <code>images</code>. Имената на файловете са на латиница, с малки букви и без интервали.</p>
@@ -93,6 +115,7 @@
 
 <h3 id="html">Част 2: Технически изисквания (базов HTML)</h3>
 <table class="t"><tr><th>Страница</th><th>Задължителни HTML елементи</th></tr>
+<tr><td>0. Графичен модел</td><td>wireframe на 4-те страници и mockup на началната (diagrams.net, Figma, Penpot, Canva или хартия) – <a href="#model">виж по-горе</a></td></tr>
 <tr><td>1. Начало (<code>index.html</code>)</td><td>заглавия <code>&lt;h1&gt;</code>–<code>&lt;h3&gt;</code>, параграфи, тематично изображение (<code>&lt;img&gt;</code> с <code>alt</code>), навигация (<code>&lt;nav&gt;</code>)</td></tr>
 <tr><td>2. Каталог / Програма (<code>program.html</code>)</td><td>подредени и неподредени списъци (<code>&lt;ol&gt;</code>, <code>&lt;ul&gt;</code>), таблица (<code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>) с часове, събития или цени</td></tr>
 <tr><td>3. Записване / Поръчка (<code>order.html</code>)</td><td>формуляр (<code>&lt;form&gt;</code>) с текстови полета (<code>&lt;input&gt;</code>), падащо меню (<code>&lt;select&gt;</code>), радио бутони и бутон за изпращане</td></tr>
@@ -166,12 +189,37 @@
 <li>Как таговете се влагат един в друг като дърво – <a href="urok-17-meta-tagove-i-dom.html#dom">„HTML дърво (DOM)“</a>.</li>
 </ul></details>
 
+<h3 id="prezentaciya">Презентация</h3>
+<p>Всеки екип представя проекта пред класа с <b>презентация</b> (Google Slides, PowerPoint или Canva) – около 5 минути. Презентацията съдържа:</p>
+<ol>
+<li><b>Заглавен слайд</b> – име на сайта, име на агенцията и членовете на екипа.</li>
+<li><b>Екип и роли</b> – кой какво е направил.</li>
+<li><b>Графичен модел</b> – изображение от wireframe/mockup и <b>връзка</b> към него.</li>
+<li><b>Kanban дъската</b> – скрийншоти от началото, средата и края на работата и <b>връзка</b> към дъската.</li>
+<li><b>Структура на сайта</b> – папките и как са свързани страниците.</li>
+<li><b>По един слайд за всяка страница</b> – скрийншот, кратко обяснение какво има на нея и кои HTML елементи са използвани, <b>връзка</b> към страницата.</li>
+<li><b>Peer Review</b> – какви грешки намерихте и как ги поправихте.</li>
+<li><b>Какво научихме</b> – кое беше най-трудно и как го решихте като екип.</li>
+</ol>
+<details><summary>Подсказка: как се прави скрийншот</summary><ul>
+<li><b>Windows:</b> <code>Win + Shift + S</code> – избирате част от екрана и я поставяте в слайда с <code>Ctrl + V</code>.</li>
+<li><b>Mac:</b> <code>Cmd + Shift + 4</code>. <b>Chromebook:</b> <code>Ctrl + Shift + Покажи прозорците</code>.</li>
+<li>Връзка в слайда: маркирате текста → <code>Ctrl + K</code> → поставяте адреса.</li>
+</ul></details>
+
 <h3 id="rubrika">Критерии за оценяване (рубрика)</h3>
 <table class="t"><tr><th>Критерий</th><th>Тежест</th><th>Какво се гледа</th></tr>
-<tr><td>1. Управление на проекта</td><td><b>40%</b></td><td>Учителят е добавен към дъската; всички членове имат назначени задачи; картите са движени реално по дъската (не са преместени наведнъж в последния час); има ясни описания и крайни срокове.</td></tr>
+<tr><td>1. Управление на проекта</td><td><b>40%</b></td><td>Учителят е добавен към дъската; има графичен модел на страниците; всички членове имат назначени задачи; картите са движени реално по дъската (не са преместени наведнъж в последния час); има ясни описания и крайни срокове.</td></tr>
 <tr><td>2. HTML структура и функционалност</td><td><b>40%</b></td><td>Работеща навигация между всички страници (относителни пътища), правилно затворени тагове, използвани всички изискани елементи.</td></tr>
-<tr><td>3. Съдържание и представяне</td><td><b>20%</b></td><td>Креативност на коледната тема, липса на правописни грешки и кратко представяне на процеса на работа пред класа.</td></tr></table>
-<div class="box">При представянето покажете <b>дъската</b> (как са се движили картите), <b>сайта</b> (минете през всички страници от менюто) и разкажете кое е било най-трудно и как сте го решили като екип.</div>
+<tr><td>3. Съдържание и представяне</td><td><b>20%</b></td><td>Креативност на коледната тема, липса на правописни грешки и презентация пред класа със скрийншоти, връзки и обяснение на процеса на работа.</td></tr></table>
+
+<h3 id="primer">Пример: как изглежда готовият проект</h3>
+<p>Това е примерен сайт на измислена агенция „Снежинка“ – само с HTML, без CSS. Менюто работи – щракнете по страниците.</p>
+<div class="pvw"><div class="pvb"><i></i><i></i><i></i><span class="pvt">Коледен базар 2026</span></div><iframe class="pvf" src="primer-koleden-bazar/index.html" style="height:520px" title="Примерен сайт за коледен базар"></iframe></div>
+<p><a href="primer-koleden-bazar/index.html" target="_blank">Отвори примерния сайт в нов раздел</a></p>
+<p style="margin-top:28px">А това е примерната презентация на същия екип. Сменяйте слайдовете с бутоните или със стрелките на клавиатурата.</p>
+<div class="pvw"><div class="pvb"><i></i><i></i><i></i><span class="pvt">Презентация</span></div><iframe class="pvf" src="primer-koleden-bazar/prezentaciya.html" style="height:min(560px,62vw)" title="Примерна презентация"></iframe></div>
+<p><a href="primer-koleden-bazar/prezentaciya.html" target="_blank">Отвори презентацията на цял екран</a></p>
 
 <div class="pager"><a href="urok-18-formulyari.html">← Назад</a><a href="urok-19-css-stilove-i-cvetove.html">Напред →</a></div>
   </main>
