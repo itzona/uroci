@@ -2,11 +2,12 @@
    Всеки урок е отделен файл в тази папка. Преди този скрипт страницата задава
    CUR – номер на урока, броен от 0 (-1 за началната страница на модула).
    Нов урок: добавете ред в P и номера му в r на съответния раздел в G. */
-const G=[{n:"Компютърна графика",ic:"🎨",full:"Растерна графика и обработка на изображения",r:[0,1]}];
+const G=[{n:"Компютърна графика",ic:"🎨",full:"Растерна графика и обработка на изображения",r:[0,1,2]}];
 /* Файл и заглавие на всеки урок (по реда на номерата) */
 const P=[
  ["urok-1-rasterna-grafika.html","Растерна графика, цветове и формати"],
- ["urok-2-gimp-stapka-po-stapka.html","GIMP стъпка по стъпка: от тъмна снимка до фотомонтаж"]
+ ["urok-2-gimp-stapka-po-stapka.html","GIMP стъпка по стъпка: от тъмна снимка до фотомонтаж"],
+ ["urok-3-gimp-uprazhnenie.html","Упражнение в GIMP: почистване, размер, текст и цвят"]
 ];
 const cur=typeof CUR=="number"?CUR:-1;
 /* go(-1) – към началната страница на модула, go(i) – към урок i */
@@ -32,7 +33,7 @@ let lessonInit=false;
 function navLesson(){
   if(!lessonInit){lessonInit=true;
     if(!window.ITZ_HDR){window.ITZ_HDR={render:()=>nav(),title:"Модул 2: Мултимедия",sub:"Профилираната подготовка по информационни технологии (ИТ) за 11. клас",home:"index.html",type:"mm",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261231";document.head.appendChild(hs)}
-    {const LB={"0": ["px", "Пиксел", "Растер", "Вектор", "RGB", "CMYK", "dpi", "ppi", "24 bit", "#FF8000", "PNG", "JPG", "GIF", "SVG"], "1": ["GIMP", "Слоеве", "Маска", "Levels", "Crop", "Blur", "Opacity", "XCF", "PNG", "Shift+M", "Ctrl+Z", "Fuzzy Select"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["px", "RGB", "PNG", "JPG", "GIMP"];const ns=document.createElement("style");ns.textContent="body::before,body::after{display:none}";document.head.appendChild(ns);const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261230b";document.head.appendChild(bs)}
+    {const LB={"0": ["px", "Пиксел", "Растер", "Вектор", "RGB", "CMYK", "dpi", "ppi", "24 bit", "#FF8000", "PNG", "JPG", "GIF", "SVG"], "1": ["GIMP", "Слоеве", "Маска", "Levels", "Crop", "Blur", "Opacity", "XCF", "PNG", "Shift+M", "Ctrl+Z", "Fuzzy Select"], "2": ["Clone", "Heal", "Scale Image", "Canvas Size", "1:1", "Text", "Hue", "Drop Shadow", "1200 px", "400 × 400", "XCF", "Ctrl+клик"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["px", "RGB", "PNG", "JPG", "GIMP"];const ns=document.createElement("style");ns.textContent="body::before,body::after{display:none}";document.head.appendChild(ns);const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261230b";document.head.appendChild(bs)}
   }
   const el=document.getElementById("itznav");if(el)el.innerHTML=menuHTML();
 }
