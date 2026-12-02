@@ -22,8 +22,8 @@ const items=g=>g.r.map(i=>`<a class="${i==cur?'on':''}" href="${P[i][0]}"${i==cu
 
 /* Началната страница на модула ползва общия стил (style.css). */
 /* менюто – еднакво на началната страница на модула и в уроците */
-const menuHTML=()=>'<a class="grp home" href="https://itzona.github.io/">🏠 Начало</a><a class="grp cls" href="../index.html">🎓 11. клас</a>'+G.map((g,gi)=>
-    `<div class="dd"><button class="grp ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.ic} ${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("");
+const menuHTML=()=>'<a class="grp home" href="https://itzona.github.io/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Начало</a><a class="grp cls" href="../index.html">11. клас</a>'+G.map((g,gi)=>
+    `<div class="dd"><button class="grp ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("");
 function navIndex(){document.getElementById("nav").innerHTML=menuHTML()}
 
 /* Уроците имат собствено оформление, затова лентата с менютата носи свой стил (с префикс itzb-),
@@ -66,6 +66,3 @@ function quizInit(){
 }
 quizInit();
 
-/* Началната страница на модула: същите плаващи думи като в уроците – в хедъра (зад учителката и учениците)
-   и отстрани, вместо неподвижните думи от style.css. В уроците хедърът е същият, само без рисунките. */
-if(cur<0){window.MODULE_BG=window.MODULE_BG||["px", "RGB", "PNG", "JPG", "GIMP", "SVG", "MP4", "dpi", "#FF8000", "🎬", "🎵"];const ns=document.createElement("style");ns.textContent="body.theme-12klas::before,body.theme-12klas::after{display:none}";document.head.appendChild(ns);const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261230b";document.head.appendChild(bs)}
