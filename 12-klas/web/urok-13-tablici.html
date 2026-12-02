@@ -29,7 +29,7 @@
 <h2>Урок 13: Таблици</h2><p><code>&lt;table&gt;</code> – таблица, <code>&lt;tr&gt;</code> – ред, <code>&lt;td&gt;</code> – клетка, <code>&lt;th&gt;</code> – клетка със заглавие. Рамка се добавя с <code>border</code>.</p>
  <p>Обединяване на клетки: <code>colspan</code> (по колони) и <code>rowspan</code> (по редове).</p>
  <div class="fig"><svg viewBox="0 0 440 190" font-family="Arial" font-size="15" text-anchor="middle"><rect x="10" y="30" width="420" height="40" fill="#c7d2fe" stroke="#3a5a8c"/><text x="75" y="55" font-weight="bold">th Име</text><text x="220" y="55" font-weight="bold">th Клас</text><text x="360" y="55" font-weight="bold">th Оценка</text><rect x="10" y="70" width="420" height="40" fill="#fff" stroke="#3a5a8c"/><text x="75" y="95">td Иван</text><text x="220" y="95">td 12 А</text><text x="360" y="95">td 6</text><rect x="10" y="110" width="420" height="40" fill="#fff" stroke="#3a5a8c"/><text x="75" y="135">td Мария</text><text x="220" y="135">td 12 Б</text><text x="360" y="135">td 5</text><text x="220" y="20" fill="#3a5a8c" font-weight="bold">table</text><text x="220" y="175" fill="#dc2626">всеки хоризонтален ред е един tr</text></svg><small>th = заглавна клетка, td = клетка с данни, tr = целият ред</small></div>
-<h3>Откъде идват имената?</h3>
+<h3 id="tagove">Откъде идват имената?</h3>
 <p>Всеки таг е съкращение от английски израз:</p>
 <table class="t"><tr><th>Таг</th><th>Пълно име</th><th>Значение</th></tr>
 <tr><td>&lt;table&gt;</td><td>table</td><td>цялата таблица</td></tr>
@@ -108,7 +108,7 @@
 
 
 <script>const CUR=5,RAW=false,QUIZ=[{"q":"Кой таг е ред в таблица?","o":["<td>","<tr>","<th>"],"a":1,"w":"<tr> = table row."},{"q":"Кой атрибут обединява клетки по колони?","o":["rowspan","colspan","border"],"a":1,"w":"colspan обединява по хоризонтала."},{"q":"Коя клетка е заглавна?","o":["<th>","<tr>","<table>"],"a":0,"w":"<th> = table header, текстът е удебелен и центриран."},{"q":"Какво означава td?","o":["table data – клетка с данни","table design","text direction"],"a":0,"w":"td = table data, а tr = table row."},{"q":"Кой атрибут задава дебелината на линиите на таблицата?","o":["width","border","align"],"a":1,"w":"border=1 рисува тънка рамка."}];</script>
-<script src="web.js?v=20261202c"></script>
+<script src="web.js?v=20261202d"></script>
 <script src="../../totop.js?v=20261202c" defer></script>
 </body>
 </html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Екипен проект: сайт за коледен базар – Уроци по уеб дизайн</title>
+<link rel="stylesheet" href="../../style.css?v=20261230t">
+<link rel="icon" type="image/svg+xml" href="../../icons/web.svg">
+</head>
+<body class="theme-12klas page-web">
+<header>
+  <div class="ht">
+    <div class="ht-row">
+      <h1 align="center" onclick="go(-1)" title="Към началната страница">Модул 3: Уеб дизайн</h1>
+    </div>
+    <p align="center">Профилираната подготовка по информационни технологии (ИТ) за 12. клас</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main">
+<h2>Екипен проект: сайт за училищен коледен базар</h2>
+<p>Работите в малки екипи по <b>3–4 души</b>. Всеки екип е <b>дигитална агенция</b>, която трябва да изгради мини-уебсайт от <b>4 свързани HTML страници</b> за коледна инициатива на училището – базар, благотворителна разпродажба или записване на доброволци.</p>
+<p>Проектът има две части: първо организирате работата си на <b>Kanban дъска</b>, а след това пишете кода с наученото досега по HTML. Към всяка част има <b>подсказки</b> с връзки към уроците, в които е обяснено как се прави.</p>
+<div class="box"><b>Фокусът е върху чистия семантичен HTML.</b> Не е нужен сложен CSS – важни са правилната структура, работещите връзки и всички изискани елементи.</div>
+
+<h3 id="kanban">Част 1: Управление на проекта (Trello / Notion / Jira)</h3>
+<p>Преди да напишете и един ред код, организирате работата на <b>Kanban дъска</b>. Всяка задача е отделна карта (ticket), която се мести отляво надясно, докато бъде готова.</p>
+<div class="fig"><svg viewBox="0 0 560 210" font-family="Arial" font-size="13" text-anchor="middle"><g font-weight="bold"><rect x="5" y="5" width="104" height="200" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/><text x="57" y="26">Backlog</text><text x="57" y="42" font-weight="normal" font-size="11" fill="#64748b">Идеи</text><rect x="117" y="5" width="104" height="200" rx="10" fill="#eff6ff" stroke="#bfdbfe"/><text x="169" y="26">To Do</text><text x="169" y="42" font-weight="normal" font-size="11" fill="#64748b">За изпълнение</text><rect x="229" y="5" width="104" height="200" rx="10" fill="#fff7ed" stroke="#fed7aa"/><text x="281" y="26">In Progress</text><text x="281" y="42" font-weight="normal" font-size="11" fill="#64748b">В процес</text><rect x="341" y="5" width="104" height="200" rx="10" fill="#faf5ff" stroke="#e9d5ff"/><text x="393" y="26">Review</text><text x="393" y="42" font-weight="normal" font-size="11" fill="#64748b">Проверка на кода</text><rect x="453" y="5" width="102" height="200" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/><text x="504" y="26">Done</text><text x="504" y="42" font-weight="normal" font-size="11" fill="#64748b">Готово</text></g><g font-size="11"><rect x="13" y="54" width="88" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="57" y="72">Снимки от</text><text x="57" y="86">миналия базар</text><rect x="125" y="54" width="88" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="169" y="72">Форма</text><text x="169" y="86">order.html</text><rect x="125" y="100" width="88" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="169" y="118">Контакти</text><text x="169" y="132">contacts.html</text><rect x="237" y="54" width="88" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="281" y="72">Таблица</text><text x="281" y="86">program.html</text><rect x="349" y="54" width="88" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="393" y="72">Меню</text><text x="393" y="86">&lt;nav&gt;</text><rect x="461" y="54" width="86" height="40" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="504" y="72">Папки и</text><text x="504" y="86">index.html</text></g><text x="280" y="190" fill="#3a5a8c" font-weight="bold">картата се мести отляво надясно →</text></svg><small>Пример за Kanban дъска в средата на проекта</small></div>
+<table class="t"><tr><th>Колона</th><th>Какво има в нея</th></tr>
+<tr><td>Backlog (Идеи)</td><td>всички идеи и задачи, за които още не е решено кой и кога ще ги прави</td></tr>
+<tr><td>To Do (За изпълнение)</td><td>задачи с отговорник и срок, които предстои да започнат</td></tr>
+<tr><td>In Progress (В процес)</td><td>задачите, по които някой работи в момента</td></tr>
+<tr><td>Review (Проверка на кода)</td><td>готови задачи, които друг член на екипа проверява</td></tr>
+<tr><td>Done (Готово)</td><td>проверени задачи, които са част от сайта</td></tr></table>
+<p><b>Какво трябва да има всяка карта:</b> ясно заглавие, кратко описание (какво точно трябва да е направено), <b>отговорник</b> и <b>краен срок</b>. Местете картите <b>реално</b>, докато работите – не всички наведнъж в последния час.</p>
+<details><summary>Подсказка: роли, задание и структура на сайта</summary><ul>
+<li>Кой какво прави в екипа – виж <a href="urok-3-etapi-na-sazdavane.html#roli">„Етапи при създаване на уеб сайт“ → Роли в екипа</a>.</li>
+<li>Как се описва какво трябва да прави сайтът (цел, аудитория, срокове) – <a href="urok-4-planirane-i-zadanie.html#zadanie">„Планиране и задание“ → Задание за уеб сайт</a>.</li>
+<li>Как да начертаете връзките между 4-те страници – <a href="urok-5-arhitektura-i-navigaciya.html#strukturi">„Архитектура, структура, навигация“ → Видове структури</a>.</li>
+<li>Скица на всяка страница преди кода – <a href="urok-6-wireframe-i-dostapnost.html">„Схема на уеб страница (wireframe)“</a>.</li>
+</ul></details>
+
+<h3 id="kartichki">Задачи (тикети) за дъската</h3>
+<p>Ето задачите, които трябва да бъдат разпределени между членовете на екипа. Можете да ги разделите и на по-малки карти.</p>
+<table class="t"><tr><th>№</th><th>Задача</th><th>Подсказка</th></tr>
+<tr><td>1</td><td>Създаване на структурата на папките и <code>index.html</code></td><td><a href="#papki">Структура на папките</a> · <a href="urok-9-parva-html-stranica.html">Първата ми HTML страница</a></td></tr>
+<tr><td>2</td><td>Навигационно меню, което работи между всички страници</td><td><a href="#menu">Навигационно меню</a> · <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">Хипервръзки</a> · <a href="urok-15-semantichna-struktura.html#semantika">&lt;nav&gt;</a></td></tr>
+<tr><td>3</td><td>Събиране и оптимизиране на коледни изображения и текстове</td><td><a href="urok-12-izobrazheniya.html#img">Изображения</a> · <a href="urok-2-avtorski-prava.html#cc">Авторски права и Creative Commons</a></td></tr>
+<tr><td>4</td><td>Страница с програма/график (с <code>&lt;table&gt;</code>)</td><td><a href="#s2">Страница 2</a> · <a href="urok-13-tablici.html">Таблици</a></td></tr>
+<tr><td>5</td><td>Форма за поръчка или записване на доброволци (<code>&lt;form&gt;</code>)</td><td><a href="#s3">Страница 3</a> · <a href="urok-18-formulyari.html">Формуляри</a></td></tr>
+<tr><td>6</td><td>Кръстосана проверка (Peer Review) за счупени линкове и валиден HTML</td><td><a href="#review">Peer Review</a> · <a href="urok-9-parva-html-stranica.html#tagove">Двойни и единични тагове</a></td></tr></table>
+
+<h3 id="papki">Структура на папките</h3>
+<p>Всички файлове на сайта са в <b>една папка</b>. Снимките се събират в подпапка <code>images</code>. Имената на файловете са на латиница, с малки букви и без интервали.</p>
+<pre>koleden-bazar/
+├── index.html       ← 1. Начало
+├── program.html     ← 2. Каталог / Програма
+├── order.html       ← 3. Записване / Поръчка
+├── contacts.html    ← 4. Контакти
+└── images/
+    ├── elha.jpg
+    └── podaraci.jpg</pre>
+<p><b>Относителни пътища.</b> Връзките между страниците и пътищата до снимките се пишат <b>спрямо папката на текущия файл</b>, а не с пълен адрес от компютъра (като <code>C:\Users\...</code>) – иначе сайтът няма да работи на друг компютър или в интернет.</p>
+<pre>&lt;a href="program.html"&gt;Програма&lt;/a&gt;               &lt;!-- файл в същата папка --&gt;
+&lt;img src="images/elha.jpg" alt="Украсена елха"&gt;  &lt;!-- файл в подпапка images --&gt;</pre>
+<details><summary>Подсказка: как се прави една HTML страница и как се пишат пътища</summary><ul>
+<li>Основната структура <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code> – <a href="urok-9-parva-html-stranica.html">„Първата ми HTML страница“</a>.</li>
+<li><code>&lt;meta charset="UTF-8"&gt;</code>, за да се вижда кирилицата – <a href="urok-17-meta-tagove-i-dom.html">„Мета тагове и HTML дървото“</a>.</li>
+<li>Път до снимка (<code>src</code>) – <a href="urok-12-izobrazheniya.html#img">„Изображения“ → Атрибути на &lt;img&gt;</a>.</li>
+<li>Връзка към друга страница (<code>href</code>) – <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">„Хипервръзки и списъци“</a>.</li>
+</ul></details>
+
+<h3 id="menu">Навигационно меню</h3>
+<p>Едно и също меню се слага <b>в началото на всяка от 4-те страници</b>, в тага <code>&lt;nav&gt;</code>. Така от всяка страница може да се отиде на всяка друга.</p>
+<pre>&lt;nav&gt;
+  &lt;a href="index.html"&gt;Начало&lt;/a&gt; |
+  &lt;a href="program.html"&gt;Програма&lt;/a&gt; |
+  &lt;a href="order.html"&gt;Поръчка&lt;/a&gt; |
+  &lt;a href="contacts.html"&gt;Контакти&lt;/a&gt;
+&lt;/nav&gt;</pre>
+<details><summary>Подсказка: навигация и семантични тагове</summary><ul>
+<li>Видове навигация и защо менюто трябва да е еднакво навсякъде – <a href="urok-5-arhitektura-i-navigaciya.html#navigaciya">„Архитектура, структура, навигация“ → Видове навигация</a>.</li>
+<li>Таговете <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> – <a href="urok-15-semantichna-struktura.html#semantika">„Контейнери и семантична структура“</a>.</li>
+<li>Как се пише връзка – <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">„Хипервръзки и списъци“ → Хипервръзка</a>.</li>
+</ul></details>
+
+<h3 id="html">Част 2: Технически изисквания (базов HTML)</h3>
+<table class="t"><tr><th>Страница</th><th>Задължителни HTML елементи</th></tr>
+<tr><td>1. Начало (<code>index.html</code>)</td><td>заглавия <code>&lt;h1&gt;</code>–<code>&lt;h3&gt;</code>, параграфи, тематично изображение (<code>&lt;img&gt;</code> с <code>alt</code>), навигация (<code>&lt;nav&gt;</code>)</td></tr>
+<tr><td>2. Каталог / Програма (<code>program.html</code>)</td><td>подредени и неподредени списъци (<code>&lt;ol&gt;</code>, <code>&lt;ul&gt;</code>), таблица (<code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>) с часове, събития или цени</td></tr>
+<tr><td>3. Записване / Поръчка (<code>order.html</code>)</td><td>формуляр (<code>&lt;form&gt;</code>) с текстови полета (<code>&lt;input&gt;</code>), падащо меню (<code>&lt;select&gt;</code>), радио бутони и бутон за изпращане</td></tr>
+<tr><td>4. Контакти (<code>contacts.html</code>)</td><td>вградена карта (<code>&lt;iframe&gt;</code> от Google Maps), връзки за имейл (<code>mailto:</code>) и телефон (<code>tel:</code>)</td></tr></table>
+
+<div class="task" id="s1"><p class="tt">Страница 1: Начало (index.html)</p><ol><li>Меню <code>&lt;nav&gt;</code> към всички страници.</li><li>Главно заглавие <code>&lt;h1&gt;</code> с името на базара и подзаглавия <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>.</li><li>Няколко параграфа <code>&lt;p&gt;</code>: какво е базарът, кога и къде е, за каква кауза се събират средствата.</li><li>Тематично изображение <code>&lt;img&gt;</code> с описателен <code>alt</code>.</li></ol>
+<details><summary>Подсказка</summary><ul>
+<li>Заглавия <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> – <a href="urok-10-tekst-i-formatirane.html#zaglaviya">„Текст: абзаци, заглавия, форматиране“ → Заглавия</a>; параграфи – <a href="urok-10-tekst-i-formatirane.html#abzaci">Абзаци и нов ред</a>.</li>
+<li>Изображение и атрибутът <code>alt</code> – <a href="urok-12-izobrazheniya.html#img">„Изображения“</a>; защо <code>alt</code> е важен за хората с увредено зрение – <a href="urok-6-wireframe-i-dostapnost.html#dostapnost">„Достъпност“</a>.</li>
+<li>Меню – <a href="#menu">Навигационно меню</a> по-горе.</li>
+</ul>
+<pre>&lt;h1&gt;Коледен базар 2026&lt;/h1&gt;
+&lt;img src="images/elha.jpg" alt="Украсена елха в двора на училището" width="400"&gt;
+&lt;h2&gt;Кога и къде?&lt;/h2&gt;
+&lt;p&gt;На 18 декември от 10:00 ч. във фоайето на училището.&lt;/p&gt;</pre></details></div>
+
+<div class="task" id="s2"><p class="tt">Страница 2: Каталог / Програма (program.html)</p><ol><li>Неподреден списък <code>&lt;ul&gt;</code> – например какво ще се продава (картички, сладки, украса).</li><li>Подреден списък <code>&lt;ol&gt;</code> – например стъпките на деня или класирането в конкурс.</li><li>Таблица с часове, събития или цени: заглавен ред с <code>&lt;th&gt;</code> и поне 4 реда с <code>&lt;td&gt;</code>.</li></ol>
+<details><summary>Подсказка</summary><ul>
+<li>Списъци <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code> – <a href="urok-11-hipervrazki-i-spisatsi.html#spisatsi">„Хипервръзки и списъци“ → Списъци</a>.</li>
+<li>Таблица ред по ред, <code>&lt;th&gt;</code>, <code>colspan</code> и оцветяване на ред – <a href="urok-13-tablici.html">„Таблици“</a>.</li>
+</ul>
+<pre>&lt;table border="1" cellpadding="6"&gt;
+  &lt;tr&gt;&lt;th&gt;Час&lt;/th&gt;&lt;th&gt;Събитие&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;10:00&lt;/td&gt;&lt;td&gt;Откриване и коледни песни&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;11:00&lt;/td&gt;&lt;td&gt;Работилница за картички&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre></details></div>
+
+<div class="task" id="s3"><p class="tt">Страница 3: Записване / Поръчка (order.html)</p><ol><li>Формуляр <code>&lt;form&gt;</code> с текстови полета <code>&lt;input&gt;</code> с <code>&lt;label&gt;</code> – име, клас, имейл.</li><li>Падащо меню <code>&lt;select&gt;</code> – например продукт или смяна за доброволците.</li><li>Радио бутони – например „Ще дойда сам/а“ / „Ще дойда с родител“ или начин на плащане.</li><li>Бутон за изпращане.</li></ol>
+<details><summary>Подсказка</summary><ul>
+<li>Как форма изпраща данните (<code>action</code>, <code>name</code>) – <a href="urok-18-formulyari.html#izprashtane">„Формуляри“ → Как форма изпраща данните</a>.</li>
+<li>Текстови полета и <code>&lt;label&gt;</code> – <a href="urok-18-formulyari.html#tekst">Поле за текст</a>.</li>
+<li>Радио бутони (едно и също <code>name</code> в групата) – <a href="urok-18-formulyari.html#radio">Радиобутони</a>.</li>
+<li>Падащо меню <code>&lt;select&gt;</code> и <code>&lt;option&gt;</code> – <a href="urok-18-formulyari.html#select">Падащо меню</a>.</li>
+</ul>
+<pre>&lt;form&gt;
+  &lt;label&gt;Име: &lt;input type="text" name="ime" required&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;Продукт:
+    &lt;select name="produkt"&gt;
+      &lt;option&gt;Коледна картичка&lt;/option&gt;
+      &lt;option&gt;Меденки&lt;/option&gt;
+    &lt;/select&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;&lt;input type="radio" name="plashtane" value="broi"&gt; В брой&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="plashtane" value="karta"&gt; С карта&lt;/label&gt;&lt;br&gt;
+  &lt;button type="submit"&gt;Изпрати&lt;/button&gt;
+&lt;/form&gt;</pre></details></div>
+
+<div class="task" id="s4"><p class="tt">Страница 4: Контакти (contacts.html)</p><ol><li>Вградена карта с местоположението на училището (<code>&lt;iframe&gt;</code> от Google Maps).</li><li>Връзка, която отваря ново писмо (<code>mailto:</code>).</li><li>Връзка, която набира телефона (<code>tel:</code>) – работи на телефон.</li></ol>
+<details><summary>Подсказка</summary><ul>
+<li>Какво е <code>&lt;iframe&gt;</code> (вграден прозорец към друга страница) – <a href="urok-16-audio-i-video.html#iframe">„Аудио и видео в HTML“ → Видео от друг сайт</a>. Картата се вгражда по същия начин.</li>
+<li>Код за картата: в <b>Google Maps</b> намерете училището → <b>Споделяне</b> → <b>Вграждане на карта</b> → <b>Копиране на HTML</b> и го поставете в страницата.</li>
+<li><code>mailto:</code> и <code>tel:</code> са обикновени връзки <code>&lt;a href&gt;</code> – само адресът започва различно. Виж <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">„Хипервръзки“</a>. Телефонът се пише без интервали, с код на държавата.</li>
+</ul>
+<pre>&lt;iframe src="https://www.google.com/maps/embed?pb=..." width="400" height="300"&gt;&lt;/iframe&gt;
+
+&lt;p&gt;Имейл: &lt;a href="mailto:bazar@example.com"&gt;bazar@example.com&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Телефон: &lt;a href="tel:+359888123456"&gt;0888 123 456&lt;/a&gt;&lt;/p&gt;</pre></details></div>
+
+<h3 id="review">Кръстосана проверка (Peer Review)</h3>
+<p>Преди картата да отиде в <b>Done</b>, друг член на екипа проверява кода. Проверяващият минава през списъка:</p>
+<ul>
+<li>Менюто е на всяка страница и <b>всяка връзка</b> отваря правилната страница (няма счупени линкове).</li>
+<li>Пътищата са <b>относителни</b> – няма <code>C:\...</code> или <code>file:///</code>.</li>
+<li>Всички снимки се показват и имат <code>alt</code>.</li>
+<li>Всеки двоен таг е затворен (<code>&lt;p&gt;…&lt;/p&gt;</code>) и таговете не се „кръстосват“.</li>
+<li>Използвани са всички задължителни елементи от таблицата по-горе.</li>
+<li>Кодът минава без грешки във валидатора <a href="https://validator.w3.org/#validate_by_upload" target="_blank" rel="noopener">validator.w3.org</a> (качете файла с „Validate by File Upload“).</li>
+<li>Няма правописни грешки в текстовете.</li>
+</ul>
+<details><summary>Подсказка: правилно затворени тагове</summary><ul>
+<li>Кои тагове се затварят и кои не – <a href="urok-9-parva-html-stranica.html#tagove">„Първата ми HTML страница“ → Двойни и единични тагове</a>.</li>
+<li>Как таговете се влагат един в друг като дърво – <a href="urok-17-meta-tagove-i-dom.html#dom">„HTML дърво (DOM)“</a>.</li>
+</ul></details>
+
+<h3 id="rubrika">Критерии за оценяване (рубрика)</h3>
+<table class="t"><tr><th>Критерий</th><th>Тежест</th><th>Какво се гледа</th></tr>
+<tr><td>1. Управление на проекта</td><td><b>40%</b></td><td>Всички членове имат назначени задачи; картите са движени реално по дъската (не са преместени наведнъж в последния час); има ясни описания и крайни срокове.</td></tr>
+<tr><td>2. HTML структура и функционалност</td><td><b>40%</b></td><td>Работеща навигация между всички страници (относителни пътища), правилно затворени тагове, използвани всички изискани елементи.</td></tr>
+<tr><td>3. Съдържание и представяне</td><td><b>20%</b></td><td>Креативност на коледната тема, липса на правописни грешки и кратко представяне на процеса на работа пред класа.</td></tr></table>
+<div class="box">При представянето покажете <b>дъската</b> (как са се движили картите), <b>сайта</b> (минете през всички страници от менюто) и разкажете кое е било най-трудно и как сте го решили като екип.</div>
+
+<h3>Кратък тест</h3><div id="quiz"></div><div class="score" id="sc"></div>
+<div class="pager"><a href="urok-18-formulyari.html">← Назад</a><a href="urok-19-css-stilove-i-cvetove.html">Напред →</a></div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+
+<script>const CUR=25,RAW=false,QUIZ=[{"q":"В коя колона на Kanban дъската е задача, по която някой работи в момента?","o":["Backlog","In Progress","Done"],"a":1,"w":"In Progress (В процес) – задачата е започната, но още не е готова."},{"q":"Къде отива задачата, след като е готова, но преди да е в Done?","o":["To Do","Review – друг член на екипа я проверява","Backlog"],"a":1,"w":"В Review (Проверка на кода) друг член на екипа търси грешки и счупени линкове."},{"q":"Кой път към снимка е относителен и ще работи и на друг компютър?","o":["C:\\Users\\Ivan\\elha.jpg","images/elha.jpg","file:///D:/bazar/elha.jpg"],"a":1,"w":"images/elha.jpg е спрямо папката на страницата, затова работи навсякъде."},{"q":"Коя връзка отваря ново писмо в пощенската програма?","o":["<a href=\"tel:+359888123456\">","<a href=\"mailto:bazar@example.com\">","<a href=\"email.html\">"],"a":1,"w":"mailto: отваря ново писмо, а tel: набира телефонен номер."},{"q":"С кой таг се вгражда карта от Google Maps?","o":["<img>","<iframe>","<map>"],"a":1,"w":"<iframe> вгражда прозорец към друга страница – карта, видео и др."}];</script>
+<script src="web.js?v=20261202d"></script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

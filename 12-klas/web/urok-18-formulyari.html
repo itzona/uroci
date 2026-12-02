@@ -37,7 +37,7 @@
 <tr><td><code>&lt;textarea&gt;</code></td><td>многоредов текст</td></tr>
 <tr><td><code>&lt;button type="submit"&gt;</code></td><td>бутон за изпращане</td></tr></table>
 <div class="box"><b>label</b> – надпис към полето; свързва се с него чрез <code>for="ime"</code> и <code>id="ime"</code>.<br><code>placeholder</code> – подсказка в полето, <code>required</code> – задължително поле. Радио бутоните от една група имат еднакво <code>name</code>.</div>
-<h3>📤 Как форма изпраща данните</h3>
+<h3 id="izprashtane">📤 Как форма изпраща данните</h3>
 <p>Всяка форма започва с отварящ таг <code>&lt;form&gt;</code> и завършва със затварящ <code>&lt;/form&gt;</code>. Цялото съдържание на формата (полета, надписи, бутони) е между тях. Повечето елементи се създават с тага <code>&lt;input&gt;</code> – той няма затварящ таг, а видът му се задава с атрибута <code>type</code>.</p>
 <p>Когато потребителят натисне бутона за изпращане, браузърът събира данните от всички полета и ги изпраща като двойки <b>име=стойност</b> (<code>name=value</code>). Затова <b>всяко поле, чиято стойност трябва да се изпрати, трябва да има атрибут <code>name</code></b>. Поле без <code>name</code> се вижда на страницата, но данните му не се изпращат.</p>
 <pre>&lt;form action="obrabotka.php" method="get"&gt;
@@ -48,7 +48,7 @@
 <tr><td><code>action</code></td><td>адрес (файл/скрипт), към който се изпращат данните</td></tr>
 <tr><td><code>method="get"</code></td><td>данните се добавят към адреса след знак <code>?</code>, напр. <code>obrabotka.php?ime=Ivan&amp;klas=12</code> – видими са, подходящо за търсене</td></tr>
 <tr><td><code>method="post"</code></td><td>данните се изпращат „скрито“ в тялото на заявката – за пароли, лични данни и големи обеми</td></tr></table>
-<h3>✏️ Поле за текст</h3>
+<h3 id="tekst">✏️ Поле за текст</h3>
 <p>Почти всяка форма съдържа поне едно поле за въвеждане на текст – за име, град, търсене и др. Полето е <b>едноредово</b> – в него не може да се натисне Enter за нов ред (за това има <code>&lt;textarea&gt;</code>). Създава се с тага <code>&lt;input&gt;</code> и атрибут <code>type="text"</code>:</p>
 <pre>&lt;input type="text"&gt;</pre>
 <p>Ако не зададем други атрибути, браузърът показва празно поле с ширина около <b>20 символа</b>. Въведеният текст може да е по-дълъг – полето просто „превърта“ текста. С допълнителни атрибути управляваме как изглежда и как се държи полето:</p>
@@ -227,7 +227,7 @@
 • липсва <code>value</code> – сървърът получава само <code>on</code> и не знае кой вариант е избран (ако са с еднакво име);<br>
 • отметки вместо радиобутони, когато трябва да има <b>точно един</b> отговор (напр. пол или клас);<br>
 • <code>required</code> на всяка отметка от група – тогава потребителят е <b>длъжен</b> да ги отметне всички!</div>
-<h3>🔘 Радиобутони</h3>
+<h3 id="radio">🔘 Радиобутони</h3>
 <p>Радиобутоните се използват, когато потребителят трябва да избере <b>само един</b> вариант от няколко възможни – пол, клас, начин на плащане, отговор на тестов въпрос. Името идва от старите радиоапарати, при които натискането на един бутон за станция изскача предишния.</p>
 <p>Създават се с <code>&lt;input type="radio"&gt;</code>. Трите най-важни правила са:</p>
 <ol>
@@ -341,7 +341,7 @@
 &lt;/form&gt;&lt;/div&gt;" style="height:162px" sandbox="allow-scripts allow-modals" title="Резултат: Пример 6"></iframe></div>
 <p>Сравни с Пример 1 – тук можеш да отметнеш 0, 1, 2 или 3 устройства. Ако избереш телефон и лаптоп, се изпраща <code>device1=Phone&amp;device3=Laptop</code>.</p>
 <div class="box"><b>Запомни:</b> радиобутони от една група = <b>еднакво <code>name</code></b> + <b>различно <code>value</code></b> + <b>уникално <code>id</code></b>. Винаги добавяй <code>&lt;label&gt;</code>, за да може да се щрака върху текста.</div>
-<h3>🔽 Падащо меню (select)</h3>
+<h3 id="select">🔽 Падащо меню (select)</h3>
 <p>Падащото меню (списък) позволява избор от много варианти, като заема малко място – вижда се само избраният вариант, а останалите се показват при щракване. Подходящо е за град, държава, месец, клас, когато вариантите са много.</p>
 <p>Създава се с два тага, и двата <b>със затварящ таг</b>:</p>
 <ul>
@@ -512,7 +512,7 @@
 &lt;p id="o">&lt;/p></textarea></div><div class="split" title="Дръпни за ширина"></div><div class="pane"><small>Резултат</small><iframe id="pv" sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe></div></div><div class="grip" title="Дръпни за височина">⋯⋯ дръпни нагоре/надолу, за да промениш височината ⋯⋯</div>
 <h3>💻 Задача за Notepad++</h3><div class="task"><p class="tt">Направи формуляр-анкета за училищна екскурзия.</p><ol><li><code>label</code> и <code>input type="text"</code> за име – задължително (<code>required</code>).</li><li>Поле <code>type="number"</code> за възраст и <code>type="email"</code> за имейл.</li><li>Радио бутони за транспорт (автобус или влак – с еднакво <code>name</code>) и поне 3 отметки за дейности.</li><li><code>select</code> с 3 града и <code>textarea</code> за коментар с <code>placeholder</code>.</li><li>Бутон за изпращане.</li></ol><p class="tb">⭐ <b>Бонус:</b> Покажи с JavaScript съобщение „Благодарим, …!“ с въведеното име при изпращане.</p><p class="tb" style="margin-top:16px"><b>🖼️ Как трябва да изглежда готовата страница</b> <span style="color:var(--muted);font-size:.85rem">(пример за основната задача – без бонуса)</span></p><div class="pvw"><div class="pvb"><i></i><i></i><i></i><span class="pvt">Анкета за екскурзия</span></div><iframe class="pvf" id="pvx" srcdoc="<meta charset=&quot;UTF-8&quot;><body style=&quot;margin:0;padding:0&quot;><form onsubmit=&quot;return false&quot; style=&quot;font-family:Arial;margin:12px;line-height:2&quot;><h2 style=&quot;margin:0&quot;>Анкета: училищна екскурзия</h2><label>Име: <input type=&quot;text&quot; required></label><br><label>Възраст: <input type=&quot;number&quot; style=&quot;width:70px&quot;></label> <label>Имейл: <input type=&quot;email&quot;></label><br>Транспорт: <label><input type=&quot;radio&quot; name=&quot;t&quot; checked> автобус</label> <label><input type=&quot;radio&quot; name=&quot;t&quot;> влак</label><br>Дейности: <label><input type=&quot;checkbox&quot; checked> разходка</label> <label><input type=&quot;checkbox&quot;> музей</label> <label><input type=&quot;checkbox&quot;> игри</label><br><label>Град: <select><option>Велико Търново</option><option>Пловдив</option><option>Варна</option></select></label><br><textarea rows=&quot;3&quot; cols=&quot;36&quot; placeholder=&quot;Коментар&quot;></textarea><br><button type=&quot;submit&quot;>Изпрати</button></form>" style="height:560px" sandbox="allow-scripts allow-modals" title="Примерен изглед"></iframe></div><p class="tf">📁 Запази като: <code>anketa.html</code></p><details><summary>Как да работя в Notepad++?</summary><ol><li>Отвори Notepad++ → <b>File → New</b> (Ctrl+N).</li><li>Напиши кода на задачата.</li><li><b>File → Save as…</b> (Ctrl+Alt+S) → в „Save as type“ избери <b>Hypertext Markup Language file</b> → напиши името от задачата (с <code>.html</code>) → <b>Save</b>. Запазвай всичко в една папка за уроците.</li><li>Отвори файла с двоен клик – ще се отвори в браузъра.</li><li>След всяка промяна: <b>Ctrl+S</b> в Notepad++ и <b>F5</b> в браузъра. Ако кирилицата е счупена – <b>Encoding → UTF-8</b>.</li></ol></details></div>
 <h3>📝 Кратък тест</h3><div id="quiz"></div><div class="score" id="sc"></div>
-<div class="pager"><a href="urok-17-meta-tagove-i-dom.html">← Назад</a><a href="urok-19-css-stilove-i-cvetove.html">Напред →</a></div>
+<div class="pager"><a href="urok-17-meta-tagove-i-dom.html">← Назад</a><a href="proekt-html-koleden-bazar.html">Напред →</a></div>
   </main>
 </div>
 
@@ -540,7 +540,7 @@
 
 
 <script>const CUR=9,RAW=false,QUIZ=[{"q":"Кой атрибут определя вида на полето input?","o":["src","type","href"],"a":1,"w":"type може да е text, email, checkbox, radio и др."},{"q":"Кой таг прави поле за многоредов текст?","o":["<input>","<select>","<textarea>"],"a":2,"w":"textarea е за по-дълъг текст, напр. коментар."},{"q":"Как се свързва label с поле?","o":["for на label е равно на id на полето","С таг <br>","С атрибута href"],"a":0,"w":"Така при клик върху надписа полето се активира."},{"q":"Какво прави атрибутът required?","o":["Скрива полето","Прави полето задължително","Сменя цвета на полето"],"a":1,"w":"Формулярът не се изпраща, докато полето е празно."},{"q":"Кой тип поле скрива въведените знаци?","o":["text","number","password"],"a":2,"w":"type=password показва точки вместо символи."}];</script>
-<script src="web.js?v=20261202c"></script>
+<script src="web.js?v=20261202d"></script>
 <script src="../../totop.js?v=20261202c" defer></script>
 </body>
 </html>
