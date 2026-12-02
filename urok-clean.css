@@ -1,0 +1,105 @@
+/* Общ вид на уроците – зарежда го lesson-bg.js (html.uc). Същият стил като началните страници:
+   светъл топъл фон #FAF9F6, тъмномастилен текст #1A1A1A, шрифт Inter, цветна заглавна лента
+   в цвета на модула (--acc) с фина шарка, бели кутии и карти с лека сянка. */
+html.uc{--uc-bg:#FAF9F6;--uc-ink:#1A1A1A;--uc-muted:#5F6368;--uc-line:#E5E7EB;
+  --uc-shadow:0 1px 2px rgba(26,26,26,.05),0 6px 20px -8px rgba(26,26,26,.12);
+  --uc-shadow-lg:0 2px 4px rgba(26,26,26,.05),0 18px 40px -14px rgba(26,26,26,.22);background:#FAF9F6}
+html.uc body{background:#FAF9F6!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+html.uc body::before,html.uc body::after,html.uc #lbg,html.uc header>.hfl{display:none!important;content:none!important}
+html.uc :is(h1,h2,h3,h4){font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
+html.uc :is(h1,h2){font-weight:800}
+html.uc h3{font-weight:700}
+html.uc svg.ln{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- горната част (lesson-hdr.js): заглавие вляво, цветна черта, менюто между две линии ---------- */
+html.uc .itz-lhdr{--m:var(--acc,#EA580C);background:none}
+html.uc .itz-lhdr header{display:block!important;padding:clamp(28px,4vw,44px) 24px clamp(16px,2vw,22px)!important;background:none}
+html.uc .itz-lhdr header::before,html.uc .itz-lhdr header::after{display:none!important}
+html.uc .itz-lhdr header .ht{max-width:1132px;margin:0 auto;padding:0!important;text-align:left}
+html.uc .itz-lhdr header .ht h1{text-align:left!important;font:800 clamp(24px,3vw,34px)/1.12 Inter,system-ui,sans-serif!important;letter-spacing:-.025em;color:#1A1A1A}
+html.uc .itz-lhdr header .ht p{text-align:left!important;margin:10px 0 0!important;font:400 15px/1.5 Inter,system-ui,sans-serif!important;color:#5F6368!important}
+html.uc .itz-lhdr header .ht p::before{content:"";display:block;width:44px;height:4px;border-radius:4px;margin:0 0 12px;background:var(--m)}
+html.uc .itz-lhdr.itz-same .wrap{max-width:1180px;margin:0 auto 8px;padding:0 24px}
+html.uc .itz-lhdr nav{position:relative!important;display:flex;flex-wrap:wrap;justify-content:flex-start!important;gap:4px;padding:8px 0!important;background:none!important;border:0!important;border-top:1px solid #E5E7EB!important;border-bottom:1px solid #E5E7EB!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.uc .itz-lhdr nav>*{flex:0 0 auto!important;width:auto!important}
+html.uc .itz-lhdr nav :is(a.grp,button.grp){background:none;border:1px solid transparent;border-radius:8px;box-shadow:none;color:#5F6368;font:500 14px/1 Inter,system-ui,sans-serif;padding:10px 12px;display:inline-flex;align-items:center}
+html.uc .itz-lhdr nav :is(a.grp,button.grp):hover{color:var(--m);background:color-mix(in srgb,var(--m) 10%,#fff)}
+html.uc .itz-lhdr nav .grp.on,html.uc .itz-lhdr nav .grp[aria-expanded="true"]{color:var(--m)!important;background:color-mix(in srgb,var(--m) 10%,#fff)!important;border-color:color-mix(in srgb,var(--m) 25%,#fff)!important}
+html.uc .itz-lhdr nav .menu{border:1px solid #E5E7EB;border-radius:12px;box-shadow:var(--uc-shadow-lg)}
+/* лентата с менютата на 10. клас (itzbar) */
+html.uc #itzbar{background:none;border-bottom:0}
+html.uc #itzbar .itzb-in{max-width:1132px;padding:8px 0;margin:0 24px;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB}
+@media(min-width:1180px){html.uc #itzbar .itzb-in{margin:0 auto}}
+html.uc #itzbar .itzb-g{border-color:transparent;background:none;color:#5F6368;font-weight:500;border-radius:8px}
+html.uc #itzbar .itzb-g:hover{color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,#fff)}
+html.uc #itzbar .itzb-g.on,html.uc #itzbar .itzb-g[aria-expanded="true"]{color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,#fff);border-color:color-mix(in srgb,var(--acc) 25%,#fff)}
+
+/* ---------- уроци с лентите от ip-urok.css ---------- */
+/* цветната заглавна лента: цветът на модула с преливане, точкова шарка и светли кръгове */
+html.uc body.lbg-box .hero{position:relative;isolation:isolate;overflow:hidden;
+  background-image:linear-gradient(135deg,transparent 0%,rgba(255,255,255,.16) 100%)!important}
+html.uc body.lbg-box .hero::before{content:"";position:absolute;z-index:-1;right:-120px;top:-160px;width:480px;height:480px;border-radius:50%;background:rgba(255,255,255,.1);box-shadow:-200px 300px 0 -60px rgba(255,255,255,.07);pointer-events:none}
+html.uc body.lbg-box .hero::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.2) 1.2px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(100deg,transparent 40%,#000 100%);mask-image:linear-gradient(100deg,transparent 40%,#000 100%)}
+html.uc body.lbg-box .hero h1{font-weight:800;letter-spacing:-.03em}
+html.uc body.lbg-box .hero .tag{background:rgba(255,255,255,.18)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3);font-family:Inter,system-ui,sans-serif;font-weight:600}
+html.uc .hart .big.has-ic{font-size:0}
+html.uc .hart .big.has-ic svg.ln{width:44%;height:44%;color:#fff;stroke-width:1.25}
+html.uc .hart .w{font-family:"JetBrains Mono",ui-monospace,monospace;box-shadow:0 10px 24px -8px rgba(0,0,0,.3)}
+
+/* всеки раздел – бяла кутия със сянка */
+html.uc body.lbg-box{background:#FAF9F6!important}
+html.uc .lbg-box main>.band,html.uc .lbg-box>.band{background:transparent!important;padding-top:clamp(10px,1.6vw,18px);padding-bottom:clamp(10px,1.6vw,18px)}
+html.uc .lbg-box main>.band:first-child{padding-top:clamp(20px,3vw,34px)}
+html.uc .lbg-box main>.band>.wrap,html.uc .lbg-box>.band>.wrap{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:clamp(18px,3vw,40px);box-shadow:var(--uc-shadow)}
+html.uc .lbg-box>.band:has(.pager){padding-bottom:clamp(24px,3vw,40px)}
+/* лентата със съдържанието на урока */
+html.uc body.lbg-box>nav,html.uc body.lbg-box nav:not(.itz-lhdr nav):not(#itznav){background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #E5E7EB;box-shadow:0 6px 18px -14px rgba(26,26,26,.3)}
+/* карти и полета */
+html.uc .lbg-box .card{border-radius:16px;box-shadow:var(--uc-shadow);transition:box-shadow .2s,transform .2s}
+html.uc .lbg-box .card:hover{box-shadow:var(--uc-shadow-lg)}
+html.uc .lbg-box .task{border-radius:14px;box-shadow:var(--uc-shadow)}
+html.uc .lbg-box :is(.q,.quiz .q,.qz){border-radius:14px}
+
+/* ---------- уроци по уеб дизайн и ИКТ (body.clean + start.css): текстът в бяла кутия ---------- */
+html.uc body.clean main,html.uc body.clean #main{background:#fff!important;border:1px solid #E5E7EB!important;border-radius:20px!important;box-shadow:var(--uc-shadow)!important;padding:clamp(22px,4vw,48px)!important}
+html.uc body.clean main h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 16px}
+html.uc body.clean main h3{margin:40px 0 12px;padding:0;font-size:clamp(18px,2vw,21px)}
+html.uc body.clean main :is(table){border-radius:12px}
+html.uc body.clean .sc,html.uc body.clean .kcard{cursor:default}
+
+@media print{html.uc .lbg-box main>.band>.wrap{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){html.uc .lbg-box .card{transition:none}}
+
+/* меню на модула в уроците – подравнено вляво като на началните страници */
+html.uc .itz-lhdr .wrap{display:block!important}
+html.uc .itz-lhdr nav{width:100%!important}
+
+/* ---------- уроци по Мултимедия (собствено оформление): заглавната кутия е наситено оранжева ---------- */
+html.uc body:not(.lbg-box):not(.clean) header.band>.wrap{position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(135deg,#EA580C 0%,#FB923C 100%)!important;border:0!important;border-radius:20px!important;color:#fff;
+  box-shadow:0 24px 48px -24px #EA580C!important}
+html.uc body:not(.lbg-box):not(.clean) header.band>.wrap::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(100deg,#000 0%,transparent 55%);mask-image:linear-gradient(100deg,#000 0%,transparent 55%)}
+html.uc body:not(.lbg-box):not(.clean) header.band>.wrap :is(h1,.lead,.num){color:#fff!important}
+html.uc body:not(.lbg-box):not(.clean) header.band>.wrap .lead{opacity:.92}
+html.uc body:not(.lbg-box):not(.clean) header.band>.wrap .num{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:99px;font-weight:600}
+html.uc body:not(.lbg-box):not(.clean) main>.band>.wrap{border-radius:20px;box-shadow:var(--uc-shadow)}
+html.uc .itz-lhdr nav{display:flex!important;flex-direction:row!important}
+@media(max-width:640px){html.uc .itz-lhdr nav :is(a.grp,button.grp){padding:8px 8px;font-size:13px}html.uc .itz-lhdr header{padding:24px 16px 12px!important}html.uc .itz-lhdr.itz-same .wrap{padding:0 16px}}
+
+/* цветната заглавна лента – заоблена кутия с отстояние от краищата (както в 9. клас и Мултимедия), не до края на екрана */
+html.uc body.lbg-box .hero{width:min(1132px,calc(100% - 48px));margin:24px auto 0!important;border-radius:20px;
+  padding-left:clamp(22px,4vw,48px)!important;padding-right:clamp(22px,4vw,48px)!important;
+  box-shadow:0 24px 48px -24px var(--acc,#1D4ED8)}
+html.uc body.lbg-box .hero>.wrap{max-width:none}
+html.uc body.lbg-box .hero+nav,html.uc body.lbg-box .hero~nav:first-of-type{margin-top:16px}
+@media(max-width:640px){html.uc body.lbg-box .hero{width:calc(100% - 32px);margin-top:16px!important;border-radius:16px}}
+/* „Стартъп за 4 седмици“ (12-klas/ikt/startap.html) – цветният хедър също е кутия */
+html.uc body:not(.lbg-box):not(.clean)>header:not(.band){position:relative;isolation:isolate;overflow:hidden;width:min(1132px,calc(100% - 48px));margin:24px auto 0;border-radius:20px;
+  padding-left:clamp(22px,4vw,48px);padding-right:clamp(22px,4vw,48px);box-shadow:0 24px 48px -24px rgba(26,26,26,.5);
+  background-image:linear-gradient(135deg,transparent 0%,rgba(255,255,255,.16) 100%)}
+html.uc body:not(.lbg-box):not(.clean)>header:not(.band)>.wrap{max-width:none}
+@media(max-width:640px){html.uc body:not(.lbg-box):not(.clean)>header:not(.band){width:calc(100% - 32px);margin-top:16px;border-radius:16px}}

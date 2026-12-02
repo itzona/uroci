@@ -1,0 +1,58 @@
+/* 9. клас – общият вид на сайта (зарежда се след style.css и urok9.css във всички страници на 9. клас):
+   светъл топъл фон, шрифт Inter, синьо като цвят на класа, наситен син банер вместо тъмния хедър,
+   бели кутии и карти с лека сянка, без плаващи знаци във фона. */
+:root:has(> body.theme-9klas){--ink:#1A1A1A;--muted:#5F6368;--line:#E5E7EB;--paper:#FAF9F6;--card:#fff;
+  --sea:#2563EB;--sea-d:#1D4ED8;--sea-l:#DBEAFE;
+  --shadow:0 1px 2px rgba(26,26,26,.05),0 6px 20px -8px rgba(26,26,26,.12);
+  --shadow-lg:0 2px 4px rgba(26,26,26,.05),0 18px 40px -14px rgba(26,26,26,.22)}
+html body.theme-9klas{background:#FAF9F6;color:#1A1A1A;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px}
+html body.theme-9klas .bg,html body.theme-9klas #bg{display:none!important}
+html body.theme-9klas :is(h1,h2,h3,h4){font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
+
+/* меню */
+html body.theme-9klas nav.top{background:rgba(250,249,246,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #E5E7EB}
+html body.theme-9klas nav.top .nav-in{max-width:1040px}
+html body.theme-9klas nav.top a{color:#5F6368;font-weight:500;font-size:14px;border-radius:8px;padding:8px 12px}
+html body.theme-9klas nav.top a:hover,html body.theme-9klas nav.top a:focus-visible{color:#1D4ED8;background:#DBEAFE}
+html body.theme-9klas nav.top a.on,html body.theme-9klas nav.top a[aria-current]{color:#1D4ED8!important;background:#DBEAFE!important;font-weight:600}
+
+/* банерът (вместо тъмния хедър със снимката) */
+html body.theme-9klas>header{position:relative;isolation:isolate;overflow:hidden;max-width:1040px;margin:28px auto 0;border-radius:20px;
+  background:linear-gradient(135deg,#1D4ED8 0%,#3B82F6 100%)!important;padding:clamp(28px,4vw,48px) clamp(22px,4vw,48px);
+  box-shadow:0 24px 48px -24px #1D4ED8}
+html body.theme-9klas>header::before{content:"";position:absolute;z-index:-1;right:-100px;top:-140px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:-160px 260px 0 -50px rgba(255,255,255,.08)}
+html body.theme-9klas>header::after{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(100deg,transparent 45%,#000 100%);mask-image:linear-gradient(100deg,transparent 45%,#000 100%)}
+html body.theme-9klas>header .head-in{max-width:none}
+html body.theme-9klas>header h1{font-weight:800;font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.025em;color:#fff}
+html body.theme-9klas>header .kick{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff!important;padding:6px 12px;border-radius:99px;font-size:13px!important;font-weight:600;margin-bottom:12px!important}
+html body.theme-9klas>header p.sub{color:rgba(255,255,255,.9)!important}
+html body.theme-9klas>header .head-in img{box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+@media(max-width:1088px){html body.theme-9klas>header{margin:20px 16px 0}}
+
+/* основната част – бяла кутия със сянка */
+html body.theme-9klas main{max-width:1040px;border-radius:20px;box-shadow:var(--shadow);border:1px solid #E5E7EB;padding:12px clamp(20px,4vw,44px) 32px}
+html body.theme-9klas h2{border-left:0;padding-left:0;font-weight:800;font-size:clamp(22px,2.6vw,28px)}
+html body.theme-9klas h2::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:linear-gradient(90deg,#1D4ED8,#60A5FA);margin:0 0 14px}
+html body.theme-9klas h3{color:#1D4ED8}
+html body.theme-9klas .lead{color:#5F6368}
+
+/* карти, бележки, задачи */
+html body.theme-9klas .card{border-radius:16px;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s,border-color .2s}
+html body.theme-9klas a.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#BFDBFE}
+html body.theme-9klas .card h4{font-family:Inter,system-ui,sans-serif;font-weight:700}
+html body.theme-9klas .badge{background:#DBEAFE;color:#1D4ED8;border:1px solid #BFDBFE;border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:700}
+html body.theme-9klas .grid2>a.card:nth-child(4n+2) .badge{background:#DCFCE7;color:#15803D;border-color:#BBF7D0}
+html body.theme-9klas .grid2>a.card:nth-child(4n+3) .badge{background:#FFEDD5;color:#C2410C;border-color:#FED7AA}
+html body.theme-9klas .grid2>a.card:nth-child(4n+4) .badge{background:#EDE9FE;color:#6D28D9;border-color:#DDD6FE}
+html body.theme-9klas :is(.box,.ex,.warn){border-radius:12px;box-shadow:var(--shadow)}
+html body.theme-9klas .box{background:#EFF6FF;border-left-color:#2563EB}
+html body.theme-9klas :is(.task,.q,.log,.bigimg){border-radius:14px;box-shadow:var(--shadow)}
+html body.theme-9klas th{background:#1E3A8A}
+html body.theme-9klas table{border-radius:12px;overflow:hidden}
+html body.theme-9klas .btn{border-radius:10px;font-weight:700}
+@media (prefers-reduced-motion:reduce){html body.theme-9klas .card{transition:none}}
+/* съдържанието на урока (второто меню) – отделено от банера */
+html body.theme-9klas nav.sub{margin-top:16px;background:rgba(250,249,246,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB}
+html body.theme-9klas nav.sub a{color:#5F6368;font-size:13.5px;border-radius:8px}
+html body.theme-9klas nav.sub a:hover{color:#1D4ED8;background:#DBEAFE}
