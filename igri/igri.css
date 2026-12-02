@@ -1,0 +1,116 @@
+/* Игри – общ нов вид (светъл топъл фон, Inter, цветна заглавна лента в кутия, бели карти със сянка).
+   Зарежда се след собствените стилове на всяка игра; цветът на играта е в --m / --m2 по класа на body. */
+html:has(body.ig){color-scheme:light!important;background:#FAF9F6}
+body.ig{--m:#C2410C;--m2:#F59E0B;--ms:#FEF3C7;--sh:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.07);
+  --banner:linear-gradient(120deg,var(--m),var(--m2));
+  background:#FAF9F6!important;background-image:none!important;color:#1A1A1A}
+body.ig-kosmos{--m:#4338CA;--m2:#7C3AED;--ms:#EEF2FF}
+body.ig-impostor{--m:#0369A1;--m2:#0EA5E9;--ms:#E0F2FE}
+body.ig-usb{--m:#BE123C;--m2:#F43F5E;--ms:#FFE4E6}
+body.ig-krizis{--m:#B91C1C;--m2:#F97316;--ms:#FFEDD5}
+body.ig-pm{--m:#7E22CE;--m2:#C026D3;--ms:#F3E8FF}
+body.ig-agent{--m:#1D4ED8;--m2:#3B82F6;--ms:#DBEAFE}
+
+body.ig,body.ig :where(h1,h2,h3,h4,h5,p,div,span,button,input,select,textarea,label,li,td,th,a,b,strong,small,summary,option,section,header,nav){
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body.ig :where(h1,h2,h3){letter-spacing:-.01em}
+
+/* общ банер: дискретни точки и кръгове */
+body.ig .ig-banner{position:relative;isolation:isolate;overflow:hidden;background:var(--banner)!important;color:#fff!important;
+  border:0!important;border-radius:20px!important;box-shadow:0 10px 30px -12px var(--m)}
+body.ig .ig-banner::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px) 0 0/18px 18px;
+  -webkit-mask:linear-gradient(90deg,transparent 30%,#000);mask:linear-gradient(90deg,transparent 30%,#000)}
+body.ig .ig-banner::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:260px;height:260px;right:-80px;top:-120px;
+  border-radius:50%;background:rgba(255,255,255,.12);box-shadow:-120px 190px 0 -40px rgba(255,255,255,.07)}
+
+/* ===== IT Impostor: Космически кораб ===== */
+body.ig-kosmos{--bg:#FAF9F6;--panel:#fff;--panel2:#F3F4F6;--line:#E5E7EB;--ink:#1A1A1A;--mut:#6B7280;--acc:var(--m);--warn:#B45309;--ok:#15803D;--bad:#DC2626}
+body.ig-kosmos #stars{display:none}
+body.ig-kosmos h1.ig-banner{color:#fff;text-align:left;margin:8px 0 0;padding:30px 32px 6px;border-radius:20px 20px 0 0!important;box-shadow:none}
+body.ig-kosmos h1.ig-banner::after,body.ig-kosmos .sub.ig-banner::after{display:none}
+body.ig-kosmos .sub.ig-banner{text-align:left;color:rgba(255,255,255,.9)!important;margin:0 0 22px;padding:0 32px 28px;border-radius:0 0 20px 20px!important;box-shadow:0 14px 26px -16px var(--m)}
+body.ig-kosmos .card{background:#fff;border:1px solid #E5E7EB;box-shadow:var(--sh)}
+body.ig-kosmos button{background:var(--m);color:#fff}
+body.ig-kosmos button.sec,body.ig-kosmos .opts button{background:#fff;color:#1A1A1A;border:1px solid #D1D5DB}
+body.ig-kosmos button.red{background:#DC2626}
+body.ig-kosmos .opts button.ok{background:#DCFCE7;border-color:#16A34A}
+body.ig-kosmos .opts button.no{background:#FEE2E2;border-color:#DC2626}
+body.ig-kosmos :is(input,select,textarea){background:#fff;color:#1A1A1A;border-color:#D1D5DB}
+body.ig-kosmos :is(.word,.bar .tr,.bot .tag:not(.i),.task code,.task pre,.pins,.kick,.vc .ctl button){background:#F9FAFB}
+body.ig-kosmos .bot,body.ig-kosmos .vc,body.ig-kosmos .rules div{background:var(--ms);border-color:transparent}
+body.ig-kosmos .rules div{border-radius:14px}
+body.ig-kosmos #eject{background:rgba(26,26,26,.82)}
+body.ig-kosmos #eject .txt,body.ig-kosmos #eject .txt2{color:#fff}
+
+/* ===== IT Impostor ===== */
+body.ig-impostor{color:#1A1A1A}
+body.ig-impostor h1{color:#fff;font-size:clamp(2rem,6vw,2.8rem);padding:28px 24px;margin-bottom:22px}
+body.ig-impostor .card{background:#fff;border:1px solid #E5E7EB;box-shadow:var(--sh);color:#1A1A1A}
+body.ig-impostor :is(input,select){background:#fff;color:#1A1A1A;border:1px solid #D1D5DB}
+body.ig-impostor button{background:var(--m)}
+body.ig-impostor button:hover{background:var(--m2);transform:translateY(-1px)}
+body.ig-impostor .field,body.ig-impostor .instructions{color:#374151}
+body.ig-impostor .hint{color:#6B7280}
+body.ig-impostor .role{color:var(--m)}
+body.ig-impostor .topic{color:#15803D}
+body.ig-impostor .theme-name,body.ig-impostor .explain b{color:var(--m)}
+body.ig-impostor .explain{background:var(--ms);border-color:transparent;color:#1A1A1A}
+body.ig-impostor .explain .clue{color:#B45309}
+
+/* ===== Случаят „Изчезналото USB“ ===== */
+body.ig-usb{--bg:#FAF9F6;--card:#fff;--ink:#1A1A1A;--mute:#4B5563;--line:#E5E7EB;--red:#BE123C;--ok:#15803D;--tab:#fff}
+body.ig-usb header.band{width:min(1100px,calc(100% - 32px));margin:20px auto 0;padding:clamp(22px,4vw,44px) clamp(18px,4vw,44px)}
+body.ig-usb header.band .wrap{max-width:none}
+body.ig-usb header.band :is(h1,.story,.panel,.panel b){color:#fff}
+body.ig-usb header.band .story{opacity:.92}
+body.ig-usb header.band .stamp{border-color:#fff;color:#fff}
+body.ig-usb header.band .b.alt{border-color:#fff;color:#fff}
+body.ig-usb .bag{filter:drop-shadow(0 12px 24px rgba(0,0,0,.18))}
+body.ig-usb nav{background:rgba(250,249,246,.92);backdrop-filter:blur(8px);border:0;margin-top:14px}
+body.ig-usb nav .scroll{width:min(1100px,calc(100% - 32px));padding:6px 0;border-block:1px solid #E5E7EB;overflow-x:auto}
+body.ig-usb nav button{font-family:Inter,sans-serif;color:#4B5563}
+body.ig-usb nav button[aria-selected=true]{background:var(--ms);color:var(--m);box-shadow:none}
+body.ig-usb :is(h1,h2,h3,.tm h4){font-family:Inter,sans-serif;font-weight:800}
+body.ig-usb .card{box-shadow:var(--sh);border-radius:16px}
+body.ig-usb button.b{background:var(--m);color:#fff}
+body.ig-usb button.b.alt{background:transparent;color:var(--m);border-color:var(--m)}
+body.ig-usb .band:not(header){padding-inline:16px}
+
+/* ===== Кризисен щаб и Пре-мортем (обща основа) ===== */
+body:is(.ig-krizis,.ig-pm){--bg:#FAF9F6;--line:#E5E7EB}
+body:is(.ig-krizis,.ig-pm) header{padding:22px 26px;border-bottom:0!important;margin-top:10px}
+body:is(.ig-krizis,.ig-pm) header h1{font-size:clamp(1.5rem,4vw,2rem);font-weight:800}
+body:is(.ig-krizis,.ig-pm) header .sc{background:#fff;color:var(--m);border-radius:999px}
+body:is(.ig-krizis,.ig-pm) header button{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5);color:#fff;border-radius:10px}
+body:is(.ig-krizis,.ig-pm) .pg{background:#E5E7EB}
+body:is(.ig-krizis,.ig-pm) .card{border:1px solid #E5E7EB;border-top:4px solid var(--m);border-radius:16px;box-shadow:var(--sh)}
+body:is(.ig-krizis,.ig-pm) button{border-color:#D1D5DB;border-radius:10px}
+body:is(.ig-krizis,.ig-pm) button:hover{background:var(--ms)}
+body:is(.ig-krizis,.ig-pm) .tabs button{background:#fff;padding:7px 14px;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+body:is(.ig-krizis,.ig-pm) .tabs button.on{background:var(--m);border-color:var(--m);color:#fff}
+body:is(.ig-krizis,.ig-pm) .go{background:var(--m);border-color:var(--m)}
+body:is(.ig-krizis,.ig-pm) .go:hover{background:var(--m2);border-color:var(--m2);color:#fff}
+body:is(.ig-krizis,.ig-pm) :is(input[type=text],input[type=number],select,textarea){border-color:#D1D5DB;border-radius:8px}
+body:is(.ig-krizis,.ig-pm) .bx{background:#fff;border:1px solid #E5E7EB;border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+body:is(.ig-krizis,.ig-pm) .d{border-radius:0 10px 10px 0}
+
+/* ===== Дигитална агенция ===== */
+:root:has(> body.ig-agent){--bg:#FAF9F6!important;--grid:transparent!important;--card:#fff!important;--fg:#1A1A1A!important;--mut:#6B7280!important;
+  --ac:#1D4ED8!important;--bd:#E5E7EB!important;--ok:#15803D!important;--bad:#C2410C!important;--code:#0F172A!important;--cf:#DBEAFE!important}
+body.ig-agent main>header{padding:26px 28px;margin-top:6px}
+body.ig-agent main>header h1{color:#fff;margin:0;font-family:Inter,sans-serif;font-weight:800}
+body.ig-agent main>header .score{background:#fff;color:var(--m)}
+body.ig-agent :is(h1,h2,h3){font-family:Inter,sans-serif;font-weight:800}
+body.ig-agent .card{border:1px solid #E5E7EB;border-radius:16px;box-shadow:var(--sh)}
+body.ig-agent nav button{border:1px solid #E5E7EB;font-family:Inter,sans-serif;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+body.ig-agent .mini{border:0;background:var(--ms);border-radius:12px}
+body.ig-agent .bar{border-top:1px solid #E5E7EB;box-shadow:0 -6px 20px rgba(16,24,40,.06)}
+
+@media (max-width:600px){
+  body.ig-kosmos h1{padding:22px 20px 4px}body.ig-kosmos .sub{padding:0 20px 22px}
+  body:is(.ig-krizis,.ig-pm) header{padding:16px 18px}
+  body.ig-agent main>header{padding:18px 18px}
+  body.ig-usb header.band{width:calc(100% - 24px);margin-top:12px}
+  body.ig-usb nav .scroll{width:calc(100% - 24px)}
+}
