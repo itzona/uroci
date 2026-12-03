@@ -47,11 +47,11 @@ a{color:#1d4ed8}
 <section class="s">
   <h2>Екип и роли</h2>
   <table>
-    <tr><th>Член на екипа</th><th>Роля</th><th>Задачи</th></tr>
-    <tr><td>Мира</td><td>Ръководител на проекта</td><td>Kanban дъска, структура на папките, index.html</td></tr>
-    <tr><td>Ния</td><td>Дизайнер и редактор</td><td>графичен модел, текстове, презентация</td></tr>
-    <tr><td>Алекс</td><td>Уеб разработчик</td><td>навигация, order.html (формуляр)</td></tr>
-    <tr><td>Борис</td><td>Уеб разработчик</td><td>program.html (таблици), contacts.html (карта)</td></tr>
+    <tr><th>Член на екипа</th><th>Роля</th><th>Моята страница</th><th>Моята част от CSS</th><th>Проверих</th></tr>
+    <tr><td>Мира</td><td>Ръководител</td><td>index.html, папки</td><td>центриране, карти, телефон</td><td>program.html</td></tr>
+    <tr><td>Ния</td><td>Дизайнер</td><td>графичен модел, текстове</td><td>цветове, шрифт, колонтитул</td><td>всички текстове</td></tr>
+    <tr><td>Алекс</td><td>Разработчик</td><td>order.html, меню</td><td>меню с бутони, формуляр</td><td>index.html</td></tr>
+    <tr><td>Борис</td><td>Разработчик</td><td>program.html, contacts.html</td><td>таблици, карта</td><td>order.html</td></tr>
   </table>
   <p style="margin-top:2cqw">Цел на сайта: да покани ученици и родители на базара и да събере поръчки и доброволци.</p>
 </section>
@@ -76,12 +76,14 @@ a{color:#1d4ed8}
 ├── program.html
 ├── order.html
 ├── contacts.html
+├── style.css
 └── images/
     └── elha.svg</pre></div>
     <div><ul>
       <li>4 страници, свързани с едно и също меню <code>&lt;nav&gt;</code></li>
       <li>Само относителни пътища: <code>href="program.html"</code>, <code>src="images/elha.svg"</code></li>
       <li>Имената на файловете са на латиница, без интервали</li>
+      <li>Един общ <code>style.css</code> за всички страници – всеки раздел в него е подписан с името на автора</li>
     </ul></div>
   </div>
 </section>
@@ -94,7 +96,8 @@ a{color:#1d4ed8}
       <li><code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code> – заглавия</li>
       <li><code>&lt;p&gt;</code> – кога, къде и за каква кауза</li>
       <li><code>&lt;img&gt;</code> с <code>alt</code></li>
-      <li><code>&lt;nav&gt;</code> – меню към всички страници</li>
+      <li><code>&lt;nav&gt;</code> – меню с бутони (CSS: Алекс)</li>
+      <li>Автор: <b>Мира</b></li>
     </ul><p><a href="index.html" target="_blank">Отвори страницата</a></p></div>
   </div>
 </section>
@@ -108,6 +111,7 @@ a{color:#1d4ed8}
       <li><code>&lt;ol&gt;</code> – стъпки за томболата</li>
       <li><code>&lt;table&gt;</code> с <code>&lt;th&gt;</code> и <code>&lt;td&gt;</code> – програма и цени</li>
       <li><code>&lt;caption&gt;</code> – надпис на таблицата</li>
+      <li>Автор: <b>Борис</b></li>
     </ul><p><a href="program.html" target="_blank">Отвори страницата</a></p></div>
   </div>
 </section>
@@ -120,7 +124,8 @@ a{color:#1d4ed8}
       <li><code>&lt;form&gt;</code> с <code>&lt;label&gt;</code></li>
       <li><code>&lt;input type="text"&gt;</code> и <code>type="email"</code></li>
       <li><code>&lt;select&gt;</code> – какво иска потребителят</li>
-      <li>радио бутони за плащане и бутон „Изпрати“</li>
+      <li>радио бутони и заоблен бутон „Изпрати“</li>
+      <li>Автор: <b>Алекс</b></li>
     </ul><p><a href="order.html" target="_blank">Отвори страницата</a></p></div>
   </div>
 </section>
@@ -133,6 +138,7 @@ a{color:#1d4ed8}
       <li><code>mailto:</code> – отваря ново писмо</li>
       <li><code>tel:</code> – набира номера от телефон</li>
       <li><code>&lt;iframe&gt;</code> – вградена карта от Google Maps</li>
+      <li>Автор: <b>Борис</b></li>
     </ul><p><a href="contacts.html" target="_blank">Отвори страницата</a></p></div>
   </div>
 </section>
@@ -140,11 +146,11 @@ a{color:#1d4ed8}
 <section class="s">
   <h2>Кръстосана проверка (Peer Review)</h2>
   <table>
-    <tr><th>Какво намерихме</th><th>Как го поправихме</th></tr>
-    <tr><td>Връзката „Контакти“ водеше към <code>Contacts.html</code></td><td>поправихме името с малки букви</td></tr>
-    <tr><td>Снимката беше с път <code>C:\Users\…</code></td><td>сложихме я в <code>images/</code> с относителен път</td></tr>
-    <tr><td>Незатворен <code>&lt;/li&gt;</code> в program.html</td><td>валидаторът го показа – затворихме го</td></tr>
-    <tr><td>Радио бутоните с различно <code>name</code></td><td>дадохме им едно и също <code>name</code></td></tr>
+    <tr><th>Кой провери</th><th>Какво намери</th><th>Кой поправи и как</th></tr>
+    <tr><td>Алекс</td><td>Връзката „Контакти“ в index.html водеше към <code>Contacts.html</code></td><td>Мира – поправи името с малки букви</td></tr>
+    <tr><td>Алекс</td><td>Снимката беше с път <code>C:\Users\…</code></td><td>Мира – сложи я в <code>images/</code> с относителен път</td></tr>
+    <tr><td>Мира</td><td>Незатворен <code>&lt;/li&gt;</code> в program.html</td><td>Борис – валидаторът го показа, затвори го</td></tr>
+    <tr><td>Борис</td><td>Радио бутоните с различно <code>name</code></td><td>Алекс – даде им едно и също <code>name</code></td></tr>
   </table>
 </section>
 
@@ -154,7 +160,8 @@ a{color:#1d4ed8}
     <li><b>Най-трудно:</b> вграждането на картата и пътищата до снимките.</li>
     <li><b>Kanban дъската</b> ни помогна да виждаме кой по какво работи и какво остава.</li>
     <li><b>Проверката</b> от друг член на екипа намери грешки, които авторът не беше видял.</li>
-    <li><b>Следващ път:</b> ще добавим CSS – цветове и снежинки.</li>
+    <li><b>Ново за нас:</b> CSS – меню с бутони (Flexbox), центрирано съдържание и карти.</li>
+    <li><b>Следващ път:</b> ще добавим снежинки с анимация.</li>
   </ul>
 </section>
 
