@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Arial, Helvetica, sans-serif">
+<rect width="640" height="400" fill="#fdf6ec"/>
+<rect x="0" y="0" width="460" height="400" fill="#fdf6ec"/>
+<rect x="0" y="0" width="460" height="92" fill="#b91c1c"/>
+<text x="230" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">Коледен базар 2026</text>
+<g font-size="10" font-weight="bold" text-anchor="middle">
+<rect x="78" y="52" width="66" height="24" rx="12" fill="#166534"/><text x="111" y="68" fill="#fff">Начало</text>
+<rect x="152" y="52" width="74" height="24" rx="12" fill="#fff"/><text x="189" y="68" fill="#b91c1c">Програма</text>
+<rect x="234" y="52" width="70" height="24" rx="12" fill="#fff"/><text x="269" y="68" fill="#b91c1c">Поръчка</text>
+<rect x="312" y="52" width="72" height="24" rx="12" fill="#fff"/><text x="348" y="68" fill="#b91c1c">Контакти</text>
+</g>
+<rect x="40" y="110" width="380" height="200" rx="12" fill="#fff" stroke="#f1d9c0"/>
+<text x="230" y="138" text-anchor="middle" font-size="15" font-weight="bold" fill="#b91c1c">Добре дошли на коледния базар!</text>
+<rect x="150" y="150" width="160" height="96" rx="10" fill="#1e3a5f"/>
+<polygon points="230,160 200,206 260,206" fill="#15803d"/><polygon points="230,176 192,226 268,226" fill="#16a34a"/>
+<rect x="224" y="226" width="12" height="12" fill="#7c4a1e"/><circle cx="230" cy="158" r="5" fill="#facc15"/>
+<circle cx="218" cy="200" r="3" fill="#dc2626"/><circle cx="244" cy="214" r="3" fill="#facc15"/>
+<rect x="90" y="258" width="280" height="6" rx="3" fill="#d6d3d1"/><rect x="120" y="272" width="220" height="6" rx="3" fill="#d6d3d1"/>
+<rect x="40" y="322" width="185" height="58" rx="12" fill="#fff" stroke="#f1d9c0"/>
+<text x="56" y="344" font-size="12" font-weight="bold" fill="#b91c1c">Кога и къде?</text>
+<rect x="56" y="354" width="150" height="5" rx="2.5" fill="#d6d3d1"/><rect x="56" y="364" width="110" height="5" rx="2.5" fill="#d6d3d1"/>
+<rect x="235" y="322" width="185" height="58" rx="12" fill="#fff" stroke="#f1d9c0"/>
+<text x="251" y="344" font-size="12" font-weight="bold" fill="#b91c1c">За каква кауза?</text>
+<rect x="251" y="354" width="150" height="5" rx="2.5" fill="#d6d3d1"/><rect x="251" y="364" width="110" height="5" rx="2.5" fill="#d6d3d1"/>
+<rect x="460" y="0" width="180" height="400" fill="#fff"/><line x1="460" y1="0" x2="460" y2="400" stroke="#e5e7eb"/>
+<text x="478" y="30" font-size="13" font-weight="bold" fill="#1a1a1a">Цветове</text>
+<g font-size="11" fill="#1a1a1a">
+<rect x="478" y="42" width="28" height="28" rx="6" fill="#b91c1c"/><text x="514" y="54">Червено</text><text x="514" y="66" fill="#6b7280">#b91c1c – горе</text>
+<rect x="478" y="80" width="28" height="28" rx="6" fill="#166534"/><text x="514" y="92">Зелено</text><text x="514" y="104" fill="#6b7280">#166534 – бутони</text>
+<rect x="478" y="118" width="28" height="28" rx="6" fill="#fdf6ec" stroke="#e5e7eb"/><text x="514" y="130">Крем</text><text x="514" y="142" fill="#6b7280">#fdf6ec – фон</text>
+<rect x="478" y="156" width="28" height="28" rx="6" fill="#fde68a"/><text x="514" y="168">Жълто</text><text x="514" y="180" fill="#6b7280">#fde68a – посочване</text>
+</g>
+<text x="478" y="222" font-size="13" font-weight="bold" fill="#1a1a1a">Шрифт</text>
+<text x="478" y="246" font-size="20" font-weight="bold" fill="#1a1a1a">Arial Аа</text>
+<text x="478" y="264" font-size="11" fill="#6b7280">заглавия – удебелени</text>
+<text x="478" y="300" font-size="13" font-weight="bold" fill="#1a1a1a">Елементи</text>
+<rect x="478" y="312" width="66" height="22" rx="11" fill="#fff" stroke="#b91c1c"/><text x="511" y="327" text-anchor="middle" font-size="10" font-weight="bold" fill="#b91c1c">Бутон</text>
+<rect x="552" y="312" width="66" height="22" rx="11" fill="#166534"/><text x="585" y="327" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Активен</text>
+<rect x="478" y="344" width="140" height="38" rx="8" fill="#fff" stroke="#f1d9c0"/><text x="548" y="367" text-anchor="middle" font-size="10" fill="#6b7280">карта: бяла, заоблена</text>
+</svg>
