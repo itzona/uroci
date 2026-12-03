@@ -6,7 +6,7 @@
     ".itz-top-in{box-sizing:border-box;width:min(1180px,100% - 48px);margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}"+
     ".itz-top a{text-decoration:none!important}"+
     ".itz-logo{display:inline-flex;align-items:center;gap:10px;color:#1A1A1A!important;font:700 17px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em}"+
-    ".itz-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#EA580C;color:#fff;box-shadow:0 4px 12px -4px rgba(234,88,12,.6)}"+
+    ".itz-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ua,#EA580C);color:#fff;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ua,#EA580C) 60%,transparent)}"+
     ".itz-mark svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"+
     ".itz-top-nav{display:flex;gap:4px}"+
     ".itz-top-nav a{color:#5F6368!important;font:500 15px/1 Inter,system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:none;border:0}"+

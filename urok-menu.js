@@ -114,8 +114,9 @@
       const vis=k>=0?(links[k].closest(".ut-menu")?groups.find(o=>o.menu.contains(links[k])).b:links[k]):null;
       if(vis){const l=vis.offsetLeft-(inn.clientWidth-vis.offsetWidth)/2;inn.scrollTo({left:Math.max(0,l),behavior:"smooth"})}
     }
-    let tk=0;addEventListener("scroll",()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;mark()})}},{passive:true});
-    mark();arr();setTimeout(arr,300);
+    const stuck=()=>bar.classList.toggle("stuck",bar.getBoundingClientRect().top<=1);
+    let tk=0;addEventListener("scroll",()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;mark();stuck()})}},{passive:true});
+    mark();stuck();arr();setTimeout(arr,300);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();

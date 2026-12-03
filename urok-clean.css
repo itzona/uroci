@@ -1,4 +1,4 @@
-@import url("menu.css?v=20261203e");
+@import url("menu.css?v=20261203f");
 /* Общ вид на уроците – зарежда го lesson-bg.js (html.uc). Същият стил като началните страници:
    светъл топъл фон #FAF9F6, тъмномастилен текст #1A1A1A, шрифт Inter, цветна заглавна лента
    в цвета на модула (--acc) с фина шарка, бели кутии и карти с лека сянка. */
@@ -107,12 +107,15 @@ html.uc body.lbg-box nav:not(.itz-lhdr nav):not(#itznav) .menu a{border-radius:8
 
 /* връзките в текста – като цветни бутончета */
 html.uc :is(main,.band,.task,.card) a[href]:not([class]):not(:has(div,span:not(.n),img,svg,h2,h3,h4,p,ul,table)):not(nav a):not(.menu a):not(.pager a){
-  color:var(--ua-d)!important;background:var(--ua-s);border:1px solid var(--ua-b);border-radius:8px;padding:2px 10px;margin:1px 0;font-size:.95em;box-shadow:0 1px 2px rgba(26,26,26,.06);
-  font-weight:600;text-decoration:none!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  color:var(--ua-d)!important;background:var(--ua-s);border:1px solid var(--ua-b);border-radius:8px;padding:2px 10px;margin:2px 0;font-size:.95em;box-shadow:0 1px 2px rgba(26,26,26,.06);
+  display:inline-block;white-space:nowrap;max-width:100%;box-sizing:border-box;vertical-align:baseline;line-height:1.45;
+  font-weight:600;text-decoration:none!important;
   transition:background .15s,color .15s,box-shadow .15s}
 html.uc :is(main,.band,.task,.card) a[href]:not([class]):not(:has(div,span:not(.n),img,svg,h2,h3,h4,p,ul,table)):not(nav a):not(.menu a):not(.pager a):hover{
   background:var(--ua);color:#fff!important;border-color:var(--ua);box-shadow:0 4px 12px -6px var(--ua)}
 html.uc :is(main,.band) td a[href]:not([class]){display:inline-block;line-height:1.35;margin:2px 0}
+/* на тесен екран дълъг бадж се пренася вътре в себе си като цяла кутия, без да излиза извън колоната */
+@media(max-width:640px){html.uc :is(main,.band,.task,.card) a[href]:not([class]):not(:has(div,span:not(.n),img,svg,h2,h3,h4,p,ul,table)):not(nav a):not(.menu a):not(.pager a){white-space:normal}}
 
 /* заглавия на разделите с цветна черта, подзаглавия в цвета на модула */
 html.uc body.clean main>h2::after,html.uc body.clean main>section>h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin:14px 0 0;background:linear-gradient(90deg,var(--ua),color-mix(in srgb,var(--ua) 40%,#fff))}
@@ -127,7 +130,8 @@ html.uc .lbg-box .band.alt>.wrap{background:linear-gradient(180deg,var(--ua-s),#
 html.uc body.clean main table th,html.uc .lbg-box .band table:not([class]) th{background:var(--ua-s)!important;color:var(--ua-d)!important;border-bottom:2px solid var(--ua-b)!important}
 html.uc body.clean main table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ua) 3%,#fff)}
 /* задачи, разкриващи се полета */
-html.uc .task{border-top:4px solid var(--ua)!important}
+/* каре (задача, правила) – в цвета на модула: бледо цветен фон, цветна лента само отляво */
+html.uc .task{background:color-mix(in srgb,var(--ua) 6%,#fff)!important;border:0!important;border-left:4px solid var(--ua)!important;border-radius:12px!important}
 html.uc .task .tt{color:var(--ua-d)}
 html.uc :is(main,.band) details>summary{color:var(--ua-d);font-weight:600}
 
