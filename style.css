@@ -793,3 +793,6 @@ body.theme-12klas.page-ip::after{inset:-560px;background:url("data:image/svg+xml
 .theme-12klas.page-klas .hart{max-width:360px}
 .theme-12klas.page-klas nav :is(button.grp,a.home){font-size:13px;padding:10px 6px}
 }
+
+/* Код без лигатури: <!-- --> , -> , != се виждат точно както се пишат */
+pre,code,kbd,samp,pre *,code *{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0!important}
