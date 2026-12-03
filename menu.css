@@ -83,7 +83,7 @@ html body footer.site-footer .sf-links a:hover{background:var(--ua);border-color
    бяла лента през цялата ширина, която остава горе при превъртане; точките са текстови връзки в цвета на страницата
    (бутоните са само за главното меню с уроците); групите („Теория“) се отварят като падащо меню;
    точката, която се чете в момента, е в цвета на страницата и подчертана. */
-.urok-toc{position:sticky!important;top:0;z-index:40;display:flex;align-items:center;box-sizing:border-box;width:auto;max-width:1180px;margin:10px auto 8px!important;
+.urok-toc{position:sticky!important;top:0;z-index:40;display:flex;align-items:center;box-sizing:border-box;width:100%;min-width:0;max-width:1180px;margin:10px auto 8px!important;
   background:none;border:0}
 /* белият фон на лентата стига до краищата на екрана, дори когато лентата е в по-тясна колона */
 .urok-toc::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-100vmax;right:-100vmax;pointer-events:none;

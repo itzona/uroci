@@ -4,7 +4,8 @@
      се показват поотделно) или от заглавията в текста;
    – рисува ги като текстови връзки в бяла лента през цялата ширина, която остава горе при превъртане
      (бутоните са само за главното меню с уроците);
-   – всяка точка се вижда направо в лентата; оцветява точката, която се чете в момента.
+   – всяка точка се вижда направо в лентата (група <details data-dd> в старата лента става падащо меню);
+     оцветява точката, която се чете в момента.
    Видът ѝ е в menu.css (.urok-toc). */
 (function(){
   if(window.__urokMenu)return;window.__urokMenu=1;
@@ -28,7 +29,8 @@
     n.querySelectorAll("details, a[href^='#']").forEach(el=>{
       if(el.tagName==="DETAILS"){
         const s=el.querySelector("summary");const g=[...el.querySelectorAll("a[href^='#']")].filter(okLink).map(item).filter(x=>x.t);
-        out.push(...g); // всяка точка се вижда направо в лентата (без падащи групи)
+        // обикновено всяка точка се вижда направо в лентата; <details data-dd> остава група с падащо меню
+        if(el.hasAttribute("data-dd")&&s&&g.length)out.push({t:clean(s.textContent),g});else out.push(...g);
       }else if(!el.closest("details")&&okLink(el)){const x=item(el);if(x.t)out.push(x)}
     });
     return out;
@@ -86,7 +88,8 @@
         if(!open){o.menu.hidden=true;o.b.setAttribute("aria-expanded","false");return}
         o.menu.hidden=false;o.b.setAttribute("aria-expanded","true");
         const r=o.b.getBoundingClientRect(),br=bar.getBoundingClientRect(),w=o.menu.offsetWidth;
-        let l=r.left-br.left+r.width/2-w/2;l=Math.max(8,Math.min(l,br.width-w-8));
+        let l=r.left-br.left+r.width/2-w/2;const vw=document.documentElement.clientWidth;
+        l=Math.min(l,br.width-w-8,vw-br.left-w-8);l=Math.max(l,8-br.left,8);
         o.menu.style.left=l+"px";
       });
       o.menu.addEventListener("click",e=>{if(e.target.closest("a"))closeAll()});
@@ -101,7 +104,9 @@
     const links=[...bar.querySelectorAll("a")];
     const targets=links.map(a=>document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))));
     const setPad=()=>{document.documentElement.style.scrollPaddingTop=(bar.getBoundingClientRect().height+20)+"px"};
-    setPad();addEventListener("resize",setPad);
+    setPad();addEventListener("resize",setPad);addEventListener("load",setPad);setTimeout(setPad,1500);
+    // стиловете (menu.css) може да се заредят след лентата – височината се пресмята отново при щракване по точка
+    bar.addEventListener("click",setPad,true);
 
     let cur=-2;
     function mark(){

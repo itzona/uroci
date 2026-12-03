@@ -24,8 +24,37 @@
 
 <div class="wrap">
   <nav id="nav"></nav>
+  <nav class="toc-src" style="display:none" aria-hidden="true">
+    <a href="#uvod">Увод</a>
+    <a href="#plan">План по седмици</a>
+    <details data-dd><summary>Седмица 1: Планиране</summary>
+      <a href="#ekip">Всеки отговаря за своята част</a>
+      <a href="#kanban">Kanban дъска</a>
+      <a href="#kartichki">Задачи за дъската</a>
+      <a href="#model">Графичен модел</a>
+      <a href="#papki">Структура на папките</a>
+      <a href="#nav-menu">Навигационно меню</a>
+      <a href="#s1">Страница 1: Начало</a>
+    </details>
+    <details data-dd><summary>Седмица 2: HTML и CSS</summary>
+      <a href="#html">Технически изисквания</a>
+      <a href="#s2">Страница 2: Програма</a>
+      <a href="#s3">Страница 3: Поръчка</a>
+      <a href="#s4">Страница 4: Контакти</a>
+      <a href="#css">Оформление с CSS</a>
+      <a href="#css-nachini">Къде да пишете CSS</a>
+      <a href="#css-menu">Меню с бутони</a>
+      <a href="#css-main">Центриране и карти</a>
+    </details>
+    <details data-dd><summary>Седмица 3: Представяне</summary>
+      <a href="#review">Кръстосана проверка</a>
+      <a href="#prezentaciya">Презентация</a>
+      <a href="#primer">Пример</a>
+    </details>
+    <a href="#rubrika">Критерии за оценяване</a>
+  </nav>
   <main id="main">
-<h2>Екипен проект: сайт за училищен коледен базар</h2>
+<h2 id="uvod">Екипен проект: сайт за училищен коледен базар</h2>
 <p>Работите в малки екипи по <b>3–4 души</b>. Всеки екип е <b>дигитална агенция</b>, която трябва да изгради мини-уебсайт от <b>4 свързани HTML страници</b> за коледна инициатива на училището – базар, благотворителна разпродажба или записване на доброволци.</p>
 <p>Проектът има три части: първо организирате работата си на <b>Kanban дъска</b> и правите <b>графичен модел</b> на страниците, после пишете кода с наученото по <b>HTML</b>, а накрая <b>оформяте сайта с CSS</b> – центрирано съдържание, меню с бутони, цветове и карти. Представяте работата си с <b>презентация</b>. Към всяка част има <b>подсказки</b> с връзки към уроците, в които е обяснено как се прави.</p>
 <div class="box"><b>CSS още не сме го учили в час – и точно затова е в проекта.</b> Уроците по CSS вече са на сайта (<a href="urok-19-css-stilove-i-cvetove.html">CSS – стилове и цветове</a>, <a href="urok-20-css-klasove-i-selektori.html">класове и селектори</a>, <a href="urok-21-css-flexbox.html">Flexbox</a>, <a href="urok-22-css-adaptiven-dizayn.html">адаптивен дизайн</a>). Ще научите нещо ново, докато правите сайта. Основата остава <b>правилният HTML</b>, а CSS го прави да изглежда като истински сайт.</div>
@@ -74,7 +103,7 @@ th { background-color: #166534; color: white; }</pre>
 <table class="t"><tr><th>№</th><th>Задача</th><th>Подсказка</th></tr>
 <tr><td>1</td><td>Графичен модел (wireframe / mockup) на 4-те страници</td><td><a href="#model">Графичен модел</a> · <a href="urok-6-wireframe-i-dostapnost.html">Wireframe</a> · <a href="urok-7-mockup-i-dizayn.html#etapi">Mockup</a></td></tr>
 <tr><td>2</td><td>Създаване на структурата на папките и <code>index.html</code></td><td><a href="#papki">Структура на папките</a> · <a href="urok-9-parva-html-stranica.html">Първата ми HTML страница</a></td></tr>
-<tr><td>3</td><td>Навигационно меню, което работи между всички страници</td><td><a href="#menu">Навигационно меню</a> · <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">Хипервръзки</a> · <a href="urok-15-semantichna-struktura.html#semantika">&lt;nav&gt;</a></td></tr>
+<tr><td>3</td><td>Навигационно меню, което работи между всички страници</td><td><a href="#nav-menu">Навигационно меню</a> · <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">Хипервръзки</a> · <a href="urok-15-semantichna-struktura.html#semantika">&lt;nav&gt;</a></td></tr>
 <tr><td>4</td><td>Събиране и оптимизиране на коледни изображения и текстове</td><td><a href="urok-12-izobrazheniya.html#img">Изображения</a> · <a href="urok-2-avtorski-prava.html#cc">Авторски права и Creative Commons</a></td></tr>
 <tr><td>5</td><td>Страница с програма/график (с <code>&lt;table&gt;</code>)</td><td><a href="#s2">Страница 2</a> · <a href="urok-13-tablici.html">Таблици</a></td></tr>
 <tr><td>6</td><td>Форма за поръчка или записване на доброволци (<code>&lt;form&gt;</code>)</td><td><a href="#s3">Страница 3</a> · <a href="urok-18-formulyari.html">Формуляри</a></td></tr>
@@ -124,7 +153,7 @@ th { background-color: #166534; color: white; }</pre>
 <li>Връзка към друга страница (<code>href</code>) – <a href="urok-11-hipervrazki-i-spisatsi.html#vrazki">„Хипервръзки и списъци“</a>.</li>
 </ul></details>
 
-<h3 id="menu">Навигационно меню</h3>
+<h3 id="nav-menu">Навигационно меню</h3>
 <p>Едно и също меню се слага <b>в началото на всяка от 4-те страници</b>, в тага <code>&lt;nav&gt;</code>. Така от всяка страница може да се отиде на всяка друга.</p>
 <pre>&lt;nav&gt;
   &lt;a href="index.html"&gt;Начало&lt;/a&gt; |
@@ -152,7 +181,7 @@ th { background-color: #166534; color: white; }</pre>
 <details><summary>Подсказка</summary><ul>
 <li>Заглавия <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> – <a href="urok-10-tekst-i-formatirane.html#zaglaviya">„Текст: абзаци, заглавия, форматиране“ → Заглавия</a>; параграфи – <a href="urok-10-tekst-i-formatirane.html#abzaci">Абзаци и нов ред</a>.</li>
 <li>Изображение и атрибутът <code>alt</code> – <a href="urok-12-izobrazheniya.html#img">„Изображения“</a>; защо <code>alt</code> е важен за хората с увредено зрение – <a href="urok-6-wireframe-i-dostapnost.html#dostapnost">„Достъпност“</a>.</li>
-<li>Меню – <a href="#menu">Навигационно меню</a> по-горе.</li>
+<li>Меню – <a href="#nav-menu">Навигационно меню</a> по-горе.</li>
 </ul>
 <pre>&lt;h1&gt;Коледен базар 2026&lt;/h1&gt;
 &lt;img src="images/elha.jpg" alt="Украсена елха в двора на училището" width="400"&gt;
@@ -219,7 +248,7 @@ th { background-color: #166534; color: white; }</pre>
 <tr><td>Оформена таблица и формуляр</td><td><code>border-collapse</code>, цветен заглавен ред; полета и бутон със заоблени ъгли</td><td><a href="urok-13-tablici.html">Таблици</a> · <a href="urok-20-css-klasove-i-selektori.html">Селектори</a></td></tr>
 <tr><td>Бонус: изглежда добре и на телефон</td><td><code>@media (max-width: 600px) { … }</code>, <code>img { max-width: 100%; }</code></td><td><a href="urok-22-css-adaptiven-dizayn.html">Адаптивен дизайн</a></td></tr></table>
 
-<div class="task" id="css-menu"><p class="tt">Меню с бутони в средата</p><p>Менюто от <a href="#menu">Навигационно меню</a> става ред от заоблени бутони, подредени в средата. Текущата страница е с друг цвят (клас <code>active</code>).</p>
+<div class="task" id="css-menu"><p class="tt">Меню с бутони в средата</p><p>Менюто от <a href="#nav-menu">Навигационно меню</a> става ред от заоблени бутони, подредени в средата. Текущата страница е с друг цвят (клас <code>active</code>).</p>
 <pre>/* --- Меню с бутони – Алекс Димитров --- */
 nav {
   display: flex;
@@ -304,7 +333,7 @@ main { max-width: 820px; margin: 24px auto; padding: 0 16px; }
 <table class="t"><tr><th>Седмица</th><th>Час</th><th>Какво правим</th></tr>
 <tr><td rowspan="3"><b>1. Планиране и начало</b></td><td>1</td><td>Екипи и роли, <a href="#kanban">Kanban дъска</a> (учителят е добавен), всеки взима своите <a href="#kartichki">карти</a></td></tr>
 <tr><td>2</td><td><a href="#model">Wireframe</a> на 4-те страници и mockup на началната</td></tr>
-<tr><td>3–4</td><td><a href="#papki">Папки</a>, <code>index.html</code> и общото <a href="#menu">меню</a>; всеки започва своята страница</td></tr>
+<tr><td>3–4</td><td><a href="#papki">Папки</a>, <code>index.html</code> и общото <a href="#nav-menu">меню</a>; всеки започва своята страница</td></tr>
 <tr><td rowspan="2"><b>2. HTML и CSS</b></td><td>1–2</td><td>Всеки довършва своята HTML страница (<a href="#s2">таблица</a>, <a href="#s3">формуляр</a>, <a href="#s4">карта</a>)</td></tr>
 <tr><td>3–4</td><td><a href="#css">CSS</a> – всеки оформя своята част с помощта на уроците по CSS</td></tr>
 <tr><td rowspan="3"><b>3. Проверка и представяне</b></td><td>1</td><td><a href="#review">Peer Review</a> и поправки – след този час кодът не се променя</td></tr>
