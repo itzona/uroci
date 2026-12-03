@@ -103,3 +103,66 @@ html.uc body:not(.lbg-box):not(.clean)>header:not(.band){position:relative;isola
   background-image:linear-gradient(135deg,transparent 0%,rgba(255,255,255,.16) 100%)}
 html.uc body:not(.lbg-box):not(.clean)>header:not(.band)>.wrap{max-width:none}
 @media(max-width:640px){html.uc body:not(.lbg-box):not(.clean)>header:not(.band){width:calc(100% - 32px);margin-top:16px;border-radius:16px}}
+
+/* ================= повече цвят, връзки като бутончета, центрирано меню (всички модули) ================= */
+html.uc body{--ua:var(--acc,#EA580C)}
+html.uc body.clean{--ua:var(--m,#EA580C)}
+html.uc body:not(.lbg-box):not(.clean){--ua:#EA580C}
+html.uc .itz-lhdr{--ua:var(--m,#EA580C)}
+html.uc body{--ua-d:color-mix(in srgb,var(--ua) 78%,#111);--ua-s:color-mix(in srgb,var(--ua) 9%,#fff);--ua-b:color-mix(in srgb,var(--ua) 26%,#fff)}
+/* лек цветен ореол в горната част на страницата */
+html.uc body{background:radial-gradient(1100px 520px at 50% -160px,color-mix(in srgb,var(--ua) 16%,transparent),transparent 72%) no-repeat,
+  radial-gradient(700px 420px at 100% 30%,color-mix(in srgb,var(--ua) 7%,transparent),transparent 70%) no-repeat,#FAF9F6!important}
+
+/* заглавие на модула – центрирано */
+html.uc .itz-lhdr header .ht,html.uc .itz-lhdr header .ht h1,html.uc .itz-lhdr header .ht p,
+html.uc body.clean>header .ht,html.uc body.clean>header .ht :is(h1,p,.ht-row){text-align:center!important;justify-content:center!important}
+html.uc .itz-lhdr header .ht p::before,html.uc body.clean>header .ht p::before{margin-left:auto!important;margin-right:auto!important}
+
+/* менюто на модула: центрирано, всички бутони еднакви (и „Начало“, и класът) */
+html.uc .itz-lhdr nav,html.uc body.clean #nav,html.uc #itzbar .itzb-in{justify-content:center!important;align-items:center;gap:8px!important;padding:12px 0!important}
+html.uc .itz-lhdr nav>.dd,html.uc body.clean #nav>.dd,html.uc #itzbar .itzb-dd{display:inline-flex}
+html.uc :is(.itz-lhdr nav,body.clean #nav) :is(a.grp,button.grp),html.uc #itzbar .itzb-g{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:6px;height:38px;box-sizing:border-box;
+  padding:0 16px!important;margin:0!important;border-radius:999px!important;border:1px solid var(--ua-b)!important;
+  background:#fff!important;color:var(--ua-d)!important;font:600 14px/1 Inter,system-ui,sans-serif!important;
+  box-shadow:0 1px 2px rgba(26,26,26,.06)!important;text-decoration:none!important;transition:background .15s,color .15s,box-shadow .15s}
+html.uc :is(.itz-lhdr nav,body.clean #nav) :is(a.grp,button.grp) svg,html.uc #itzbar .itzb-g svg{margin:0!important;vertical-align:0!important;flex:none}
+html.uc :is(.itz-lhdr nav,body.clean #nav) :is(a.grp,button.grp):hover,html.uc #itzbar .itzb-g:hover{background:var(--ua-s)!important;box-shadow:0 4px 12px -6px var(--ua)!important}
+html.uc :is(.itz-lhdr nav,body.clean #nav) .grp:is(.on,[aria-expanded="true"]),html.uc #itzbar .itzb-g:is(.on,[aria-expanded="true"]){
+  background:var(--ua)!important;color:#fff!important;border-color:var(--ua)!important;box-shadow:0 6px 16px -8px var(--ua)!important}
+html.uc #itzbar{--ua-d:color-mix(in srgb,var(--acc,#2347d6) 78%,#111);--ua-s:color-mix(in srgb,var(--acc,#2347d6) 9%,#fff);--ua-b:color-mix(in srgb,var(--acc,#2347d6) 26%,#fff);--ua:var(--acc,#2347d6)}
+@media(max-width:640px){html.uc :is(.itz-lhdr nav,body.clean #nav) :is(a.grp,button.grp),html.uc #itzbar .itzb-g{height:34px;padding:0 12px!important;font-size:13px!important}
+  html.uc .itz-lhdr nav,html.uc body.clean #nav,html.uc #itzbar .itzb-in{gap:6px!important}}
+
+/* лентата със съдържанието на урока (Теория · Задачи · Тест) */
+html.uc body.lbg-box nav:not(.itz-lhdr nav):not(#itznav) :is(a,summary){color:var(--ua-d);border-radius:999px;transition:background .15s}
+html.uc body.lbg-box nav:not(.itz-lhdr nav):not(#itznav) :is(a,summary):hover{background:var(--ua-s);color:var(--ua-d)}
+html.uc body.lbg-box nav:not(.itz-lhdr nav):not(#itznav) .menu a{border-radius:8px}
+
+/* връзките в текста – като цветни бутончета */
+html.uc :is(main,.band,.task,.card) a[href]:not([class]):not(:has(div,span:not(.n),img,svg,h2,h3,h4,p,ul,table)):not(nav a):not(.menu a):not(.pager a){
+  color:var(--ua-d)!important;background:var(--ua-s);border:1px solid var(--ua-b);border-radius:8px;padding:2px 10px;margin:1px 0;font-size:.95em;box-shadow:0 1px 2px rgba(26,26,26,.06);
+  font-weight:600;text-decoration:none!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background .15s,color .15s,box-shadow .15s}
+html.uc :is(main,.band,.task,.card) a[href]:not([class]):not(:has(div,span:not(.n),img,svg,h2,h3,h4,p,ul,table)):not(nav a):not(.menu a):not(.pager a):hover{
+  background:var(--ua);color:#fff!important;border-color:var(--ua);box-shadow:0 4px 12px -6px var(--ua)}
+html.uc :is(main,.band) td a[href]:not([class]){display:inline-block;line-height:1.35;margin:2px 0}
+
+/* заглавия на разделите с цветна черта, подзаглавия в цвета на модула */
+html.uc body.clean main>h2::after,html.uc body.clean main>section>h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin:14px 0 0;background:linear-gradient(90deg,var(--ua),color-mix(in srgb,var(--ua) 40%,#fff))}
+html.uc body.clean main h3{color:var(--ua-d)}
+html.uc body.clean main h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ua);margin-right:10px;vertical-align:2px}
+html.uc .lbg-box .band>.wrap>h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin:14px auto 0;background:linear-gradient(90deg,var(--ua),color-mix(in srgb,var(--ua) 40%,#fff))}
+/* бялата кутия с текста – цветна горна черта; редуващите се ленти – лек цветен оттенък */
+html.uc body.clean main,html.uc body.clean #main{border-top:5px solid var(--ua)!important}
+html.uc .lbg-box main>.band>.wrap,html.uc .lbg-box>.band>.wrap{border-top:5px solid var(--ua)}
+html.uc .lbg-box .band.alt>.wrap{background:linear-gradient(180deg,var(--ua-s),#fff 260px)!important}
+/* таблици */
+html.uc body.clean main table th,html.uc .lbg-box .band table:not([class]) th{background:var(--ua-s)!important;color:var(--ua-d)!important;border-bottom:2px solid var(--ua-b)!important}
+html.uc body.clean main table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ua) 3%,#fff)}
+/* задачи, разкриващи се полета */
+html.uc .task{border-top:4px solid var(--ua)!important}
+html.uc .task .tt{color:var(--ua-d)}
+html.uc :is(main,.band) details>summary{color:var(--ua-d);font-weight:600}
+html.uc body.clean>header .ht p{margin-left:auto!important;margin-right:auto!important;max-width:760px}
