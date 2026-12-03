@@ -1,10 +1,10 @@
 /* Лентата със съдържанието на урока – еднаква във всички уроци (всички модули и 9. клас).
    Зарежда го lesson-bg.js (уроците от модулите) и директно страниците на 9. клас.
-   – взима точките на урока от старата лента на урока (ако има – с групите ѝ, напр. „Теория ▾“)
-     или от заглавията в текста;
+   – взима точките на урока от старата лента на урока (ако има; точките от групите като „Теория ▾“
+     се показват поотделно) или от заглавията в текста;
    – рисува ги като текстови връзки в бяла лента през цялата ширина, която остава горе при превъртане
      (бутоните са само за главното меню с уроците);
-   – групите се отварят като падащо меню; оцветява точката, която се чете в момента.
+   – всяка точка се вижда направо в лентата; оцветява точката, която се чете в момента.
    Видът ѝ е в menu.css (.urok-toc). */
 (function(){
   if(window.__urokMenu)return;window.__urokMenu=1;
@@ -22,13 +22,13 @@
       n.querySelectorAll('a[href^="#"]').length>=2);
     return c[0]||null;
   }
-  // точки и групи от старата лента: <details><summary>Теория</summary>…връзки…</details> става група
+  // точките от старата лента; връзките от групите (<details><summary>Теория</summary>…) се изваждат една по една
   function fromNav(n){
     const out=[];
     n.querySelectorAll("details, a[href^='#']").forEach(el=>{
       if(el.tagName==="DETAILS"){
         const s=el.querySelector("summary");const g=[...el.querySelectorAll("a[href^='#']")].filter(okLink).map(item).filter(x=>x.t);
-        if(g.length===1)out.push(g[0]);else if(g.length)out.push({t:clean(s?s.textContent:"Още"),g});
+        out.push(...g); // всяка точка се вижда направо в лентата (без падащи групи)
       }else if(!el.closest("details")&&okLink(el)){const x=item(el);if(x.t)out.push(x)}
     });
     return out;
