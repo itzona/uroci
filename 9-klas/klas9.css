@@ -1,4 +1,4 @@
-@import url("../menu.css?v=20261205a");
+@import url("../menu.css?v=20261205b");
 /* 9. клас – общият вид на сайта (зарежда се след style.css и urok9.css във всички страници на 9. клас):
    светъл топъл фон, шрифт Inter, синьо като цвят на класа, наситен син банер вместо тъмния хедър,
    бели кутии и карти с лека сянка, без плаващи знаци във фона. */
@@ -62,3 +62,8 @@ html body.theme-9klas>header{width:min(906px,calc(100% - 38px));margin:20px auto
 html body.theme-9klas>main{width:min(906px,calc(100% - 38px));max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
 html body.theme-9klas>nav.sub{width:min(906px,calc(100% - 38px));margin-left:auto;margin-right:auto}
 @media(max-width:640px){html body.theme-9klas>header{width:calc(100% - 26px);margin-top:12px!important}html body.theme-9klas>main{width:calc(100% - 26px)}}
+/* началната страница на 9. клас – като на другите класове: съдържанието е направо на фона, без една голяма бяла кутия */
+html body.theme-9klas.k9-index>main{background:none!important;border:0!important;box-shadow:none!important;padding:8px 0 32px!important}
+html body.theme-9klas.k9-index{background:radial-gradient(900px 420px at 50% -130px,rgba(37,99,235,.16),transparent 72%) no-repeat,#FAF9F6}
+html body.theme-9klas.k9-index main h2::before{display:none}
+html body.theme-9klas.k9-index main h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin:12px 0 0;background:linear-gradient(90deg,#2563EB,#93C5FD)}

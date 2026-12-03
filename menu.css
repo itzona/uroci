@@ -64,3 +64,16 @@ html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])>a,
 /* 9. клас е увеличен с zoom 1.25 (style.css) – заглавието и менюто се връщат в същия размер като на другите страници */
 html body.theme-9klas :is(.k9-hd,nav.top){zoom:.8}
 html body.theme-9klas nav.top .nav-in{max-width:1132px!important}
+
+/* ---------- долният колонтитул – еднакъв на всички страници (светъл, връзките като бутончета) ---------- */
+html body footer.site-footer{background:#fff!important;border-top:1px solid #E5E7EB!important;color:#5F6368!important}
+html body footer.site-footer .sf-inner{max-width:1132px!important}
+html body footer.site-footer .sf-top{border-bottom-color:#E5E7EB!important}
+html body footer.site-footer .sf-logo{width:34px;height:34px;border-radius:8px!important;background:var(--ua)!important;border:0!important;color:#fff!important;font-size:13px}
+html body footer.site-footer .sf-name{color:#1A1A1A!important;font-size:15px!important}
+html body footer.site-footer :is(.sf-tagline,.sf-copy){color:#5F6368!important;font-size:14px!important}
+html body footer.site-footer .sf-copy{text-align:left!important;font-size:13px!important}
+html body footer.site-footer .sf-links{gap:8px!important}
+html body footer.site-footer .sf-links a,html body footer.site-footer .sf-links a:visited{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--ua-b);background:#fff;color:var(--ua-d)!important;font:600 13px/1 Inter,system-ui,sans-serif!important;text-decoration:none!important}
+html body footer.site-footer .sf-links a:hover{background:var(--ua);border-color:var(--ua);color:#fff!important}

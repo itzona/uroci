@@ -1,4 +1,4 @@
-@import url("menu.css?v=20261205a");
+@import url("menu.css?v=20261205b");
 /* Изчистен стил за началните страници на класовете и модулите (body.clean).
    Зарежда се след style.css. Същата палитра като началната страница на IT Зона:
    светъл топъл фон, тъмномастилен текст, оранжев акцент, бели карти с тънка сива рамка,
@@ -182,3 +182,20 @@ body.theme-12klas.clean .knote{border-left:4px solid #F59E0B;background:#FFFBEB;
 body.theme-12klas.clean main h3,body.theme-12klas.clean .sec-title{border-bottom:0;font-weight:800}
 body.theme-12klas.clean .profiles,body.theme-12klas.clean .kabout{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:clamp(22px,3vw,32px)}
 @media (prefers-reduced-motion:reduce){body.theme-12klas.clean .sc::before,body.theme-12klas.clean .kcard::before,body.theme-12klas.clean .course::before{transition:none}}
+
+/* ===== начални страници на класовете и модулите – същите цветни акценти като в уроците ===== */
+html:not(.uc) body.theme-12klas.clean{background:radial-gradient(1100px 520px at 50% -160px,color-mix(in srgb,var(--m) 16%,transparent),transparent 72%) no-repeat,
+  radial-gradient(700px 420px at 100% 30%,color-mix(in srgb,var(--m) 7%,transparent),transparent 70%) no-repeat,#FAF9F6}
+/* заглавия на разделите – цветна черта отдолу */
+html:not(.uc) body.theme-12klas.clean :is(.sec-title,main>h2)::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin:12px 0 0;
+  background:linear-gradient(90deg,var(--m),color-mix(in srgb,var(--m) 40%,#fff))}
+/* картите – цветната горна черта се вижда винаги, „Към уроците“ е в цвета на картата */
+html:not(.uc) body.theme-12klas.clean :is(.sc,.kcard,.course)::before{transform:scaleX(1)!important}
+html:not(.uc) body.theme-12klas.clean :is(.kgo,.course .go){color:var(--c,var(--m))!important}
+html:not(.uc) body.theme-12klas.clean .course .tags span{background:var(--cs,var(--ms));border-color:var(--cb,var(--mb));color:var(--c,var(--m))}
+/* кутията „За профилите / За предмета“ – бяла, с цветна горна черта */
+html:not(.uc) body.theme-12klas.clean :is(.profiles,.kabout,.box){background:#fff;border:1px solid #E5E7EB;border-top:5px solid var(--m);border-radius:20px;
+  box-shadow:0 1px 2px rgba(26,26,26,.05),0 6px 20px -8px rgba(26,26,26,.12);padding:clamp(20px,3vw,32px)}
+/* интересните факти – цветна лява черта и цветен етикет за годината */
+html:not(.uc) body.theme-12klas.clean .fact{border-left:4px solid var(--m)!important;box-shadow:0 1px 2px rgba(26,26,26,.05),0 6px 20px -8px rgba(26,26,26,.12)}
+html:not(.uc) body.theme-12klas.clean .fact .yr{display:inline-block!important;background:var(--ms);color:var(--m)!important;border-radius:999px!important;padding:3px 10px!important}
