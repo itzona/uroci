@@ -130,3 +130,6 @@ html.uc body.clean main table tbody tr:nth-child(even) td{background:color-mix(i
 html.uc .task{border-top:4px solid var(--ua)!important}
 html.uc .task .tt{color:var(--ua-d)}
 html.uc :is(main,.band) details>summary{color:var(--ua-d);font-weight:600}
+
+/* Код без лигатури: <!-- --> , -> , != се виждат точно както се пишат */
+pre,code,kbd,samp,pre *,code *{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0!important}
