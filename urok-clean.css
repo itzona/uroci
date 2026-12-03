@@ -1,3 +1,4 @@
+@import url("menu.css?v=20261205a");
 /* Общ вид на уроците – зарежда го lesson-bg.js (html.uc). Същият стил като началните страници:
    светъл топъл фон #FAF9F6, тъмномастилен текст #1A1A1A, шрифт Inter, цветна заглавна лента
    в цвета на модула (--acc) с фина шарка, бели кутии и карти с лека сянка. */
@@ -13,26 +14,12 @@ html.uc svg.ln{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1
 
 /* ---------- горната част (lesson-hdr.js): заглавие вляво, цветна черта, менюто между две линии ---------- */
 html.uc .itz-lhdr{--m:var(--acc,#EA580C);background:none}
-html.uc .itz-lhdr header{display:block!important;padding:clamp(28px,4vw,44px) 24px clamp(16px,2vw,22px)!important;background:none}
 html.uc .itz-lhdr header::before,html.uc .itz-lhdr header::after{display:none!important}
-html.uc .itz-lhdr header .ht{max-width:1132px;margin:0 auto;padding:0!important;text-align:left}
-html.uc .itz-lhdr header .ht h1{text-align:left!important;font:800 clamp(24px,3vw,34px)/1.12 Inter,system-ui,sans-serif!important;letter-spacing:-.025em;color:#1A1A1A}
-html.uc .itz-lhdr header .ht p{text-align:left!important;margin:10px 0 0!important;font:400 15px/1.5 Inter,system-ui,sans-serif!important;color:#5F6368!important}
-html.uc .itz-lhdr header .ht p::before{content:"";display:block;width:44px;height:4px;border-radius:4px;margin:0 0 12px;background:var(--m)}
 html.uc .itz-lhdr.itz-same .wrap{max-width:1180px;margin:0 auto 8px;padding:0 24px}
-html.uc .itz-lhdr nav{position:relative!important;display:flex;flex-wrap:wrap;justify-content:flex-start!important;gap:4px;padding:8px 0!important;background:none!important;border:0!important;border-top:1px solid #E5E7EB!important;border-bottom:1px solid #E5E7EB!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.uc .itz-lhdr nav>*{flex:0 0 auto!important;width:auto!important}
-html.uc .itz-lhdr nav :is(a.grp,button.grp){background:none;border:1px solid transparent;border-radius:8px;box-shadow:none;color:#5F6368;font:500 14px/1 Inter,system-ui,sans-serif;padding:10px 12px;display:inline-flex;align-items:center}
-html.uc .itz-lhdr nav :is(a.grp,button.grp):hover{color:var(--m);background:color-mix(in srgb,var(--m) 10%,#fff)}
-html.uc .itz-lhdr nav .grp.on,html.uc .itz-lhdr nav .grp[aria-expanded="true"]{color:var(--m)!important;background:color-mix(in srgb,var(--m) 10%,#fff)!important;border-color:color-mix(in srgb,var(--m) 25%,#fff)!important}
 html.uc .itz-lhdr nav .menu{border:1px solid #E5E7EB;border-radius:12px;box-shadow:var(--uc-shadow-lg)}
 /* лентата с менютата на 10. клас (itzbar) */
 html.uc #itzbar{background:none;border-bottom:0}
-html.uc #itzbar .itzb-in{max-width:1132px;padding:8px 0;margin:0 24px;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB}
-@media(min-width:1180px){html.uc #itzbar .itzb-in{margin:0 auto}}
-html.uc #itzbar .itzb-g{border-color:transparent;background:none;color:#5F6368;font-weight:500;border-radius:8px}
-html.uc #itzbar .itzb-g:hover{color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,#fff)}
-html.uc #itzbar .itzb-g.on,html.uc #itzbar .itzb-g[aria-expanded="true"]{color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,#fff);border-color:color-mix(in srgb,var(--acc) 25%,#fff)}
 
 /* ---------- уроци с лентите от ip-urok.css ---------- */
 /* цветната заглавна лента: цветът на модула с преливане, точкова шарка и светли кръгове */
@@ -74,7 +61,6 @@ html.uc body.clean .sc,html.uc body.clean .kcard{cursor:default}
 
 /* меню на модула в уроците – подравнено вляво като на началните страници */
 html.uc .itz-lhdr .wrap{display:block!important}
-html.uc .itz-lhdr nav{width:100%!important}
 
 /* ---------- уроци по Мултимедия (собствено оформление): заглавната кутия е наситено оранжева ---------- */
 html.uc body:not(.lbg-box):not(.clean) header.band>.wrap{position:relative;isolation:isolate;overflow:hidden;
@@ -87,8 +73,7 @@ html.uc body:not(.lbg-box):not(.clean) header.band>.wrap :is(h1,.lead,.num){colo
 html.uc body:not(.lbg-box):not(.clean) header.band>.wrap .lead{opacity:.92}
 html.uc body:not(.lbg-box):not(.clean) header.band>.wrap .num{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:99px;font-weight:600}
 html.uc body:not(.lbg-box):not(.clean) main>.band>.wrap{border-radius:20px;box-shadow:var(--uc-shadow)}
-html.uc .itz-lhdr nav{display:flex!important;flex-direction:row!important}
-@media(max-width:640px){html.uc .itz-lhdr nav :is(a.grp,button.grp){padding:8px 8px;font-size:13px}html.uc .itz-lhdr header{padding:24px 16px 12px!important}html.uc .itz-lhdr.itz-same .wrap{padding:0 16px}}
+@media(max-width:640px){html.uc .itz-lhdr.itz-same .wrap{padding:0 16px}}
 
 /* цветната заглавна лента – заоблена кутия с отстояние от краищата (както в 9. клас и Мултимедия), не до края на екрана */
 html.uc body.lbg-box .hero{width:min(1132px,calc(100% - 48px));margin:24px auto 0!important;border-radius:20px;
@@ -114,26 +99,6 @@ html.uc body{--ua-d:color-mix(in srgb,var(--ua) 78%,#111);--ua-s:color-mix(in sr
 html.uc body{background:radial-gradient(1100px 520px at 50% -160px,color-mix(in srgb,var(--ua) 16%,transparent),transparent 72%) no-repeat,
   radial-gradient(700px 420px at 100% 30%,color-mix(in srgb,var(--ua) 7%,transparent),transparent 70%) no-repeat,#FAF9F6!important}
 
-/* заглавие на модула – центрирано */
-html.uc .itz-lhdr header .ht,html.uc .itz-lhdr header .ht h1,html.uc .itz-lhdr header .ht p,
-html.uc body.clean>header .ht,html.uc body.clean>header .ht :is(h1,p,.ht-row){text-align:center!important;justify-content:center!important}
-html.uc .itz-lhdr header .ht p::before,html.uc body.clean>header .ht p::before{margin-left:auto!important;margin-right:auto!important}
-
-/* менюто на модула: центрирано, всички бутони еднакви (и „Начало“, и класът) */
-html.uc .itz-lhdr nav,html.uc body.clean #nav,html.uc #itzbar .itzb-in{justify-content:center!important;align-items:center;gap:8px!important;padding:12px 0!important}
-html.uc .itz-lhdr nav>.dd,html.uc body.clean #nav>.dd,html.uc #itzbar .itzb-dd{display:inline-flex}
-html.uc :is(.itz-lhdr nav,body.clean #nav) :is(a.grp,button.grp),html.uc #itzbar .itzb-g{
-  display:inline-flex!important;align-items:center;justify-content:center;gap:6px;height:38px;box-sizing:border-box;
-  padding:0 16px!important;margin:0!important;border-radius:999px!important;border:1px solid var(--ua-b)!important;
-  background:#fff!important;color:var(--ua-d)!important;font:600 14px/1 Inter,system-ui,sans-serif!important;
-  box-shadow:0 1px 2px rgba(26,26,26,.06)!important;text-decoration:none!important;transition:background .15s,color .15s,box-shadow .15s}
-html.uc :is(.itz-lhdr nav,body.clean #nav) :is(a.grp,button.grp) svg,html.uc #itzbar .itzb-g svg{margin:0!important;vertical-align:0!important;flex:none}
-html.uc :is(.itz-lhdr nav,body.clean #nav) :is(a.grp,button.grp):hover,html.uc #itzbar .itzb-g:hover{background:var(--ua-s)!important;box-shadow:0 4px 12px -6px var(--ua)!important}
-html.uc :is(.itz-lhdr nav,body.clean #nav) .grp:is(.on,[aria-expanded="true"]),html.uc #itzbar .itzb-g:is(.on,[aria-expanded="true"]){
-  background:var(--ua)!important;color:#fff!important;border-color:var(--ua)!important;box-shadow:0 6px 16px -8px var(--ua)!important}
-html.uc #itzbar{--ua-d:color-mix(in srgb,var(--acc,#2347d6) 78%,#111);--ua-s:color-mix(in srgb,var(--acc,#2347d6) 9%,#fff);--ua-b:color-mix(in srgb,var(--acc,#2347d6) 26%,#fff);--ua:var(--acc,#2347d6)}
-@media(max-width:640px){html.uc :is(.itz-lhdr nav,body.clean #nav) :is(a.grp,button.grp),html.uc #itzbar .itzb-g{height:34px;padding:0 12px!important;font-size:13px!important}
-  html.uc .itz-lhdr nav,html.uc body.clean #nav,html.uc #itzbar .itzb-in{gap:6px!important}}
 
 /* лентата със съдържанието на урока (Теория · Задачи · Тест) */
 html.uc body.lbg-box nav:not(.itz-lhdr nav):not(#itznav) :is(a,summary){color:var(--ua-d);border-radius:999px;transition:background .15s}
@@ -165,4 +130,3 @@ html.uc body.clean main table tbody tr:nth-child(even) td{background:color-mix(i
 html.uc .task{border-top:4px solid var(--ua)!important}
 html.uc .task .tt{color:var(--ua-d)}
 html.uc :is(main,.band) details>summary{color:var(--ua-d);font-weight:600}
-html.uc body.clean>header .ht p{margin-left:auto!important;margin-right:auto!important;max-width:760px}
