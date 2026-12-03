@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 /* Общото заглавие и меню на всички страници (класове, модули, уроци, 9. клас).
    Зарежда се с @import от start.css, urok-clean.css и 9-klas/klas9.css – промени го тук, на едно място.
    Заглавие и подзаглавие в центъра с цветна черта; менюто – центрирани заоблени бутони в цвета на страницата,
@@ -119,3 +120,14 @@ body.theme-9klas .urok-toc{zoom:.8}
 @media(max-width:640px){.urok-toc .ut-arr{display:none!important}.urok-toc .ut-in{justify-content:flex-start;gap:22px}
   .urok-toc .ut-in>a,.urok-toc .ut-gb{height:50px;font-size:15px}}
 @media print{.urok-toc{display:none}}
+
+/* ---------- началните страници на класовете и модулите: менюто остава горе при превъртане ----------
+   (важи за всички класове – и за бъдещите: страница body.clean или 9. клас с body.k9-index; в уроците залепена е лентата на урока) */
+html:not(.uc) body.theme-12klas.clean :is(#nav,nav:has(>a[href="https://itzona.github.io/"])){position:sticky!important;top:0;z-index:30}
+html body.theme-9klas.k9-index nav.top{position:sticky!important;top:0;z-index:30;
+  background:rgba(250,249,246,.92)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+@media(max-width:640px){
+  /* 9. клас има 10 отделни бутона – на телефон менюто е на един ред, който се плъзга настрани */
+  html body.theme-9klas nav.top .nav-in{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;scrollbar-width:none;padding:10px 4px!important}
+  html body.theme-9klas nav.top .nav-in::-webkit-scrollbar{display:none}
+  html body.theme-9klas nav.top .nav-in>a{flex:none}}

@@ -36,5 +36,8 @@
     const mo=new MutationObserver(keep);mo.observe(document.body,{childList:true});
     setTimeout(()=>mo.disconnect(),8000);addEventListener("load",keep);
   }
+  // менюто на 9. клас на телефон е един ред, който се плъзга – текущата страница да се вижда
+  function showOn(){const a=document.querySelector("nav.top .nav-in a.on, nav.top .nav-in a[aria-current]");if(!a)return;const r=a.parentElement;if(r.scrollWidth>r.clientWidth)r.scrollLeft=a.offsetLeft-(r.clientWidth-a.offsetWidth)/2}
+  if(document.readyState==="complete")showOn();else addEventListener("load",showOn);
   if(document.body)put();else document.addEventListener("DOMContentLoaded",put);
 })();
