@@ -51,7 +51,7 @@ let lessonInit=false;
 function navLesson(){
   if(!lessonInit){lessonInit=true;
     if(!window.ITZ_HDR){window.ITZ_HDR={render:()=>nav(),title:"Модул 1: Обработка и анализ на данни",sub:"Профилираната подготовка по информационни технологии (ИТ) за 11. клас",home:"index.html",type:"data",base:"../../"};const hs=document.createElement("script");hs.src="../../lesson-hdr.js?v=20261231";document.head.appendChild(hs)}
-    {const LB={};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["=SUM()","=IF()","VLOOKUP","Σ","A1:B9","$A$1","%","AVERAGE","TRUE","FALSE","<",">","≥","≤","="];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261207a";document.head.appendChild(bs)}
+    {const LB={};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["=SUM()","=IF()","VLOOKUP","Σ","A1:B9","$A$1","%","AVERAGE","TRUE","FALSE","<",">","≥","≤","="];const bs=document.createElement("script");bs.src="../../lesson-bg.js?v=20261207b";document.head.appendChild(bs)}
   }
   const el=document.getElementById("itznav");if(el)el.innerHTML=menuHTML();
 }

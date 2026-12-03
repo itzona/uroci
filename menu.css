@@ -148,3 +148,18 @@ html body.theme-9klas nav.top .dd>.menu a .n{flex:none;display:inline-grid;place
 html body.theme-9klas nav.top .dd>.menu a.on{background:var(--ua-s);color:var(--ua-d)!important;font-weight:600}
 html body.theme-9klas nav.top .dd>.menu a.on .n{background:var(--ua);color:#fff}
 @media(max-width:640px){html body.theme-9klas nav.top .nav-in>.dd>button.grp{height:34px;padding:0 12px!important;font-size:13px!important}}
+
+/* ---------- падащите менюта на модулите: дългите списъци се превъртат и не излизат извън екрана ---------- */
+html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar,.theme-9klas nav.top) .menu{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html body.theme-9klas nav.top .dd>.menu{max-height:calc((100vh - 150px)*1.25);max-height:calc((100dvh - 150px)*1.25)}
+@media(max-width:640px){
+  /* на телефон менюто е през цялата ширина на лентата (не колкото бутона) */
+  html body .itz-lhdr nav,html body #itzbar .itzb-in,html body.theme-9klas nav.top .nav-in{position:relative}
+  html.uc body.theme-12klas.clean #nav{position:relative}
+  html:not(.uc) body.theme-12klas.clean #nav{position:sticky!important}
+  html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar .itzb-in,.theme-9klas nav.top .nav-in)>.dd,html body #itzbar .itzb-dd{position:static!important}
+  html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar,.theme-9klas nav.top) .menu{position:absolute!important;left:8px!important;right:8px!important;width:auto!important;
+    min-width:0!important;max-width:none!important;transform:none!important;margin-left:0!important;top:calc(100% + 4px)!important;z-index:60}
+  html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar,.theme-9klas nav.top) .menu :is(a,button){white-space:normal!important}}
+/* последните раздели в лентата на 10. клас – менюто се отваря наляво, за да не излиза извън екрана */
+@media(min-width:641px){html body #itzbar .itzb-dd:nth-last-child(-n+2) .menu{left:auto!important;right:0!important}}
