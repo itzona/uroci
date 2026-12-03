@@ -16,6 +16,8 @@
   css("urok-clean.css","20261205d");
   if(document.querySelector('link[href*="ip-urok.css"]'))document.body.classList.add("lbg-box");
   if(document.body.classList.contains("theme-12klas")){document.body.classList.add("clean");css("start.css","20261205d")}
+  // горната лента на сайта „IT Зона“ – ако я няма в страницата
+  if(!document.querySelector('script[src*="site-top.js"]')){const s=document.createElement("script");s.src=base+"site-top.js?v=20261206a";document.head.appendChild(s)}
   // лентата със съдържанието на урока (еднаква във всички уроци) – urok-menu.js
   if(!document.querySelector('script[src*="urok-menu.js"]')&&!/startap\.html/.test(location.pathname)){const s=document.createElement("script");s.src=base+"urok-menu.js?v=20261205e";document.head.appendChild(s)}
 
