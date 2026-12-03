@@ -126,8 +126,25 @@ body.theme-9klas .urok-toc{zoom:.8}
 html:not(.uc) body.theme-12klas.clean :is(#nav,nav:has(>a[href="https://itzona.github.io/"])){position:sticky!important;top:0;z-index:30}
 html body.theme-9klas.k9-index nav.top{position:sticky!important;top:0;z-index:30;
   background:rgba(250,249,246,.92)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
-@media(max-width:640px){
-  /* 9. клас има 10 отделни бутона – на телефон менюто е на един ред, който се плъзга настрани */
-  html body.theme-9klas nav.top .nav-in{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;scrollbar-width:none;padding:10px 4px!important}
-  html body.theme-9klas nav.top .nav-in::-webkit-scrollbar{display:none}
-  html body.theme-9klas nav.top .nav-in>a{flex:none}}
+/* ---------- 9. клас: раздели с падащо меню (прави ги 9-klas/menu9.js) ---------- */
+html body.theme-9klas nav.top .nav-in>.dd{display:inline-flex;position:relative}
+html body.theme-9klas nav.top .nav-in>.dd>button.grp{
+  display:inline-flex!important;align-items:center;gap:6px;height:38px;box-sizing:border-box;white-space:nowrap;
+  padding:0 16px!important;margin:0!important;border-radius:999px!important;border:1px solid var(--ua-b)!important;
+  background:#fff!important;color:var(--ua-d)!important;font:600 14px/1 Inter,system-ui,sans-serif!important;
+  box-shadow:0 1px 2px rgba(26,26,26,.06)!important;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+html body.theme-9klas nav.top .nav-in>.dd>button.grp:hover{background:var(--ua-s)!important;box-shadow:0 4px 12px -6px var(--ua)!important}
+html body.theme-9klas nav.top .nav-in>.dd>button.grp:is(.on,[aria-expanded="true"]){background:var(--ua)!important;color:#fff!important;border-color:var(--ua)!important;box-shadow:0 6px 16px -8px var(--ua)!important}
+html body.theme-9klas nav.top .dd>.menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;
+  width:max-content;max-width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:8px;background:#fff;
+  border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 2px 4px rgba(26,26,26,.05),0 18px 40px -14px rgba(26,26,26,.22);text-align:left}
+html body.theme-9klas nav.top .dd>.menu[hidden]{display:none}
+html body.theme-9klas nav.top .dd>.menu .mh{padding:6px 10px 8px;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6B7280;white-space:normal}
+html body.theme-9klas nav.top .dd>.menu a{display:flex;white-space:normal;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#1A1A1A!important;
+  font:500 14px/1.3 Inter,system-ui,sans-serif;text-decoration:none!important;background:none;border:0;box-shadow:none}
+html body.theme-9klas nav.top .dd>.menu a:hover{background:var(--ua-s)}
+html body.theme-9klas nav.top .dd>.menu a .n{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;
+  background:var(--ua-s);color:var(--ua-d);font:700 12px/1 Inter,system-ui,sans-serif}
+html body.theme-9klas nav.top .dd>.menu a.on{background:var(--ua-s);color:var(--ua-d)!important;font-weight:600}
+html body.theme-9klas nav.top .dd>.menu a.on .n{background:var(--ua);color:#fff}
+@media(max-width:640px){html body.theme-9klas nav.top .nav-in>.dd>button.grp{height:34px;padding:0 12px!important;font-size:13px!important}}
