@@ -163,3 +163,6 @@ html body.theme-9klas nav.top .dd>.menu{max-height:calc((100vh - 150px)*1.25);ma
   html body :is(.itz-lhdr nav,.theme-12klas.clean #nav,#itzbar,.theme-9klas nav.top) .menu :is(a,button){white-space:normal!important}}
 /* последните раздели в лентата на 10. клас – менюто се отваря наляво, за да не излиза извън екрана */
 @media(min-width:641px){html body #itzbar .itzb-dd:nth-last-child(-n+2) .menu{left:auto!important;right:0!important}}
+
+/* Отвореното падащо меню на модула е над лентата със съдържанието на урока (.urok-toc, z-index 40) */
+html body:has(.urok-toc) nav:has(>.dd [aria-expanded="true"]){position:relative!important;z-index:45!important}

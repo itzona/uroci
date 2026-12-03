@@ -13,9 +13,9 @@
   document.documentElement.classList.add("uc");
   const me=document.currentScript,base=me&&me.src?me.src.replace(/lesson-bg\.js.*$/,""):"../../";
   const css=(f,v)=>{if(document.querySelector('link[href*="'+f+'"]'))return;const l=document.createElement("link");l.rel="stylesheet";l.href=base+f+"?v="+v;document.head.appendChild(l)};
-  css("urok-clean.css","20261203c");
+  css("urok-clean.css","20261203e");
   if(document.querySelector('link[href*="ip-urok.css"]'))document.body.classList.add("lbg-box");
-  if(document.body.classList.contains("theme-12klas")){document.body.classList.add("clean");css("start.css","20261207b")}
+  if(document.body.classList.contains("theme-12klas")){document.body.classList.add("clean");css("start.css","20261203e")}
   // горната лента на сайта „IT Зона“ – ако я няма в страницата
   if(!document.querySelector('script[src*="site-top.js"]')){const s=document.createElement("script");s.src=base+"site-top.js?v=20261206b";document.head.appendChild(s)}
   // лентата със съдържанието на урока (еднаква във всички уроци) – urok-menu.js
