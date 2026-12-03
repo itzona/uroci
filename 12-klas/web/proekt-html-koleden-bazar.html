@@ -34,7 +34,7 @@
 <p>Оценката <b>не е еднаква за целия екип</b>. Всеки получава <b>обща оценка за екипа</b> и <b>лична оценка за това, което сам е направил</b>. Затова от самото начало трябва да се вижда <b>кой какво е направил</b>.</p>
 <div class="task"><p class="tt">Правила за всеки член на екипа</p><ol>
 <li><b>Поне една своя HTML страница</b> (или ясно отделена голяма част от страница). Една страница има <b>един автор</b>.</li>
-<li><b>Своя част от CSS</b> – например менюто, таблиците, формуляра или цветовете и шрифта. В общия файл <code>style.css</code> всеки раздел започва с коментар с името на автора.</li>
+<li><b>Своя част от CSS</b> – например менюто, таблиците, формуляра или цветовете и шрифта. Всеки CSS раздел започва с коментар с името на автора – където и да е написан CSS-ът (вижте <a href="#css-nachini">3 начина</a>).</li>
 <li><b>Подпис във всеки файл</b> – на първия ред на всяка страница: <code>&lt;!-- Автор: Иван Петров · проверил: Мария Иванова --&gt;</code>.</li>
 <li><b>Свои карти на Kanban дъската</b> – всяка карта има <b>само един отговорник</b> и той сам я мести, докато работи.</li>
 <li><b>Проверява работата на друг член</b> (Peer Review) и записва какво е намерил.</li>
@@ -75,7 +75,7 @@ table { border-collapse: collapse; width: 100%; }</pre>
 <tr><td>4</td><td>Събиране и оптимизиране на коледни изображения и текстове</td><td><a href="urok-12-izobrazheniya.html#img">Изображения</a> · <a href="urok-2-avtorski-prava.html#cc">Авторски права и Creative Commons</a></td></tr>
 <tr><td>5</td><td>Страница с програма/график (с <code>&lt;table&gt;</code>)</td><td><a href="#s2">Страница 2</a> · <a href="urok-13-tablici.html">Таблици</a></td></tr>
 <tr><td>6</td><td>Форма за поръчка или записване на доброволци (<code>&lt;form&gt;</code>)</td><td><a href="#s3">Страница 3</a> · <a href="urok-18-formulyari.html">Формуляри</a></td></tr>
-<tr><td>7</td><td>Общ файл <code>style.css</code>: цветове, шрифт, центрирано съдържание</td><td><a href="#css">Оформление с CSS</a> · <a href="urok-19-css-stilove-i-cvetove.html">CSS – стилове и цветове</a></td></tr>
+<tr><td>7</td><td>CSS за цветове, шрифт и центрирано съдържание</td><td><a href="#css">Оформление с CSS</a> · <a href="urok-19-css-stilove-i-cvetove.html">CSS – стилове и цветове</a></td></tr>
 <tr><td>8</td><td>Меню с бутони (CSS)</td><td><a href="#css-menu">Меню с бутони</a> · <a href="urok-21-css-flexbox.html">Flexbox</a></td></tr>
 <tr><td>9</td><td>Оформление на таблиците, формуляра и картите (CSS)</td><td><a href="#css">Оформление с CSS</a> · <a href="urok-20-css-klasove-i-selektori.html">Класове и селектори</a></td></tr>
 <tr><td>10</td><td>Кръстосана проверка (Peer Review) за счупени линкове и валиден HTML</td><td><a href="#review">Peer Review</a> · <a href="urok-9-parva-html-stranica.html#tagove">Двойни и единични тагове</a></td></tr>
@@ -142,7 +142,7 @@ table { border-collapse: collapse; width: 100%; }</pre>
 <tr><td>2. Каталог / Програма (<code>program.html</code>)</td><td>подредени и неподредени списъци (<code>&lt;ol&gt;</code>, <code>&lt;ul&gt;</code>), таблица (<code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>) с часове, събития или цени</td></tr>
 <tr><td>3. Записване / Поръчка (<code>order.html</code>)</td><td>формуляр (<code>&lt;form&gt;</code>) с текстови полета (<code>&lt;input&gt;</code>), падащо меню (<code>&lt;select&gt;</code>), радио бутони и бутон за изпращане</td></tr>
 <tr><td>4. Контакти (<code>contacts.html</code>)</td><td>вградена карта (<code>&lt;iframe&gt;</code> от Google Maps), връзки за имейл (<code>mailto:</code>) и телефон (<code>tel:</code>)</td></tr>
-<tr><td>5. Оформление (<code>style.css</code>)</td><td>един общ CSS файл за всички страници: центрирано съдържание, цветна горна част, <b>меню с бутони</b>, карти, оформени таблица и формуляр – <a href="#css">виж Част 3</a></td></tr>
+<tr><td>5. Оформление (CSS)</td><td>CSS по избор на екипа – в отделен файл, в <code>&lt;style&gt;</code> или в атрибута <code>style</code>: центрирано съдържание, цветна горна част, <b>меню с бутони</b>, карти, оформени таблица и формуляр – <a href="#css">виж Част 3</a></td></tr>
 <tr><td>Във всеки файл</td><td>коментар с <b>автора</b> и с кой е проверил – <a href="#ekip">виж „Всеки отговаря за своята част“</a></td></tr></table>
 
 <div class="task" id="s1"><p class="tt">Страница 1: Начало (index.html)</p><ol><li>Меню <code>&lt;nav&gt;</code> към всички страници.</li><li>Главно заглавие <code>&lt;h1&gt;</code> с името на базара и подзаглавия <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>.</li><li>Няколко параграфа <code>&lt;p&gt;</code>: какво е базарът, кога и къде е, за каква кауза се събират средствата.</li><li>Тематично изображение <code>&lt;img&gt;</code> с описателен <code>alt</code>.</li></ol>
@@ -198,10 +198,17 @@ table { border-collapse: collapse; width: 100%; }</pre>
 &lt;p&gt;Телефон: &lt;a href="tel:+359888123456"&gt;0888 123 456&lt;/a&gt;&lt;/p&gt;</pre></details></div>
 
 <h3 id="css">Част 3: Оформление с CSS</h3>
-<p>Сайтът трябва да изглежда <b>подредено и приятно</b>, а не като бял лист с текст. Всички страници ползват <b>един общ файл</b> <code>style.css</code>, затова изглеждат еднакво. Всеки член на екипа пише своя раздел в него.</p>
+<p>Сайтът трябва да изглежда <b>подредено и приятно</b>, а не като бял лист с текст. Всеки член на екипа пише CSS за своята част.</p>
+<h3 id="css-nachini">Къде да пишете CSS – изберете сами</h3>
+<p>Може да ползвате <b>който начин ви е удобен</b> – и трите се приемат. Може и да ги смесвате (например общ файл за менюто и <code>&lt;style&gt;</code> за една страница).</p>
+<table class="t"><tr><th>Начин</th><th>Как изглежда</th><th>Кога е удобен</th></tr>
+<tr><td><b>Отделен файл</b> <code>style.css</code></td><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code> в <code>&lt;head&gt;</code> на всяка страница</td><td>пишете веднъж, важи за всички страници – менюто изглежда еднакво навсякъде; така е в примерния сайт</td></tr>
+<tr><td><b>Вграден в страницата</b> – таг <code>&lt;style&gt;</code></td><td><code>&lt;style&gt; nav a { … } &lt;/style&gt;</code> в <code>&lt;head&gt;</code></td><td>всеки работи само в своя файл и не пречи на другите; общите правила (менюто) се копират във всяка страница</td></tr>
+<tr><td><b>В самия таг</b> – атрибут <code>style</code></td><td><code>&lt;h1 style="color:#b91c1c; text-align:center"&gt;</code></td><td>за малка промяна на един елемент; за цял сайт става дълго</td></tr></table>
+<div class="box">Каквото и да изберете, <b>подпишете своя CSS</b>: в CSS – <code>/* Меню – Алекс */</code>, в HTML – <code>&lt;!-- Автор: Алекс --&gt;</code>. Подробно за трите начина – <a href="urok-19-css-stilove-i-cvetove.html">„CSS – стилове и цветове“ → Как се включва CSS</a> и <a href="urok-14-atribut-style.html">„Оформление с атрибута style“</a>.</div>
 <div class="fig"><img src="primer-koleden-bazar/prezentaciya/index.png" alt="Началната страница на примерния сайт с CSS – цветна горна част, меню с бутони и центрирана карта" style="max-width:100%;border-radius:10px;border:1px solid #e5e7eb"><small>Така изглежда примерният сайт с CSS</small></div>
 <table class="t"><tr><th>Изискване</th><th>Как се прави (CSS)</th><th>Урок</th></tr>
-<tr><td>Общ файл за всички страници</td><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code> в <code>&lt;head&gt;</code> на всяка страница</td><td><a href="urok-19-css-stilove-i-cvetove.html">CSS – стилове и цветове</a></td></tr>
+<tr><td>Еднакъв вид на всички страници</td><td>едни и същи цветове и меню навсякъде – с общ файл или като копирате правилата във всяка страница</td><td><a href="#css-nachini">Къде да пишете CSS</a></td></tr>
 <tr><td>Цветове и шрифт</td><td><code>color</code>, <code>background-color</code>, <code>font-family</code> – 2–3 цвята в коледна тема</td><td><a href="urok-19-css-stilove-i-cvetove.html">CSS – стилове и цветове</a> · <a href="urok-14-atribut-style.html">Атрибутът style</a></td></tr>
 <tr><td>Центрирано съдържание</td><td><code>max-width: 820px; margin: 0 auto;</code> за <code>main</code> и <code>text-align: center</code> за заглавията</td><td><a href="urok-20-css-klasove-i-selektori.html">Кутийният модел</a></td></tr>
 <tr><td>Меню с бутони в средата</td><td><code>display: flex; justify-content: center; gap</code>, бутоните с <code>padding</code>, <code>border-radius</code>, <code>:hover</code></td><td><a href="urok-21-css-flexbox.html">Flexbox</a></td></tr>
@@ -262,7 +269,7 @@ main { max-width: 820px; margin: 24px auto; padding: 0 16px; }
 <li>Всеки двоен таг е затворен (<code>&lt;p&gt;…&lt;/p&gt;</code>) и таговете не се „кръстосват“.</li>
 <li>Използвани са всички задължителни елементи от таблицата по-горе.</li>
 <li>Кодът минава без грешки във валидатора <a href="https://validator.w3.org/#validate_by_upload" target="_blank" rel="noopener">validator.w3.org</a> (качете файла с „Validate by File Upload“).</li>
-<li><code>style.css</code> се зарежда на всяка страница и сайтът изглежда еднакво навсякъде; менюто е от бутони в средата.</li>
+<li>CSS-ът работи на всяка страница (файлът е свързан или <code>&lt;style&gt;</code> е в <code>&lt;head&gt;</code>), сайтът изглежда еднакво навсякъде; менюто е от бутони в средата.</li>
 <li>Във всеки файл има коментар с <b>автора</b>; проверяващият добавя и своето име.</li>
 <li>Няма правописни грешки в текстовете.</li>
 </ul>
@@ -294,17 +301,17 @@ main { max-width: 820px; margin: 24px auto; padding: 0 16px; }
 <table class="t"><tr><th>Критерий</th><th>Тежест</th><th>Какво се гледа</th></tr>
 <tr><th colspan="3">Обща част – еднаква за целия екип</th></tr>
 <tr><td>1. Управление на проекта</td><td><b>15%</b></td><td>Учителят е добавен към дъската; има графичен модел; задачите са разпределени равномерно; картите са движени реално (не наведнъж в последния час); има описания и срокове.</td></tr>
-<tr><td>2. Сайтът като цяло</td><td><b>15%</b></td><td>Работеща навигация между всички страници (относителни пътища), общ <code>style.css</code>, еднакъв и подреден вид на всички страници.</td></tr>
+<tr><td>2. Сайтът като цяло</td><td><b>15%</b></td><td>Работеща навигация между всички страници (относителни пътища), CSS оформление (по избран от екипа начин), еднакъв и подреден вид на всички страници.</td></tr>
 <tr><td>3. Презентация и тема</td><td><b>10%</b></td><td>Креативност на коледната тема, без правописни грешки, скрийншоти и връзки в презентацията.</td></tr>
 <tr><th colspan="3">Лична част – за всеки ученик поотделно</th></tr>
 <tr><td>4. Моята HTML страница</td><td><b>25%</b></td><td>Страницата с моя подпис: правилно затворени тагове, всички изискани елементи за нея, без грешки във валидатора.</td></tr>
-<tr><td>5. Моята част от CSS</td><td><b>15%</b></td><td>Разделът в <code>style.css</code> с моето име работи и прави сайта по-хубав (меню с бутони, центриране, карти, таблица, формуляр…).</td></tr>
+<tr><td>5. Моята част от CSS</td><td><b>15%</b></td><td>CSS-ът с моето име (във файл, в <code>&lt;style&gt;</code> или в <code>style</code>) работи и прави сайта по-хубав (меню с бутони, центриране, карти, таблица, формуляр…).</td></tr>
 <tr><td>6. Моите карти на дъската</td><td><b>10%</b></td><td>Карти с моето име, движени навреме; коментари какво съм направил; проверил съм работата на друг член (Peer Review).</td></tr>
 <tr><td>7. Обяснявам своя код</td><td><b>10%</b></td><td>На презентацията представям своите слайдове и мога да обясня или да променя на място ред от своя код.</td></tr></table>
 <div class="box">Ако ученик <b>няма свои карти на дъската и свой подписан код</b>, той получава само общата част (най-много 40%). Ако някой от екипа не работи, кажете на учителя навреме – не правете неговата част вместо него.</div>
 
 <h3 id="primer">Пример: как изглежда готовият проект</h3>
-<p>Това е примерен сайт на измислена агенция „Снежинка“ – с HTML и общ файл <a href="primer-koleden-bazar/style.css" target="_blank">style.css</a>. Менюто работи – щракнете по страниците. Отворете кода на страниците (<code>Ctrl + U</code>) – на първия ред е написано кой е авторът.</p>
+<p>Това е примерен сайт на измислена агенция „Снежинка“ – с HTML и CSS в общ файл <a href="primer-koleden-bazar/style.css" target="_blank">style.css</a>. Менюто работи – щракнете по страниците. Отворете кода на страниците (<code>Ctrl + U</code>) – на първия ред е написано кой е авторът.</p>
 <div class="pvw"><div class="pvb"><i></i><i></i><i></i><span class="pvt">Коледен базар 2026</span></div><iframe class="pvf" src="primer-koleden-bazar/index.html" style="height:520px" title="Примерен сайт за коледен базар"></iframe></div>
 <p><a href="primer-koleden-bazar/index.html" target="_blank">Отвори примерния сайт в нов раздел</a></p>
 <p style="margin-top:28px">А това е примерната презентация на същия екип. Сменяйте слайдовете с бутоните или със стрелките на клавиатурата.</p>
