@@ -66,18 +66,22 @@ html body.theme-12klas.clean nav:has(>a[href="https://itzona.github.io/"])>a,
 html body.theme-9klas :is(.k9-hd,nav.top){zoom:.8}
 html body.theme-9klas nav.top .nav-in{max-width:1132px!important}
 
-/* ---------- долният колонтитул – еднакъв на всички страници (светъл, връзките като бутончета) ---------- */
-html body footer.site-footer{background:#fff!important;border-top:1px solid #E5E7EB!important;color:#5F6368!important}
+/* ---------- долният колонтитул – еднакъв на всички страници (светъл, като на началната страница itzona.github.io):
+   връзките са обикновен сив текст (без бутончета), само иконата е в цвета на страницата (--ua) ---------- */
+html body footer.site-footer{background:#fff!important;border-top:1px solid #E5E7EB!important;color:#5F6368!important;padding:40px 20px!important}
 html body footer.site-footer .sf-inner{max-width:1132px!important}
-html body footer.site-footer .sf-top{border-bottom-color:#E5E7EB!important}
-html body footer.site-footer .sf-logo{width:34px;height:34px;border-radius:8px!important;background:var(--ua)!important;border:0!important;color:#fff!important;font-size:13px}
+html body footer.site-footer .sf-top{border-bottom:1px solid #E5E7EB!important;padding-bottom:20px!important;gap:24px 40px!important}
+html body footer.site-footer .sf-brand{gap:12px!important}
+html body footer.site-footer .sf-logo{width:34px!important;height:34px!important;border-radius:10px!important;background:var(--ua)!important;border:0!important;color:#fff!important;
+  font:700 13px/1 Inter,system-ui,sans-serif!important;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ua) 60%,transparent)!important}
+html body footer.site-footer .sf-brand-text{gap:2px!important}
 html body footer.site-footer .sf-name{color:#1A1A1A!important;font-size:15px!important}
 html body footer.site-footer :is(.sf-tagline,.sf-copy){color:#5F6368!important;font-size:14px!important}
-html body footer.site-footer .sf-copy{text-align:left!important;font-size:13px!important}
-html body footer.site-footer .sf-links{gap:8px!important}
-html body footer.site-footer .sf-links a,html body footer.site-footer .sf-links a:visited{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;
-  border:1px solid var(--ua-b);background:#fff;color:var(--ua-d)!important;font:600 13px/1 Inter,system-ui,sans-serif!important;text-decoration:none!important}
-html body footer.site-footer .sf-links a:hover{background:var(--ua);border-color:var(--ua);color:#fff!important}
+html body footer.site-footer .sf-copy{text-align:left!important;font-size:13px!important;padding-top:20px!important}
+html body footer.site-footer .sf-links{gap:4px 20px!important}
+html body footer.site-footer .sf-links a,html body footer.site-footer .sf-links a:visited{display:inline;height:auto;padding:0!important;border:0!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;color:#5F6368!important;font:400 14px/1.6 Inter,system-ui,sans-serif!important;text-decoration:none!important}
+html body footer.site-footer .sf-links a:hover,html body footer.site-footer .sf-links a:focus-visible{background:none!important;color:var(--ua)!important;text-decoration:none!important}
 
 /* ---------- лентата със съдържанието на урока (urok-menu.js) – еднаква във всички уроци ----------
    бяла лента през цялата ширина, която остава горе при превъртане; точките са текстови връзки в цвета на страницата
