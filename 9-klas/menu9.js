@@ -7,7 +7,10 @@
       ["kompyutarni-mreji.html","1","Локални и глобални компютърни мрежи"],
       ["ustroystva-i-sredi.html","2","Комуникационни устройства и съобщителни среди"],
       ["konfigurirane-na-mreja.html","3","Свързване и конфигуриране на малка мрежа"],
-      ["krastoslovica.html","У","Упражнения и задачи, кръстословица"]]],
+      ["krastoslovica.html","У","Упражнения и задачи, кръстословица"],
+      ["prezentacii-iziskvania.html","П","Презентации – задание и изисквания"],
+      ["prezentacia-internet.html","П1","Презентация: Глобалната мрежа – интернет"],
+      ["prezentacia-topologii.html","П2","Презентация: Мрежова топология на локална мрежа"]]],
     ["Python",[
       ["python-moduli.html","4","Модули, пакети и библиотеки в Python"],
       ["python-uprajnenie.html","5","Модули и библиотеки в Python – упражнение"]]],
