@@ -9,17 +9,17 @@ const R=(t,o={})=>new TextRun({text:t,...o});
 function cell(children,w,o={}){return new TableCell({borders,width:{size:w,type:WidthType.DXA},margins:{top:50,bottom:50,left:90,right:90},
   shading:o.fill?{type:ShadingType.CLEAR,color:'auto',fill:o.fill}:undefined,children:children.map(c=>typeof c==='string'?new Paragraph({spacing:{after:0},children:[R(c,{bold:o.bold,color:o.color})]}):c)});}
 const bullet=(t,lvl=0)=>new Paragraph({numbering:{reference:'b',level:lvl},spacing:{after:20},children:Array.isArray(t)?t:[R(t)]});
-const cond=['Изберете подходящ дизайн. Добавете ефекти по ваш избор.','Спазвайте правилото 6x6.','Заглавие: центрирано, размер на шрифта 32–44 pt, получер.','Основен текст: двустранно подравнен, размер на шрифта 24–32 pt.','Вмъкнете подходящи изображения. Форматирайте ги по ваш избор.','Прикачете подходящ клип, хиперлинк към сайтове с информация.','Посочете използваните източници.','Подгответе упражнения/въпроси за останалите след представянето на презентацията (минимум 5).'];
+const cond=['Изберете подходящ дизайн. Добавете ефекти по ваш избор.','Спазвайте правилото 6x6.','Заглавие: центрирано, размер на шрифта 32–44 pt, получер.','Основен текст: двустранно подравнен, размер на шрифта 24–32 pt.','Вмъкнете подходящи изображения. Форматирайте ги по ваш избор.','Прикачете подходящ клип, хиперлинк към сайтове с информация.','Посочете използваните източници.','Подгответе упражнения/въпроси за останалите след представянето на презентацията (минимум 5).','Добавете слайд „Кой какво е направил“ – с какво е участвал всеки член на отбора.'];
 const ch=[];
 ch.push(new Paragraph({heading:HeadingLevel.TITLE,children:[R('Задание за презентация')]}));
 ch.push(P([R('Информационни технологии · 9. клас · Компютърни мрежи и услуги',{color:'4B5563'})],{spacing:{after:200}}));
-ch.push(P([R('Име: ______________________________   Клас: ______   Тема №: ____')],{spacing:{after:200}}));
+ch.push(new Paragraph({heading:HeadingLevel.HEADING_1,children:[R('Отбори и теми')]}));
+{const TW=[3700,4166,2000];const hd=new TableRow({tableHeader:true,children:[cell(['Тема'],TW[0],{bold:true,fill:LB}),cell(['Отбор – имена на учениците'],TW[1],{bold:true,fill:LB}),cell(['Дата на представяне'],TW[2],{bold:true,fill:LB})]});
+ch.push(new Table({width:{size:W,type:WidthType.DXA},columnWidths:TW,layout:TableLayoutType.FIXED,rows:[hd,...D.TOP.map((t,i)=>new TableRow({cantSplit:true,height:{value:900,rule:'atLeast'},children:[cell([new Paragraph({spacing:{after:0},children:[R((i+1)+'. ',{bold:true}),R(t[0])]})],TW[0]),cell([''],TW[1]),cell([''],TW[2])]}))]}));}
 ch.push(new Paragraph({heading:HeadingLevel.HEADING_1,children:[R('Задача')]}));
 ch.push(P('Създайте презентация, която да съдържа минимум 10 слайда, като използвате Google Slides/PowerPoint.'));
 cond.forEach(t=>ch.push(new Paragraph({numbering:{reference:'n',level:0},spacing:{after:20},children:[R(t)]})));
 ch.push(P([R('Съдържанието следва плана за избраната тема по-долу – всички точки и подточки са задължителни.',{bold:true})],{spacing:{before:120,after:120}}));
-ch.push(new Paragraph({heading:HeadingLevel.HEADING_1,children:[R('Темите')]}));
-D.TOP.forEach((t,i)=>ch.push(new Paragraph({numbering:{reference:'n2',level:0},spacing:{after:20},children:[R(t[0])]})));
 ch.push(new Paragraph({heading:HeadingLevel.HEADING_1,children:[R('Изисквания към презентацията')]}));
 ch.push(new Table({width:{size:W,type:WidthType.DXA},columnWidths:[2600,W-2600],layout:TableLayoutType.FIXED,rows:D.REQ.map(([a,b])=>new TableRow({cantSplit:true,children:[cell([a],2600,{bold:true,fill:'F5F7FA'}),cell([b],W-2600)]}))}));
 const CW=[800,6066,3000];
@@ -33,19 +33,16 @@ D.TOP.forEach((t,i)=>{
     cell([new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:0},children:[R(String(n++),{bold:true,color:BLUE})]})],CW[0]),
     cell([new Paragraph({spacing:{after:subs.length?20:0},children:[R(head,{bold:true})]}),...subs.map(s=>new Paragraph({numbering:{reference:'b',level:0},spacing:{after:0},children:[R(s,{size:20})]}))],CW[1]),
     cell([new Paragraph({spacing:{after:0},children:[R(vis,{size:20,color:'4B5563'})]})],CW[2])]}));
-  add(`Заглавен слайд – „${title}“`,['име, клас, учебна година'],'изображение по темата');
+  add(`Заглавен слайд – „${title}“`,['имената на отбора, клас, учебна година'],'изображение по темата');
   add('Съдържание',['точките на презентацията'],'хиперлинкове към слайдовете');
   sl.forEach(([a,subs,v])=>add(a,subs,v));
-  add('Клип и връзки',['кратък клип по темата','хиперлинкове към сайтовете по-долу'],'видео + връзки');
+  add('Клип и връзки',['кратък клип по темата','хиперлинкове към сайтове с информация'],'видео + връзки');
   add('Обобщение',['3–5 най-важни извода'],'кратки точки');
   add('Въпроси и упражнения към класа',['минимум 5, с отговори в бележките на лектора'],'с избор, вярно/невярно, свържи');
   add('Използвани източници',['всички сайтове, изображения и клипове'],'списък');
+  add('Кой какво е направил',['за всеки член на отбора: име и с какво е участвал (кои слайдове, текст, изображения, клип, въпроси)'],'таблица: име – задачи');
   add('Край',['„Благодаря за вниманието!“'],'');
   ch.push(new Table({width:{size:W,type:WidthType.DXA},columnWidths:CW,layout:TableLayoutType.FIXED,rows}));
-  ch.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:[R('Сайтове с информация')]}));
-  sites.forEach(s=>ch.push(bullet(s)));
-  ch.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:[R('Урок по темата')]}));
-  ch.push(P([R(BASE+fn,{color:BLUE})]));
 });
 const doc=new Document({
   styles:{default:{document:{run:{font:'Arial',size:22}}},paragraphStyles:[
@@ -59,4 +56,4 @@ const doc=new Document({
   sections:[{properties:{page:{margin:{top:1020,bottom:1020,left:1020,right:1020}}},
     footers:{default:new Footer({children:[new Paragraph({alignment:AlignmentType.RIGHT,children:[R('Задание за презентация · 9. клас · стр. ',{size:16,color:'888888'}),new TextRun({children:[PageNumber.CURRENT],size:16,color:'888888'})]})]})},
     children:ch}]});
-Packer.toBuffer(doc).then(b=>{fs.writeFileSync('/home/user/uroci/9-klas/temi-prezentaciya.docx',b);console.log('ok')});
+Packer.toBuffer(doc).then(b=>{fs.writeFileSync(''+__dirname+'/../9-klas/temi-prezentaciya.docx',b);console.log('ok')});
