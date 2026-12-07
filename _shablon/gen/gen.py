@@ -69,7 +69,10 @@ def write_xlsx(F):
             ws.freeze_panes = "A2"
         for addr, color in sh.get("fill", {}).items():
             for row in ws[addr] if ":" in addr else [[ws[addr]]]:
-                for c in row: c.fill = PatternFill("solid", fgColor=color)
+                for c in row:
+                    c.fill = PatternFill("solid", fgColor=color)
+                    if c.font and c.font.color is not None and c.font.color.rgb in ("00FFFFFF", "FFFFFFFF"):
+                        c.font = Font(bold=True, color="1A1A1A")  # светъл фон в заглавния ред – тъмен текст, за да се чете
         for addr, fmt in sh.get("fmt", {}).items():
             for row in ws[addr] if ":" in addr else [[ws[addr]]]:
                 for c in row: c.number_format = fmt
