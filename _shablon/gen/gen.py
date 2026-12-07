@@ -295,6 +295,7 @@ document.querySelector("main").addEventListener("click",e=>{{const b=e.target.cl
 const QUIZ={qj};
 </script>
 ''' + QUIZJS
+    if L.get("post"): out = L["post"](out)
     if L.get("js"): out = out.replace('</body>', f'<script>\n{L["js"]}\n</script>\n</body>')
     open(OUT + f, "w").write(out)
     print("OK", f, len(out))
