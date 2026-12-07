@@ -69,7 +69,6 @@
 <tr><td>12. Източници</td><td>Всички използвани сайтове, книги, изображения и клипове.</td></tr>
 <tr><td>13. Кой какво е направил</td><td>За всеки член на отбора: име и с какво е участвал (кои слайдове, текст, изображения, клип, въпроси).</td></tr>
 <tr><td>14. Край</td><td>„Благодаря за вниманието!“ и покана за въпроси.</td></tr></table></div>
-<figure data-f="z" class="pz-story"><div class="sl first"><span class="n">1</span><b>Защита на лични данни</b><i></i><i></i><i class="s"></i><small>заглавен</small></div><div class="sl"><span class="n">2</span><b>Съдържание</b><i></i><i></i><i class="s"></i><small>6 точки</small></div><div class="sl"><span class="n">3</span><b>Лични данни</b><i></i><i></i><i class="s"></i><small>карти + икони</small></div><div class="sl"><span class="n">4</span><b>Закони</b><i></i><i></i><i class="s"></i><small>ЗЗЛД, ЗАПСП</small></div><div class="sl"><span class="n">5</span><b>Криптиране</b><i></i><i></i><i class="s"></i><small>схема</small></div><div class="sl"><span class="n">6</span><b>Електронен подпис</b><i></i><i></i><i class="s"></i><small>схема</small></div><div class="sl"><span class="n">7</span><b>Биометрия</b><i></i><i></i><i class="s"></i><small>5 икони</small></div><div class="sl"><span class="n">8</span><b>Бисквитки</b><i></i><i></i><i class="s"></i><small>схема</small></div><div class="sl"><span class="n">9</span><b>Клип и връзки</b><i></i><i></i><i class="s"></i><small>видео + линкове</small></div><div class="sl"><span class="n">10</span><b>Обобщение</b><i></i><i></i><i class="s"></i><small>4 извода</small></div><div class="sl"><span class="n">11</span><b>Въпроси към класа</b><i></i><i></i><i class="s"></i><small>5 въпроса</small></div><div class="sl"><span class="n">12</span><b>Източници</b><i></i><i></i><i class="s"></i><small>списък</small></div><figcaption>Примерен кратък план по тема 2 (12 слайда). Пълният план за всяка тема е в PDF-а със заданието.</figcaption></figure>
 <div class="kan"><b class="t">Съвет</b>Започнете с план на хартия: запишете заглавията на всички слайдове. Едва след това отворете програмата – така няма да се изгубите в оформлението.</div>
 </section>
 
@@ -86,13 +85,6 @@
 <li>Не пишете цели думи с <b>ГЛАВНИ БУКВИ</b> – трудно се четат и изглеждат като викане.</li>
 <li>Числата и данните покажете с <b>диаграма или таблица</b>, а не с дълъг текст.</li>
 </ul>
-<div class="lab"><h3>Провери текста за правилото 6x6</h3>
-<p>Постави текста на един слайд (всеки ред – отделна точка):</p>
-<textarea id="t66" rows="6" style="width:100%">Следи входящия и изходящия трафик
-Работи по предварително зададени правила за сигурност на компютъра
-Блокира неоторизиран достъп</textarea>
-<div id="r66" class="pz-66" aria-live="polite"></div>
-</div>
 </section>
 
 <section id="z5"><h2>3. Шрифт</h2>
@@ -102,7 +94,7 @@
 </div>
 <h3>Кой шрифт да изберем</h3>
 <ul>
-<li>За екран са най-подходящи <b>безсерифните (безчертни) шрифтове</b>: <span style="font-family:Arial">Arial</span>, <span style="font-family:Calibri,Carlito,sans-serif">Calibri</span>, <span style="font-family:Verdana">Verdana</span>, <span style="font-family:Tahoma,Verdana">Tahoma</span>, Roboto, Open Sans.</li>
+<li>За екран са най-подходящи <b>безсерифните шрифтове</b>: <span style="font-family:Arial">Arial</span>, <span style="font-family:Calibri,Carlito,sans-serif">Calibri</span>, <span style="font-family:Verdana">Verdana</span>, <span style="font-family:Tahoma,Verdana">Tahoma</span>, Roboto, Open Sans.</li>
 <li>Шрифтът трябва да поддържа <b>кирилица</b> – иначе буквите се заменят с друг шрифт или с квадратчета.</li>
 <li>Използвайте <b>най-много 2 шрифта</b> в цялата презентация (например един за заглавията и един за текста).</li>
 <li>Избягвайте декоративни и ръкописни шрифтове (<span style="font-family:'Comic Sans MS',cursive">Comic Sans</span>, готически и др.) за основния текст.</li>
@@ -423,16 +415,6 @@ window.QUIZ=[
 }
 ];
 document.addEventListener('DOMContentLoaded',function(){
-  /* 6x6 */
-  var t=document.getElementById('t66'),r=document.getElementById('r66');
-  function c66(){
-    var L=t.value.split('\n').map(function(s){return s.trim();}).filter(Boolean),h='',bad=0;
-    L.forEach(function(s,i){var n=s.split(/\s+/).length,ok=n<=6;if(!ok)bad++;
-      h+='<div class="'+(ok?'y':'n')+'"><span>'+(i+1)+'.</span> '+s.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' <b>'+n+(n===1?' дума':' думи')+'</b></div>';});
-    if(L.length>6)bad++;
-    h+='<p class="gfb '+(bad?'n':'y')+'">'+(L.length?(bad?'✘ '+(L.length>6?'Редовете са '+L.length+' (най-много 6). ':'')+(bad-(L.length>6?1:0)>0?'Има редове с повече от 6 думи – съкрати ги.':''):'✔ Спазено е правилото 6x6 ('+L.length+' реда).'):'Напиши текст.')+'</p>';
-    r.innerHTML=h;}
-  t.addEventListener('input',c66);c66();
   /* контраст */
   var bg=document.getElementById('cbg'),fg=document.getElementById('cfg'),pv=document.getElementById('cprev'),cr=document.getElementById('cres');
   function lum(h){var c=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*c[0]+.7152*c[1]+.0722*c[2];}
