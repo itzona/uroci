@@ -3,7 +3,7 @@
 import html, json, sys, importlib, os, datetime
 from xlui import xl, dlg, pivotpanel
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../11-klas/danni/")
-VCSS = "20261231"; VJS = "20261230k"
+VCSS = "20261231"; VJS = "20261207c"
 E = lambda s: html.escape(s, quote=False)
 
 # ---------- помощни функции за съдържанието ----------
@@ -81,11 +81,36 @@ def write_xlsx(F):
                 if isinstance(c.value, (datetime.date, datetime.datetime)) and not c.number_format.startswith("d"):
                     c.number_format = "dd.mm.yyyy"
         for addr, w in sh.get("widths", {}).items(): ws.column_dimensions[addr].width = w
+    from openpyxl.workbook.defined_name import DefinedName
+    for nm, ref in F.get("names", []):  # имена с обхват „работна книга“
+        wb.defined_names[nm] = DefinedName(nm, attr_text=ref)
+    for sh in F["sheets"]:
+        for nm, ref in sh.get("names", []):  # имена с обхват „лист“
+            wb[sh["name"]].defined_names[nm] = DefinedName(nm, attr_text=ref)
+    wb.calculation.fullCalcOnLoad = True
     wb.save(OUT + "files/" + F["name"])
     for name, text in F.get("extra", []):
         open(OUT + "files/" + name, "w", encoding="utf-8", newline="").write(text)
 
 def praktika(F, alt):
+    if "blocks" in F:  # няколко файла: [(файл, [задачи]), …]
+        h, n = "", 0
+        for B, tasks in F["blocks"]:
+            write_xlsx(B)
+            sheets = ', '.join(f'„{sh["name"]}“' for sh in B["sheets"])
+            h += f'<h3 class="pr-h">{B["title"]}</h3><div class="dl"><div class="ic">📗</div><div class="tx"><b>{B["name"]}</b><small>Листове: {sheets}. {B.get("about", "")}</small></div><a class="btn" href="files/{B["name"]}" download>⬇ Изтегли</a></div>'
+            for t in tasks: n += 1; h += t.replace('{N}', str(n), 1)
+        return f'''<section class="band{" alt" if alt else ""}" id="praktika">
+  <div class="wrap" style="max-width:900px">
+    <h2>Практика с файлове в Excel</h2>
+    <p class="muted">{F.get("intro", "Изтегли файловете, отвори ги в Excel и реши задачите. Отговорите са пресметнати за данните във файловете – сравни своя резултат.")}</p>
+    <div style="margin-top:18px">
+{h}
+    </div>
+  </div>
+</section>
+
+'''
     write_xlsx(F)
     links = f'<a class="btn" href="files/{F["name"]}" download>⬇ Изтегли {F["name"]}</a>' + ''.join(
         f' <a class="btn ghost" href="files/{n}" download>⬇ {n}</a>' for n, _ in F.get("extra", []))
@@ -121,6 +146,7 @@ HEAD = '''<!DOCTYPE html>
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body>
+<script src="../../site-top.js?v=20261203f"></script>
 '''
 FOOT = '''<footer class="site-footer">
   <div class="sf-inner">
@@ -160,7 +186,7 @@ QUIZJS = '''<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
   document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
 })();
 </script>
-<script src="../../totop.js?v=20261129" defer></script>
+<script src="../../totop.js?v=20261202c" defer></script>
 </body>
 </html>
 '''
@@ -191,6 +217,7 @@ def page(cur, L):
     pos = [("6%", "8%"), ("64%", "2%"), ("76%", "44%"), ("0", "58%"), ("56%", "84%"), ("30%", "36%")]
     hart = ''.join(f'<span class="w" style="left:{pos[i][0]};top:{pos[i][1]}">{E(w)}</span>' for i, w in enumerate(words[:6]))
     out = HEAD.format(title=f'Урок {n}: {L.get("title", short)} – Обработка и анализ на данни, 11 клас', vcss=VCSS)
+    if L.get("css"): out = out.replace('</head>', f'<style>\n{L["css"]}\n</style>\n</head>')
     out += f'''
 <header class="hero xl">
   <div class="wrap">
@@ -268,6 +295,7 @@ document.querySelector("main").addEventListener("click",e=>{{const b=e.target.cl
 const QUIZ={qj};
 </script>
 ''' + QUIZJS
+    if L.get("js"): out = out.replace('</body>', f'<script>\n{L["js"]}\n</script>\n</body>')
     open(OUT + f, "w").write(out)
     print("OK", f, len(out))
 
