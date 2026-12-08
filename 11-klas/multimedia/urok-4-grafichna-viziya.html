@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 4: Графична визия – Мултимедия, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/multimedia.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="mm.css?v=20261208">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+<style>
+/* ---------- Илюстрации ---------- */
+.gv-fig{margin:18px auto;max-width:860px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center}
+.gv-fig svg{width:100%;height:auto;display:block;margin:0 auto}
+.gv-fig figcaption{font-size:14.5px;color:var(--muted);margin-top:8px}
+.gv-fig text{font-family:Inter,system-ui,sans-serif}
+.card svg{width:100%;height:auto;display:block;margin:4px auto 10px}
+.card svg text{font-family:Inter,system-ui,sans-serif}
+.gv-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:center;margin-top:20px}
+.gv-ul{margin:8px 0;padding-left:20px}.gv-ul li{margin:6px 0}
+.gv-num{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.gv-num li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.gv-num li>b:first-child{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 14px Inter,sans-serif}
+.gv-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:10px}
+.gv-mini figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px 8px;text-align:center}
+.gv-mini svg{width:100%;height:auto;max-width:120px;display:block;margin:0 auto 6px}
+.gv-mini figcaption{font-size:14px;line-height:1.35;color:var(--muted)}.gv-mini figcaption b{display:block;color:var(--ink);font-size:15px}
+.gv-eq{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center;margin:10px 0;font-weight:700}
+.gv-eq i{display:inline-block;width:26px;height:26px;border-radius:50%;vertical-align:middle;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.gv-key{display:inline-block;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:8px;padding:1px 8px;font-weight:700}
+.gv-def{background:#fff7ed;border:1px solid #fed7aa;border-left:5px solid var(--acc);border-radius:0 14px 14px 0;padding:12px 16px;margin:14px 0;font-size:17px}
+.gv-def b{color:#9a3412}
+/* ---------- Бутон „+“ за допълнителна информация ---------- */
+.more{margin:12px 0 0}
+.plus{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:4px 14px 4px 4px;border-radius:99px;border:1.5px solid #fdba74;background:#fff;color:#9a3412;font:700 14.5px Inter,sans-serif;cursor:pointer;text-align:left}
+.plus:hover{background:#fff7ed}
+.plus b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 22px/1 Inter,sans-serif;transition:transform .2s}
+.plus[aria-expanded="true"] b{transform:rotate(45deg)}
+.extra{margin-top:10px;background:#fffbf5;border:1px dashed #fdba74;border-radius:14px;padding:12px 16px;font-size:15.5px;text-align:left}
+.extra[hidden]{display:none}
+.extra p{margin:6px 0}.extra ul{margin:6px 0;padding-left:20px}.extra li{margin:4px 0}
+.extra table{font-size:14.5px}.extra th,.extra td{padding:7px 10px}
+/* ---------- Цветен кръг ---------- */
+.gv-wheel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center;max-width:960px;margin:20px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.gv-wheel svg.wh{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+.wh path{cursor:pointer;transition:opacity .2s}
+.wh path:hover{opacity:.85}
+.wh .dim{opacity:.18}
+.gv-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.gv-btns button{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 14.5px Inter,sans-serif;cursor:pointer}
+.gv-btns button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.gv-sw{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.gv-sw div{flex:1 1 90px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;font-size:13px;line-height:1.3}
+.gv-sw div i{display:block;height:54px}
+.gv-sw div span{display:block;padding:6px 8px}.gv-sw div small{display:block;color:var(--muted);font:700 12px "JetBrains Mono",monospace}
+.gv-info{background:#fff7ed;border-radius:12px;padding:10px 14px;font-size:15.5px;margin:8px 0}
+.gv-prev svg{width:100%;max-width:330px;height:auto;display:block;margin:8px auto 0;border-radius:12px;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.ctab td i{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.mw{width:120px;height:120px;display:block;margin:0 auto 8px}
+.card .mw{width:120px}
+/* ---------- HSL ---------- */
+.gv-hsl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;max-width:900px;margin:20px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.gv-hsl label{display:grid;grid-template-columns:7.5em 1fr 3.6em;gap:10px;align-items:center;font-weight:700;font-size:15px;margin:8px 0}
+.gv-hsl input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.gv-hsl output{font:700 14px "JetBrains Mono",monospace;text-align:right}
+.gv-big{height:160px;border-radius:14px;display:grid;place-items:center;font:900 26px Inter,sans-serif;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.gv-strip{height:22px;border-radius:8px;margin:4px 0 10px}
+.gv-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
+.gv-cmp div{border-radius:14px;padding:16px;font:700 17px Inter,sans-serif;text-align:center}
+.gv-cmp small{display:block;font:500 13px Inter,sans-serif;margin-top:6px;opacity:.9}
+.gv-toggle{text-align:center;margin-top:10px}
+.bl-screen circle{mix-blend-mode:screen}.bl-multiply circle{mix-blend-mode:multiply}
+.extra .gv-mini svg{max-width:100px}
+@media(max-width:760px){.gv-wheel,.gv-hsl{grid-template-columns:1fr}.gv-hsl label{grid-template-columns:6.5em 1fr 3.2em}}
+</style>
+</head>
+<body>
+<script src="../../site-top.js?v=20261203f"></script>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 4 · Мултимедия · 11 клас</span>
+      <h1>Графична визия</h1>
+      <p>Как графичните дизайнери подреждат образи, цветове и текст, за да предадат идея с един поглед: видове графични продукти, правила за композиция и цветният кръг.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🎨</div><span class="w" style="left:4%;top:8%">Композиция</span><span class="w" style="left:62%;top:2%">Баланс</span><span class="w" style="left:74%;top:44%">Контраст</span><span class="w" style="left:0;top:56%">Акцент</span><span class="w" style="left:50%;top:86%">Цветен кръг</span><span class="w" style="left:8%;top:88%">Лого</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Графичен дизайн</summary><div class="menu"><a href="#dizain">Какво е графичен дизайн</a><a href="#vidove">Видове изображения</a><a href="#produkti">Лого, банер, флаер…</a></div></details><details><summary>Правила</summary><div class="menu"><a href="#balans">Баланс</a><a href="#kontrast">Контраст</a><a href="#akcent">Акцент</a></div></details><details><summary>Цвят</summary><div class="menu"><a href="#krag">Цветен кръг</a><a href="#shemi">Цветови комбинации</a><a href="#svoistva">Свойства на цвета</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<!-- ================= ГРАФИЧЕН ДИЗАЙН ================= -->
+<section class="band" id="dizain">
+  <div class="wrap">
+    <h2>Какво е графичен дизайн</h2>
+    <p class="muted">В последните часове създавахме изображения, съставени от няколко части – <b>колаж</b>. Да се направи колаж, който да хареса на повечето хора, никак не е лесно. Затова с този процес се занимава <b>графичният дизайн</b>.</p>
+
+    <figure class="gv-fig">
+      <svg viewBox="0 0 600 220" role="img" aria-label="Изображение, текст и символ се събират в една композиция – плакат">
+        <g transform="translate(10,50)"><rect width="100" height="76" rx="8" fill="#cfe8ff"/><circle cx="76" cy="22" r="11" fill="#fbbf24"/><path d="M0 76 L34 32 L56 58 L72 44 L100 76Z" fill="#16a34a"/></g>
+        <text x="60" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#44403c">изображение</text>
+        <text x="128" y="96" text-anchor="middle" font-size="28" font-weight="900" fill="#c2410c">+</text>
+        <g transform="translate(146,50)"><rect width="96" height="76" rx="8" fill="#fff" stroke="#d6d3d1" stroke-width="2"/><rect x="12" y="14" width="70" height="12" rx="3" fill="#1f2937"/><rect x="12" y="36" width="56" height="6" rx="3" fill="#a8a29e"/><rect x="12" y="48" width="64" height="6" rx="3" fill="#a8a29e"/><rect x="12" y="60" width="44" height="6" rx="3" fill="#a8a29e"/></g>
+        <text x="194" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#44403c">текст</text>
+        <text x="262" y="96" text-anchor="middle" font-size="28" font-weight="900" fill="#c2410c">+</text>
+        <g transform="translate(280,50)"><rect width="96" height="76" rx="8" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/><circle cx="32" cy="38" r="20" fill="#f97316"/><path d="M58 58 L74 22 L90 58Z" fill="#7c3aed"/></g>
+        <text x="328" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#44403c">символи и цветове</text>
+        <path d="M392 88 H440" stroke="#c2410c" stroke-width="5" stroke-linecap="round"/><path d="M432 76 L448 88 L432 100" fill="none" stroke="#c2410c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(462,8)">
+          <rect width="128" height="186" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+          <rect x="10" y="10" width="108" height="86" rx="6" fill="#cfe8ff"/><circle cx="96" cy="30" r="10" fill="#fbbf24"/><path d="M10 96 L44 52 L66 78 L82 64 L118 96Z" fill="#16a34a"/>
+          <rect x="14" y="106" width="100" height="14" rx="3" fill="#1f2937"/>
+          <rect x="14" y="128" width="78" height="6" rx="3" fill="#a8a29e"/><rect x="14" y="140" width="88" height="6" rx="3" fill="#a8a29e"/>
+          <circle cx="26" cy="166" r="10" fill="#f97316"/><rect x="80" y="158" width="38" height="16" rx="8" fill="#7c3aed"/>
+        </g>
+        <text x="526" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#c2410c">композиция</text>
+      </svg>
+      <figcaption>Отделните части сами по себе си не казват много. Подредени умело, те стават едно цяло, което носи послание.</figcaption>
+    </figure>
+
+    <div class="gv-def"><b>Графичен дизайн</b> е процесът на създаване на визуално изображение, което съчетава <b>символи, цветове, изображения и текст</b>. Това съчетание се нарича <b>композиция</b> (графична визия). Целта е да се предаде някакво <b>съобщение</b> или <b>идея</b>.</div>
+
+    <div class="gv-two">
+      <figure class="gv-fig" style="margin:0">
+        <svg viewBox="0 0 320 440" role="img" aria-label="Плакат за пролетен концерт с номерирани части на композицията">
+          <rect x="10" y="10" width="300" height="420" rx="12" fill="#1e293b"/>
+          <circle cx="160" cy="160" r="92" fill="#f97316"/><circle cx="160" cy="160" r="64" fill="#fdba74"/>
+          <ellipse cx="146" cy="196" rx="24" ry="17" fill="#1e293b" transform="rotate(-22 146 196)"/><rect x="164" y="100" width="8" height="96" fill="#1e293b"/><path d="M172 100 q34 12 32 46 q-10-22-32-24z" fill="#1e293b"/>
+          <text x="160" y="302" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">ПРОЛЕТЕН</text>
+          <text x="160" y="342" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">КОНЦЕРТ</text>
+          <text x="160" y="374" text-anchor="middle" font-size="15" font-weight="600" fill="#fdba74">24 април · 18:00 · Актова зала</text>
+          <circle cx="46" cy="400" r="16" fill="#f97316"/><text x="46" y="405" text-anchor="middle" font-size="12" font-weight="900" fill="#1e293b">СУ</text>
+          <text x="70" y="405" font-size="12" fill="#cbd5e1">Училищен хор</text>
+          <g font-size="15" font-weight="900" text-anchor="middle">
+            <circle cx="28" cy="372" r="13" fill="#fff" stroke="#c2410c" stroke-width="3"/><text x="28" y="377" fill="#c2410c">1</text>
+            <circle cx="284" cy="38" r="13" fill="#fff" stroke="#c2410c" stroke-width="3"/><text x="284" y="43" fill="#c2410c">2</text>
+            <circle cx="250" cy="96" r="13" fill="#fff" stroke="#c2410c" stroke-width="3"/><text x="250" y="101" fill="#c2410c">3</text>
+            <circle cx="284" cy="290" r="13" fill="#fff" stroke="#c2410c" stroke-width="3"/><text x="284" y="295" fill="#c2410c">4</text>
+          </g>
+        </svg>
+        <figcaption>Пример: плакат за училищен концерт</figcaption>
+      </figure>
+      <div>
+        <h3 style="margin-top:0">Четирите съставки на композицията</h3>
+        <ol class="gv-num">
+          <li><b>1</b><div><b>Символ</b> – знак, който се разпознава веднага: емблемата на училището, стрелка, сърце, нота. Символът казва „кой“ или „какво“ без думи.</div></li>
+          <li><b>2</b><div><b>Цветове</b> – тъмният фон и оранжевото създават настроение (вечер, светлина на сцената) и привличат окото.</div></li>
+          <li><b>3</b><div><b>Изображение</b> – нотата в кръга показва за какво е събитието още преди да прочетем текста.</div></li>
+          <li><b>4</b><div><b>Текст</b> – заглавието е голямо и се чете отдалеч; датата, часът и мястото са по-малки, но ясни.</div></li>
+        </ol>
+        <div class="tip"><b>Съобщението на плаката:</b> „Ела на концерта на 24 април в 18:00.“ Всичко в композицията работи, за да се разбере това за 2–3 секунди.</div>
+        <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Къде се среща графичният дизайн?</button><div class="extra" hidden>
+          <ul>
+            <li><b>Реклама</b> – плакати, билбордове, банери, публикации в социалните мрежи.</li>
+            <li><b>Фирмена идентичност</b> – лого, визитки, бланки, униформи, табели.</li>
+            <li><b>Опаковки</b> – етикети на напитки, кутии на играчки, корици на книги и албуми.</li>
+            <li><b>Уеб и приложения</b> – сайтове, иконки, бутони, менюта (UI дизайн).</li>
+            <li><b>Информационни материали</b> – пътни знаци, карти на метрото, инфографики, учебници.</li>
+          </ul>
+          <p>Хората, които правят това, са <b>графични дизайнери</b>. Те работят с програми като GIMP, Photoshop, Illustrator, Inkscape, Canva и Figma.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ВИДОВЕ ================= -->
+<section class="band alt" id="vidove">
+  <div class="wrap">
+    <h2>Видове изображения</h2>
+    <p class="muted">Според това къде ще бъде показано, графичното изображение е или <b>на физически носител</b> (отпечатано на хартия, плат, фолио), или <b>в интернет пространството</b> (показва се на екран).</p>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card fn or">
+        <h3>На физически носител (хартия)</h3>
+        <div class="gv-mini">
+          <figure><svg viewBox="0 0 120 90"><rect x="34" y="4" width="52" height="82" rx="3" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/><circle cx="60" cy="32" r="16" fill="#f97316"/><rect x="40" y="56" width="40" height="7" rx="2" fill="#1f2937"/><rect x="44" y="68" width="32" height="4" rx="2" fill="#a8a29e"/></svg><figcaption><b>плакат</b>голям лист на стена</figcaption></figure>
+          <figure><svg viewBox="0 0 120 90"><path d="M20 14 L60 20 L60 84 L20 78Z" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/><path d="M60 20 L100 14 L100 78 L60 84Z" fill="#fff" stroke="#fb923c" stroke-width="2"/><rect x="28" y="30" width="24" height="18" fill="#fdba74"/><rect x="28" y="54" width="24" height="4" fill="#a8a29e"/><rect x="28" y="62" width="20" height="4" fill="#a8a29e"/><rect x="68" y="30" width="24" height="4" fill="#a8a29e"/><rect x="68" y="38" width="24" height="4" fill="#a8a29e"/><rect x="68" y="46" width="18" height="4" fill="#a8a29e"/><rect x="68" y="56" width="24" height="16" fill="#93c5fd"/></svg><figcaption><b>брошура</b>няколко страници</figcaption></figure>
+          <figure><svg viewBox="0 0 120 90"><rect x="38" y="10" width="44" height="66" rx="3" fill="#fff" stroke="#fb923c" stroke-width="2" transform="rotate(-8 60 43)"/><rect x="44" y="18" width="32" height="22" fill="#86efac" transform="rotate(-8 60 43)"/><rect x="44" y="46" width="32" height="5" fill="#1f2937" transform="rotate(-8 60 43)"/><rect x="44" y="56" width="26" height="4" fill="#a8a29e" transform="rotate(-8 60 43)"/></svg><figcaption><b>флаер</b>малък лист за раздаване</figcaption></figure>
+          <figure><svg viewBox="0 0 120 90"><rect x="18" y="24" width="84" height="46" rx="4" fill="#fff" stroke="#fb923c" stroke-width="2"/><circle cx="36" cy="47" r="10" fill="#f97316"/><rect x="54" y="38" width="40" height="6" rx="2" fill="#1f2937"/><rect x="54" y="50" width="32" height="4" rx="2" fill="#a8a29e"/><rect x="54" y="58" width="36" height="4" rx="2" fill="#a8a29e"/></svg><figcaption><b>визитка</b>име и контакти</figcaption></figure>
+        </div>
+      </div>
+      <div class="card fn bl">
+        <h3>В интернет пространството</h3>
+        <div class="gv-mini">
+          <figure><svg viewBox="0 0 120 90"><rect x="6" y="10" width="108" height="70" rx="5" fill="#fff" stroke="#60a5fa" stroke-width="2"/><rect x="6" y="10" width="108" height="10" rx="5" fill="#dbeafe"/><rect x="14" y="26" width="92" height="18" rx="3" fill="#3b82f6"/><text x="60" y="39" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">-30% САМО ДНЕС</text><rect x="14" y="50" width="60" height="4" fill="#cbd5e1"/><rect x="14" y="58" width="70" height="4" fill="#cbd5e1"/><rect x="14" y="66" width="50" height="4" fill="#cbd5e1"/></svg><figcaption><b>уеб банер</b>картинка в сайт</figcaption></figure>
+          <figure><svg viewBox="0 0 120 90"><rect x="36" y="4" width="48" height="82" rx="8" fill="#1f2937"/><rect x="40" y="12" width="40" height="64" rx="2" fill="#fff"/><rect x="43" y="16" width="34" height="34" fill="#a78bfa"/><circle cx="60" cy="33" r="9" fill="#fde68a"/><rect x="43" y="54" width="26" height="4" fill="#1f2937"/><rect x="43" y="62" width="34" height="9" rx="4" fill="#3b82f6"/></svg><figcaption><b>реклама</b>в социалните мрежи</figcaption></figure>
+          <figure><svg viewBox="0 0 120 90"><rect x="6" y="10" width="108" height="70" rx="5" fill="#fff" stroke="#60a5fa" stroke-width="2"/><rect x="6" y="10" width="108" height="10" rx="5" fill="#dbeafe"/><circle cx="12" cy="15" r="2" fill="#f87171"/><circle cx="18" cy="15" r="2" fill="#fbbf24"/><circle cx="24" cy="15" r="2" fill="#34d399"/><rect x="12" y="24" width="96" height="8" fill="#1e3a8a"/><rect x="12" y="36" width="56" height="30" fill="#bfdbfe"/><rect x="72" y="36" width="36" height="5" fill="#94a3b8"/><rect x="72" y="45" width="30" height="5" fill="#94a3b8"/><rect x="72" y="54" width="34" height="5" fill="#94a3b8"/><rect x="12" y="70" width="96" height="5" fill="#e2e8f0"/></svg><figcaption><b>сайт</b>цели страници</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="more" style="text-align:center"><button class="plus" type="button" aria-expanded="false"><b>+</b>С какво се различава дизайнът за печат от дизайна за екран?</button><div class="extra" hidden>
+        <table>
+          <thead><tr><th></th><th>За печат (хартия)</th><th>За екран (интернет)</th></tr></thead>
+          <tbody>
+            <tr><td><b>Цветове</b></td><td>CMYK – смесват се мастила</td><td>RGB – смесва се светлина</td></tr>
+            <tr><td><b>Размер</b></td><td>в милиметри или сантиметри (A4, A5…)</td><td>в пиксели (728 × 90 px…)</td></tr>
+            <tr><td><b>Разделителна способност</b></td><td>около 300 dpi за отблизо</td><td>размерът в пиксели е важен, не dpi</td></tr>
+            <tr><td><b>Формат на файла</b></td><td>PDF, TIFF</td><td>JPG, PNG, GIF, WebP, SVG</td></tr>
+            <tr><td><b>Може ли да се промени?</b></td><td>не – след отпечатване е готово</td><td>да – сменя се за минути, може и да е анимирано</td></tr>
+          </tbody>
+        </table>
+        <p>Повече за RGB, CMYK и dpi има в <a href="urok-1-rasterna-grafika.html">урок 1</a>.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ПРОДУКТИ ================= -->
+<section class="band" id="produkti">
+  <div class="wrap">
+    <h2>Лого, банер, флаер, дипляна, постер, уеб банер</h2>
+    <p class="muted">Това са най-честите графични продукти. Натиснете бутоните „+“, за да видите размери и примери.</p>
+    <div class="grid" style="margin-top:20px">
+
+      <div class="card fn or">
+        <svg viewBox="0 0 240 110" role="img" aria-label="Три вида лога: знак, надпис и комбинирано">
+          <g transform="translate(40,44)"><circle r="30" fill="#f97316"/><path d="M-14 8 Q0 -26 14 8 Q0 0 -14 8Z" fill="#fff"/></g>
+          <text x="40" y="100" text-anchor="middle" font-size="11" fill="#78716c">знак</text>
+          <text x="120" y="52" text-anchor="middle" font-size="22" font-weight="900" fill="#1f2937">листо</text>
+          <text x="120" y="100" text-anchor="middle" font-size="11" fill="#78716c">надпис</text>
+          <g transform="translate(176,44)"><circle r="14" fill="#16a34a"/><path d="M-7 4 Q0 -13 7 4 Q0 0 -7 4Z" fill="#fff"/></g><text x="194" y="50" font-size="16" font-weight="900" fill="#1f2937">ЕКО</text>
+          <text x="196" y="100" text-anchor="middle" font-size="11" fill="#78716c">комбинирано</text>
+        </svg>
+        <h3>Лого</h3>
+        <p><b>Графичен елемент или емблема</b>, който представя по определен начин фирма, сдружение, организация, продукт или дори отделна личност.</p>
+        <p><b>Примери:</b> логото на училището ви, на любимия ви отбор, на марката на телефона ви.</p>
+        <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Какво прави едно лого добро?</button><div class="extra" hidden>
+          <ul>
+            <li><b>Просто</b> – разпознава се за част от секундата.</li>
+            <li><b>Запомнящо се</b> – можете да го нарисувате по памет.</li>
+            <li><b>Работи навсякъде</b> – голямо на табела и мъничко като икона на приложение.</li>
+            <li><b>Работи и в черно-бяло</b> – напр. при печат на факс или печат.</li>
+            <li><b>Подходящо</b> – цветът и формата пасват на дейността (зелено и листо за еко продукт).</li>
+          </ul>
+          <p>Логото се прави най-често като <b>векторна графика</b> (SVG), за да се увеличава без загуба на качество.</p>
+        </div></div>
+      </div>
+
+      <div class="card fn gr">
+        <svg viewBox="0 0 240 110" role="img" aria-label="Банер, окачен на сграда">
+          <rect x="30" y="6" width="180" height="104" fill="#e7e5e4"/><g fill="#d6d3d1"><rect x="44" y="76" width="22" height="22"/><rect x="174" y="76" width="22" height="22"/><rect x="100" y="76" width="40" height="34"/></g>
+          <rect x="46" y="16" width="148" height="50" fill="#16a34a"/><text x="120" y="40" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">ЗАПИСВАНЕ</text><text x="120" y="57" text-anchor="middle" font-size="10" fill="#dcfce7">за 8. клас · 1–15 юни</text>
+          <g fill="#fff" stroke="#57534e"><circle cx="52" cy="22" r="3"/><circle cx="188" cy="22" r="3"/><circle cx="52" cy="60" r="3"/><circle cx="188" cy="60" r="3"/></g>
+          <g stroke="#57534e"><path d="M52 22 L38 8"/><path d="M188 22 L202 8"/></g>
+        </svg>
+        <h3>Банер</h3>
+        <p><b>Окачващи се транспаранти</b> от плат или пластмасово фолио.</p>
+        <p><b>Примери:</b> надпис на фасадата на магазин, банер на стадион, транспарант „Добре дошли“ над входа.</p>
+        <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Как се прави банер?</button><div class="extra" hidden>
+          <ul>
+            <li>Печата се върху <b>винил</b> (пластмасово фолио), <b>меш</b> (фолио с дупчици, за да минава вятърът) или плат.</li>
+            <li>Размерите са големи: 2 × 1 м, 3 × 1 м, дори цели фасади.</li>
+            <li>По края има метални халки (капси), през които се връзва.</li>
+            <li>Гледа се отдалеч, затова текстът е <b>кратък и много едър</b>, а разделителната способност може да е ниска (около 72–100 dpi).</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card fn bl">
+        <svg viewBox="0 0 240 110" role="img" aria-label="Флаер в размер A5">
+          <rect x="84" y="6" width="72" height="100" rx="4" fill="#fff" stroke="#93c5fd" stroke-width="2"/><rect x="92" y="14" width="56" height="38" fill="#bfdbfe"/><circle cx="120" cy="33" r="12" fill="#3b82f6"/>
+          <rect x="92" y="58" width="56" height="8" rx="2" fill="#1e3a8a"/><rect x="92" y="72" width="48" height="4" fill="#94a3b8"/><rect x="92" y="80" width="52" height="4" fill="#94a3b8"/><rect x="104" y="90" width="32" height="10" rx="5" fill="#f97316"/>
+          <text x="40" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#3b82f6">A5</text><text x="40" y="76" text-anchor="middle" font-size="10" fill="#78716c">148 × 210 мм</text>
+          <path d="M66 56 H80" stroke="#93c5fd" stroke-width="2"/>
+        </svg>
+        <h3>Флаер / листовка</h3>
+        <p><b>Малък лист хартия</b> с информация за продукт или събитие. Раздава се на ръка или се оставя на щанд.</p>
+        <p><b>Примери:</b> листовка за ново кафене с отстъпка, покана за благотворителен базар.</p>
+        <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Размери и съвети</button><div class="extra" hidden>
+          <ul>
+            <li>Най-честите размери: <b>A5</b> (148 × 210 мм), <b>A6</b> (105 × 148 мм) и <b>DL</b> (99 × 210 мм – колкото плик за писмо).</li>
+            <li>Може да е едностранен или двустранен.</li>
+            <li>Добрият флаер отговаря на въпросите: <b>какво, къде, кога</b> и <b>защо да дойда</b>.</li>
+            <li>Има ясен <b>призив за действие</b>: „Покажи листовката и вземи 20% отстъпка“.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card fn rd">
+        <svg viewBox="0 0 240 118" role="img" aria-label="Лист A4, сгънат на три – дипляна">
+          <rect x="10" y="20" width="120" height="76" fill="#fff" stroke="#fca5a5" stroke-width="2"/><path d="M50 20 V96 M90 20 V96" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <rect x="16" y="28" width="28" height="18" fill="#fecaca"/><rect x="16" y="52" width="28" height="4" fill="#a8a29e"/><rect x="56" y="28" width="28" height="4" fill="#a8a29e"/><rect x="56" y="36" width="28" height="4" fill="#a8a29e"/><rect x="56" y="44" width="22" height="4" fill="#a8a29e"/><rect x="96" y="28" width="28" height="30" fill="#ef4444"/>
+          <text x="70" y="110" text-anchor="middle" font-size="10" fill="#78716c">разгъната (A4)</text>
+          <path d="M140 58 H160" stroke="#ef4444" stroke-width="3"/><path d="M154 52 L162 58 L154 64" fill="none" stroke="#ef4444" stroke-width="3"/>
+          <path d="M172 24 L206 20 L206 94 L172 98Z" fill="#fee2e2" stroke="#fca5a5" stroke-width="2"/><path d="M178 26 L212 22 L212 96 L178 100Z" fill="#fff" stroke="#fca5a5" stroke-width="2"/><rect x="184" y="36" width="22" height="26" fill="#ef4444"/><rect x="184" y="68" width="22" height="4" fill="#a8a29e"/>
+          <text x="196" y="110" text-anchor="middle" font-size="10" fill="#78716c">сгъната</text>
+        </svg>
+        <h3>Дипляна</h3>
+        <p><b>Печатно издание</b>, обикновено с рекламна цел, което представлява дълга лента, <b>сгъната неколкократно</b> до по-малък формат.</p>
+        <p><b>Примери:</b> дипляна на музей с карта и цени, меню за доставка на пица, рекламна дипляна на туристическа агенция.</p>
+        <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Видове сгъване</button><div class="extra" hidden>
+          <svg viewBox="0 0 300 70" aria-hidden="true"><g fill="#fff" stroke="#ef4444" stroke-width="2"><path d="M20 10 L60 14 L60 60 L20 56Z"/><path d="M60 14 L100 10 L100 56 L60 60Z"/><path d="M130 14 L160 10 L160 56 L130 60Z"/><path d="M160 10 L190 14 L190 60 L160 56Z"/><path d="M190 14 L220 10 L220 56 L190 60Z"/><path d="M240 12 L270 16 L270 60 L240 56Z"/><path d="M246 16 L276 12 L276 56 L246 60Z" fill="#fee2e2"/></g></svg>
+          <ul>
+            <li><b>На две</b> (като книжка) – 4 страници.</li>
+            <li><b>Хармоника (зиг-заг)</b> – прегъва се ту напред, ту назад.</li>
+            <li><b>На три „като писмо“</b> – двата края се прегъват навътре един върху друг. Това е най-честата дипляна от лист A4.</li>
+          </ul>
+          <p>Важно: при проектирането трябва да знаете коя част ще е <b>корицата</b> – тя се вижда първа, когато дипляната е сгъната.</p>
+        </div></div>
+      </div>
+
+      <div class="card fn or">
+        <svg viewBox="0 0 240 110" role="img" aria-label="Голям постер на стена до човек">
+          <rect x="0" y="100" width="240" height="10" fill="#e7e5e4"/>
+          <rect x="70" y="4" width="76" height="96" rx="2" fill="#7c3aed"/><circle cx="108" cy="38" r="22" fill="#fbbf24"/><text x="108" y="78" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">ФЕСТИВАЛ</text><rect x="84" y="84" width="48" height="4" fill="#ddd6fe"/>
+          <g fill="#57534e"><circle cx="176" cy="44" r="8"/><path d="M166 56 h20 l4 30 h-8 l-2 14 h-8 l-2 -14 h-8z"/></g>
+        </svg>
+        <h3>Постер</h3>
+        <p><b>Голям цветен плакат</b>, афиш, който служи за реклама.</p>
+        <p><b>Примери:</b> афиш за филм в киното, постер за концерт, плакат за кампания „Пази природата“.</p>
+        <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Размери и правило „от 3 метра“</button><div class="extra" hidden>
+          <ul>
+            <li>Често срещани размери: <b>A3</b> (297 × 420 мм), <b>A2</b> (420 × 594 мм), <b>50 × 70 см</b>, <b>B1</b> (70 × 100 см).</li>
+            <li>Постерът трябва да се разбере <b>от 3 метра за 3 секунди</b> – колкото време минувачът поглежда към него.</li>
+            <li>Едно силно изображение, едно кратко заглавие, малко текст.</li>
+            <li>За печат – 150 до 300 dpi.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card fn bl">
+        <svg viewBox="0 0 240 110" role="img" aria-label="Уеб страница с хоризонтален и вертикален банер">
+          <rect x="10" y="4" width="220" height="104" rx="6" fill="#fff" stroke="#93c5fd" stroke-width="2"/><rect x="10" y="4" width="220" height="12" rx="6" fill="#dbeafe"/>
+          <rect x="20" y="22" width="200" height="18" rx="2" fill="#f97316"/><text x="120" y="35" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">728 × 90 · „лидерборд“</text>
+          <rect x="20" y="48" width="150" height="5" fill="#cbd5e1"/><rect x="20" y="58" width="140" height="5" fill="#cbd5e1"/><rect x="20" y="68" width="150" height="5" fill="#cbd5e1"/><rect x="20" y="78" width="120" height="5" fill="#cbd5e1"/><rect x="20" y="88" width="146" height="5" fill="#cbd5e1"/>
+          <rect x="182" y="46" width="38" height="56" rx="2" fill="#3b82f6"/><text x="201" y="72" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">160×</text><text x="201" y="82" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">600</text>
+        </svg>
+        <h3>Уеб банер</h3>
+        <p><b>Графичен обект</b>, който се помества в уеб страница или e-mail с рекламна цел. При щракване води към сайта на рекламодателя.</p>
+        <p><b>Примери:</b> реклама на онлайн магазин в новинарски сайт, банер в имейл бюлетин.</p>
+        <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Стандартни размери</button><div class="extra" hidden>
+          <div class="scroll"><table>
+            <thead><tr><th>Размер</th><th>Име</th><th>Къде</th></tr></thead>
+            <tbody>
+              <tr><td>728 × 90 px</td><td>лидерборд</td><td>най-горе на страницата</td></tr>
+              <tr><td>300 × 250 px</td><td>правоъгълник</td><td>в текста или отстрани</td></tr>
+              <tr><td>160 × 600 px</td><td>небостъргач</td><td>вертикално отстрани</td></tr>
+              <tr><td>320 × 50 px</td><td>мобилен банер</td><td>на телефон</td></tr>
+            </tbody>
+          </table></div>
+          <p>Уеб банерът може да е <b>анимиран</b> (GIF или HTML5) и почти винаги има бутон с призив: „Купи“, „Научи повече“.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= БАЛАНС ================= -->
+<section class="band alt" id="balans">
+  <div class="wrap">
+    <h2>Правило 1: Баланс</h2>
+    <p class="muted"><b>Балансът</b> може да се постигне с помощта на правилното разполагане на обектите, правилен подбор на размерите и цветовете им. Балансирана композиция изглежда „стабилна“ – окото не усеща, че нещо ще падне на една страна.</p>
+
+    <figure class="gv-fig" style="max-width:640px">
+      <svg viewBox="0 0 520 170" role="img" aria-label="Визуална тежест: голям кръг близо до центъра на везната уравновесява два малки далеч от центъра">
+        <path d="M60 110 H460" stroke="#57534e" stroke-width="6" stroke-linecap="round"/><path d="M260 112 L240 160 H280Z" fill="#a8a29e"/>
+        <circle cx="200" cy="72" r="38" fill="#0ea5e9"/><circle cx="82" cy="94" r="16" fill="#f97316"/><circle cx="440" cy="94" r="16" fill="#f97316"/><circle cx="400" cy="94" r="16" fill="#f97316"/>
+        <text x="200" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0369a1">голям, близо до центъра</text>
+        <text x="420" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">два малки, далеч</text>
+      </svg>
+      <figcaption>Всеки обект има <b>визуална тежест</b>. Композицията е като везна – трябва да се уравновеси.</figcaption>
+    </figure>
+
+    <div class="grid" style="margin-top:6px">
+      <div class="card fn gr" style="text-align:center">
+        <svg viewBox="0 0 220 130" role="img" aria-label="Симетричен баланс"><rect x="4" y="4" width="212" height="122" rx="6" fill="#fefce8" stroke="#e7e5e4"/><path d="M110 10 V120" stroke="#a8a29e" stroke-dasharray="5 4"/><circle cx="44" cy="65" r="18" fill="#86c34a"/><circle cx="110" cy="65" r="30" fill="#99e2c8"/><circle cx="176" cy="65" r="18" fill="#e4dc4c"/></svg>
+        <h3>Симетричен</h3>
+        <p>Двете половини са <b>огледални</b> – еднакви обекти на еднакво разстояние от средата.</p>
+        <p><b>Внушава:</b> ред, спокойствие, официалност.<br><b>Примери:</b> сватбена покана, диплома, лого на банка, фасада на храм.</p>
+      </div>
+      <div class="card fn or" style="text-align:center">
+        <svg viewBox="0 0 220 130" role="img" aria-label="Асиметричен баланс"><rect x="4" y="4" width="212" height="122" rx="6" fill="#fefce8" stroke="#e7e5e4"/><path d="M110 10 V120" stroke="#a8a29e" stroke-dasharray="5 4"/><circle cx="46" cy="44" r="18" fill="#86c34a"/><circle cx="54" cy="94" r="12" fill="#99e2c8"/><circle cx="156" cy="70" r="34" fill="#e4dc4c"/></svg>
+        <h3>Асиметричен</h3>
+        <p>Половините са <b>различни</b>, но тежестта е равна: няколко малки обекта уравновесяват един голям.</p>
+        <p><b>Внушава:</b> движение, модерност, интерес.<br><b>Примери:</b> корица на списание, плакат за спортно събитие, начална страница на сайт.</p>
+      </div>
+      <div class="card fn bl" style="text-align:center">
+        <svg viewBox="0 0 220 130" role="img" aria-label="Радиален баланс"><rect x="4" y="4" width="212" height="122" rx="6" fill="#fefce8" stroke="#e7e5e4"/><circle cx="110" cy="65" r="40" fill="none" stroke="#cbd5e1" stroke-width="3"/><circle cx="110" cy="65" r="16" fill="#fcd34d"/><circle cx="110" cy="25" r="11" fill="#86c34a"/><circle cx="150" cy="65" r="11" fill="#fdba74"/><circle cx="110" cy="105" r="11" fill="#9ca3af"/><circle cx="70" cy="65" r="11" fill="#93c5fd"/></svg>
+        <h3>Радиален</h3>
+        <p>Обектите са подредени <b>в кръг около център</b>, като лъчи.</p>
+        <p><b>Внушава:</b> единство, енергия, внимание към центъра.<br><b>Примери:</b> циферблат на часовник, слънце, цвете, мандала, лого с лъчи.</p>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="more" style="text-align:center"><button class="plus" type="button" aria-expanded="false"><b>+</b>Какво прави един обект „по-тежък“?</button><div class="extra" hidden>
+        <svg viewBox="0 0 520 110" aria-hidden="true" style="width:100%;height:auto">
+          <g font-size="12" text-anchor="middle" fill="#57534e" font-family="Inter,sans-serif">
+            <circle cx="40" cy="44" r="12" fill="#94a3b8"/><circle cx="80" cy="44" r="24" fill="#94a3b8"/><text x="60" y="96">размер</text>
+            <circle cx="150" cy="44" r="18" fill="#e2e8f0"/><circle cx="196" cy="44" r="18" fill="#1e293b"/><text x="173" y="96">тъмен цвят</text>
+            <circle cx="262" cy="44" r="18" fill="#cbd5e1"/><circle cx="308" cy="44" r="18" fill="#ef4444"/><text x="285" y="96">наситен цвят</text>
+            <circle cx="374" cy="44" r="18" fill="#94a3b8"/><path d="M420 26 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2z" fill="#94a3b8"/><text x="397" y="96">сложна форма</text>
+            <g fill="#94a3b8"><circle cx="472" cy="30" r="5"/><circle cx="486" cy="34" r="5"/><circle cx="478" cy="44" r="5"/><circle cx="492" cy="48" r="5"/><circle cx="470" cy="56" r="5"/></g><circle cx="508" cy="70" r="7" fill="#f97316"/><text x="486" y="96">изолиран</text>
+          </g>
+        </svg>
+        <p>По-тежко изглежда това, което е <b>по-голямо, по-тъмно, по-наситено, с по-сложна форма</b> или <b>стои само</b> на празно място. Затова малко червено петно може да уравновеси голяма светлосива площ.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КОНТРАСТ ================= -->
+<section class="band" id="kontrast">
+  <div class="wrap">
+    <h2>Правило 2: Контраст</h2>
+    <p class="muted"><b>Контрастът</b> е съпоставяне на различните елементи в композицията. Когато два елемента са ясно различни, окото ги отделя едно от друго и разбира кое е по-важно.</p>
+    <div class="grid" style="margin-top:20px">
+      <div class="card fn bl" style="text-align:center">
+        <svg viewBox="0 0 220 90" aria-hidden="true"><circle cx="50" cy="45" r="30" fill="#111"/><circle cx="118" cy="45" r="17" fill="#6b7280"/><circle cx="168" cy="45" r="10" fill="#d1d5db"/></svg>
+        <h3>Голям и малък</h3><p>Най-важното е най-голямо. Заглавие 60 pt до текст 12 pt.</p>
+      </div>
+      <div class="card fn bl" style="text-align:center">
+        <svg viewBox="0 0 220 90" aria-hidden="true"><g fill="#111"><rect x="40" y="15" width="22" height="60"/><rect x="70" y="15" width="16" height="60"/><rect x="94" y="15" width="11" height="60"/><rect x="112" y="15" width="7" height="60"/><rect x="125" y="15" width="5" height="60"/><rect x="136" y="15" width="3" height="60"/><rect x="145" y="15" width="2" height="60"/><rect x="152" y="15" width="1.5" height="60"/></g></svg>
+        <h3>Дебел и тънък</h3><p>Удебелен шрифт до тънък; плътна линия до фина.</p>
+      </div>
+      <div class="card fn bl" style="text-align:center">
+        <svg viewBox="0 0 220 90" aria-hidden="true"><rect x="20" y="10" width="90" height="70" fill="#111"/><rect x="110" y="10" width="90" height="70" fill="#fff" stroke="#d1d5db"/><text x="65" y="52" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">ДА</text><text x="155" y="52" text-anchor="middle" font-size="18" font-weight="900" fill="#111">НЕ</text></svg>
+        <h3>Черен и бял</h3><p>Светло срещу тъмно – най-силният контраст, текстът се чете лесно.</p>
+      </div>
+    </div>
+
+    <h3 style="text-align:center;margin-top:30px">Опитайте: същият плакат с и без контраст</h3>
+    <figure class="gv-fig" style="max-width:520px">
+      <svg id="kp" viewBox="0 0 300 200" role="img" aria-label="Плакат за разпродажба"></svg>
+      <div class="gv-toggle gv-btns" style="justify-content:center"><button type="button" data-k="0">Без контраст</button><button type="button" data-k="1" class="on">С контраст</button></div>
+      <figcaption id="kpc"></figcaption>
+    </figure>
+
+    <div class="mid">
+      <div class="more" style="text-align:center"><button class="plus" type="button" aria-expanded="false"><b>+</b>Още видове контраст</button><div class="extra" hidden>
+        <div class="gv-mini">
+          <figure><svg viewBox="0 0 120 70"><rect x="20" y="10" width="40" height="50" fill="#2563eb"/><rect x="60" y="10" width="40" height="50" fill="#f97316"/></svg><figcaption><b>допълващи цветове</b>синьо – оранжево</figcaption></figure>
+          <figure><svg viewBox="0 0 120 70"><rect x="20" y="10" width="40" height="50" fill="#dc2626"/><rect x="60" y="10" width="40" height="50" fill="#0891b2"/></svg><figcaption><b>топло – студено</b>червено – синьо-зелено</figcaption></figure>
+          <figure><svg viewBox="0 0 120 70"><rect x="16" y="28" width="88" height="16" fill="#94a3b8"/><rect x="52" y="4" width="16" height="62" fill="#475569"/></svg><figcaption><b>хоризонтално – вертикално</b>посока на линиите</figcaption></figure>
+          <figure><svg viewBox="0 0 120 70"><circle cx="38" cy="35" r="24" fill="#a855f7"/><rect x="66" y="11" width="46" height="48" fill="#a855f7"/></svg><figcaption><b>кръгло – ъгловато</b>форма</figcaption></figure>
+          <figure><svg viewBox="0 0 120 70"><text x="14" y="46" font-size="30" font-weight="900" fill="#111" font-family="Inter,sans-serif">Aa</text><text x="64" y="46" font-size="30" font-style="italic" font-family="Georgia,serif" fill="#111">Aa</text></svg><figcaption><b>два шрифта</b>прав и ръкописен</figcaption></figure>
+          <figure><svg viewBox="0 0 120 70"><rect x="10" y="10" width="100" height="50" rx="6" fill="#f1f5f9"/><circle cx="85" cy="35" r="10" fill="#111"/><g fill="#cbd5e1"><rect x="20" y="22" width="40" height="5"/><rect x="20" y="32" width="34" height="5"/><rect x="20" y="42" width="38" height="5"/></g></svg><figcaption><b>пълно – празно</b>много детайли срещу празно място</figcaption></figure>
+        </div>
+        <p><b>Внимание:</b> контрастът трябва да е <b>ясен</b>. Ако два шрифта са почти еднакви или два цвята са почти еднакви, изглежда като грешка, а не като умисъл. Правило: или еднакво, или <b>силно</b> различно.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= АКЦЕНТ ================= -->
+<section class="band alt" id="akcent">
+  <div class="wrap">
+    <h2>Правило 3: Акцент и значимост</h2>
+    <p class="muted"><b>Акцентът</b> е отделянето на т.нар. <b>център на вниманието</b> – мястото, върху което би се съсредоточил зрителят. Всяка добра композиция отговаря на въпроса: „Къде да погледна първо?“</p>
+    <div class="grid" style="margin-top:20px">
+      <div class="card fn rd" style="text-align:center">
+        <svg viewBox="0 0 220 130" role="img" aria-label="Акцент чрез контраст: един оранжев кръг сред сиви"><rect x="4" y="4" width="212" height="122" rx="6" fill="#fefce8" stroke="#e7e5e4"/><g fill="#d6d3d1" id="dots"></g></svg>
+        <h3>Чрез контраст</h3>
+        <p>Един елемент е <b>различен</b> от останалите – по цвят, размер или форма. Окото го намира веднага.</p>
+        <p><b>Пример:</b> червен бутон „Купи“ на сив сайт; един човек с червено яке в черно-бяла снимка.</p>
+      </div>
+      <div class="card fn rd" style="text-align:center">
+        <svg viewBox="0 0 220 130" role="img" aria-label="Акцент чрез разположение: голям кръг сам в празно пространство"><rect x="4" y="4" width="212" height="122" rx="6" fill="#fefce8" stroke="#e7e5e4"/><g fill="#c7d2fe"><circle cx="24" cy="24" r="7"/><circle cx="44" cy="22" r="7"/><circle cx="30" cy="42" r="7"/><circle cx="196" cy="108" r="7"/><circle cx="178" cy="110" r="7"/><circle cx="192" cy="90" r="7"/></g><circle cx="110" cy="65" r="26" fill="#99e2c8"/><path d="M110 65 m-40 0 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 4"/></svg>
+        <h3>Чрез разположение</h3>
+        <p>Важният елемент стои <b>сам</b>, в центъра или на силна точка, с много празно място около него.</p>
+        <p><b>Пример:</b> телефон в средата на бяла реклама; заглавие, отделено от останалия текст.</p>
+      </div>
+      <div class="card fn rd" style="text-align:center">
+        <svg viewBox="0 0 220 130" role="img" aria-label="Акцент чрез насочващи линии към кръг"><rect x="4" y="4" width="212" height="122" rx="6" fill="#fefce8" stroke="#e7e5e4"/><g stroke="#cbd5e1" stroke-width="2"><path d="M10 10 L160 70"/><path d="M10 126 L160 70"/><path d="M10 68 L160 70"/><path d="M60 4 L160 70"/><path d="M60 126 L160 70"/></g><g fill="#e4dc4c"><circle cx="40" cy="22" r="5"/><circle cx="70" cy="34" r="5"/><circle cx="100" cy="46" r="5"/><circle cx="128" cy="57" r="5"/></g><circle cx="168" cy="70" r="24" fill="#99e2c8"/></svg>
+        <h3>Чрез насочващи линии</h3>
+        <p>Линии, пътища, погледи или стрелки <b>водят окото</b> към главния елемент.</p>
+        <p><b>Пример:</b> път, който се губи към залеза; хора на снимка, които гледат към продукта.</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Правилото на третините</button><div class="extra" hidden>
+        <svg viewBox="0 0 300 180" aria-hidden="true" style="width:100%;height:auto;border-radius:10px">
+          <rect width="300" height="180" fill="#bae6fd"/><rect y="120" width="300" height="60" fill="#86efac"/><circle cx="200" cy="60" r="20" fill="#fbbf24"/>
+          <path d="M60 120 L80 80 L100 120Z" fill="#15803d"/>
+          <g stroke="#fff" stroke-width="2" stroke-dasharray="6 4"><path d="M100 0 V180 M200 0 V180 M0 60 H300 M0 120 H300"/></g>
+          <g fill="#c2410c"><circle cx="100" cy="60" r="5"/><circle cx="200" cy="60" r="5"/><circle cx="100" cy="120" r="5"/><circle cx="200" cy="120" r="5"/></g>
+        </svg>
+        <p>Разделете изображението на <b>3 × 3</b> равни части. Четирите пресечни точки са „силни точки“ – там е най-добре да сложите акцента (тук – слънцето). Хоризонтът се поставя на една от хоризонталните линии, а не точно по средата.</p>
+      </div></div>
+      <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Йерархия: какво се вижда първо, второ, трето</button><div class="extra" hidden>
+        <ol>
+          <li><b>Първо</b> – най-голямото и най-контрастното (заглавие или главно изображение).</li>
+          <li><b>Второ</b> – подзаглавието или подробностите (дата, цена).</li>
+          <li><b>Трето</b> – дребните неща (адрес, лого, сайт).</li>
+        </ol>
+        <p><b>Ако всичко е акцент, нищо не е акцент.</b> Когато всички надписи са големи, червени и удебелени, окото не знае къде да погледне.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЦВЕТЕН КРЪГ ================= -->
+<section class="band" id="krag">
+  <div class="wrap">
+    <h2>Цветен кръг</h2>
+    <p class="muted">Цветовете са основен елемент от графичния дизайн. <b>Цветният кръг</b> се състои от <b>12 сегмента</b> – логически подредена последователност от оттенъци, нюанси и тонове на цветовете. Натиснете бутоните, за да видите групите.</p>
+    <div class="gv-wheel">
+      <svg class="wh" id="wh1" viewBox="-115 -115 230 230" role="img" aria-label="Цветен кръг с 12 сегмента"></svg>
+      <div>
+        <div class="gv-btns" id="grp"><button type="button" data-g="all" class="on">Всички</button><button type="button" data-g="p">Първични</button><button type="button" data-g="s">Вторични</button><button type="button" data-g="t">Третични</button></div>
+        <div class="gv-info" id="grpInfo"></div>
+        <div class="gv-sw" id="grpSw"></div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:22px">
+      <div class="card fn rd"><h3>Първични цветове</h3><p>Червено, жълто, синьо (Red, Yellow, Blue). <b>Не могат да се получат</b> от смесване на други цветове. От тях се получават всички останали.</p></div>
+      <div class="card fn gr"><h3>Вторични цветове</h3><p>Оранжево, виолетово, зелено (Orange, Violet, Green). Получават се, като се смесят <b>два първични</b> цвята поравно.</p>
+        <div class="gv-eq"><span><i style="background:#E8262A"></i>+<i style="background:#FFE01B;margin-left:6px"></i>= <i style="background:#F7941D;margin-left:4px"></i></span></div>
+        <div class="gv-eq"><span><i style="background:#FFE01B"></i>+<i style="background:#0072BC;margin-left:6px"></i>= <i style="background:#00A651;margin-left:4px"></i></span></div>
+        <div class="gv-eq"><span><i style="background:#0072BC"></i>+<i style="background:#E8262A;margin-left:6px"></i>= <i style="background:#662D91;margin-left:4px"></i></span></div>
+      </div>
+      <div class="card fn bl"><h3>Третични цветове</h3><p>Получават се от смесване на <b>първичен</b> със <b>съседния вторичен</b> цвят. Затова имат двойни имена: червено-оранжево, жълто-оранжево, жълто-зелено, синьо-зелено, синьо-виолетово, червено-виолетово.</p>
+        <div class="gv-eq"><span><i style="background:#E8262A"></i>+<i style="background:#F7941D;margin-left:6px"></i>= <i style="background:#F15A22;margin-left:4px"></i></span></div>
+      </div>
+    </div>
+
+    <div class="mid">
+      <div class="scroll ctab"><table>
+        <thead><tr><th>Първични</th><th>Вторични</th><th>Третични</th></tr></thead>
+        <tbody>
+          <tr><td><i style="background:#E8262A"></i>Червено (Red)</td><td><i style="background:#F7941D"></i>Оранжево (Orange)</td><td><i style="background:#F15A22"></i>Червено-оранжево (Red Orange)<br><i style="background:#FBB040"></i>Жълто-оранжево (Yellow Orange)</td></tr>
+          <tr><td><i style="background:#FFE01B"></i>Жълто (Yellow)</td><td><i style="background:#662D91"></i>Виолетово (Violet)</td><td><i style="background:#8DC63F"></i>Жълто-зелено (Yellow Green)<br><i style="background:#00A99D"></i>Синьо-зелено (Blue Green)</td></tr>
+          <tr><td><i style="background:#0072BC"></i>Синьо (Blue)</td><td><i style="background:#00A651"></i>Зелено (Green)</td><td><i style="background:#2E3192"></i>Синьо-виолетово (Blue Violet)<br><i style="background:#9E1F63"></i>Червено-виолетово (Red Violet)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="more" style="text-align:center"><button class="plus" type="button" aria-expanded="false"><b>+</b>Оттенък, нюанс и тон – каква е разликата?</button><div class="extra" hidden>
+        <p><b>Оттенъкът</b> е самият „чист“ цвят от кръга – червено, синьо, жълто-зелено…</p>
+        <div id="ntStrips"></div>
+        <p>Затова кръгът на картинката има няколко пръстена: външният е с чистите цветове, а навътре те стават по-светли.</p>
+      </div></div>
+      <div class="more" style="text-align:center"><button class="plus" type="button" aria-expanded="false"><b>+</b>Защо в кръга първичните са червено, жълто и синьо, а на екрана – червено, зелено и синьо?</button><div class="extra" hidden>
+        <p>Този кръг идва от <b>рисуването с бои</b> (модел RYB – Red, Yellow, Blue). Художниците и дизайнерите го използват, за да подбират хармонични цветове.</p>
+        <p>Екранът обаче <b>свети</b> – там цветовете се получават от светлина: червена, зелена и синя (<b>RGB</b>). А принтерът смесва мастила: синьо-зелено, пурпурно, жълто и черно (<b>CMYK</b>). Правилата за хармония (допълващи, триада и т.н.) работят и в трите модела.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= СХЕМИ ================= -->
+<section class="band alt" id="shemi">
+  <div class="wrap">
+    <h2>Цветови комбинации</h2>
+    <p class="muted">Важна стъпка в създаването на стилен вид е откриването на <b>правилната цветова комбинация</b>. Дизайнерите не избират цветовете „на око“, а по схеми върху цветния кръг. Изберете схема и щракнете върху цвят в кръга.</p>
+
+    <div class="gv-wheel">
+      <svg class="wh" id="wh2" viewBox="-115 -115 230 230" role="img" aria-label="Цветен кръг – изберете основен цвят"></svg>
+      <div>
+        <div class="gv-btns" id="sch"></div>
+        <div class="gv-btns"><button type="button" id="rotL" aria-label="Предишен цвят">← Завърти</button><button type="button" id="rotR" aria-label="Следващ цвят">Завърти →</button></div>
+        <div class="gv-info" id="schInfo"></div>
+        <div class="gv-sw" id="schSw"></div>
+        <div class="gv-prev"><svg id="schPrev" viewBox="0 0 300 180" role="img" aria-label="Пример за дизайн с избраните цветове"></svg></div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:24px" id="schCards"></div>
+    <div class="mid">
+      <div class="more" style="text-align:center"><button class="plus" type="button" aria-expanded="false"><b>+</b>Правилото 60 – 30 – 10</button><div class="extra" hidden>
+        <svg viewBox="0 0 300 60" aria-hidden="true" style="width:100%;height:auto;border-radius:8px"><rect width="180" height="60" fill="#e0f2fe"/><rect x="180" width="90" height="60" fill="#0072BC"/><rect x="270" width="30" height="60" fill="#F7941D"/><g font-family="Inter,sans-serif" font-weight="800" font-size="14"><text x="90" y="36" text-anchor="middle" fill="#0c4a6e">60%</text><text x="225" y="36" text-anchor="middle" fill="#fff">30%</text><text x="285" y="36" text-anchor="middle" fill="#fff" font-size="11">10%</text></g></svg>
+        <p>Дори добрата схема изглежда шарено, ако цветовете са на равни части. Дизайнерите използват:</p>
+        <ul><li><b>60%</b> – основен цвят (фон, големи площи), често по-светъл нюанс;</li><li><b>30%</b> – втори цвят (заглавия, ленти, картинки);</li><li><b>10%</b> – акцент (бутон, най-важната дума).</li></ul>
+        <p>Така се съчетават правилата за <b>цвят</b> и за <b>акцент</b>.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= СВОЙСТВА (ПРОУЧЕТЕ) ================= -->
+<section class="band" id="svoistva">
+  <div class="wrap">
+    <h2>Проучете: свойства на цвета</h2>
+    <p class="muted">Тук са отговорите на въпросите за проучване. Първо помислете сами, после разгледайте обясненията и опитите.</p>
+
+    <h3 style="text-align:center">1. Какво е наситеност на цвета, яркост и контраст?</h3>
+    <div class="gv-hsl">
+      <div>
+        <label>Оттенък <input type="range" id="hH" min="0" max="359" value="24"><output id="oH"></output></label>
+        <div class="gv-strip" style="background:linear-gradient(90deg,hsl(0 100% 50%),hsl(60 100% 50%),hsl(120 100% 50%),hsl(180 100% 50%),hsl(240 100% 50%),hsl(300 100% 50%),hsl(360 100% 50%))"></div>
+        <label>Наситеност <input type="range" id="hS" min="0" max="100" value="90"><output id="oS"></output></label>
+        <div class="gv-strip" id="stS"></div>
+        <label>Яркост <input type="range" id="hL" min="0" max="100" value="50"><output id="oL"></output></label>
+        <div class="gv-strip" id="stL"></div>
+      </div>
+      <div><div class="gv-big" id="hBox"></div><p class="gv-info" id="hTxt" style="margin-top:10px"></p></div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card fn or"><h3>Наситеност</h3><p>Колко е <b>„чист“</b> цветът. При висока наситеност е ярък и силен (като маркер), при ниска – избледнява към сиво (като стара снимка). При 0% остава само сиво.</p></div>
+      <div class="card fn gr"><h3>Яркост</h3><p>Колко е <b>светъл</b> или <b>тъмен</b> цветът. С висока яркост се доближава до бялото, с ниска – до черното.</p></div>
+      <div class="card fn bl"><h3>Контраст</h3><p>Колко са <b>различни</b> два цвята един до друг – по яркост, по оттенък или по наситеност. Високият контраст прави текста четлив.</p></div>
+    </div>
+    <div class="gv-cmp" style="max-width:900px;margin:16px auto 0">
+      <div style="background:#1e293b;color:#fff">Лесно се чете<small>тъмен фон, бял текст</small></div>
+      <div style="background:#fef08a;color:#1e3a8a">Лесно се чете<small>жълт фон, тъмносин текст</small></div>
+      <div style="background:#94a3b8;color:#a5b4c8">Трудно се чете<small>сиво върху сиво</small></div>
+      <div style="background:#dc2626;color:#16a34a">Трудно се чете<small>червено и зелено с еднаква яркост</small></div>
+    </div>
+
+    <h3 style="text-align:center;margin-top:34px">2. Кои цветове са топли и кои студени и как въздействат?</h3>
+    <div class="gv-two">
+      <figure class="gv-fig" style="margin:0"><svg id="whTW" viewBox="-115 -115 230 230" style="max-width:300px" role="img" aria-label="Топлата и студената половина на цветния кръг"></svg><figcaption>Кръгът се дели на две половини</figcaption></figure>
+      <div>
+        <div class="card fn rd" style="margin-bottom:14px"><h3>Топли цветове</h3><p>Червено, оранжево, жълто и съседните им. Напомнят за <b>огън, слънце, лято</b>. Въздействат <b>енергично, възбуждащо, приветливо</b>, изглеждат по-близо до нас. Привличат вниманието и подтикват към действие.</p><p><b>Използват се:</b> за разпродажби, ресторанти (червеното „отваря апетита“), спорт, детски продукти.</p></div>
+        <div class="card fn bl"><h3>Студени цветове</h3><p>Синьо, зелено, виолетово и съседните им. Напомнят за <b>вода, небе, лед, гора</b>. Въздействат <b>успокояващо, сериозно, свежо</b>, изглеждат по-далеч от нас. Внушават доверие и спокойствие.</p><p><b>Използват се:</b> от банки, болници, технологични фирми, за реклама на вода и козметика.</p></div>
+      </div>
+    </div>
+    <div class="more" style="text-align:center"><button class="plus" type="button" aria-expanded="false"><b>+</b>Какво „казва“ всеки цвят?</button><div class="extra" hidden>
+      <div class="scroll ctab"><table>
+        <thead><tr><th>Цвят</th><th>Свързва се с</th><th>Пример</th></tr></thead>
+        <tbody>
+          <tr><td><i style="background:#E8262A"></i>Червено</td><td>енергия, любов, опасност, бързина</td><td>знак „Стоп“, разпродажби</td></tr>
+          <tr><td><i style="background:#F7941D"></i>Оранжево</td><td>забава, топлина, творчество</td><td>детски игри, спортни напитки</td></tr>
+          <tr><td><i style="background:#FFE01B"></i>Жълто</td><td>радост, слънце, внимание</td><td>такси, предупредителни знаци</td></tr>
+          <tr><td><i style="background:#00A651"></i>Зелено</td><td>природа, здраве, „разрешено“</td><td>био продукти, аптеки</td></tr>
+          <tr><td><i style="background:#0072BC"></i>Синьо</td><td>доверие, спокойствие, вода</td><td>банки, социални мрежи</td></tr>
+          <tr><td><i style="background:#662D91"></i>Виолетово</td><td>лукс, мистерия, въображение</td><td>козметика, шоколад</td></tr>
+          <tr><td><i style="background:#111"></i>Черно</td><td>елегантност, сила</td><td>луксозни марки</td></tr>
+          <tr><td><i style="background:#fff"></i>Бяло</td><td>чистота, простота</td><td>медицина, технологии</td></tr>
+        </tbody>
+      </table></div>
+      <p>Значенията зависят и от културата: в много азиатски страни бялото е цвят на траура, а в Европа – на сватбата.</p>
+    </div></div>
+
+    <h3 style="text-align:center;margin-top:34px">3. Какво е разделителна способност на изображение?</h3>
+    <div class="gv-two">
+      <figure class="gv-fig" style="margin:0">
+        <svg viewBox="0 0 300 130" role="img" aria-label="Едно и също сърце с малко и с много пиксели" shape-rendering="crispEdges" id="resSvg"></svg>
+        <figcaption>Една и съща форма: 8 × 8 пиксела и 32 × 32 пиксела</figcaption>
+      </figure>
+      <div>
+        <p><b>Разделителната способност</b> показва колко пиксела (точки) има в изображението – по-точно <b>колко пиксела се падат на един инч</b> (1 инч = 2,54 см). Мери се в <b>ppi</b> (за екран) или <b>dpi</b> (за печат).</p>
+        <ul class="gv-ul"><li>Повече пиксели → <b>повече детайли</b>, по-гладки линии, но по-голям файл.</li><li>Малко пиксели → изображението се вижда „на квадратчета“.</li><li>За печат – 300 dpi; за плакат, гледан отдалеч – 150 dpi; за банер на сграда – още по-малко.</li></ul>
+        <p>Подробно с опити: <a href="urok-1-rasterna-grafika.html#t3">урок 1, „Разделителна способност“</a>.</p>
+      </div>
+    </div>
+
+    <h3 style="text-align:center;margin-top:34px">4. Как се кодират цветовете при цветовите модели RGB и CMYK?</h3>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card fn gr" style="text-align:center">
+        <svg style="max-width:260px;isolation:isolate" viewBox="0 0 200 160" role="img" aria-label="Смесване на червена, зелена и синя светлина"><rect width="200" height="160" rx="10" fill="#000"/><g class="bl-screen"><circle cx="80" cy="64" r="44" fill="#f00"/><circle cx="120" cy="64" r="44" fill="#0f0"/><circle cx="100" cy="100" r="44" fill="#00f"/></g></svg>
+        <h3>RGB – светлина (екран)</h3>
+        <p>Всеки цвят е смес от <b>R</b>ed, <b>G</b>reen, <b>B</b>lue. Всеки канал е число от <b>0 до 255</b>. Колкото повече светлина, толкова по-светло: всички на 255 дават <b>бяло</b>, всички на 0 – <b>черно</b> (адитивен модел).</p>
+        <div class="fx"><code>RGB(255, 128, 0)  =  #FF8000</code><small>Оранжево: много червено, половин зелено, никакво синьо. В шестнадесетичен запис FF = 255, 80 = 128, 00 = 0.</small></div>
+      </div>
+      <div class="card fn bl" style="text-align:center">
+        <svg style="max-width:260px;isolation:isolate" viewBox="0 0 200 160" role="img" aria-label="Смесване на синьо-зелено, пурпурно и жълто мастило"><rect width="200" height="160" rx="10" fill="#fff" stroke="#e5e7eb"/><g class="bl-multiply"><circle cx="80" cy="64" r="44" fill="#0ff"/><circle cx="120" cy="64" r="44" fill="#f0f"/><circle cx="100" cy="100" r="44" fill="#ff0"/></g></svg>
+        <h3>CMYK – мастило (печат)</h3>
+        <p>Смесват се мастила <b>C</b>yan (синьо-зелено), <b>M</b>agenta (пурпурно), <b>Y</b>ellow (жълто) и <b>K</b> – черно. Всяко е в <b>проценти от 0 до 100%</b>. Колкото повече мастило, толкова по-тъмно (субтрактивен модел). Бялото е самата хартия.</p>
+        <div class="fx"><code>CMYK(0%, 50%, 100%, 0%)</code><small>Същото оранжево: без синьо-зелено, половин пурпурно, пълно жълто, без черно.</small></div>
+      </div>
+    </div>
+    <div class="mid"><div class="more" style="text-align:center"><button class="plus" type="button" aria-expanded="false"><b>+</b>Още примери за кодиране</button><div class="extra" hidden>
+      <div class="scroll ctab"><table>
+        <thead><tr><th>Цвят</th><th>RGB</th><th>HEX</th><th>CMYK</th></tr></thead>
+        <tbody>
+          <tr><td><i style="background:#fff"></i>Бяло</td><td>255, 255, 255</td><td>#FFFFFF</td><td>0, 0, 0, 0</td></tr>
+          <tr><td><i style="background:#000"></i>Черно</td><td>0, 0, 0</td><td>#000000</td><td>0, 0, 0, 100</td></tr>
+          <tr><td><i style="background:#f00"></i>Червено</td><td>255, 0, 0</td><td>#FF0000</td><td>0, 100, 100, 0</td></tr>
+          <tr><td><i style="background:#0f0"></i>Зелено</td><td>0, 255, 0</td><td>#00FF00</td><td>100, 0, 100, 0</td></tr>
+          <tr><td><i style="background:#00f"></i>Синьо</td><td>0, 0, 255</td><td>#0000FF</td><td>100, 100, 0, 0</td></tr>
+          <tr><td><i style="background:#ff0"></i>Жълто</td><td>255, 255, 0</td><td>#FFFF00</td><td>0, 0, 100, 0</td></tr>
+          <tr><td><i style="background:#808080"></i>Сиво</td><td>128, 128, 128</td><td>#808080</td><td>0, 0, 0, 50</td></tr>
+        </tbody>
+      </table></div>
+      <p>Някои ярки RGB цветове не могат да се отпечатат точно – затова ярко зелено или синьо на екрана излиза по-бледо на хартия.</p>
+    </div></div></div>
+
+    <h3 style="text-align:center;margin-top:34px">5. Работа с Adobe Color</h3>
+    <div class="mid">
+      <ol class="gv-num">
+        <li><b>1</b><div>Отворете <a href="https://color.adobe.com/create" target="_blank" rel="noopener">color.adobe.com/create</a> – безплатен онлайн инструмент.</div></li>
+        <li><b>2</b><div>Вляво изберете <b>правило за хармония</b> (Color Harmony): Analogous (аналогична), Triad (триада), Complementary (допълваща), Split Complementary (разделена допълваща), Square / Compound и др.</div></li>
+        <li><b>3</b><div>Изберете <b>един основен цвят</b> – влачете кръгчето в кръга или въведете HEX код (напр. <span class="gv-key">#F7941D</span>). Останалите цветове се генерират <b>автоматично</b> по правилото.</div></li>
+        <li><b>4</b><div>Запишете HEX кодовете на петте цвята и ги използвайте в GIMP (полето HTML notation при избор на цвят).</div></li>
+      </ol>
+      <div class="tip">Същото можете да опитате и в цветния кръг по-горе в раздела <a href="#shemi">„Цветови комбинации“</a>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЗАДАЧИ ================= -->
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитайте да решите задачите сами, преди да видите отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Какъв вид баланс има всяка от композициите А, Б и В?</p>
+  <svg viewBox="0 0 480 120" style="width:100%;height:auto;margin:6px 0" aria-label="Три композиции А, Б и В"><g font-family="Inter,sans-serif" font-weight="800" font-size="14" fill="#44403c">
+    <rect x="4" y="4" width="148" height="100" rx="6" fill="#fefce8" stroke="#e7e5e4"/><circle cx="78" cy="54" r="12" fill="#ef4444"/><g fill="#60a5fa"><circle cx="78" cy="22" r="8"/><circle cx="110" cy="54" r="8"/><circle cx="78" cy="86" r="8"/><circle cx="46" cy="54" r="8"/><circle cx="101" cy="31" r="6"/><circle cx="101" cy="77" r="6"/><circle cx="55" cy="77" r="6"/><circle cx="55" cy="31" r="6"/></g><text x="78" y="120" text-anchor="middle">А</text>
+    <rect x="166" y="4" width="148" height="100" rx="6" fill="#fefce8" stroke="#e7e5e4"/><rect x="180" y="20" width="60" height="70" fill="#a78bfa"/><circle cx="280" cy="30" r="9" fill="#f97316"/><circle cx="292" cy="80" r="6" fill="#f97316"/><rect x="262" y="52" width="40" height="6" fill="#57534e"/><text x="240" y="120" text-anchor="middle">Б</text>
+    <rect x="328" y="4" width="148" height="100" rx="6" fill="#fefce8" stroke="#e7e5e4"/><rect x="352" y="20" width="30" height="70" fill="#34d399"/><rect x="422" y="20" width="30" height="70" fill="#34d399"/><circle cx="402" cy="55" r="14" fill="#fbbf24"/><text x="402" y="120" text-anchor="middle">В</text></g></svg>
+  <button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>А – радиален, Б – асиметричен, В – симетричен</code><small>А: кръгчетата са около център. Б: голям правоъгълник вляво е уравновесен от няколко малки елемента вдясно. В: лявата и дясната половина са огледални.</small></div></div></div></div>
+
+<div class="task"><div class="num">2</div><div class="b"><p>Кой е <b>допълващият</b> цвят на: а) синьо; б) жълто; в) червено-виолетово?</p><div class="hint">Подсказка: допълващият цвят е точно срещу дадения в цветния кръг – 6 сегмента по-нататък.</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>а) оранжево   б) виолетово   в) жълто-зелено</code><small>Затова синьо и оранжево толкова често се срещат заедно в плакатите за филми.</small></div></div></div></div>
+
+<div class="task"><div class="num">3</div><div class="b"><p>Изберете <b>триада</b>, която започва от зелено. А <b>разделена допълваща</b> комбинация от синьо?</p><div class="hint">Подсказка: триадата е през 4 сегмента; разделената допълваща взема двата съседа на допълващия цвят.</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>Триада: зелено, виолетово, оранжево
+Разделена допълваща: синьо, жълто-оранжево, червено-оранжево</code><small>Проверете в интерактивния кръг в раздела „Цветови комбинации“.</small></div></div></div></div>
+
+<div class="task"><div class="num">4</div><div class="b"><p>Каква е цветовата схема на тази палитра и какви са цветовете – топли или студени?</p>
+  <div class="gv-sw" style="max-width:420px"><div><i style="background:#00A651"></i><span>зелено</span></div><div><i style="background:#00A99D"></i><span>синьо-зелено</span></div><div><i style="background:#0072BC"></i><span>синьо</span></div></div>
+  <button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>Аналогична комбинация, студени цветове</code><small>Трите цвята са един до друг в кръга. Подходяща е за реклама на минерална вода, басейн или туристическа агенция за морски почивки – внушава свежест и спокойствие.</small></div></div></div></div>
+
+<div class="task"><div class="num">5</div><div class="b"><p>Какво не е наред в този уеб банер? Назовете поне три грешки и предложете как да се поправят.</p>
+  <svg viewBox="0 0 460 110" style="width:100%;height:auto;margin:6px 0;border-radius:8px" aria-label="Банер с лош дизайн"><rect width="460" height="110" fill="#fde047"/><text x="16" y="34" font-family="Georgia,serif" font-size="22" fill="#facc15" font-weight="700">ГОЛЯМА</text><text x="140" y="34" font-family="Courier New,monospace" font-size="20" fill="#ef4444">РАЗПРОДАЖБА!!!</text><text x="330" y="34" font-family="Impact,Arial Black,sans-serif" font-size="20" fill="#22c55e">-50%</text><text x="16" y="66" font-family="Comic Sans MS,cursive" font-size="16" fill="#3b82f6">всичко трябва да се продаде до края на седмицата</text><text x="16" y="96" font-family="Times New Roman,serif" font-size="18" fill="#ef4444" font-weight="700">КУПИ СЕГА</text><text x="160" y="96" font-family="Arial,sans-serif" font-size="18" fill="#a855f7" font-weight="700">ОБАДИ СЕ</text><text x="300" y="96" font-family="Verdana,sans-serif" font-size="18" fill="#f97316" font-weight="700">ВИЖ ОЩЕ</text></svg>
+  <button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>1. Няма контраст – жълт текст върху жълт фон.
+2. Няма акцент – всичко е едро и цветно, окото не знае къде да гледа.
+3. Твърде много шрифтове (7) и цветове без схема.
+4. Три бутона вместо един ясен призив.</code><small>Поправка: тъмен фон (напр. тъмносин) и светъл текст; „-50%“ най-голямо, в оранжево (допълващ цвят на синьото) – това е акцентът; един-два шрифта; един бутон „Купи сега“.</small></div></div></div></div>
+
+<div class="task"><div class="num">6</div><div class="b"><p>Трябва да изработите материал за училищния благотворителен базар: нещо, което да се <b>раздава на ръка</b> на родителите пред училището, и нещо, което да се <b>покаже в сайта</b> на училището. Кои два графични продукта ще изберете и какви размери?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>За раздаване: флаер (листовка), A5 или A6, CMYK, 300 dpi
+За сайта: уеб банер, напр. 728 × 90 px или 300 × 250 px, RGB, PNG/JPG</code><small>Двата материала трябва да имат обща визия – едни и същи цветове, шрифт и лого, за да се разпознава, че са за едно и също събитие.</small></div></div></div></div>
+
+<div class="task"><div class="num">7</div><div class="b"><p><b>Практическа задача.</b> В <a href="https://color.adobe.com/create" target="_blank" rel="noopener">Adobe Color</a> изберете правило <b>Triad</b> и основен цвят – любимия ви. Запишете петте HEX кода. После в GIMP направете плакат 1080 × 1350 px за измислено събитие, като използвате само тези цветове, и спазете правилата: баланс, контраст, един акцент.</p><div class="hint">Подсказка: използвайте правилото 60 – 30 – 10 – светъл нюанс за фона, втори цвят за заглавието, най-силният цвят – само за една дума или бутон.</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>Проверете плаката си по списъка:
+☐ Има ли ясно заглавие, което се чете отдалеч?
+☐ Знам ли кое се вижда първо (акцент)?
+☐ Балансирана ли е композицията?
+☐ Използвани ли са само цветовете от палитрата?
+☐ Има ли какво, къде, кога?</code><small>Запазете като .xcf (за поправки) и като .png (за публикуване).</small></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ТЕСТ ================= -->
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">14 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-3-gimp-uprazhnenie.html"><small>← Урок 3</small>Упражнение в GIMP: почистване, размер, текст и цвят</a><a class="nx" href="index.html"><small>Модул 2 →</small>Към началната страница на модула</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=3; /* номер на урока в P на mm.js, броен от 0 */</script>
+<script src="mm.js?v=20261208"></script>
+<script>
+document.getElementById("zadachi").addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[
+["Какво е графичен дизайн?",["Процес на създаване на визуално изображение, което съчетава символи, цветове, изображения и текст","Рисуване на картини с бои","Програмиране на уеб сайтове","Печатане на снимки"],0,"Графичният дизайн съчетава символи, цветове, изображения и текст в композиция, за да предаде съобщение или идея."],
+["Как се нарича съчетанието от символи, цветове, изображения и текст?",["Колаж","Композиция (графична визия)","Пиксел","Палитра"],1,"Съчетанието се нарича композиция или графична визия."],
+["Кое от изброените е изображение в интернет пространството?",["Визитка","Брошура","Уеб банер","Флаер"],2,"Уеб банерът се помества в уеб страница или e-mail. Останалите се отпечатват на хартия."],
+["Печатно издание – дълга лента, сгъната неколкократно до по-малък формат. Какво е това?",["Постер","Дипляна","Лого","Банер"],1,"Дипляната се сгъва – най-често лист A4 на три части."],
+["Окачващ се транспарант от плат или пластмасово фолио е:",["банер","флаер","уеб банер","визитка"],0,"Банерът (транспарантът) се окачва на сгради, огради, стадиони."],
+["Графичен елемент или емблема, който представя фирма, организация, продукт или личност, е:",["постер","лого","дипляна","колаж"],1,"Логото е знакът, по който разпознаваме фирмата или организацията."],
+["Еднакви обекти са подредени огледално от двете страни на средата. Какъв е балансът?",["Асиметричен","Радиален","Симетричен","Няма баланс"],2,"Огледалното подреждане е симетричен баланс."],
+["Обектите са подредени в кръг около център, като циферблат. Какъв е балансът?",["Радиален","Симетричен","Асиметричен","Контрастен"],0,"При радиалния баланс елементите излизат като лъчи от общ център."],
+["Кое НЕ е начин за постигане на акцент?",["Чрез контраст","Чрез разположение","Чрез насочващи линии","Като всички елементи се направят еднакво големи и ярки"],3,"Ако всичко е еднакво ярко и голямо, няма център на вниманието: ако всичко е акцент, нищо не е акцент."],
+["От колко сегмента се състои цветният кръг?",["6","8","12","24"],2,"3 първични + 3 вторични + 6 третични = 12 сегмента."],
+["Кои са първичните цветове в цветния кръг?",["Оранжево, виолетово, зелено","Червено, жълто, синьо","Червено, зелено, синьо","Черно, бяло, сиво"],1,"Червено, жълто и синьо не се получават от смесване на други цветове."],
+["Цветовете се намират един срещу друг в цветния кръг. Каква е комбинацията?",["Аналогична","Триада","Допълваща","Четири цвята"],2,"Допълващите се цветове са на 180° един от друг, напр. синьо и оранжево."],
+["Комбинация от три цвята, равноотстоящи един от друг в кръга, е:",["триада","аналогична","допълваща","разделена допълваща"],0,"Триадата образува равностранен триъгълник в кръга, напр. червено, жълто, синьо."],
+["Кои цветове са студени и въздействат успокояващо?",["Червено и оранжево","Жълто и червено-оранжево","Синьо и зелено","Оранжево и жълто"],2,"Синьото, зеленото и виолетовото са студени – напомнят за вода, небе и гора."]
+];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+
+/* ---------- Бутони „+“ ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest(".plus");if(!b)return;const x=b.nextElementSibling;x.hidden=!x.hidden;b.setAttribute("aria-expanded",!x.hidden)});
+
+/* ---------- Цветен кръг ---------- */
+(function(){
+const W=[["Червено","Red","#E8262A"],["Червено-оранжево","Red Orange","#F15A22"],["Оранжево","Orange","#F7941D"],["Жълто-оранжево","Yellow Orange","#FBB040"],["Жълто","Yellow","#FFE01B"],["Жълто-зелено","Yellow Green","#8DC63F"],["Зелено","Green","#00A651"],["Синьо-зелено","Blue Green","#00A99D"],["Синьо","Blue","#0072BC"],["Синьо-виолетово","Blue Violet","#2E3192"],["Виолетово","Violet","#662D91"],["Червено-виолетово","Red Violet","#9E1F63"]];
+const md=i=>((i%12)+12)%12;
+const mix=(h,k,t)=>{t=t||"#ffffff";const a=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),b=[1,3,5].map(i=>parseInt(t.substr(i,2),16));return"#"+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,"0")).join("")};
+const pt=(i,r)=>{const a=(i*30-90)*Math.PI/180;return[(r*Math.cos(a)).toFixed(2),(r*Math.sin(a)).toFixed(2)]};
+const arc=(i,r1,r2)=>{const a0=(i*30-105)*Math.PI/180,a1=(i*30-75)*Math.PI/180,P=(r,a)=>(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2);
+  return`M${P(r2,a0)}A${r2} ${r2} 0 0 1 ${P(r2,a1)}L${P(r1,a1)}A${r1} ${r1} 0 0 0 ${P(r1,a0)}Z`};
+/* wheel(svg, {dim:[индекси за избледняване], mk:[маркери], lines:true, labels:true, click:fn}) */
+function wheel(svg,o){o=o||{};let s="";
+  for(let i=0;i<12;i++){const c=W[i][2],d=o.dim&&o.dim.includes(i)?' class="dim"':"";
+    s+=`<g data-i="${i}"${d}><path d="${arc(i,72,104)}" fill="${c}" stroke="#fff" stroke-width="1.5"><title>${W[i][0]} (${W[i][1]})</title></path><path d="${arc(i,48,72)}" fill="${mix(c,.4)}" stroke="#fff" stroke-width="1.5"/><path d="${arc(i,28,48)}" fill="${mix(c,.72)}" stroke="#fff" stroke-width="1.5"/></g>`}
+  if(o.half){s+=`<path d="M-80 -80 L80 80" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="6 4"/><g font-size="15" font-weight="900" font-family="Inter,sans-serif" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke" fill="#1f2937"><text x="52" y="-46">топли</text><text x="-52" y="58">студени</text></g>`}
+  if(o.mk&&o.mk.length){const p=o.mk.map(i=>pt(i,60));
+    if(p.length>1)s+=`<polygon points="${p.map(q=>q.join(",")).join(" ")}" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/>`;
+    s+=p.map((q,k)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${k?6:8}" fill="#fff" stroke="#1f2937" stroke-width="2.5"/>`).join("")}
+  svg.innerHTML=s;
+  if(o.click&&!svg.dataset.cl){svg.dataset.cl=1;svg.addEventListener("click",e=>{const g=e.target.closest("g[data-i]");if(g)svg._click(+g.dataset.i)})}
+  if(o.click)svg._click=o.click}
+const sw=(el,idx)=>{el.innerHTML=idx.map(i=>`<div><i style="background:${W[i][2]}"></i><span>${W[i][0]}<small>${W[i][2]}</small></span></div>`).join("")};
+
+/* 1. Групи */
+const G={all:[[...Array(12).keys()],"Всички 12 цвята: 3 първични, 3 вторични и 6 третични. Подредени са така, както се смесват – всеки цвят е между двата, от които се получава."],
+ p:[[0,4,8],"<b>Първичните</b> цветове образуват триъгълник. Те са „основата“ – от тях се смесват всички останали."],
+ s:[[2,6,10],"<b>Вторичните</b> са точно по средата между два първични: оранжево (червено + жълто), зелено (жълто + синьо), виолетово (синьо + червено)."],
+ t:[[1,3,5,7,9,11],"<b>Третичните</b> са между първичен и вторичен цвят и затова имат двойни имена."]};
+const w1=document.getElementById("wh1");
+function grp(g){const [idx,txt]=G[g];wheel(w1,{dim:[...Array(12).keys()].filter(i=>!idx.includes(i))});document.getElementById("grpInfo").innerHTML=txt;sw(document.getElementById("grpSw"),g=="all"?[]:idx);
+  document.querySelectorAll("#grp button").forEach(b=>b.classList.toggle("on",b.dataset.g==g))}
+document.getElementById("grp").addEventListener("click",e=>{const b=e.target.closest("button");if(b)grp(b.dataset.g)});grp("all");
+
+/* оттенък, нюанс, тон */
+const nt=document.getElementById("ntStrips");
+if(nt){const c=W[8][2],row=(lbl,t,ks,txt)=>`<p style="margin:10px 0 4px"><b>${lbl}</b> – ${txt}</p><div style="display:flex;border-radius:8px;overflow:hidden">${ks.map(k=>`<i style="flex:1;height:30px;background:${mix(c,k,t)}"></i>`).join("")}</div>`;
+  nt.innerHTML=row("Светли нюанси","#ffffff",[0,.2,.4,.6,.8],"към цвета се добавя бяло")+row("Тъмни нюанси","#000000",[0,.2,.4,.6,.8],"към цвета се добавя черно")+row("Тонове","#808080",[0,.2,.4,.6,.8],"към цвета се добавя сиво – става по-приглушен")}
+
+/* 2. Схеми */
+const S=[
+ {id:"comp",n:"Схема 1: Допълваща се",o:[0,6],t:"Цветовете се намират <b>един срещу друг</b> в цветния кръг. Дават най-силен контраст – използвайте единия като основен, а другия за акцент.",ex:"синьо и оранжево – плакати за филми; червено и зелено – Коледа"},
+ {id:"triad",n:"Схема 2: Триада",o:[0,4,8],t:"Комбинация от <b>три цвята</b>, равноотстоящи един спрямо друг в кръга (равностранен триъгълник). Жизнерадостна и балансирана.",ex:"червено, жълто, синьо – детски играчки и комикси"},
+ {id:"analog",n:"Схема 3: Аналогична",o:[-1,0,1],t:"Комбинация от <b>2–5 цвята, които се намират един до друг</b> в кръга. Спокойна и хармонична, като в природата.",ex:"жълто, оранжево, червено – есенни листа, залез"},
+ {id:"split",n:"Схема 4: Разделена допълваща се",o:[0,5,7],t:"<b>Вариация на допълващата</b>: вместо цвета точно отсреща се вземат двата му съседа. Контрастът е силен, но по-мек.",ex:"синьо с жълто-оранжево и червено-оранжево"},
+ {id:"tetra",n:"Схема 5: Четири цвята",o:[0,2,6,8],t:"<b>Един основен и два допълващи се цвята плюс един допълнителен</b>, който подчертава акцентите (правоъгълник в кръга). Най-богата – един цвят трябва да доминира.",ex:"червено, оранжево, зелено и синьо – спортни отбори, игри"}];
+let base=8,cs=S[0];
+const w2=document.getElementById("wh2"),idxOf=s=>s.o.map(k=>md(base+k));
+function prev(p){const c=i=>W[p[i%p.length]][2],bg=mix(c(0),.82),dark=mix(c(0),.55,"#000000");
+  document.getElementById("schPrev").innerHTML=`<rect width="300" height="180" fill="${bg}"/><circle cx="220" cy="80" r="62" fill="${c(0)}"/><circle cx="262" cy="140" r="26" fill="${c(1)}"/>${p.length>2?`<rect x="150" y="18" width="40" height="40" rx="8" fill="${c(2)}" transform="rotate(15 170 38)"/>`:""}<rect x="22" y="40" width="120" height="16" rx="4" fill="${dark}"/><rect x="22" y="64" width="90" height="16" rx="4" fill="${dark}"/><rect x="22" y="94" width="110" height="6" rx="3" fill="${mix(dark,.4)}"/><rect x="22" y="106" width="96" height="6" rx="3" fill="${mix(dark,.4)}"/><rect x="22" y="128" width="116" height="28" rx="14" fill="${c(p.length-1==0?1:p.length-1)}"/><text x="80" y="147" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Inter,sans-serif">НАУЧИ ПОВЕЧЕ</text>`}
+function draw(){const idx=idxOf(cs);wheel(w2,{mk:idx,click:i=>{base=md(i-cs.o[0]);draw()}});
+  document.getElementById("schInfo").innerHTML=`<b>${cs.n}.</b> ${cs.t}<br><small>Основен цвят: <b>${W[idx[0]][0]}</b> (голямото кръгче). Щракнете друг цвят в кръга.</small>`;
+  sw(document.getElementById("schSw"),idx);prev(idx);
+  document.querySelectorAll("#sch button").forEach(b=>b.classList.toggle("on",b.dataset.s==cs.id))}
+document.getElementById("sch").innerHTML=S.map(s=>`<button type="button" data-s="${s.id}">${s.n.replace(/Схема \d: /,"")}</button>`).join("");
+document.getElementById("sch").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cs=S.find(s=>s.id==b.dataset.s);draw()}});
+document.getElementById("rotL").onclick=()=>{base=md(base-1);draw()};document.getElementById("rotR").onclick=()=>{base=md(base+1);draw()};
+draw();
+/* карти на схемите с малки кръгове */
+const cards=document.getElementById("schCards");
+cards.innerHTML=S.map((s,k)=>`<div class="card fn ${["or","gr","bl","rd","or"][k]}" style="text-align:center"><svg class="mw" viewBox="-115 -115 230 230" data-k="${k}" aria-hidden="true"></svg><h3>${s.n}</h3><p>${s.t}</p><p><b>Пример:</b> ${s.ex}.</p><button class="btn ghost" type="button" data-show="${k}" style="padding:8px 14px;font-size:14.5px">Покажи на кръга</button></div>`).join("");
+cards.querySelectorAll("svg.mw").forEach(v=>{const s=S[+v.dataset.k],b=[0,4,2,8,0][+v.dataset.k];wheel(v,{mk:s.o.map(k=>md(b+k))})});
+cards.addEventListener("click",e=>{const b=e.target.closest("[data-show]");if(!b)return;cs=S[+b.dataset.show];draw();document.getElementById("shemi").scrollIntoView({behavior:"smooth"})});
+
+/* топли и студени */
+const tw=document.getElementById("whTW");if(tw)wheel(tw,{half:true});
+
+/* 3. HSL */
+const $=id=>document.getElementById(id);
+function hsl2hex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return"#"+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("").toUpperCase()}
+function hsl(){const h=+$("hH").value,s=+$("hS").value,l=+$("hL").value,hex=hsl2hex(h,s,l);
+  $("oH").textContent=h+"°";$("oS").textContent=s+"%";$("oL").textContent=l+"%";
+  $("hBox").style.background=hex;$("hBox").style.color=l>60?"#111":"#fff";$("hBox").textContent=hex;
+  $("stS").style.background=`linear-gradient(90deg,hsl(${h} 0% ${l}%),hsl(${h} 100% ${l}%))`;
+  $("stL").style.background=`linear-gradient(90deg,#000,hsl(${h} ${s}% 50%),#fff)`;
+  $("hTxt").innerHTML=s<15?"Наситеността е много ниска – цветът е почти <b>сив</b>.":l<15?"Яркостта е много ниска – цветът е почти <b>черен</b>.":l>88?"Яркостта е много висока – цветът е почти <b>бял</b>.":s>70&&l>35&&l<65?"Чист, <b>наситен</b> цвят – привлича окото, подходящ за акцент.":"Приглушен цвят – подходящ за фон и големи площи."}
+["hH","hS","hL"].forEach(i=>$(i).addEventListener("input",hsl));hsl();
+
+/* 4. Разделителна способност: сърце */
+const rs=$("resSvg");if(rs){const H=["01100110","11111111","11111111","11111111","01111110","00111100","00011000","00000000"];
+  let s="";H.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=="1")s+=`<rect x="${10+x*13}" y="${10+y*13}" width="13" height="13" fill="#e11d48"/>`}));
+  for(let y=0;y<32;y++)for(let x=0;x<32;x++){const X=(x+.5)/32*2-1,Y=1.15-(y+.5)/32*2.3,v=Math.pow(X*X+Y*Y-1,3)-X*X*Y*Y*Y;if(v<=0)s+=`<rect x="${170+x*3.25}" y="${8+y*3.25}" width="3.3" height="3.3" fill="#e11d48"/>`}
+  s+=`<text x="62" y="126" text-anchor="middle" font-size="12" fill="#57534e" font-family="Inter,sans-serif">8 × 8</text><text x="222" y="126" text-anchor="middle" font-size="12" fill="#57534e" font-family="Inter,sans-serif">32 × 32</text>`;rs.innerHTML=s}
+
+/* Контраст: плакат с/без */
+function kp(on){const v=document.getElementById("kp");
+  v.innerHTML=on?`<rect width="300" height="200" fill="#1e3a8a"/><text x="20" y="62" font-size="46" font-weight="900" fill="#fff" font-family="Inter,sans-serif">-50%</text><text x="22" y="92" font-size="19" font-weight="800" fill="#fdba74" font-family="Inter,sans-serif">ЗИМНА РАЗПРОДАЖБА</text><text x="22" y="118" font-size="12" fill="#bfdbfe" font-family="Inter,sans-serif">само до неделя · във всички магазини</text><rect x="22" y="140" width="110" height="34" rx="17" fill="#f97316"/><text x="77" y="162" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Inter,sans-serif">КУПИ СЕГА</text><circle cx="250" cy="158" r="30" fill="#f97316"/><circle cx="250" cy="158" r="14" fill="#1e3a8a"/>`
+  :`<rect width="300" height="200" fill="#cbd5e1"/><text x="20" y="62" font-size="22" font-weight="400" fill="#94a3b8" font-family="Inter,sans-serif">-50%</text><text x="22" y="92" font-size="20" font-weight="400" fill="#a3b0c2" font-family="Inter,sans-serif">ЗИМНА РАЗПРОДАЖБА</text><text x="22" y="118" font-size="18" fill="#a3b0c2" font-family="Inter,sans-serif">само до неделя</text><rect x="22" y="140" width="110" height="34" rx="17" fill="#b6c2d2"/><text x="77" y="162" text-anchor="middle" font-size="13" fill="#94a3b8" font-family="Inter,sans-serif">КУПИ СЕГА</text><circle cx="250" cy="158" r="22" fill="#b6c2d2"/>`;
+  document.getElementById("kpc").innerHTML=on?"<b>С контраст:</b> тъмен фон и светъл текст (черно–бяло), голямо „-50%“ и малък текст (голямо–малко), удебелено и тънко, синьо и оранжево (допълващи цветове).":"<b>Без контраст:</b> всичко е сиво, с еднаква дебелина и почти еднакъв размер. Окото не знае какво е важно и бързо отминава.";
+  document.querySelectorAll(".gv-toggle button").forEach(b=>b.classList.toggle("on",+b.dataset.k==on))}
+document.querySelector(".gv-toggle").addEventListener("click",e=>{const b=e.target.closest("button");if(b)kp(+b.dataset.k)});kp(1);
+
+/* Акцент чрез контраст: решетка от кръгчета */
+const dots=document.getElementById("dots");if(dots){let s="";for(let y=0;y<4;y++)for(let x=0;x<7;x++){const on=x==4&&y==1;s+=`<circle cx="${30+x*27}" cy="${26+y*26}" r="9"${on?' fill="#f97316"':""}/>`}dots.innerHTML=s}
+})();
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>

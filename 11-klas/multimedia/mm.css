@@ -1,0 +1,4 @@
+/* Модул 2 „Мултимедия“ (11. клас): цвят на уроците по шаблона. Зарежда се след ../../urok-format.css */
+body{--acc:#c2410c}
+.hero.xl{background:#c2410c}
+.hero.xl .tag{background:#ffedd5}
