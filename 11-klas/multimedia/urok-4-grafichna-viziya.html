@@ -90,6 +90,11 @@
 .gv-bg figcaption{font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:6px}
 .gv-bg figcaption b{display:block;font-size:14.5px}.gv-bg .bad b{color:#b91c1c}.gv-bg .good b{color:#15803d}
 .gv-bg .bad b::before{content:"✘ "}.gv-bg .good b::before{content:"✔ "}
+.gv-rgb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;max-width:900px;margin:16px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.gv-rgb label{display:grid;grid-template-columns:7.5em 1fr 3em;gap:10px;align-items:center;font-weight:800;font-size:15px;margin:8px 0}
+.gv-rgb input[type=range]{width:100%;min-height:32px}.gv-rgb output{font:700 14px "JetBrains Mono",monospace;text-align:right}
+.gv-rgb .gv-btns button{min-height:34px;padding:4px 12px;font-size:13.5px}
+@media(max-width:760px){.gv-rgb{grid-template-columns:1fr}}
 .bl-screen circle{mix-blend-mode:screen}.bl-multiply circle{mix-blend-mode:multiply}
 .extra .gv-mini svg{max-width:100px}
 @media(max-width:760px){.gv-wheel,.gv-hsl{grid-template-columns:1fr}.gv-hsl label{grid-template-columns:6.5em 1fr 3.2em}}
@@ -841,6 +846,45 @@
         </div></div>
       </div>
     </div>
+
+    <h3 class="gv-sub">Как се „пише“ цвят с числа в RGB – вижте сами</h3>
+    <p>Представете си три фенерчета – червено, зелено и синьо. Всяко има копче от <b>0</b> (изгасено) до <b>255</b> (свети най-силно). Цветът на екрана е смесица от светлината на трите. Местете плъзгачите или натиснете готов цвят.</p>
+    <div class="gv-rgb">
+      <div>
+        <label><span style="color:#dc2626">R (червено)</span><input type="range" id="rR" min="0" max="255" value="255" style="accent-color:#dc2626"><output id="oR"></output></label>
+        <label><span style="color:#16a34a">G (зелено)</span><input type="range" id="rG" min="0" max="255" value="128" style="accent-color:#16a34a"><output id="oG"></output></label>
+        <label><span style="color:#2563eb">B (синьо)</span><input type="range" id="rB" min="0" max="255" value="0" style="accent-color:#2563eb"><output id="oB"></output></label>
+        <svg id="rgbLamps" viewBox="0 0 300 120" aria-hidden="true" style="width:100%;max-width:340px;height:auto;display:block;margin:6px auto 0"></svg>
+        <div class="gv-btns" id="rgbPre" style="justify-content:center"></div>
+      </div>
+      <div><div class="gv-big" id="rgbBox"></div><div class="gv-info" id="rgbTxt" style="margin-top:10px"></div></div>
+    </div>
+
+    <figure class="gv-fig" style="max-width:640px"><svg viewBox="0 0 520 210" role="img" aria-label="Разчитане на кода #FF8000: FF = 255 червено, 80 = 128 зелено, 00 = 0 синьо" style="width:100%;height:auto;display:block">
+<rect width="520" height="210" fill="#fff"/>
+<text x="16" y="44" font-size="34" font-weight="700" font-family="JetBrains Mono,monospace" fill="#1f2937">#</text>
+<rect x="46" y="12" width="70" height="44" rx="8" fill="#fee2e2"/><text x="81" y="44" text-anchor="middle" font-size="30" font-weight="700" font-family="JetBrains Mono,monospace" fill="#dc2626">FF</text>
+<rect x="122" y="12" width="70" height="44" rx="8" fill="#dcfce7"/><text x="157" y="44" text-anchor="middle" font-size="30" font-weight="700" font-family="JetBrains Mono,monospace" fill="#16a34a">80</text>
+<rect x="198" y="12" width="70" height="44" rx="8" fill="#dbeafe"/><text x="233" y="44" text-anchor="middle" font-size="30" font-weight="700" font-family="JetBrains Mono,monospace" fill="#2563eb">00</text>
+<g stroke="#a8a29e" stroke-width="2"><path d="M81 58 V78 M157 58 V78 M233 58 V78"/></g>
+<g font-size="12" font-weight="800" font-family="Inter,sans-serif" text-anchor="middle"><text x="81" y="94" fill="#dc2626">R = 255</text><text x="157" y="94" fill="#16a34a">G = 128</text><text x="233" y="94" fill="#2563eb">B = 0</text></g>
+<g font-size="10" font-family="Inter,sans-serif" text-anchor="middle" fill="#78716c"><text x="81" y="108">пълно</text><text x="157" y="108">наполовина</text><text x="233" y="108">изключено</text></g>
+<rect x="56" y="118" width="50" height="80" rx="6" fill="#ff0000"/>
+<rect x="132" y="118" width="50" height="80" rx="6" fill="#f5f5f4"/><rect x="132" y="158" width="50" height="40" rx="6" fill="#00ff00"/>
+<rect x="208" y="118" width="50" height="80" rx="6" fill="#f5f5f4"/>
+<text x="300" y="130" font-size="34" font-weight="900" font-family="Inter,sans-serif" fill="#a8a29e">=</text>
+<rect x="340" y="20" width="164" height="178" rx="14" fill="#FF8000"/><text x="422" y="120" text-anchor="middle" font-size="20" font-weight="900" font-family="Inter,sans-serif" fill="#fff">оранжево</text>
+</svg><figcaption><b>Разчитане на HEX код.</b> Шестте знака са три двойки – за червено, зелено и синьо. Всяка двойка е число в шестнадесетична бройна система: <b>00</b> = 0, <b>80</b> = 128, <b>FF</b> = 255.</figcaption></figure>
+
+    <div class="grid" style="margin-top:6px">
+      <div class="card fn rd"><h3>Повече светлина – по-светло</h3><p>Само червеното се увеличава, другите са 0:</p><div class="gv-sw"><div><i style="background:#000000"></i><span>черно<small>0, 0, 0</small></span></div><div><i style="background:#400000"></i><span>#400000<small>64, 0, 0</small></span></div><div><i style="background:#800000"></i><span>#800000<small>128, 0, 0</small></span></div><div><i style="background:#C00000"></i><span>#C00000<small>192, 0, 0</small></span></div><div><i style="background:#FF0000"></i><span>червено<small>255, 0, 0</small></span></div></div></div>
+      <div class="card fn gr"><h3>Три еднакви числа – сиво</h3><p>Когато R = G = B, няма оттенък – получава се сиво:</p><div class="gv-sw"><div><i style="background:#000000"></i><span>черно<small>0, 0, 0</small></span></div><div><i style="background:#404040"></i><span>#404040<small>64, 64, 64</small></span></div><div><i style="background:#808080"></i><span>#808080<small>128, 128, 128</small></span></div><div><i style="background:#C0C0C0"></i><span>#C0C0C0<small>192, 192, 192</small></span></div><div><i style="background:#FFFFFF"></i><span>бяло<small>255, 255, 255</small></span></div></div></div>
+      <div class="card fn bl"><h3>Смесване на две светлини</h3><p>Два канала на 255, третият на 0:</p><div class="gv-sw"><div><i style="background:#FFFF00"></i><span>жълто<small>255, 255, 0</small></span></div><div><i style="background:#00FFFF"></i><span>синьо-зелено<small>0, 255, 255</small></span></div><div><i style="background:#FF00FF"></i><span>пурпурно<small>255, 0, 255</small></span></div><div><i style="background:#FFFFFF"></i><span>бяло<small>255, 255, 255</small></span></div></div><p style="margin-top:6px;font-size:14.5px">Червено + зелено = <b>жълто</b> – изненада за повечето хора, защото с бои е различно!</p></div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card fn or"><h3>По-тъмни оттенъци на един цвят</h3><p>Оранжевото потъмнява, когато всички числа намаляват пропорционално:</p><div class="gv-sw"><div><i style="background:#FF8000"></i><span>#FF8000<small>255, 128, 0</small></span></div><div><i style="background:#CC6600"></i><span>#CC6600<small>204, 102, 0</small></span></div><div><i style="background:#994D00"></i><span>#994D00<small>153, 77, 0</small></span></div><div><i style="background:#663300"></i><span>#663300<small>102, 51, 0</small></span></div></div></div>
+      <div class="card fn gr"><h3>Пастелни цветове</h3><p>Ако и трите числа са високи, цветът е светъл и мек:</p><div class="gv-sw"><div><i style="background:#FFCCCC"></i><span>розово<small>255, 204, 204</small></span></div><div><i style="background:#CCFFCC"></i><span>мента<small>204, 255, 204</small></span></div><div><i style="background:#CCE5FF"></i><span>небесно<small>204, 229, 255</small></span></div><div><i style="background:#FFF2CC"></i><span>ванилия<small>255, 242, 204</small></span></div></div></div>
+    </div>
     <div class="mid"><div class="more" style="text-align:center"><button class="plus" type="button" aria-expanded="false"><b>+</b>Още примери за кодиране</button><div class="extra" hidden>
       <div class="scroll ctab"><table>
         <thead><tr><th>Цвят</th><th>RGB</th><th>HEX</th><th>CMYK</th></tr></thead>
@@ -1054,6 +1098,17 @@ cards.addEventListener("click",e=>{const b=e.target.closest("[data-show]");if(!b
 /* топли и студени */
 const tw=document.getElementById("whTW");if(tw)wheel(tw,{half:true});
 
+/* RGB смесител */
+(function(){const $=id=>document.getElementById(id),P=[["Червено",255,0,0],["Зелено",0,255,0],["Синьо",0,0,255],["Жълто",255,255,0],["Бяло",255,255,255],["Черно",0,0,0],["Сиво",128,128,128],["Оранжево",255,128,0],["Лилаво",128,0,128],["Розово",255,192,203]];
+ $("rgbPre").innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);background:rgb(${p[1]},${p[2]},${p[3]})"></i>${p[0]}</button>`).join("");
+ const h=v=>v.toString(16).padStart(2,"0").toUpperCase();
+ function upd(){const r=+$("rR").value,g=+$("rG").value,b=+$("rB").value,hex="#"+h(r)+h(g)+h(b);
+  $("oR").textContent=r;$("oG").textContent=g;$("oB").textContent=b;
+  $("rgbBox").style.background=hex;$("rgbBox").style.color=(r*.3+g*.59+b*.11)>150?"#111":"#fff";$("rgbBox").innerHTML=`<div style="text-align:center">${hex}<div style="font:700 15px 'JetBrains Mono',monospace;margin-top:6px">RGB(${r}, ${g}, ${b})</div></div>`;
+  $("rgbLamps").innerHTML=`<rect width="300" height="120" rx="12" fill="#111"/><g style="isolation:isolate"><circle cx="120" cy="52" r="38" fill="rgb(${r},0,0)" style="mix-blend-mode:screen" stroke="#3f3f46" stroke-width="1.5"/><circle cx="180" cy="52" r="38" fill="rgb(0,${g},0)" style="mix-blend-mode:screen" stroke="#3f3f46" stroke-width="1.5"/><circle cx="150" cy="82" r="38" fill="rgb(0,0,${b})" style="mix-blend-mode:screen" stroke="#3f3f46" stroke-width="1.5"/></g>`;
+  $("rgbTxt").innerHTML=r==g&&g==b?(r==0?"Всички фенерчета са изгасени – <b>черно</b>.":r==255?"Всички светят докрай – <b>бяло</b>.":"Трите числа са еднакви – <b>сиво</b>. Колкото по-голямо е числото, толкова по-светло."):`HEX кодът е същото, записано в шестнадесетична система: <b>${h(r)}</b> = ${r}, <b>${h(g)}</b> = ${g}, <b>${h(b)}</b> = ${b}.`}
+ ["rR","rG","rB"].forEach(i=>$(i).addEventListener("input",upd));
+ $("rgbPre").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=P[+b.dataset.i];$("rR").value=p[1];$("rG").value=p[2];$("rB").value=p[3];upd()});upd()})();
 /* 3. HSL */
 const $=id=>document.getElementById(id);
 function hsl2hex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return"#"+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("").toUpperCase()}
