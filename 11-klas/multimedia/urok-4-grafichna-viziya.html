@@ -721,6 +721,14 @@
         <p>Дори добрата схема изглежда шарено, ако цветовете са на равни части. Дизайнерите използват:</p>
         <ul><li><b>60%</b> – основен цвят (фон, големи площи), често по-светъл нюанс;</li><li><b>30%</b> – втори цвят (заглавия, ленти, картинки);</li><li><b>10%</b> – акцент (бутон, най-важната дума).</li></ul>
         <p>Така се съчетават правилата за <b>цвят</b> и за <b>акцент</b>.</p>
+        <p><b>Пример: един и същ плакат с едни и същи три цвята</b></p>
+        <div class="gv-bg"><figure class="bad"><svg viewBox="0 0 200 260" aria-hidden="true"><rect width="200" height="260" fill="#fff"/><rect width="200" height="87" fill="#bae6fd"/><rect y="87" width="200" height="87" fill="#0072BC"/><rect y="174" width="200" height="86" fill="#F7941D"/>
+<text x="100" y="52" text-anchor="middle" font-size="22" font-weight="900" fill="#0072BC" font-family="Inter,sans-serif">ЛЕТЕН</text><text x="100" y="138" text-anchor="middle" font-size="22" font-weight="900" fill="#F7941D" font-family="Inter,sans-serif">ЛАГЕР</text><text x="100" y="210" text-anchor="middle" font-size="11" fill="#0072BC" font-family="Inter,sans-serif">1 – 10 юли</text>
+<rect x="56" y="222" width="88" height="22" rx="11" fill="#bae6fd"/><text x="100" y="237" text-anchor="middle" font-size="9" font-weight="800" fill="#0072BC" font-family="Inter,sans-serif">ЗАПИШИ СЕ</text></svg><figcaption><b>Грешка</b>Трите цвята са на равни части (по 33%). Плакатът е шарен, нищо не изпъква, бутонът се губи.</figcaption></figure><figure class="good show-gd"><svg viewBox="0 0 200 260" aria-hidden="true"><rect width="200" height="260" fill="#e0f2fe"/><path d="M0 150 Q50 120 100 150 T200 150 V260 H0Z" fill="#0072BC"/><path d="M0 172 Q50 146 100 172 T200 172 V260 H0Z" fill="#005a96"/><circle cx="150" cy="62" r="24" fill="#bae6fd"/>
+<text x="20" y="54" font-size="26" font-weight="900" fill="#0072BC" font-family="Inter,sans-serif">ЛЕТЕН</text><text x="20" y="82" font-size="26" font-weight="900" fill="#0072BC" font-family="Inter,sans-serif">ЛАГЕР</text><text x="20" y="102" font-size="11" fill="#075985" font-family="Inter,sans-serif">1 – 10 юли · Созопол</text>
+<rect x="56" y="216" width="88" height="26" rx="13" fill="#F7941D"/><text x="100" y="233" text-anchor="middle" font-size="10" font-weight="900" fill="#fff" font-family="Inter,sans-serif">ЗАПИШИ СЕ</text>
+<g class="gd"><g font-size="10" font-weight="900" font-family="Inter,sans-serif" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="178" y="128" text-anchor="end" fill="#0c4a6e">60%</text><text x="178" y="250" text-anchor="end" fill="#003a63">30%</text><text x="150" y="208" text-anchor="middle" fill="#c2410c">10%</text></g></g></svg><figcaption><b>Правилно</b>60% светлосиньо (фон), 30% синьо (вълни и заглавие), 10% оранжево – само бутонът. Окото отива право на „Запиши се“.</figcaption></figure></div>
+        <p>Същото правило ползват и в стаите: 60% стени, 30% мебели, 10% декорация (възглавници, картини). А в сайтовете: 60% фон, 30% менюта и ленти, 10% бутони.</p>
       </div></div>
     </div>
   </div>
@@ -813,6 +821,24 @@
         <h3>CMYK – мастило (печат)</h3>
         <p>Смесват се мастила <b>C</b>yan (синьо-зелено), <b>M</b>agenta (пурпурно), <b>Y</b>ellow (жълто) и <b>K</b> – черно. Всяко е в <b>проценти от 0 до 100%</b>. Колкото повече мастило, толкова по-тъмно (субтрактивен модел). Бялото е самата хартия.</p>
         <div class="fx"><code>CMYK(0%, 50%, 100%, 0%)</code><small>Същото оранжево: без синьо-зелено, половин пурпурно, пълно жълто, без черно.</small></div>
+        <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Защо черното е K, а не B?</button><div class="extra" hidden>
+          <p><b>K идва от английското Key</b> – „ключ“. При печат всеки цвят се отпечатва от отделна печатна плоча. Черната плоча е <b>ключовата</b>: на нея са контурите, текстът и детайлите, а другите три цвята се подравняват точно спрямо нея.</p>
+          <p>Буквата <b>B</b> не е взета, за да не се бърка с <b>Blue</b> (синьо) от модела RGB.</p>
+          <p><b>А защо изобщо има отделно черно мастило?</b> Нали C + M + Y трябва да дават черно?</p>
+          <svg viewBox="0 0 340 136" aria-hidden="true" style="width:100%;max-width:440px;height:auto;display:block;margin:8px auto">
+            <rect width="340" height="130" fill="#fff"/>
+            <g class="bl-multiply"><circle cx="58" cy="44" r="30" fill="#0ff"/><circle cx="88" cy="44" r="30" fill="#f0f"/><circle cx="73" cy="70" r="30" fill="#ff0"/></g>
+            <circle cx="73" cy="54" r="12" fill="#3b2a26"/><text x="73" y="114" text-anchor="middle" font-size="11" font-weight="700" font-family="Inter,sans-serif" fill="#57534e">C + M + Y</text><text x="73" y="128" text-anchor="middle" font-size="10" font-family="Inter,sans-serif" fill="#57534e">кафяво-сиво</text>
+            <circle cx="190" cy="54" r="30" fill="#000"/><text x="190" y="114" text-anchor="middle" font-size="11" font-weight="700" font-family="Inter,sans-serif" fill="#57534e">K</text><text x="190" y="128" text-anchor="middle" font-size="10" font-family="Inter,sans-serif" fill="#57534e">истинско черно</text>
+            <text x="258" y="44" font-size="13" font-family="Inter,sans-serif" fill="#3b2a26" opacity=".9">Текст</text><text x="258" y="62" font-size="9" fill="#57534e" font-family="Inter,sans-serif">от 3 мастила</text><text x="258" y="88" font-size="13" font-weight="700" font-family="Inter,sans-serif" fill="#000">Текст</text><text x="258" y="104" font-size="9" fill="#57534e" font-family="Inter,sans-serif">само с K</text>
+          </svg>
+          <ul>
+            <li>Истинските мастила не са идеални – трите заедно дават <b>мръсно тъмнокафяво</b>, а не дълбоко черно.</li>
+            <li>Три слоя мастило <b>намокрят</b> хартията и тя съхне бавно и се набръчква.</li>
+            <li>Ако трите плочи се изместят съвсем малко, ситният <b>текст става размазан</b> с цветни ръбчета. С едно черно мастило буквите са остри.</li>
+            <li>Черното мастило е <b>най-евтиното</b> – вместо три мастила се харчи едно.</li>
+          </ul>
+        </div></div>
       </div>
     </div>
     <div class="mid"><div class="more" style="text-align:center"><button class="plus" type="button" aria-expanded="false"><b>+</b>Още примери за кодиране</button><div class="extra" hidden>
