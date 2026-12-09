@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 5: Упражнение: дизайн по правилата – Мултимедия, 11 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/multimedia.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="mm.css?v=20261208">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+<style>
+/* ---------- Илюстрации ---------- */
+.gv-fig{margin:18px auto;max-width:860px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center}
+.gv-fig svg{width:100%;height:auto;display:block;margin:0 auto}
+.gv-fig figcaption{font-size:14.5px;color:var(--muted);margin-top:8px}
+.gv-fig text{font-family:Inter,system-ui,sans-serif}
+.card svg{width:100%;height:auto;display:block;margin:4px auto 10px}
+.card svg text{font-family:Inter,system-ui,sans-serif}
+.gv-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:center;margin-top:20px}
+.gv-ul{margin:8px 0;padding-left:20px}.gv-ul li{margin:6px 0}
+.gv-num{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.gv-num li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.gv-num li>b:first-child{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 14px Inter,sans-serif}
+.gv-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:10px}
+.gv-mini figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px 8px;text-align:center}
+.gv-mini svg{width:100%;height:auto;max-width:120px;display:block;margin:0 auto 6px}
+.gv-mini figcaption{font-size:14px;line-height:1.35;color:var(--muted)}.gv-mini figcaption b{display:block;color:var(--ink);font-size:15px}
+.gv-eq{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center;margin:10px 0;font-weight:700}
+.gv-eq i{display:inline-block;width:26px;height:26px;border-radius:50%;vertical-align:middle;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.gv-key{display:inline-block;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:8px;padding:1px 8px;font-weight:700}
+.gv-def{background:#fff7ed;border:1px solid #fed7aa;border-left:5px solid var(--acc);border-radius:0 14px 14px 0;padding:12px 16px;margin:14px 0;font-size:17px}
+.gv-def b{color:#9a3412}
+/* ---------- Бутон „+“ за допълнителна информация ---------- */
+.more{margin:12px 0 0}
+.plus{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:4px 14px 4px 4px;border-radius:99px;border:1.5px solid #fdba74;background:#fff;color:#9a3412;font:700 14.5px Inter,sans-serif;cursor:pointer;text-align:left}
+.plus:hover{background:#fff7ed}
+.plus b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 22px/1 Inter,sans-serif;transition:transform .2s}
+.plus[aria-expanded="true"] b{transform:rotate(45deg)}
+.extra{margin-top:10px;background:#fffbf5;border:1px dashed #fdba74;border-radius:14px;padding:12px 16px;font-size:15.5px;text-align:left}
+.extra[hidden]{display:none}
+.extra p{margin:6px 0}.extra ul{margin:6px 0;padding-left:20px}.extra li{margin:4px 0}
+.extra table{font-size:14.5px}.extra th,.extra td{padding:7px 10px}
+/* ---------- Цветен кръг ---------- */
+.gv-wheel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center;max-width:960px;margin:20px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.gv-wheel svg.wh{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+.wh path{cursor:pointer;transition:opacity .2s}
+.wh path:hover{opacity:.85}
+.wh .dim{opacity:.18}
+.gv-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.gv-btns button{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 14.5px Inter,sans-serif;cursor:pointer}
+.gv-btns button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.gv-sw{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.gv-sw div{flex:1 1 90px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;font-size:13px;line-height:1.3}
+.gv-sw div i{display:block;height:54px}
+.gv-sw div span{display:block;padding:6px 8px}.gv-sw div small{display:block;color:var(--muted);font:700 12px "JetBrains Mono",monospace}
+.gv-info{background:#fff7ed;border-radius:12px;padding:10px 14px;font-size:15.5px;margin:8px 0}
+.gv-prev svg{width:100%;max-width:330px;height:auto;display:block;margin:8px auto 0;border-radius:12px;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.ctab td i{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.mw{width:120px;height:120px;display:block;margin:0 auto 8px}
+.card .mw{width:120px}
+/* ---------- HSL ---------- */
+.gv-hsl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;max-width:900px;margin:20px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.gv-hsl label{display:grid;grid-template-columns:7.5em 1fr 3.6em;gap:10px;align-items:center;font-weight:700;font-size:15px;margin:8px 0}
+.gv-hsl input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.gv-hsl output{font:700 14px "JetBrains Mono",monospace;text-align:right}
+.gv-big{height:160px;border-radius:14px;display:grid;place-items:center;font:900 26px Inter,sans-serif;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.gv-strip{height:22px;border-radius:8px;margin:4px 0 10px}
+.gv-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
+.gv-cmp div{border-radius:14px;padding:16px;font:700 17px Inter,sans-serif;text-align:center}
+.gv-cmp small{display:block;font:500 13px Inter,sans-serif;margin-top:6px;opacity:.9}
+.gv-toggle{text-align:center;margin-top:10px}
+.gv-gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:16px}
+.gv-gal.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.gv-gal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;box-shadow:0 8px 20px -16px rgba(0,0,0,.35)}
+.gv-gal svg{width:100%;height:auto;max-height:360px;display:block;margin:0 auto;border-radius:8px}
+.gv-gal figcaption{font-size:14.5px;line-height:1.5;color:var(--muted);margin-top:10px;text-align:left}
+.gv-gal figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+.gv-gal text{font-family:Inter,system-ui,sans-serif}
+.gv-sub{text-align:center;margin-top:34px}
+.gv-sub+p{text-align:center;color:var(--muted);max-width:70ch;margin:0 auto}
+.gd{display:none}.show-gd .gd{display:inline}
+.gv-bg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.gv-bg figure{margin:0;background:#fff;border:2px solid;border-radius:12px;padding:8px;text-align:center}
+.gv-bg figure.bad{border-color:#fca5a5}.gv-bg figure.good{border-color:#86efac}
+.gv-bg svg{width:100%;height:auto;display:block;border-radius:6px;border:1px solid #f1f5f9}
+.gv-bg figcaption{font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:6px}
+.gv-bg figcaption b{display:block;font-size:14.5px}.gv-bg .bad b{color:#b91c1c}.gv-bg .good b{color:#15803d}
+.gv-bg .bad b::before{content:"✘ "}.gv-bg .good b::before{content:"✔ "}
+.gv-rgb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;max-width:900px;margin:16px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.gv-rgb label{display:grid;grid-template-columns:7.5em 1fr 3em;gap:10px;align-items:center;font-weight:800;font-size:15px;margin:8px 0}
+.gv-rgb input[type=range]{width:100%;min-height:32px}.gv-rgb output{font:700 14px "JetBrains Mono",monospace;text-align:right}
+.gv-rgb .gv-btns button{min-height:34px;padding:4px 12px;font-size:13.5px}
+@media(max-width:760px){.gv-rgb{grid-template-columns:1fr}}
+.gv-h4{margin:26px 0 4px;font-size:19px;text-align:center}
+.gv-p{text-align:center;color:var(--muted);max-width:76ch;margin:0 auto}
+.bl-screen circle{mix-blend-mode:screen}.bl-multiply circle{mix-blend-mode:multiply}
+.extra .gv-mini svg{max-width:100px}
+@media(max-width:760px){.gv-wheel,.gv-hsl{grid-template-columns:1fr}.gv-hsl label{grid-template-columns:6.5em 1fr 3.2em}}
+
+.u5-brief{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 8px 20px -16px rgba(0,0,0,.35)}
+.u5-brief table{margin-top:6px;font-size:16px}.u5-brief td{padding:7px 10px;vertical-align:top}.u5-brief td:first-child{font-weight:800;white-space:nowrap;width:1%}
+.u5-lbl{display:inline-block;background:var(--acc);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px}
+.u5-text{margin:0;padding-left:20px}.u5-text li{margin:4px 0;font-weight:600}
+.u5-chips{display:flex;flex-wrap:wrap;gap:8px}.u5-chip{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}
+.u5-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.u5-steps li{counter-increment:s;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 54px;font-size:16px}
+.u5-steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:800 14px/30px Inter,sans-serif;text-align:center}
+.u5-check{background:#fff;border:2px solid #bbf7d0;border-radius:16px;padding:14px 16px}
+.u5-check>b{display:block;color:#15803d;font-size:17px;margin-bottom:6px}
+.u5-check label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1px dashed #e5e7eb;cursor:pointer;font-size:15.5px}
+.u5-check input{width:20px;height:20px;accent-color:#16a34a;flex:none;margin-top:2px}
+.u5-score{margin:10px 0 0;font-weight:800;color:#15803d}
+.u5-sample{text-align:center}.u5-sample .gv-fig{margin-top:12px}
+.u5-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:18px}
+.u5-flow div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:15px}
+.u5-flow b{display:block;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:var(--acc);color:#fff;font:800 16px/34px Inter,sans-serif}
+.gv-sw div{flex:1 1 70px}
+</style>
+</head>
+<body>
+<script src="../../site-top.js?v=20261203f"></script>
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 5 · Мултимедия · 11 клас</span>
+      <h1>Упражнение: дизайн по правилата</h1>
+      <p>Три поръчки от „клиенти“: флаер, уеб банери и плакат. Прилагате баланс, контраст, акцент и цветовите схеми и създавате материалите в GIMP.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🖌</div><span class="w" style="left:4%;top:8%">Флаер</span><span class="w" style="left:62%;top:2%">Уеб банер</span><span class="w" style="left:74%;top:44%">Плакат</span><span class="w" style="left:0;top:56%">60 – 30 – 10</span><span class="w" style="left:50%;top:86%">Акцент</span><span class="w" style="left:8%;top:88%">GIMP</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <a href="#kak">Как работим</a><a href="#z1">Задача 1: Флаер</a><a href="#z2">Задача 2: Уеб банери</a><a href="#z3">Задача 3: Плакат</a><a href="#ocenka">Оценяване</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="kak">
+  <div class="wrap">
+    <h2>Как работи графичният дизайнер</h2>
+    <p class="muted">Днес вие сте дизайнерите. Всяка задача е като поръчка от истински клиент: има задание, текст и цел. Използвате правилата от <a href="urok-4-grafichna-viziya.html">урок 4</a> – баланс, контраст, акцент и цветовите схеми.</p>
+    <div class="u5-flow">
+      <div><b>1</b>Прочетете заданието: <br>за кого, защо, какъв размер</div>
+      <div><b>2</b>Нарисувайте <br>2–3 скици на лист</div>
+      <div><b>3</b>Изберете палитра <br>и правилото 60 – 30 – 10</div>
+      <div><b>4</b>Направете го в GIMP <br>със слоеве</div>
+      <div><b>5</b>Проверете <br>по списъка</div>
+      <div><b>6</b>Запазете .xcf <br>и изнесете PNG/JPG</div>
+    </div>
+    <div class="mid">
+<div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Бърза справка: команди в GIMP за тези задачи</button><div class="extra" hidden><div class="scroll"><table>
+<thead><tr><th>Действие</th><th>Къде е</th><th>Клавиши</th></tr></thead><tbody>
+<tr><td>Нов файл с точен размер</td><td>Файл → Нов</td><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td></tr>
+<tr><td>Нов слой</td><td>Слой → Нов слой</td><td><kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd></td></tr>
+<tr><td>Цвят по HEX код</td><td>щракване върху цвета на преден план → HTML запис</td><td>–</td></tr>
+<tr><td>Запълване с цвета на преден план</td><td>Редактиране → Запълване с цвета на преден план</td><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td></tr>
+<tr><td>Правоъгълно / елипсовидно избиране</td><td>Инструменти → Инструменти за избиране</td><td><kbd>R</kbd> / <kbd>E</kbd></td></tr>
+<tr><td>Отказ от избора</td><td>Избиране → Нищо</td><td><kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>A</kbd></td></tr>
+<tr><td>Текст</td><td>Инструменти → Текст</td><td><kbd>T</kbd></td></tr>
+<tr><td>Подравняване на слоеве</td><td>Инструменти → Трансформиране → Подравняване</td><td><kbd>Q</kbd></td></tr>
+<tr><td>Водачи за правилото на третините</td><td>Изображение → Водачи → Нов водач (в проценти)</td><td>–</td></tr>
+<tr><td>Дублиране на слой</td><td>Слой → Дублиране на слоя</td><td><kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>D</kbd></td></tr>
+<tr><td>Изнасяне като PNG/JPG</td><td>Файл → Изнасяне като</td><td><kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>E</kbd></td></tr>
+</tbody></table></div><p>Ако GIMP е на английски: File → New, Layer → New Layer, Edit → Fill with FG Color, Image → Guides → New Guide (by Percent), File → Export As.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="z1">
+  <div class="wrap" style="max-width:1000px">
+    <h2>Задача 1: Флаер за благотворителен базар</h2>
+    <div class="u5-brief"><b class="u5-lbl">Задание от клиента</b><table><tr><td>Клиент</td><td>Ученическият съвет</td></tr><tr><td>Цел</td><td>Да покани учениците и родителите на базар и да ги накара да дойдат</td></tr><tr><td>Продукт</td><td>Флаер A5 (за печат)</td></tr><tr><td>Размер в GIMP</td><td>1748 × 2480 px, 300 ppi (това е A5 при 300 dpi)</td></tr></table></div>
+    <div class="grid2" style="margin-top:18px">
+      <div><h3 style="margin-top:0">Текст за материала</h3><p class="muted" style="text-align:left;margin:0 0 6px">Копирайте точно – без правописни грешки.</p><ul class="u5-text"><li>Благотворителен базар</li><li>сладкиши · книги · ръчно изработени подаръци</li><li>15 декември · 10:00 – 14:00</li><li>Фоайето на училището</li><li>Ела и помогни!</li><li>Средствата са за училищната библиотека</li></ul>
+        <h3>Правила, които прилагаш</h3><div class="u5-chips"><span class="u5-chip">Асиметричен баланс</span><span class="u5-chip">Контраст голям – малък</span><span class="u5-chip">Акцент чрез контраст (бутон)</span><span class="u5-chip">Допълваща схема</span><span class="u5-chip">60 – 30 – 10</span></div></div>
+      <div><h3 style="margin-top:0">Палитра</h3><div class="gv-sw"><div><i style="background:#E0F2FE"></i><span>Фон – 60%<small>#E0F2FE</small></span></div><div><i style="background:#0072BC"></i><span>Основен – 30%<small>#0072BC</small></span></div><div><i style="background:#F7941D"></i><span>Акцент – 10%<small>#F7941D</small></span></div><div><i style="background:#0F172A"></i><span>Текст<small>#0F172A</small></span></div></div><p style="font-size:15px">Синьо и оранжево – <b>допълваща се схема</b>. Светлосиньото е по-светъл нюанс на синьото.</p></div>
+    </div>
+    <h3 style="text-align:center">Скица на оформлението</h3>
+    <figure class="gv-fig" style="max-width:300px"><svg viewBox="0 0 148 210" role="img" aria-label="Скица на оформлението"><rect width="148" height="210" fill="#fff" stroke="#cbd5e1"/><g stroke="#c2410c" stroke-width=".6" stroke-dasharray="2 2" opacity=".7"><path d="M49.3 0 V210 M98.7 0 V210 M0 70.0 H148 M0 140.0 H148"/></g><rect x="10" y="18" width="100" height="78" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-dasharray="3 2"/><text x="60.0" y="59.333333333333336" text-anchor="middle" font-size="7" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">1. ЗАГЛАВИЕ (30%)</text><rect x="114" y="8" width="30" height="30" rx="15" fill="#ffedd5" stroke="#c2410c" stroke-dasharray="3 2"/><text x="129.0" y="25.0" text-anchor="middle" font-size="6" font-weight="700" fill="#c2410c" font-family="Inter,sans-serif">10%</text><rect x="10" y="98" width="74" height="22" rx="3" fill="#f1f5f9" stroke="#475569" stroke-dasharray="3 2"/><text x="47.0" y="111.0" text-anchor="middle" font-size="6" font-weight="700" fill="#475569" font-family="Inter,sans-serif">2. какво ще има</text><rect x="88" y="86" width="52" height="52" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-dasharray="3 2"/><text x="114.0" y="114.0" text-anchor="middle" font-size="6" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">илюстрация</text><rect x="0" y="146" width="148" height="64" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-dasharray="3 2"/><text x="74.0" y="180.0" text-anchor="middle" font-size="6" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif"></text><rect x="10" y="154" width="100" height="22" rx="3" fill="#fff" stroke="#1d4ed8" stroke-dasharray="3 2"/><text x="60.0" y="167.0" text-anchor="middle" font-size="6" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">3. кога и къде</text><rect x="10" y="182" width="76" height="16" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-dasharray="3 2"/><text x="48.0" y="192.0" text-anchor="middle" font-size="6" font-weight="700" fill="#c2410c" font-family="Inter,sans-serif">бутон (10%)</text><text x="140" y="140" text-anchor="end" font-size="6" fill="#64748b" font-family="Inter,sans-serif">фон 60%</text></svg><figcaption>Тежкото заглавие вляво горе е уравновесено от илюстрацията и значката вдясно – асиметричен баланс. Пунктирът – мрежата на третините.</figcaption></figure>
+    <p class="muted" style="font-size:15px">Първо нарисувайте скица на лист – 2–3 варианта, после изберете най-добрия.</p>
+    <h3>Стъпки в GIMP</h3>
+    <ol class="u5-steps"><li><b>Файл → Нов</b> (<kbd>Ctrl</kbd>+<kbd>N</kbd>). Ширина 1748, височина 2480 px. Отворете <b>Разширени настройки</b> и задайте разделителна способност <b>300</b>.</li><li>Включете мрежата на третините: <b>Изображение → Водачи → Нов водач (в проценти)</b> – вертикални на 33,3% и 66,6%, хоризонтални на 33,3% и 66,6%.</li><li>Щракнете цвета на преден план и въведете <span class="gv-key">E0F2FE</span> в полето <b>HTML запис</b>. Запълнете фона с <b>Редактиране → Запълване с цвета на преден план</b> (<kbd>Ctrl</kbd>+<kbd>,</kbd>).</li><li>Нов слой (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>) за долната синя лента: <b>Правоъгълно избиране</b> (<kbd>R</kbd>) на долната третина, цвят <span class="gv-key">0072BC</span>, запълване, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> за отказ от избора.</li><li><b>Текст</b> (<kbd>T</kbd>): заглавието – удебелен шрифт, около 200–260 px, синьо. Описанието и датата – 70–90 px. Бял текст върху синята лента.</li><li>Илюстрация вдясно: подарък, сърце или звезда от правоъгълници и елипси (<kbd>E</kbd> – <b>Елипсовидно избиране</b>) или ваша снимка с изрязан фон (урок 2).</li><li>Акцентът: оранжев бутон – <b>Правоъгълно избиране</b> с отметка <b>Заоблени ъгли</b>, запълване с <span class="gv-key">F7941D</span>, бял текст „Ела и помогни!“. Оранжевото да е <b>само</b> тук и в значката с датата.</li><li>Подравнете с инструмента <b>Подравняване</b> (<kbd>Q</kbd>): всички текстове с еднакъв ляв отстъп.</li><li>Запазете <b>.xcf</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) и изнесете <b>PNG</b> (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>E</kbd>) с име <span class="gv-key">flaer-bazar.png</span>.</li></ol>
+    <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Съвети, за да изглежда професионално</button><div class="extra" hidden><ul><li>Не използвайте повече от <b>два шрифта</b> – един удебелен за заглавието и един обикновен за текста.</li><li>Оставете поне <b>100 px празно поле</b> от всеки край – при печат и рязане краищата може да се отрежат.</li><li>Ако текстът не се чете върху синьото, направете го бял и по-едър.</li><li>Сенка: <b>Филтри → Светлина и сянка → Хвърлена сянка</b> – но съвсем лека, иначе изглежда „евтино“.</li></ul></div></div>
+    <div class="grid2" style="margin-top:20px;align-items:start">
+      <div class="u5-check" data-k="u5_z1"><b>Провери своя материал</b><label><input type="checkbox"> Заглавието се чете от 3 метра</label><label><input type="checkbox"> Балансът е асиметричен: голямото заглавие е уравновесено от картинката</label><label><input type="checkbox"> Оранжевото е само на 1–2 места (акцент)</label><label><input type="checkbox"> Използвани са само цветовете от палитрата</label><label><input type="checkbox"> Има какво, кога, къде и призив за действие</label><label><input type="checkbox"> Поне 100 px празно поле от краищата</label><label><input type="checkbox"> Запазени са .xcf и .png</label><p class="u5-score"></p></div>
+      <div class="u5-sample"><button class="btn ghost u5-show" type="button" aria-expanded="false">Покажи образец</button><figure class="gv-fig" hidden style="max-width:360px"><svg viewBox="0 0 148 210" role="img" aria-label="Образец: флаер за благотворителен базар"><rect width="148" height="210" fill="#E0F2FE"/>
+<circle cx="128" cy="24" r="15" fill="#F7941D"/><text x="128" y="22" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fff" font-family="Inter,sans-serif">15</text><text x="128" y="31" text-anchor="middle" font-size="6" font-weight="700" fill="#fff" font-family="Inter,sans-serif">ДЕК</text>
+<text x="12" y="40" font-size="18" font-weight="900" fill="#0072BC" font-family="Inter,sans-serif">БЛАГО-</text><text x="12" y="60" font-size="18" font-weight="900" fill="#0072BC" font-family="Inter,sans-serif">ТВОРИТЕЛЕН</text><text x="12" y="88" font-size="30" font-weight="900" fill="#0f172a" font-family="Inter,sans-serif">БАЗАР</text>
+<text x="12" y="104" font-size="7.5" fill="#0f172a" font-family="Inter,sans-serif">сладкиши · книги ·</text><text x="12" y="114" font-size="7.5" fill="#0f172a" font-family="Inter,sans-serif">ръчно изработени</text><text x="12" y="124" font-size="7.5" fill="#0f172a" font-family="Inter,sans-serif">подаръци</text>
+<rect x="100" y="108" width="40" height="30" fill="#0072BC"/><rect x="96" y="100" width="48" height="10" fill="#005a96"/><rect x="116" y="100" width="8" height="38" fill="#E0F2FE"/><g fill="none" stroke="#0072BC" stroke-width="3"><ellipse cx="113" cy="96" rx="6" ry="3.5"/><ellipse cx="127" cy="96" rx="6" ry="3.5"/></g>
+<path d="M0 146 Q74 128 148 146 V210 H0Z" fill="#0072BC"/>
+<text x="12" y="164" font-size="8.5" font-weight="800" fill="#fff" font-family="Inter,sans-serif">15 декември · 10:00 – 14:00</text><text x="12" y="175" font-size="7.5" fill="#e0f2fe" font-family="Inter,sans-serif">Фоайето на училището</text>
+<rect x="12" y="182" width="74" height="16" rx="8" fill="#F7941D"/><text x="49" y="193" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fff" font-family="Inter,sans-serif">Ела и помогни!</text>
+<text x="136" y="204" text-anchor="end" font-size="5.5" fill="#bae6fd" font-family="Inter,sans-serif">Средствата са за библиотеката</text><text x="74.0" y="105.0" text-anchor="middle" font-size="25" font-weight="900" fill="#0f172a" opacity=".13" transform="rotate(-28 74.0 105.0)" font-family="Inter,sans-serif">ОБРАЗЕЦ</text></svg><figcaption>Образец: флаер за благотворителен базар</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+<section class="band alt" id="z2">
+  <div class="wrap" style="max-width:1000px">
+    <h2>Задача 2: Уеб банери за онлайн книжарница</h2>
+    <div class="u5-brief"><b class="u5-lbl">Задание от клиента</b><table><tr><td>Клиент</td><td>Онлайн книжарница „Страница“</td></tr><tr><td>Цел</td><td>Хората да щракнат върху банера и да купят книга</td></tr><tr><td>Продукт</td><td>Два уеб банера с една и съща визия</td></tr><tr><td>Размери в GIMP</td><td>728 × 90 px и 300 × 250 px, 72 ppi</td></tr></table></div>
+    <div class="grid2" style="margin-top:18px">
+      <div><h3 style="margin-top:0">Текст за материала</h3><p class="muted" style="text-align:left;margin:0 0 6px">Копирайте точно – без правописни грешки.</p><ul class="u5-text"><li>Зимна разпродажба</li><li>-30% на всички книги</li><li>до 31 януари</li><li>Купи сега</li></ul>
+        <h3>Правила, които прилагаш</h3><div class="u5-chips"><span class="u5-chip">Йерархия (1 – 2 – 3)</span><span class="u5-chip">Акцент чрез контраст (бутон)</span><span class="u5-chip">Контраст светло – тъмно</span><span class="u5-chip">Разделена допълваща схема</span><span class="u5-chip">Обща визия в два размера</span></div></div>
+      <div><h3 style="margin-top:0">Палитра</h3><div class="gv-sw"><div><i style="background:#1E3A8A"></i><span>Фон – 60%<small>#1E3A8A</small></span></div><div><i style="background:#FBB040"></i><span>Оферта – 30%<small>#FBB040</small></span></div><div><i style="background:#F15A22"></i><span>Бутон – 10%<small>#F15A22</small></span></div><div><i style="background:#FFFFFF"></i><span>Текст<small>#FFFFFF</small></span></div></div><p style="font-size:15px">Тъмносиньо с <b>жълто-оранжево и червено-оранжево</b> – двата съседа на оранжевото, тоест <b>разделена допълваща се схема</b>.</p></div>
+    </div>
+    <h3 style="text-align:center">Скица на оформлението</h3>
+    <figure class="gv-fig" style="max-width:760px"><svg viewBox="0 0 728 210" role="img" aria-label="Скица на оформлението"><rect width="728" height="90" fill="#fff" stroke="#cbd5e1"/><rect x="16" y="12" width="60" height="66" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-dasharray="3 2"/><text x="46.0" y="48.0" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8" font-family="Inter,sans-serif">картинка</text><rect x="90" y="10" width="300" height="26" rx="3" fill="#f1f5f9" stroke="#475569" stroke-dasharray="3 2"/><text x="240.0" y="26.0" text-anchor="middle" font-size="9" font-weight="700" fill="#475569" font-family="Inter,sans-serif">1. какво (малко)</text><rect x="90" y="42" width="380" height="38" rx="3" fill="#fef3c7" stroke="#b45309" stroke-dasharray="3 2"/><text x="280.0" y="64.66666666666667" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309" font-family="Inter,sans-serif">2. ОФЕРТАТА (най-голямо)</text><rect x="480" y="36" width="90" height="22" rx="3" fill="#f1f5f9" stroke="#475569" stroke-dasharray="3 2"/><text x="525.0" y="50.0" text-anchor="middle" font-size="9" font-weight="700" fill="#475569" font-family="Inter,sans-serif">3. срок</text><rect x="584" y="22" width="124" height="46" rx="23" fill="#ffedd5" stroke="#c2410c" stroke-dasharray="3 2"/><text x="646.0" y="48.333333333333336" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c" font-family="Inter,sans-serif">БУТОН – акцент</text><g transform="translate(214 100) scale(.44)"><rect width="300" height="250" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><rect x="40" y="22" width="220" height="30" rx="3" fill="#f1f5f9" stroke="#475569" stroke-dasharray="3 2"/><text x="150.0" y="42.333333333333336" text-anchor="middle" font-size="16" font-weight="700" fill="#475569" font-family="Inter,sans-serif">1. какво</text><rect x="30" y="62" width="240" height="74" rx="3" fill="#fef3c7" stroke="#b45309" stroke-dasharray="3 2"/><text x="150.0" y="106.33333333333333" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309" font-family="Inter,sans-serif">2. ОФЕРТАТА</text><rect x="60" y="142" width="180" height="30" rx="3" fill="#f1f5f9" stroke="#475569" stroke-dasharray="3 2"/><text x="150.0" y="162.33333333333334" text-anchor="middle" font-size="16" font-weight="700" fill="#475569" font-family="Inter,sans-serif">3. срок</text><rect x="80" y="184" width="140" height="42" rx="21" fill="#ffedd5" stroke="#c2410c" stroke-dasharray="3 2"/><text x="150.0" y="211.0" text-anchor="middle" font-size="18" font-weight="700" fill="#c2410c" font-family="Inter,sans-serif">БУТОН</text></g><text x="500" y="160" font-size="11" fill="#64748b" font-family="Inter,sans-serif">Същото съдържание и цветове,</text><text x="500" y="176" font-size="11" fill="#64748b" font-family="Inter,sans-serif">подредено за друг размер</text></svg><figcaption>Едно и също съдържание в два размера. Номерата показват йерархията: какво се вижда първо, второ, трето.</figcaption></figure>
+    <p class="muted" style="font-size:15px">Първо нарисувайте скица на лист – 2–3 варианта, после изберете най-добрия.</p>
+    <h3>Стъпки в GIMP</h3>
+    <ol class="u5-steps"><li>Създайте първо големия банер: <b>Файл → Нов</b>, 728 × 90 px.</li><li>Фон <span class="gv-key">1E3A8A</span> (<kbd>Ctrl</kbd>+<kbd>,</kbd> след като зададете цвета).</li><li>Вляво – малка картинка: 3 книги от правоъгълници (нов слой за всяка, <b>Правоъгълно избиране</b> и запълване). Завъртете една: <b>Слой → Трансформиране → Произволно завъртане</b>.</li><li>Текст на три нива: „ЗИМНА РАЗПРОДАЖБА“ – малко, бяло; „-30% на всички книги“ – <b>най-голямо</b>, жълто-оранжево; „до 31 януари“ – малко, светлосиньо.</li><li>Бутонът вдясно: заоблен правоъгълник <span class="gv-key">F15A22</span> с бял текст „Купи сега“. Той е единственото червено-оранжево нещо – акцентът.</li><li>Запазете <span class="gv-key">baner-728x90.xcf</span> и изнесете <span class="gv-key">baner-728x90.png</span>.</li><li>Създайте втория банер 300 × 250 px. Копирайте слоевете от първия: в първия файл изберете слоя, <kbd>Ctrl</kbd>+<kbd>C</kbd>, във втория <kbd>Ctrl</kbd>+<kbd>V</kbd> и <b>Слой → Към нов слой</b>.</li><li>Подредете ги <b>един под друг</b>, центрирани (<kbd>Q</kbd> – <b>Подравняване</b>, спрямо изображението). Увеличете „-30%“ – тук има място за много едър текст.</li><li>Запазете <span class="gv-key">baner-300x250.xcf</span> и изнесете PNG.</li></ol>
+    <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Съвети, за да изглежда професионално</button><div class="extra" hidden><ul><li>Уеб банерът се гледа <b>за 1–2 секунди</b>: максимум 6–8 думи.</li><li>Текстът под 12 px на банера не се чете – по-добре махнете думи.</li><li>Двата банера трябва да изглеждат като „братя“: същите цветове, шрифтове, ред на информацията.</li><li>Проверете при 100% увеличение (<kbd>1</kbd>) – така ще изглежда в сайта.</li></ul></div></div>
+    <div class="grid2" style="margin-top:20px;align-items:start">
+      <div class="u5-check" data-k="u5_z2"><b>Провери своя материал</b><label><input type="checkbox"> Офертата „-30%“ е най-голямото нещо</label><label><input type="checkbox"> Бутонът е единственият червено-оранжев елемент</label><label><input type="checkbox"> Ясни са три нива: какво – оферта – срок</label><label><input type="checkbox"> Целият текст се чете при 100% увеличение</label><label><input type="checkbox"> Двата банера имат еднаква визия</label><label><input type="checkbox"> Размерите са точно 728 × 90 и 300 × 250 px</label><label><input type="checkbox"> Запазени са .xcf и .png за двата</label><p class="u5-score"></p></div>
+      <div class="u5-sample"><button class="btn ghost u5-show" type="button" aria-expanded="false">Покажи образец</button><div hidden><figure class="gv-fig" style="max-width:760px"><svg viewBox="0 0 728 90" role="img" aria-label="Образец 728 × 90"><rect width="728" height="90" fill="#1E3A8A"/><g transform="translate(24 18)"><rect width="14" height="54" fill="#FBB040"/><rect x="18" width="14" height="54" fill="#fff"/><rect x="38" y="4" width="14" height="50" fill="#F15A22" transform="rotate(10 45 54)"/></g>
+<text x="96" y="34" font-size="13" font-weight="700" letter-spacing="3" fill="#fff" font-family="Inter,sans-serif">ЗИМНА РАЗПРОДАЖБА</text><text x="96" y="70" font-size="32" font-weight="900" fill="#FBB040" font-family="Inter,sans-serif">-30% на всички книги</text>
+<text x="560" y="50" text-anchor="end" font-size="13" fill="#bfdbfe" font-family="Inter,sans-serif">до 31 януари</text><rect x="584" y="24" width="124" height="42" rx="21" fill="#F15A22"/><text x="646" y="51" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Inter,sans-serif">Купи сега</text></svg><figcaption>Образец 728 × 90 px</figcaption></figure><figure class="gv-fig" style="max-width:320px"><svg viewBox="0 0 300 250" role="img" aria-label="Образец 300 × 250"><rect width="300" height="250" fill="#1E3A8A"/><g fill="#fff" opacity=".5"><circle cx="30" cy="30" r="2"/><circle cx="260" cy="44" r="2.5"/><circle cx="50" cy="200" r="2"/><circle cx="270" cy="170" r="2"/><circle cx="150" cy="20" r="1.5"/></g>
+<text x="150" y="44" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="3" fill="#fff" font-family="Inter,sans-serif">ЗИМНА РАЗПРОДАЖБА</text><text x="150" y="116" text-anchor="middle" font-size="68" font-weight="900" fill="#FBB040" font-family="Inter,sans-serif">-30%</text>
+<text x="150" y="142" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Inter,sans-serif">на всички книги</text><text x="150" y="164" text-anchor="middle" font-size="12" fill="#bfdbfe" font-family="Inter,sans-serif">до 31 януари</text>
+<rect x="80" y="184" width="140" height="42" rx="21" fill="#F15A22"/><text x="150" y="211" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Inter,sans-serif">Купи сега</text></svg><figcaption>Образец 300 × 250 px</figcaption></figure></div></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="z3">
+  <div class="wrap" style="max-width:1000px">
+    <h2>Задача 3: Плакат за фестивал на науката</h2>
+    <div class="u5-brief"><b class="u5-lbl">Задание от клиента</b><table><tr><td>Клиент</td><td>Клубът по природни науки</td></tr><tr><td>Цел</td><td>Да привлече ученици на фестивала; ще се публикува в социалните мрежи</td></tr><tr><td>Продукт</td><td>Плакат за социални мрежи (вертикален)</td></tr><tr><td>Размер в GIMP</td><td>1080 × 1350 px, 72 ppi</td></tr></table></div>
+    <div class="grid2" style="margin-top:18px">
+      <div><h3 style="margin-top:0">Текст за материала</h3><p class="muted" style="text-align:left;margin:0 0 6px">Копирайте точно – без правописни грешки.</p><ul class="u5-text"><li>Фестивал на науката</li><li>опити · роботи · звездна обсерватория</li><li>22 април · 10:00</li><li>вход свободен</li></ul>
+        <h3>Правила, които прилагаш</h3><div class="u5-chips"><span class="u5-chip">Радиален баланс</span><span class="u5-chip">Акцент чрез насочващи линии (лъчи)</span><span class="u5-chip">Акцент в центъра</span><span class="u5-chip">Триада</span><span class="u5-chip">60 – 30 – 10</span></div></div>
+      <div><h3 style="margin-top:0">Палитра</h3><div class="gv-sw"><div><i style="background:#3B1A5C"></i><span>Фон – 60%<small>#3B1A5C</small></span></div><div><i style="background:#00A651"></i><span>Втори – 30%<small>#00A651</small></span></div><div><i style="background:#F7941D"></i><span>Акцент – 10%<small>#F7941D</small></span></div><div><i style="background:#4C2475"></i><span>Лъчи<small>#4C2475</small></span></div><div><i style="background:#FFFFFF"></i><span>Текст<small>#FFFFFF</small></span></div></div><p style="font-size:15px">Виолетово, зелено и оранжево са на равни разстояния в цветния кръг – <b>триада</b>. Виолетовото е затъмнено, за да е спокоен фон.</p></div>
+    </div>
+    <h3 style="text-align:center">Скица на оформлението</h3>
+    <figure class="gv-fig" style="max-width:300px"><svg viewBox="0 0 216 270" role="img" aria-label="Скица на оформлението"><rect width="216" height="270" fill="#fff" stroke="#cbd5e1"/><g stroke="#94a3b8" stroke-dasharray="3 2"><path d="M108 108 L218.0 108.0"/><path d="M108 108 L203.3 163.0"/><path d="M108 108 L163.0 203.3"/><path d="M108 108 L108.0 218.0"/><path d="M108 108 L53.0 203.3"/><path d="M108 108 L12.7 163.0"/><path d="M108 108 L-2.0 108.0"/><path d="M108 108 L12.7 53.0"/><path d="M108 108 L53.0 12.7"/><path d="M108 108 L108.0 -2.0"/><path d="M108 108 L163.0 12.7"/><path d="M108 108 L203.3 53.0"/></g><circle cx="108" cy="108" r="74" fill="none" stroke="#16a34a" stroke-dasharray="3 2"/><rect x="78" y="78" width="60" height="60" rx="30" fill="#ffedd5" stroke="#c2410c" stroke-dasharray="3 2"/><text x="108.0" y="110.66666666666667" text-anchor="middle" font-size="8" font-weight="700" fill="#c2410c" font-family="Inter,sans-serif">ЦЕНТЪР</text><rect x="20" y="188" width="176" height="48" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-dasharray="3 2"/><text x="108.0" y="215.0" text-anchor="middle" font-size="9" font-weight="700" fill="#6d28d9" font-family="Inter,sans-serif">ЗАГЛАВИЕ</text><rect x="30" y="240" width="156" height="22" rx="3" fill="#f1f5f9" stroke="#475569" stroke-dasharray="3 2"/><text x="108.0" y="253.33333333333334" text-anchor="middle" font-size="7" font-weight="700" fill="#475569" font-family="Inter,sans-serif">подробности</text></svg><figcaption>Лъчите тръгват от центъра – радиален баланс и насочващи линии към акцента. Елементите в кръга са равномерно разпределени.</figcaption></figure>
+    <p class="muted" style="font-size:15px">Първо нарисувайте скица на лист – 2–3 варианта, после изберете най-добрия.</p>
+    <h3>Стъпки в GIMP</h3>
+    <ol class="u5-steps"><li><b>Файл → Нов</b>, 1080 × 1350 px. Фон <span class="gv-key">3B1A5C</span>.</li><li>Поставете водачи в центъра на горната част: вертикален на 50% и хоризонтален на около 40% – там ще е центърът на кръга.</li><li>Лъчи: нов слой, инструмент <b>Свободно избиране</b> (<kbd>F</kbd>) – щракнете в центъра и два пъти до ръба, за да направите тесен триъгълник; запълнете с <span class="gv-key">4C2475</span>. Дублирайте слоя (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>D</kbd>) и го завъртете на 30° около центъра (<b>Завъртане</b>, <kbd>Shift</kbd>+<kbd>R</kbd>, точката на въртене – в центъра). Повторете.</li><li>Атомът в центъра: оранжев кръг (<b>Елипсовидно избиране</b> с <kbd>Shift</kbd> за кръг) и три зелени елипси-орбити (избиране → <b>Редактиране → Очертаване на избраното</b>, дебелина 12 px). Завъртете две от тях на 60° и 120°.</li><li>Около атома – 8 малки кръгчета на равни разстояния, редуващи се зелено и оранжево. Това подсилва радиалния баланс.</li><li>Долната третина е за текста: „ФЕСТИВАЛ“ – най-голямо, бяло; „НА НАУКАТА“ – оранжево; подробностите – малки, светли.</li><li>Проверете: оранжевото е само в центъра и в един ред текст.</li><li>Запазете <span class="gv-key">plakat-nauka.xcf</span> и изнесете <span class="gv-key">plakat-nauka.jpg</span> (качество 90).</li></ol>
+    <div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Съвети, за да изглежда професионално</button><div class="extra" hidden><ul><li>Лъчите трябва да са <b>по-тъмни и спокойни</b> от акцента, иначе ще го „заглушат“.</li><li>За точно завъртане въведете ъгъла в прозорчето на инструмента <b>Завъртане</b>, вместо да влачите.</li><li>Вместо атом можете да нарисувате слънце, планета или зъбно колело – важното е да е в центъра.</li><li>Не слагайте текст върху лъчите – там окото не може да го прочете.</li></ul></div></div>
+    <div class="grid2" style="margin-top:20px;align-items:start">
+      <div class="u5-check" data-k="u5_z3"><b>Провери своя материал</b><label><input type="checkbox"> Всички лъчи тръгват от една и съща точка</label><label><input type="checkbox"> Акцентът е в центъра и е оранжев</label><label><input type="checkbox"> Елементите в кръга са равномерно разпределени</label><label><input type="checkbox"> Текстът е в спокойна част, без лъчи зад него</label><label><input type="checkbox"> Използвани са само трите цвята на триадата (+ бяло)</label><label><input type="checkbox"> Размерът е 1080 × 1350 px</label><label><input type="checkbox"> Запазени са .xcf и .jpg</label><p class="u5-score"></p></div>
+      <div class="u5-sample"><button class="btn ghost u5-show" type="button" aria-expanded="false">Покажи образец</button><figure class="gv-fig" hidden style="max-width:380px"><svg viewBox="0 0 216 270" role="img" aria-label="Образец: плакат за фестивал на науката"><rect width="216" height="270" fill="#3b1a5c"/><path d="M108 108 L308.0 108.0 L301.2 159.8Z" fill="#4c2475"/><path d="M108 108 L281.2 208.0 L249.4 249.4Z" fill="#4c2475"/><path d="M108 108 L208.0 281.2 L159.8 301.2Z" fill="#4c2475"/><path d="M108 108 L108.0 308.0 L56.2 301.2Z" fill="#4c2475"/><path d="M108 108 L8.0 281.2 L-33.4 249.4Z" fill="#4c2475"/><path d="M108 108 L-65.2 208.0 L-85.2 159.8Z" fill="#4c2475"/><path d="M108 108 L-92.0 108.0 L-85.2 56.2Z" fill="#4c2475"/><path d="M108 108 L-65.2 8.0 L-33.4 -33.4Z" fill="#4c2475"/><path d="M108 108 L8.0 -65.2 L56.2 -85.2Z" fill="#4c2475"/><path d="M108 108 L108.0 -92.0 L159.8 -85.2Z" fill="#4c2475"/><path d="M108 108 L208.0 -65.2 L249.4 -33.4Z" fill="#4c2475"/><path d="M108 108 L281.2 8.0 L301.2 56.2Z" fill="#4c2475"/><rect y="180" width="216" height="90" fill="#3b1a5c"/>
+<g fill="none" stroke="#00A651" stroke-width="3"><ellipse cx="108" cy="108" rx="48" ry="16"/><ellipse cx="108" cy="108" rx="48" ry="16" transform="rotate(60 108 108)"/><ellipse cx="108" cy="108" rx="48" ry="16" transform="rotate(120 108 108)"/></g><circle cx="108" cy="108" r="11" fill="#F7941D"/><circle cx="182.0" cy="108.0" r="4" fill="#F7941D"/><circle cx="160.3" cy="160.3" r="6" fill="#00A651"/><circle cx="108.0" cy="182.0" r="4" fill="#F7941D"/><circle cx="55.7" cy="160.3" r="6" fill="#00A651"/><circle cx="34.0" cy="108.0" r="4" fill="#F7941D"/><circle cx="55.7" cy="55.7" r="6" fill="#00A651"/><circle cx="108.0" cy="34.0" r="4" fill="#F7941D"/><circle cx="160.3" cy="55.7" r="6" fill="#00A651"/>
+<text x="108" y="208" text-anchor="middle" font-size="27" font-weight="900" fill="#fff" font-family="Inter,sans-serif">ФЕСТИВАЛ</text><text x="108" y="230" text-anchor="middle" font-size="18" font-weight="900" fill="#F7941D" font-family="Inter,sans-serif">НА НАУКАТА</text>
+<text x="108" y="247" text-anchor="middle" font-size="8.5" fill="#e9d5ff" font-family="Inter,sans-serif">опити · роботи · звездна обсерватория</text><text x="108" y="261" text-anchor="middle" font-size="8" font-weight="700" fill="#86efac" font-family="Inter,sans-serif">22 април · 10:00 · вход свободен</text><text x="108.0" y="135.0" text-anchor="middle" font-size="36" font-weight="900" fill="#0f172a" opacity=".13" transform="rotate(-28 108.0 135.0)" font-family="Inter,sans-serif">ОБРАЗЕЦ</text></svg><figcaption>Образец: плакат за фестивал на науката</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="ocenka">
+  <div class="wrap" style="max-width:900px">
+    <h2>Как се оценява всяка задача</h2>
+    <p class="muted">Всеки материал носи до 10 точки. Оценете сами работата си, после я покажете на учителя или на съученик.</p>
+    <div class="scroll" style="margin-top:16px"><table>
+      <thead><tr><th>Критерий</th><th>Какво се гледа</th><th>Точки</th></tr></thead>
+      <tbody>
+        <tr><td>Баланс</td><td>Композицията изглежда стабилна; използван е видът баланс от заданието</td><td>2</td></tr>
+        <tr><td>Контраст и четимост</td><td>Ясни разлики в размера и светлотата; целият текст се чете</td><td>2</td></tr>
+        <tr><td>Акцент</td><td>Ясно е какво се вижда първо; акцентът е само един</td><td>2</td></tr>
+        <tr><td>Цветове</td><td>Само цветовете от палитрата; спазено 60 – 30 – 10</td><td>2</td></tr>
+        <tr><td>Съдържание</td><td>Целият текст от заданието, без правописни грешки</td><td>1</td></tr>
+        <tr><td>Технически изисквания</td><td>Точен размер; запазени .xcf и PNG/JPG с правилните имена</td><td>1</td></tr>
+      </tbody>
+    </table></div>
+    <p style="text-align:center;margin-top:14px"><b>9–10</b> т. – Отличен 6 · <b>7–8</b> т. – Много добър 5 · <b>5–6</b> т. – Добър 4 · <b>3–4</b> т. – Среден 3 · <b>0–2</b> т. – Слаб 2</p>
+    <div class="mid"><div class="more"><button class="plus" type="button" aria-expanded="false"><b>+</b>Допълнителна задача (по желание)</button><div class="extra" hidden><p>Направете за базара от задача 1 и <b>уеб банер 300 × 250 px</b> със същата визия – така ще имате цяла „кампания“: флаер за печат и банер за сайта на училището.</p><p>Или изберете своя тема (концерт, спортен турнир, клуб) и направете плакат с <b>аналогична</b> цветова схема и <b>симетричен</b> баланс.</p></div></div></div>
+  </div>
+</section>
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">6 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-4-grafichna-viziya.html"><small>← Урок 4</small>Графична визия: композиция, правила и цветен кръг</a><a class="nx" href="index.html"><small>Модул 2 →</small>Към началната страница на модула</a></div></section>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+<script>const CUR=4; /* номер на урока в P на mm.js, броен от 0 */</script>
+<script src="mm.js?v=20261209"></script>
+<script>
+const QUIZ=[
+["Какъв размер в пиксели има флаер A5 при 300 dpi?",["148 × 210 px","1748 × 2480 px","728 × 90 px","1080 × 1350 px"],1,"A5 е 148 × 210 мм. При 300 точки на инч това са 1748 × 2480 пиксела."],
+["Защо в уеб банера бутонът „Купи сега“ е в цвят, който го няма никъде другаде?",["За да е красиво","За да е акцентът – окото да го намери веднага","Защото така е по-евтино","Няма значение какъв е цветът"],1,"Цвят, различен от всички останали, създава акцент чрез контраст."],
+["Каква цветова схема са синьо и оранжево?",["Аналогична","Триада","Допълваща се","Четири цвята"],2,"Синьото и оранжевото са един срещу друг в цветния кръг."],
+["В плаката за фестивала лъчите тръгват от центъра. Какъв е балансът?",["Симетричен","Асиметричен","Радиален","Няма баланс"],2,"Елементите са подредени в кръг около централна точка – радиален баланс."],
+["Във флаера 60% е светлосиньо, 30% синьо и 10% оранжево. За какво служат 10%?",["За фона","За заглавието","За акцента – бутона и значката","За текста"],2,"Най-малкият дял е за акцента – така той изпъква."],
+["Защо е важно да запазите и .xcf файл?",["За да може да се отвори в браузър","Защото пази слоевете и текста и може да се поправя","Защото е по-малък","Не е важно"],1,"XCF пази слоевете. PNG и JPG са „слети“ и текстът в тях не може да се поправи."]
+];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+/* бутони „+“ */
+document.addEventListener("click",e=>{const b=e.target.closest(".plus");if(!b)return;const x=b.nextElementSibling;x.hidden=!x.hidden;b.setAttribute("aria-expanded",!x.hidden)});
+/* образци */
+document.querySelectorAll(".u5-show").forEach(b=>b.addEventListener("click",()=>{const x=b.nextElementSibling;x.hidden=!x.hidden;b.textContent=x.hidden?"Покажи образец":"Скрий образеца";b.setAttribute("aria-expanded",!x.hidden)}));
+/* самопроверка – помни се на устройството */
+document.querySelectorAll(".u5-check").forEach(box=>{const k=box.dataset.k,cb=[...box.querySelectorAll("input")],out=box.querySelector(".u5-score");
+  let saved=[];try{saved=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){}
+  cb.forEach((c,i)=>c.checked=!!saved[i]);
+  const upd=()=>{const n=cb.filter(c=>c.checked).length;out.textContent=n==cb.length?`Всичко е изпълнено (${n} от ${n}) – браво!`:`Изпълнени: ${n} от ${cb.length}`;try{localStorage.setItem(k,JSON.stringify(cb.map(c=>c.checked)))}catch(e){}};
+  cb.forEach(c=>c.addEventListener("change",upd));upd()});
+</script>
+<script src="../../totop.js?v=20261129" defer></script>
+</body>
+</html>
