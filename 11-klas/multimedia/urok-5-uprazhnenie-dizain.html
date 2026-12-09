@@ -97,6 +97,10 @@
 @media(max-width:760px){.gv-rgb{grid-template-columns:1fr}}
 .gv-h4{margin:26px 0 4px;font-size:19px;text-align:center}
 .gv-p{text-align:center;color:var(--muted);max-width:76ch;margin:0 auto}
+main p{max-width:none}
+main .band>.wrap>.muted,.gv-p,.gv-sub+p{max-width:72ch}
+
+@media(min-width:700px){.extra p,.extra li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
 .bl-screen circle{mix-blend-mode:screen}.bl-multiply circle{mix-blend-mode:multiply}
 .extra .gv-mini svg{max-width:100px}
 @media(max-width:760px){.gv-wheel,.gv-hsl{grid-template-columns:1fr}.gv-hsl label{grid-template-columns:6.5em 1fr 3.2em}}
