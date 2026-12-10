@@ -5,7 +5,7 @@
 import html, json, sys, os, importlib, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, "../../interaktivni/")
-V = dict(ipjs_mod="20261210a", css="20261210b", js="20261210b", ip="20261232", ipjs="20261127", fmt="20261205", foot="20261128", top="20261203f", totop="20261202c")
+V = dict(ipjs_mod="20261210b", css="20261210b", js="20261210b", ip="20261232", ipjs="20261127", fmt="20261205", foot="20261128", top="20261203f", totop="20261202c")
 E = lambda s: html.escape(s, quote=False)
 OFF = 6  # урок 1 от програмата е P[7]
 
@@ -129,8 +129,8 @@ def build(m):
     def pl(i, cls_, arrow):
         p = P[i]
         return f'<a{cls_} href="{p[0]}"><small>{arrow[0]}Урок {p[2]}{arrow[1]}</small>{E(p[1])}</a>'
-    pager = (pl(cur - 1, '', ('← ', '')) if n > 1 else '<a href="index.html"><small>← Начало</small>Интерактивни презентации</a>') + \
-            (pl(cur + 1, ' class="nx"', ('', ' →')) if n < 36 else '<a class="nx" href="index.html"><small>Начало →</small>Интерактивни презентации</a>')
+    pager = (pl(cur - 1, '', ('← ', '')) if n > 1 else '<a href="11-klas.html"><small>← Начало</small>Интерактивни презентации</a>') + \
+            (pl(cur + 1, ' class="nx"', ('', ' →')) if n < 36 else '<a class="nx" href="11-klas.html"><small>Начало →</small>Интерактивни презентации</a>')
     for q in quiz: assert 0 <= q[2] < len(q[1]), (m.__name__, q[0])
     qz = json.dumps([[qesc(q[0]), [qesc(a) for a in q[1]], q[2], qesc(q[3])] for q in quiz], ensure_ascii=False)
     js = getattr(m, "JS", "")

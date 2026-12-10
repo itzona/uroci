@@ -1,14 +1,15 @@
-/* Общ скрипт за раздела „Интерактивни презентации“ (11. и 12. клас).
+/* Общ скрипт за раздела „Интерактивни презентации“: 11. клас (ip11-*.html, начална страница 11-klas.html)
+   и 12. клас (urok-*.html, начална страница index.html). Менюто показва само разделите на класа (поле k в G).
    Всеки урок е отделен файл в тази папка. Преди този скрипт страницата задава
    CUR – номер на урока, броен от 0 (-1 за началната страница на модула).
    Нов урок: добавете ред в P и номера му в r на съответния раздел в G.
    Уроците за 11. клас (ip11-*.html) се генерират от _shablon/genip/; третото поле в P е номерът им в програмата. */
-const G=[{n:"Основи",full:"11. клас · Презентации, среди и графика",r:[7,8,9,10,11]},
- {n:"Анимации",full:"11. клас · Анимации, бутони и тригери",r:[12,13,14,15,16,17,18,19,20]},
- {n:"Мултимедия",full:"11. клас · Мултимедия и облачни платформи",r:[21,22,23,24,25,26,27,28,29,30]},
- {n:"Годишен проект",full:"11. клас · Годишен проект и представяне",r:[31,32,33,34,35,36,37,38,39,40,41,42]},
- {n:"Онлайн анкети",full:"Mentimeter, Slido, Kahoot!, AhaSlides",r:[0,1,2,3]},
- {n:"Макроси",full:"Макроси в PowerPoint (VBA)",r:[4,5,6]}];
+const G=[{k:11,n:"Основи",full:"11. клас · Презентации, среди и графика",r:[7,8,9,10,11]},
+ {k:11,n:"Анимации",full:"11. клас · Анимации, бутони и тригери",r:[12,13,14,15,16,17,18,19,20]},
+ {k:11,n:"Мултимедия",full:"11. клас · Мултимедия и облачни платформи",r:[21,22,23,24,25,26,27,28,29,30]},
+ {k:11,n:"Годишен проект",full:"11. клас · Годишен проект и представяне",r:[31,32,33,34,35,36,37,38,39,40,41,42]},
+ {k:12,n:"Онлайн анкети",full:"12. клас · Mentimeter, Slido, Kahoot!, AhaSlides",r:[0,1,2,3]},
+ {k:12,n:"Макроси",full:"12. клас · Макроси в PowerPoint (VBA)",r:[4,5,6]}];
 /* Файл и заглавие на всеки урок (по реда на номерата) */
 const P=[
  ["urok-1-mentimeter.html","Mentimeter: анкета в реално време"],
@@ -56,8 +57,10 @@ const P=[
  ["ip11-36-obobshtenie.html","Годишно обобщение: придобитите дигитални умения","36"]
 ];
 const cur=typeof CUR=="number"?CUR:-1;
+/* клас: уроците от P[7] нататък и страницата 11-klas.html (IP_KLAS=11) са за 11. клас, останалите – за 12. клас */
+const KL=cur>=7||window.IP_KLAS==11?11:12,HOME=KL==11?"11-klas.html":"index.html";
 /* go(-1) – към началната страница на модула, go(i) – към урок i */
-function go(i){location.href=i<0||!P[i]?"index.html":P[i][0]}
+function go(i){location.href=i<0||!P[i]?HOME:P[i][0]}
 
 /* ---------- Падащи менюта ---------- */
 let og=-1;
@@ -68,7 +71,7 @@ const items=g=>g.r.map(i=>`<a class="${i==cur?'on':''}" href="${P[i][0]}"${i==cu
 
 /* Началната страница на модула ползва общия стил (style.css). */
 /* менюто – еднакво на началната страница на модула и в уроците */
-const menuHTML=()=>'<a class="grp home" href="https://itzona.github.io/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Начало</a><a class="grp cls" href="../11-klas/index.html">11. клас</a><a class="grp cls" href="../12-klas/index.html">12. клас</a>'+G.map((g,gi)=>
+const menuHTML=()=>'<a class="grp home" href="https://itzona.github.io/"><svg class="ln" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Начало</a><a class="grp cls" href="../'+KL+'-klas/index.html">'+KL+'. клас</a>'+G.map((g,gi)=>g.k!=KL?"":
     `<div class="dd"><button class="grp ${g.r.includes(cur)?'on':''}" onclick="tg(${gi},event)" aria-expanded="${og==gi}">${g.n} ▾</button><div class="menu" style="display:${og==gi?'block':'none'}"><div class="mh">${g.full}</div>${items(g)}</div></div>`).join("");
 function navIndex(){document.getElementById("nav").innerHTML=menuHTML()}
 
@@ -78,7 +81,7 @@ function navIndex(){document.getElementById("nav").innerHTML=menuHTML()}
 let lessonInit=false;
 function navLesson(){
   if(!lessonInit){lessonInit=true;
-    if(!window.ITZ_HDR){window.ITZ_HDR={render:()=>nav(),title:"ИУЧ: Интерактивни презентации",sub:"Избираеми учебни часове (ИУЧ) по информационни технологии за 11. и 12. клас",home:"index.html",type:"ip",base:"../"};const hs=document.createElement("script");hs.src="../lesson-hdr.js?v=20261231";document.head.appendChild(hs)}
+    if(!window.ITZ_HDR){window.ITZ_HDR={render:()=>nav(),title:"ИУЧ: Интерактивни презентации",sub:"Избираеми учебни часове (ИУЧ) по информационни технологии за "+KL+". клас",home:HOME,type:"ip",base:"../"};const hs=document.createElement("script");hs.src="../lesson-hdr.js?v=20261231";document.head.appendChild(hs)}
     {const LB={"0": ["Mentimeter", "Poll", "Word cloud", "Q&A", "Анкета", "Scale", "Live"], "1": ["Slido", "Q&A", "Poll", "Google Slides", "Quiz", "#"], "2": ["Kahoot!", "PIN", "Quiz", "⏱", "🏆", "Точки", "Podium"], "3": ["AhaSlides", "Spinner", "Quiz", "PDF", "PPTX", "Rank"], "4": ["Sub", "End Sub", "MsgBox", "InputBox", ".pptm", "VBA", "Developer"], "5": ["If", "Then", "Else", "Dim", "score", "MsgBox", "VBA"], "6": ["For Each", "Next", "Slide", "Shape", "Font", "F8", "VBA"]};if(!window.LESSON_BG&&LB[cur])window.LESSON_BG=LB[cur];window.MODULE_BG=window.MODULE_BG||["Poll", "Quiz", "Q&A", "Vote", "%", "QR", "Live", "🏆"];const bs=document.createElement("script");bs.src="../lesson-bg.js?v=20261207c";document.head.appendChild(bs)}
   }
   const el=document.getElementById("itznav");if(el)el.innerHTML=menuHTML();
