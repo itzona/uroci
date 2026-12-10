@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 22: Приложение на циклични конструкции (упражнение) – КМИТ, 7 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/7-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="kmit.css?v=20261210a">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s15">
+<script src="../../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/gen7/p22.py – промените се правят там. -->
+
+<header class="hero xl s15">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 22 · Компютърно моделиране с Python · 7 клас</span>
+      <h1>Приложение на циклични конструкции (упражнение)</h1>
+      <p>Упражнение: решаваме задачи с цикли while и for, условия и списъци – от лесни към по-трудни, с код, който се пуска направо в браузъра.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🏋️</div><span class="w" style="left:6%;top:8%">for</span><span class="w" style="left:64%;top:2%">while</span><span class="w" style="left:74%;top:44%">if</span><span class="w" style="left:0;top:58%">списък</span><span class="w" style="left:56%;top:84%">сбор</span><span class="w" style="left:4%;top:86%">брояч</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#lesni">Загрявка</a><a href="#sredni">Задачи с while и for</a><a href="#proekt">Мини проект</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="lesni">
+  <div class="wrap">
+    <h2>Загрявка</h2>
+    
+<p>Пусни всеки пример, разгледай кода и после го промени според заданието под него.</p>
+<div class="grid2" style="margin-top:14px"><div><div class="py" data-title="Опитай сам – можеш да променяш кода" data-out="1 на квадрат е 1
+2 на квадрат е 4
+3 на квадрат е 9
+4 на квадрат е 16
+5 на квадрат е 25
+6 на квадрат е 36
+7 на квадрат е 49
+8 на квадрат е 64
+9 на квадрат е 81
+10 на квадрат е 100">
+# Задача 1: изведи квадратите на числата от 1 до 10
+for i in range(1, 11):
+    print(i, "на квадрат е", i ** 2)
+</div><p class="note"><b>Промени:</b> изведи кубовете (<code>i ** 3</code>) на числата от 1 до 5.</p></div><div><div class="py" data-title="Опитай сам – можеш да променяш кода" data-out="вт 9200 – браво!
+чет 10400 – браво!
+съб 12000 – браво!
+нед 8100 – браво!
+Средно на ден: 8514">
+# Задача 2: стъпки за седмицата – в кои дни са над 8000?
+dni = ["пон", "вт", "ср", "чет", "пет", "съб", "нед"]
+stapki = [6500, 9200, 7800, 10400, 5600, 12000, 8100]
+for i in range(len(dni)):
+    if stapki[i] &gt; 8000:
+        print(dni[i], stapki[i], "– браво!")
+print("Средно на ден:", sum(stapki) // len(stapki))
+</div><p class="note"><b>Промени:</b> преброй колко дни са над 8000 и изведи броя.</p></div></div>
+  </div>
+</section>
+<section class="band alt" id="sredni">
+  <div class="wrap">
+    <h2>Задачи с while и for</h2>
+    
+<div class="grid2" style="margin-top:14px"><div><div class="py" data-title="Опитай сам – можеш да променяш кода" data-out="Сбор на цифрите: 10">
+# Задача 3: сбор на цифрите на число
+n = 2026
+sbor = 0
+while n &gt; 0:
+    sbor = sbor + n % 10
+    n = n // 10
+print("Сбор на цифрите:", sbor)
+</div><p class="note"><b>Помисли:</b> защо <code>n % 10</code> дава последната цифра, а <code>n // 10</code> я маха? Пробвай с числото си от дневника.</p></div><div><div class="py" data-title="Опитай сам – можеш да променяш кода" data-out="Думи: 8
+Най-дългата: програмиране - 12 букви">
+# Задача 4: най-дългата дума в изречение
+izrechenie = "Python е език за програмиране с много възможности"
+dumi = izrechenie.split()
+nai = dumi[0]
+for d in dumi:
+    if len(d) &gt; len(nai):
+        nai = d
+print("Думи:", len(dumi))
+print("Най-дългата:", nai, "-", len(nai), "букви")
+</div><p class="note"><code>split()</code> разделя текста на думи – връща списък. <b>Промени:</b> намери най-късата дума.</p></div></div>
+<div style="margin-top:14px"><div class="py" data-title="Задача 5: ФизБъз" data-out="1
+2
+Физ
+4
+Бъз
+Физ
+7
+8
+Физ
+Бъз
+11
+Физ
+13
+14
+ФизБъз
+16
+17
+Физ
+19
+Бъз">
+# Задача 5: FizzBuzz – игра за броене
+for i in range(1, 21):
+    if i % 3 == 0 and i % 5 == 0:
+        print("ФизБъз")
+    elif i % 3 == 0:
+        print("Физ")
+    elif i % 5 == 0:
+        print("Бъз")
+    else:
+        print(i)
+</div><p class="note">Правила: числата се броят подред; ако се делят на 3 – „Физ“, на 5 – „Бъз“, и на двете – „ФизБъз“. <b>Защо</b> проверката за 3 и 5 едновременно е първа?</p></div>
+  </div>
+</section>
+<section class="band" id="proekt">
+  <div class="wrap">
+    <h2>Мини проект</h2>
+    
+<div class="goal"><h3>Дневник на джобните пари</h3><p>Програмата пита колко пари имаш за седмицата, после записва разходите ти в списък, докато не въведеш 0. Накрая показва колко си похарчил, колко ти остават и кой е най-големият разход.</p><div class="time"><span>1 учебен час</span><span>индивидуално</span></div></div>
+<div class="grid2" style="margin-top:22px"><div><div class="py" data-title="Пусни и въведи няколко разхода">
+# Проект: дневник на джобните пари
+razhodi = []
+suma = float(input("Колко пари имаш за седмицата? "))
+razhod = float(input("Разход (0 за край): "))
+while razhod != 0:
+    razhodi.append(razhod)
+    razhod = float(input("Разход (0 за край): "))
+print("Разходи:", razhodi)
+print("Похарчени:", sum(razhodi))
+print("Остават:", suma - sum(razhodi))
+if razhodi:
+    print("Най-голям разход:", max(razhodi))
+</div></div><div>
+<h3>Доразвий програмата</h3><ol class="req"><li>Ако похарченото е повече от сумата, изведи „Внимание: надхвърли бюджета!“.</li><li>Изведи средния разход, закръглен до 2 знака.</li><li>Изведи разходите подредени от най-големия към най-малкия.</li><li>Преброй колко разхода са над 5 лв.</li><li>По желание: питай и за името на всеки разход (напр. „закуска“) и пази имената в отделен списък.</li></ol></div></div>
+  </div>
+</section>
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Изведи всички числа от 1 до 50, които се делят на 7.</p><div class="hint">Подсказка: range + if с %</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+for i in range(1, 51):
+    if i % 7 == 0:
+        print(i)
+</pre></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>Пресметни произведението 1 × 2 × 3 × … × 10 (факториел на 10).</p><div class="hint">Подсказка: натрупване с умножение – започва от 1</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+proizv = 1
+for i in range(1, 11):
+    proizv = proizv * i
+print(proizv)
+</pre></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Даден е списък с имена. Изведи само имената, които започват с „А“.</p><div class="hint">Подсказка: for + if + [0]</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+imena = ["Ана", "Боян", "Асен", "Вера", "Анелия"]
+for ime in imena:
+    if ime[0] == "А":
+        print(ime)
+</pre></div></div></div>
+<div class="task"><div class="num">4</div><div class="b"><p>Програма пита за числа, докато не се въведе отрицателно, и накрая извежда най-голямото въведено.</p><div class="hint">Подсказка: while + сравнение с текущия максимум</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+nai = 0
+n = int(input("Число: "))
+while n &gt;= 0:
+    if n &gt; nai:
+        nai = n
+    n = int(input("Число: "))
+print("Най-голямо:", nai)
+</pre></div></div></div>
+<div class="task"><div class="num">5</div><div class="b"><p>Обърни текст наобратно с for (напр. „кола“ → „алок“).</p><div class="hint">Подсказка: добавяй всяка буква отпред</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+tekst = "кола"
+obraten = ""
+for b in tekst:
+    obraten = b + obraten
+print(obraten)
+</pre></div></div></div>
+<div class="task"><div class="num">6</div><div class="b"><p>Изведи таблицата за умножение от 1 до 5 (всички произведения i × j).</p><div class="hint">Подсказка: цикъл в цикъл</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+for i in range(1, 6):
+    for j in range(1, 6):
+        print(i * j, end="\t")
+    print()
+</pre></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">6 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-21-cikal-for.html"><small>← Урок 21</small>Приложение на циклични конструкции. Цикъл for</a><a class="nx" href="test-python.html"><small>Тест →</small>Тест: Компютърно моделиране с Python</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=26;</script>
+<script src="kmit.js?v=20261210a"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+{
+
+IT.init();MK.init();
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Какво ще изведе: for i in range(3): print(i * 2)?", ["0 2 4 (на отделни редове)", "2 4 6", "0 1 2", "6"], 0, ""], ["Каква е началната стойност на променлива за произведение?", ["0", "1", "10", "все едно"], 1, "С 0 произведението винаги ще е 0."], ["Какво дава \"едно две три\".split()?", ["\"еднодветри\"", "[\"едно\", \"две\", \"три\"]", "3", "грешка"], 1, ""], ["Какво ще изведе: n = 123; print(n % 10)?", ["1", "3", "12", "123"], 1, "Последната цифра."], ["Кой цикъл е по-подходящ за „питай, докато не се въведе 0“?", ["for", "while", "и двата еднакво", "никой"], 1, "Не знаем колко пъти."], ["Какво ще изведе: s = \"\"; for b in \"аб\": s = b + s; print(s)?", ["аб", "ба", "а", "грешка"], 1, ""]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

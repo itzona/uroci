@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 8: Проектиране, създаване и форматиране на електронна таблица – КМИТ, 7 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/7-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="kmit.css?v=20261210a">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s8">
+<script src="../../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/gen7/t08.py – промените се правят там. -->
+
+<header class="hero xl s8">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 8 · Обработка на таблични данни · 7 клас</span>
+      <h1>Проектиране, създаване и форматиране на електронна таблица</h1>
+      <p>Какво е електронна таблица, от какво е изградена, какви данни съхранява и как се проектира и оформя добре изглеждаща таблица.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">📊</div><span class="w" style="left:6%;top:8%">Клетка</span><span class="w" style="left:64%;top:2%">B3</span><span class="w" style="left:74%;top:44%">Ред</span><span class="w" style="left:0;top:58%">Колона</span><span class="w" style="left:56%;top:84%">Лист</span><span class="w" style="left:4%;top:86%">Граници</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#et">Електронна таблица</a><a href="#danni">Типове данни</a><a href="#proekt">Проектиране</a><a href="#format">Форматиране</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="et">
+  <div class="wrap">
+    <h2>Електронна таблица</h2>
+    
+<div class="grid2" style="margin-top:14px"><div>
+<p><b>Електронната таблица (ЕТ)</b> е програма, в която данните се записват в редове и колони, а компютърът сам смята с тях. Най-известни са <b>Microsoft Excel</b>, <b>LibreOffice Calc</b> (безплатна) и <b>Google Таблици</b> (работи в браузъра).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Понятие</th><th>Какво е</th></tr></thead><tbody><tr><td><b>Работна книга</b></td><td>файлът на ЕТ (.xlsx в Excel, .ods в Calc); съдържа един или повече листа</td></tr><tr><td><b>Лист</b></td><td>една таблица от книгата; етикетите на листата са долу (Лист1, Лист2…)</td></tr><tr><td><b>Колона</b></td><td>вертикална – означава се с буква: A, B, C … Z, AA, AB…</td></tr><tr><td><b>Ред</b></td><td>хоризонтален – означава се с число: 1, 2, 3…</td></tr><tr><td><b>Клетка</b></td><td>пресечната точка на колона и ред</td></tr><tr><td><b>Адрес на клетка</b></td><td>буквата на колоната + номерът на реда, напр. <b>B3</b></td></tr><tr><td><b>Активна клетка</b></td><td>клетката, в която пишем в момента – има удебелена рамка</td></tr></tbody></table></div>
+</div><div>
+<h3>Прозорецът на програмата</h3>
+<div class="xlwin"><div class="rib"><span>Файл</span><b>Начало</b><span>Вмъкване</span><span>Формули</span><span>Данни</span><span>Изглед</span></div>
+<div class="fbar"><span class="nb">A3</span><span class="fx">Иван</span></div><div style="padding:8px"><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th><th class="cl">C</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Име</td><td>Клас</td><td>Прочетени книги</td></tr><tr><th class="rn">2</th><td>Мария</td><td>7а</td><td class="n">6</td></tr><tr><th class="rn">3</th><td class="sel">Иван</td><td>7б</td><td class="n">4</td></tr><tr><th class="rn">4</th><td>Елена</td><td>7а</td><td class="n">9</td></tr></tbody></table></div></div><div class="tabs"><span class="on">Лист1</span><span>Лист2</span><span>+</span></div></div>
+<p class="note">Отгоре е <b>лентата с инструменти</b>. Под нея вляво е <b>полето за име</b> – там се вижда адресът на активната клетка (A3), а вдясно е <b>лентата за формули</b> – съдържанието ѝ („Иван“). Долу са <b>етикетите на листата</b>.</p>
+</div></div>
+<h3 style="margin-top:22px">Упражнение: колона, ред, клетка или област?</h3><div id="clsAdr" style="margin-top:14px"></div>
+  </div>
+</section>
+<section class="band alt" id="danni">
+  <div class="wrap">
+    <h2>Типове данни</h2>
+    
+<div class="grid">
+<div class="card fn bl"><h3>Текст</h3><p>Думи, имена, кодове: <code>Мария</code>, <code>7а</code>. По подразбиране се <b>подравнява вляво</b>.</p></div>
+<div class="card fn gr"><h3>Число</h3><p>Цели и дробни числа: <code>25</code>, <code>4,75</code>. Подравняват се <b>вдясно</b>. С тях може да се смята.</p></div>
+<div class="card fn or"><h3>Дата и час</h3><p><code>15.09.2026</code>, <code>08:30</code>. Програмата ги пази като числа, затова може да се смята колко дни има между две дати.</p></div>
+<div class="card fn rd"><h3>Формула</h3><p>Започва със знака <b>=</b>: <code>=B2+C2</code>. В клетката се вижда <b>резултатът</b>, а формулата – в лентата за формули.</p></div>
+</div>
+<div class="tip">Ако число „застане“ вляво, програмата го е приела за текст и няма да смята с него. Причината често е грешен десетичен знак: при български настройки се пише <b>запетая</b> (4,75), а не точка.</div>
+<h3 style="margin-top:22px">Упражнение: какъв е типът на данните?</h3><div id="clsTip" style="margin-top:14px"></div>
+  </div>
+</section>
+<section class="band" id="proekt">
+  <div class="wrap">
+    <h2>Проектиране</h2>
+    
+<p>Преди да пишем, мислим: <b>за какво</b> е таблицата и <b>какво</b> ще съдържа. Добре проектираната таблица се чете лесно и с нея се смята удобно.</p>
+<div class="grid2" style="margin-top:14px"><div>
+<h3>Стъпки при проектиране</h3>
+<ol><li>Определи <b>целта</b> – какво искаме да разберем (напр. кой е събрал най-много хартия).</li><li>Избери <b>колоните</b> – всяка колона е един вид данни (Клас, Килограми, Дата).</li><li>Напиши <b>заглавен ред</b> с кратки и ясни заглавия на колоните.</li><li>Помисли за <b>мерните единици</b> – пиши ги в заглавието (Маса, кг), а в клетките само числото.</li><li>Попълни <b>данните</b> – всеки ред е един запис (един клас, един ученик…).</li><li>Добави <b>заглавие</b> над таблицата и я <b>оформи</b>.</li></ol>
+</div><div>
+<div class="k7box"><div class="k7t">Пример: „Зелено училище“ – събрани отпадъци</div><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th><th class="cl">C</th><th class="cl">D</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Клас</td><td>Класен ръководител</td><td>Хартия, кг</td><td>Пластмаса, кг</td></tr><tr><th class="rn">2</th><td>7а</td><td>Г-жа Петрова</td><td class="n">48,5</td><td class="n">12</td></tr><tr><th class="rn">3</th><td>7б</td><td>Г-н Иванов</td><td class="n">36</td><td class="n">15,5</td></tr><tr><th class="rn">4</th><td>7в</td><td>Г-жа Димова</td><td class="n">52</td><td class="n">9</td></tr></tbody></table></div></div>
+<div class="tip">Едно правило: <b>в една клетка – една стойност</b>. Не пиши „48 кг“ – напиши 48 в клетката, а „кг“ в заглавието. Иначе програмата не може да събере числата.</div>
+</div></div>
+<h3 style="margin-top:22px">Упражнение: подреди стъпките</h3><div id="ordProekt" style="margin-top:14px"></div>
+  </div>
+</section>
+<section class="band alt" id="format">
+  <div class="wrap">
+    <h2>Форматиране</h2>
+    
+<p>Форматирането прави таблицата <b>прегледна</b>. Повечето команди са в раздела <b>Начало</b> (Excel) или в менюто <b>Форматиране → Клетки</b> (Calc). Първо <b>маркираме</b> клетките, после избираме командата.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Какво</th><th>Как се прави</th><th>За какво</th></tr></thead><tbody><tr><td>Шрифт, размер, <b>удебеляване</b>, цвят</td><td>Начало → Шрифт</td><td>открояване на заглавията</td></tr><tr><td>Подравняване</td><td>Начало → Подравняване (вляво, в центъра, вдясно, горе/долу)</td><td>заглавия в центъра, числата вдясно</td></tr><tr><td>Обединяване на клетки</td><td>Начало → <b>Обедини и центрирай</b></td><td>заглавие над цялата таблица</td></tr><tr><td>Пренасяне на текст</td><td>Начало → <b>Пренеси текста</b></td><td>дълъг текст на няколко реда в една клетка</td></tr><tr><td>Ширина на колона, височина на ред</td><td>плъзгане на границата между буквите/числата; двойно щракване – автоматично</td><td>текстът да се вижда целият</td></tr><tr><td>Граници (рамки)</td><td>Начало → <b>Граници</b> → Всички граници</td><td>таблицата се вижда и при печат</td></tr><tr><td>Запълване (цвят на фона)</td><td>Начало → <b>Цвят на запълване</b></td><td>оцветен заглавен ред</td></tr><tr><td>Числов формат</td><td>Начало → Число: брой десетични знаци, валута, процент, дата</td><td>4,5 → 4,50 лв.; 0,25 → 25%</td></tr></tbody></table></div>
+<div class="grid2" style="margin-top:18px"><div>
+<h3>Преди</h3><div class="k7box"><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th><th class="cl">C</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Резултати от бягане 60 м</td><td></td><td></td></tr><tr><th class="rn">2</th><td>Име</td><td>Време</td><td>Дата</td></tr><tr><th class="rn">3</th><td>Мария Иванова</td><td class="n">9,4</td><td>12.10.2026</td></tr><tr><th class="rn">4</th><td>Петър Колев</td><td class="n">8,9</td><td>12.10.2026</td></tr></tbody></table></div></div>
+</div><div>
+<h3>След форматиране</h3><div class="k7box"><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th><th class="cl">C</th></tr></thead><tbody>
+<tr><th class="rn">1</th><td colspan="3" style="text-align:center;font-weight:800;font-size:16px;background:#dcfce7;color:#14532d">Резултати от бягане 60 м</td></tr>
+<tr><th class="rn">2</th><td style="font-weight:700;background:#15803d;color:#fff;text-align:center;border:1px solid #333">Име</td><td style="font-weight:700;background:#15803d;color:#fff;text-align:center;border:1px solid #333">Време, s</td><td style="font-weight:700;background:#15803d;color:#fff;text-align:center;border:1px solid #333">Дата</td></tr>
+<tr><th class="rn">3</th><td style="border:1px solid #333">Мария Иванова</td><td class="n" style="border:1px solid #333">9,40</td><td class="n" style="border:1px solid #333">12.10.2026</td></tr>
+<tr><th class="rn">4</th><td style="border:1px solid #333">Петър Колев</td><td class="n" style="border:1px solid #333">8,90</td><td class="n" style="border:1px solid #333">12.10.2026</td></tr></tbody></table></div></div>
+<p class="note">Заглавието е обединено над A1:C1 и центрирано, заглавният ред е удебелен и оцветен, има граници, времето е с два десетични знака, а мерната единица е в заглавието.</p>
+</div></div>
+<div class="tip">Запазване: <b>Файл → Запиши като</b>. Excel записва във формат <b>.xlsx</b>, Calc – в <b>.ods</b>, но може да запише и .xlsx, за да се отвори в Excel.</div>
+  </div>
+</section>
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Колко клетки има областта от колона A до колона C и от ред 1 до ред 4?</p><div class="hint">Подсказка: колони × редове</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>3 колони × 4 реда = <b>12 клетки</b>. Областта се записва <code>A1:C4</code>.</p></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>Какъв е адресът на клетката в четвъртата колона и седмия ред?</p><div class="hint">Подсказка: четвъртата буква на латиницата</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>D7</b></p></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Мария написала в клетка „12 кг“, но програмата не може да събере тази клетка с другите. Защо и как да поправи?</p><div class="hint">Подсказка: една клетка – една стойност</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>„12 кг“ е <b>текст</b>, защото има букви. В клетката трябва да е само <b>12</b>, а мерната единица да е в заглавието на колоната: „Маса, кг“.</p></div></div></div>
+<div class="task"><div class="num">4</div><div class="b"><p>Проектирай таблица „Моят седмичен режим“: какви колони ще има и какви типове данни ще съдържат?</p><div class="hint">Подсказка: ден, дейност, време…</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Например: <b>Ден</b> (текст), <b>Сън, ч</b> (число), <b>Учене, мин</b> (число), <b>Спорт, мин</b> (число), <b>Време пред екран, мин</b> (число). Всеки ред е един ден от седмицата.</p></div></div></div>
+<div class="task"><div class="num">5</div><div class="b"><p>Как се прави заглавие, което е точно над цялата таблица (колони A–E) и е в средата?</p><div class="hint">Подсказка: обединяване</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Пиши заглавието в <b>A1</b>, маркирай <b>A1:E1</b> и избери <b>Обедини и центрирай</b>.</p></div></div></div>
+<div class="task"><div class="num">6</div><div class="b"><p>В клетка се вижда <code>#####</code>. Какво означава и какво да направиш?</p><div class="hint">Подсказка: ширина на колоната</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Числото (или датата) <b>не се побира</b> в колоната. Разшири колоната – най-бързо с <b>двойно щракване</b> върху дясната граница на буквата на колоната.</p></div></div></div>
+<div class="task"><div class="num">7</div><div class="b"><p>Създай в програма за ЕТ таблицата от примера „Зелено училище“ с поне 5 класа. Направи заглавие над таблицата, оцвети заглавния ред, сложи всички граници и покажи масата с един десетичен знак.</p><div class="hint">Подсказка: Обедини и центрирай · Граници · Число</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Проверка: заглавието е обединено над всички колони, заглавният ред се откроява, всички клетки имат рамки, числата са подравнени вдясно и всички са с един знак след запетаята (48,5; 36,0; 52,0).</p></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">8 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><span></span><a class="nx" href="urok-09-kletki-i-oblasti.html"><small>Урок 9 →</small>Основни операции с клетки и области в електронна таблица</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=11;</script>
+<script src="kmit.js?v=20261210a"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+{
+IT.classify("clsAdr",{cats:["Колона","Ред","Клетка (адрес)","Област"],items:[["B",0,"Буква – колона."],["AA",0,"След Z идват AA, AB…"],["12",1,"Число – ред."],["1",1,"Първият ред."],["C7",2,"Буква + число = адрес на клетка."],["A1",2,"Първата клетка на листа."],["B2:D5",3,"Двоеточието означава „от … до …“ – правоъгълна област."],["A1:A10",3,"Област от една колона."]]});
+IT.classify("clsTip",{cats:["Текст","Число","Дата","Формула"],items:[["Пловдив",0,""],["7б",0,"Има буква – текст."],["128",1,""],["4,75",1,"Дробно число със запетая."],["03.03.2026",2,""],["=B2*2",3,"Започва с =."],["=СУМА(A1:A5)",3,""],["12 кг",0,"Има букви – програмата го приема за текст."]]});
+IT.order("ordProekt",{items:["Определям целта на таблицата","Избирам какви колони ще има","Пиша заглавния ред","Попълвам данните ред по ред","Добавям заглавие и оформям таблицата"],ok:"Първо мислим, после пишем, накрая оформяме."});
+IT.init();MK.init();
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Как се означават колоните в електронната таблица?", ["с числа", "с букви", "с цветове", "с имена на месеци"], 1, "Колоните са A, B, C…, а редовете – 1, 2, 3…"], ["Кой е адресът на клетката в колона C и ред 5?", ["5C", "C5", "C-5", "5:C"], 1, "Първо е буквата на колоната, после номерът на реда."], ["Как се нарича файлът на електронната таблица?", ["лист", "работна книга", "клетка", "документ с таблица"], 1, "Работната книга съдържа един или повече листа."], ["С какъв знак започва всяка формула?", ["+", "=", "*", "#"], 1, "Формулата започва със знака равно."], ["Как по подразбиране се подравнява число в клетка?", ["вляво", "вдясно", "в центъра", "не се подравнява"], 1, "Числата са вдясно, текстът – вляво."], ["Коя команда прави една клетка от няколко съседни и центрира текста?", ["Пренеси текста", "Обедини и центрирай", "Граници", "Запълване"], 1, "Обедини и центрирай – за заглавия над таблицата."], ["Какво означава #### в клетка?", ["грешна формула", "числото не се побира в колоната", "клетката е празна", "текстът е заключен"], 1, "Колоната е тясна – трябва да се разшири."], ["Къде е правилно да се напише мерната единица „кг“?", ["във всяка клетка след числото", "в заглавието на колоната", "в името на файла", "никъде"], 1, "Така в клетките остават само числа и с тях може да се смята."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

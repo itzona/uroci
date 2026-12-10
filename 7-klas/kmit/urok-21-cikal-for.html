@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 21: Приложение на циклични конструкции. Цикъл for – КМИТ, 7 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/7-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="kmit.css?v=20261210a">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s15">
+<script src="../../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/gen7/p21.py – промените се правят там. -->
+
+<header class="hero xl s15">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 21 · Компютърно моделиране с Python · 7 клас</span>
+      <h1>Приложение на циклични конструкции. Цикъл for</h1>
+      <p>Цикълът for обхожда поредица: числа от range(), елементите на списък или буквите на текст. Сборове, броене, таблица за умножение.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🔂</div><span class="w" style="left:6%;top:8%">for</span><span class="w" style="left:64%;top:2%">range()</span><span class="w" style="left:74%;top:44%">in</span><span class="w" style="left:0;top:58%">1, 2, 3…</span><span class="w" style="left:56%;top:84%">сбор</span><span class="w" style="left:4%;top:86%">списък</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#for">Цикъл for и range()</a><a href="#spisaci">for по списък и текст</a><a href="#sborove">Сбор и броене</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="for">
+  <div class="wrap">
+    <h2>Цикъл for и range()</h2>
+    
+<div class="grid2" style="margin-top:14px"><div>
+<p><code>for</code> повтаря тялото <b>за всеки елемент</b> от поредица. Когато знаем колко пъти да повторим, ползваме <code>range()</code> – той дава поредица от числа.</p>
+<pre class="pyc" data-title="Повтори 5 пъти">
+for i in range(5):
+    print("Здравей!", i)
+</pre><ol class="lx"><li data-l="1"><code>i</code> взима последователно стойностите 0, 1, 2, 3, 4.</li><li data-l="2">Тялото се изпълнява 5 пъти.</li></ol><div class="scroll"><table class="stack"><thead><tr><th>Запис</th><th>Числа</th><th>Обяснение</th></tr></thead><tbody><tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td><td>от 0 до 5, без 5</td></tr><tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td><td>от 1 до 6, без 6</td></tr><tr><td><code>range(2, 11, 2)</code></td><td>2, 4, 6, 8, 10</td><td>стъпка 2</td></tr><tr><td><code>range(10, 0, -3)</code></td><td>10, 7, 4, 1</td><td>отрицателна стъпка – назад</td></tr></tbody></table></div><div class="tip">Крайното число в range() <b>никога не се включва</b>.</div>
+</div><div><div class="py" data-title="Какви числа дава range()?" data-out="[0, 1, 2, 3, 4]
+[1, 2, 3, 4, 5]
+[2, 4, 6, 8, 10]
+[10, 7, 4, 1]">
+print(list(range(5)))
+print(list(range(1, 6)))
+print(list(range(2, 11, 2)))
+print(list(range(10, 0, -3)))
+</div></div></div>
+<h3 style="margin-top:22px">Проследи стъпка по стъпка</h3><div id="tr" style="margin-top:14px"></div>
+  </div>
+</section>
+<section class="band alt" id="spisaci">
+  <div class="wrap">
+    <h2>for по списък и текст</h2>
+    
+<div class="grid2" style="margin-top:14px"><div>
+<p><code>for</code> може да обхожда директно <b>елементите на списък</b> или <b>буквите на текст</b> – без индекси.</p>
+<div class="py" data-title="По списък и по текст" data-out="Обичам ябълка
+Обичам круша
+Обичам банан
+P y t h o n">
+plodove = ["ябълка", "круша", "банан"]
+for plod in plodove:
+    print("Обичам", plod)
+for bukva in "Python":
+    print(bukva, end=" ")
+</div><p class="note"><code>print(…, end=" ")</code> не минава на нов ред, а слага интервал.</p>
+</div><div>
+<div class="scroll"><table class="stack"><thead><tr><th>while</th><th>for</th></tr></thead><tbody><tr><td>повтаря, докато условие е вярно</td><td>повтаря за всеки елемент от поредица</td></tr><tr><td>брой повторения – неизвестен предварително</td><td>брой повторения – известен</td></tr><tr><td>броячът се променя ръчно (i = i + 1)</td><td>променливата се сменя сама</td></tr><tr><td>пример: до въвеждане на вярна парола</td><td>пример: 10 пъти, за всеки ученик от списъка</td></tr></tbody></table></div></div></div>
+  </div>
+</section>
+<section class="band" id="sborove">
+  <div class="wrap">
+    <h2>Сбор и броене</h2>
+    
+<div class="grid2" style="margin-top:14px"><div>
+<p>Най-честите задачи с цикли: <b>сбор</b> (натрупваща променлива, започва от 0) и <b>броене</b> на елементите, които отговарят на условие (брояч + if).</p>
+<div class="py" data-title="Анализ на оценки" data-out="Сбор: 35
+Среден успех: 5.0
+Шестици: 3">
+ocenki = [5, 6, 3, 6, 4, 6, 5]
+sbor = 0
+shestici = 0
+for o in ocenki:
+    sbor = sbor + o
+    if o == 6:
+        shestici = shestici + 1
+print("Сбор:", sbor)
+print("Среден успех:", round(sbor / len(ocenki), 2))
+print("Шестици:", shestici)
+</div>
+</div><div><h3>Таблица за умножение</h3><div class="py" data-title="Смени n" data-out="7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70">
+n = 7
+for i in range(1, 11):
+    print(n, "x", i, "=", n * i)
+</div>
+<h3>Упражнение: подреди програмата</h3><p>Програмата трябва да изведе сбора на четните числа от 1 до 20.</p><div id="ord" style=""></div></div></div>
+  </div>
+</section>
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Какви числа дава <code>range(3, 8)</code>?</p><div class="hint">Подсказка: без крайното</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>3, 4, 5, 6, 7</b>.</p></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>С for изведи 5 пъти „Обичам Python!“.</p><div class="hint">Подсказка: range(5)</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+for i in range(5):
+    print("Обичам Python!")
+</pre></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Изведи нечетните числа от 1 до 19.</p><div class="hint">Подсказка: стъпка 2</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+for i in range(1, 20, 2):
+    print(i)
+</pre></div></div></div>
+<div class="task"><div class="num">4</div><div class="b"><p>Пресметни сбора 1 + 2 + … + 50 с for.</p><div class="hint">Подсказка: натрупване</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+sbor = 0
+for i in range(1, 51):
+    sbor = sbor + i
+print(sbor)
+</pre></div></div></div>
+<div class="task"><div class="num">5</div><div class="b"><p>Имаш списък с температури. Преброй колко дни са били под 0 °C: <code>[3, -2, 0, -5, 4, -1, 2]</code>.</p><div class="hint">Подсказка: брояч + if</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+temp = [3, -2, 0, -5, 4, -1, 2]
+broi = 0
+for t in temp:
+    if t &lt; 0:
+        broi = broi + 1
+print("Дни под нулата:", broi)
+</pre></div></div></div>
+<div class="task"><div class="num">6</div><div class="b"><p>Пита се за дума; програмата брои колко пъти в нея се среща буквата „а“.</p><div class="hint">Подсказка: for по текст</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+dyma = input("Дума: ")
+broi = 0
+for b in dyma:
+    if b == "а":
+        broi = broi + 1
+print(broi)
+</pre></div></div></div>
+<div class="task"><div class="num">7</div><div class="b"><p>Нарисувай с for „стълбичка“ от звездички с 5 стъпала (1, 2, … 5 звездички).</p><div class="hint">Подсказка: "*" * i</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+for i in range(1, 6):
+    print("*" * i)
+</pre></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">8 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-20-cikal-while.html"><small>← Урок 20</small>Приложение на циклични конструкции. Цикъл while</a><a class="nx" href="urok-22-cikli-uprazhnenie.html"><small>Урок 22 →</small>Приложение на циклични конструкции (упражнение)</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=25;</script>
+<script src="kmit.js?v=20261210a"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+{
+IT.trace("tr",{title:"Сбор от 1 до 4",code:["sbor = 0","for i in range(1, 5):","    sbor = sbor + i","print(sbor)"],steps:[
+ {l:1,v:{sbor:0}},{l:2,v:{sbor:0,i:1},t:"i = 1"},{l:3,v:{sbor:1,i:1}},{l:2,v:{sbor:1,i:2},t:"i = 2"},{l:3,v:{sbor:3,i:2}},
+ {l:2,v:{sbor:3,i:3},t:"i = 3"},{l:3,v:{sbor:6,i:3}},{l:2,v:{sbor:6,i:4},t:"i = 4"},{l:3,v:{sbor:10,i:4}},{l:4,v:{sbor:10,i:4},o:"10",t:"range свърши"}]});
+IT.order("ord",{items:["sbor = 0","for i in range(1, 21):","    if i % 2 == 0:","        sbor = sbor + i","print(sbor)"],ok:"Сборът е 110."});
+IT.init();MK.init();
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Какви числа дава range(4)?", ["1, 2, 3, 4", "0, 1, 2, 3", "0, 1, 2, 3, 4", "4"], 1, ""], ["Какви числа дава range(2, 6)?", ["2, 3, 4, 5", "2, 3, 4, 5, 6", "3, 4, 5", "2, 6"], 0, ""], ["Какви числа дава range(0, 10, 5)?", ["0, 5, 10", "0, 5", "5, 10", "0, 10"], 1, "10 не се включва."], ["Колко пъти ще се изпълни тялото на for i in range(1, 11)?", ["11", "10", "9", "1"], 1, ""], ["Какво ще изведе: for b in \"ок\": print(b)?", ["ок", "о и к на отделни редове", "грешка", "2"], 1, ""], ["Какво ще изведе: s = 0; for i in range(4): s = s + i; print(s)?", ["10", "6", "4", "3"], 1, "0 + 1 + 2 + 3 = 6."], ["Кога е по-подходящ for, отколкото while?", ["когато не знаем колко пъти", "когато знаем броя повторения или обхождаме списък", "никога", "само за текст"], 1, ""], ["С каква стойност започва натрупващата променлива за сбор?", ["1", "0", "-1", "все едно"], 1, ""]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

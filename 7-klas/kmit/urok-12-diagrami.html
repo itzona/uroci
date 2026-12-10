@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 12: Основни типове диаграми. Графична интерпретация на данни – КМИТ, 7 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/7-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="kmit.css?v=20261210a">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s8">
+<script src="../../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/gen7/t12.py – промените се правят там. -->
+
+<header class="hero xl s8">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 12 · Обработка на таблични данни · 7 клас</span>
+      <h1>Основни типове диаграми. Графична интерпретация на данни</h1>
+      <p>Колонна, лентова, линейна и кръгова диаграма – коя кога е подходяща, от какво е изградена диаграмата и как се създава, променя и премества в отделен лист.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">📈</div><span class="w" style="left:6%;top:8%">Колонна</span><span class="w" style="left:64%;top:2%">Линейна</span><span class="w" style="left:74%;top:44%">Кръгова</span><span class="w" style="left:0;top:58%">Легенда</span><span class="w" style="left:56%;top:84%">Заглавие</span><span class="w" style="left:4%;top:86%">Ос</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#vidove">Видове диаграми</a><a href="#elementi">Елементи на диаграмата</a><a href="#sazdavane">Създаване</a><a href="#list">Диаграма в отделен лист</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="vidove">
+  <div class="wrap">
+    <h2>Видове диаграми</h2>
+    
+<p><b>Диаграмата</b> показва числата от таблицата като картина. С един поглед се вижда кое е най-голямо, как нещо се променя и каква част от цялото е всяка стойност. Това се нарича <b>графична интерпретация на данни</b>.</p>
+<div class="grid">
+<div class="card fn bl"><h3>Колонна (хистограма)</h3><p>Вертикални стълбове. За <b>сравняване</b> на стойности: оценки, гласове, продажби по месеци.</p></div>
+<div class="card fn gr"><h3>Лентова</h3><p>Хоризонтални ленти. Като колонната, но е удобна при <b>дълги имена</b> и много категории.</p></div>
+<div class="card fn or"><h3>Линейна (графика)</h3><p>Точки, свързани с линия. Показва <b>промяна във времето</b>: температура през деня, ръст по години.</p></div>
+<div class="card fn rd"><h3>Кръгова</h3><p>Кръг, разделен на сектори. Показва <b>части от едно цяло</b> (проценти). Само за <b>един ред</b> данни!</p></div>
+</div>
+<h3 style="margin-top:22px">Едни и същи данни – различни диаграми</h3>
+<p>Анкета в 7а: „Кой е любимият ти спорт?“ (24 ученици). Превключи вида на диаграмата.</p>
+<div class="grid2"><div><div class="k7box"><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Спорт</td><td>Гласове</td></tr><tr><th class="rn">2</th><td>Футбол</td><td class="n">9</td></tr><tr><th class="rn">3</th><td>Баскетбол</td><td class="n">5</td></tr><tr><th class="rn">4</th><td>Волейбол</td><td class="n">4</td></tr><tr><th class="rn">5</th><td>Плуване</td><td class="n">3</td></tr><tr><th class="rn">6</th><td>Тенис</td><td class="n">3</td></tr></tbody></table></div></div></div><div><div id="ch1" style=""></div></div></div>
+  </div>
+</section>
+<section class="band alt" id="elementi">
+  <div class="wrap">
+    <h2>Елементи на диаграмата</h2>
+    
+<div class="grid2" style="margin-top:14px"><div>
+<div class="scroll"><table class="stack"><thead><tr><th>Елемент</th><th>Какво е</th></tr></thead><tbody><tr><td><b>Заглавие</b></td><td>казва какво показва диаграмата</td></tr><tr><td><b>Област на построяване</b></td><td>мястото със стълбовете, линиите или секторите</td></tr><tr><td><b>Оси</b></td><td>хоризонтална ос (категории – месеци, имена) и вертикална ос (стойности – числа)</td></tr><tr><td><b>Мрежови линии</b></td><td>помагат да се отчете стойността</td></tr><tr><td><b>Легенда</b></td><td>обяснява кой цвят какви данни (кой ред) показва</td></tr><tr><td><b>Етикети на данни</b></td><td>числата, изписани направо върху стълбовете или секторите</td></tr><tr><td><b>Ред от данни</b></td><td>една колона (или ред) числа от таблицата – в диаграмата има един цвят</td></tr></tbody></table></div>
+</div><div>
+<p>Диаграма с <b>два реда данни</b>: посещения на училищната библиотека по месеци – момичета и момчета. Легендата показва кой цвят кой е.</p>
+<div id="ch2" style=""></div>
+</div></div>
+<h3 style="margin-top:22px">Линейна диаграма – промяна във времето</h3>
+<div class="grid2"><div><div class="k7box"><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Час</td><td>Температура, °C</td></tr><tr><th class="rn">2</th><td>8:00</td><td class="n">6</td></tr><tr><th class="rn">3</th><td>10:00</td><td class="n">9</td></tr><tr><th class="rn">4</th><td>12:00</td><td class="n">13</td></tr><tr><th class="rn">5</th><td>14:00</td><td class="n">15</td></tr><tr><th class="rn">6</th><td>16:00</td><td class="n">12</td></tr><tr><th class="rn">7</th><td>18:00</td><td class="n">8</td></tr></tbody></table></div></div></div><div><div id="ch3" style=""></div></div></div>
+  </div>
+</section>
+<section class="band" id="sazdavane">
+  <div class="wrap">
+    <h2>Създаване</h2>
+    
+<div class="grid2" style="margin-top:14px"><div>
+<h3>Стъпки в Excel</h3>
+<ol><li>Маркирай данните <b>заедно със заглавията</b> (напр. A1:B6).</li><li><b>Вмъкване → Диаграми</b> → избери вида (Колонна, Линейна, Кръгова…).</li><li>Диаграмата се появява върху листа. Плъзни я на удобно място, промени размера ѝ от ъглите.</li><li>Щракни върху <b>заглавието</b> и напиши свое.</li><li>С бутона <b>+</b> до диаграмата (или <b>Конструктор на диаграми → Добавяне на елемент</b>) добави или махни легенда, етикети на данни, заглавия на осите.</li><li>От <b>Конструктор на диаграми</b> смени стила и цветовете.</li></ol>
+</div><div>
+<h3>В LibreOffice Calc</h3>
+<ol><li>Маркирай данните със заглавията.</li><li><b>Вмъкване → Диаграма</b> – отваря се помощник.</li><li>Избери вида, натисни <b>Напред</b>, провери областта с данни.</li><li>В стъпка „Елементи на диаграмата“ напиши заглавие и избери дали да има легенда.</li><li><b>Готово</b>.</li></ol>
+<div class="tip">Диаграмата е <b>свързана с таблицата</b>: промениш ли число в клетка, диаграмата се променя сама.</div>
+</div></div>
+  </div>
+</section>
+<section class="band alt" id="list">
+  <div class="wrap">
+    <h2>Диаграма в отделен лист</h2>
+    
+<p>Голяма диаграма се вижда и отпечатва по-добре на <b>отделен лист</b>. Има два начина:</p>
+<div class="grid">
+<div class="card fn bl"><h3>Преместване в нов лист (Excel)</h3><ol><li>Щракни диаграмата.</li><li><b>Конструктор на диаграми → Премести диаграмата</b>.</li><li>Избери <b>Нов лист</b> и напиши име, напр. „Диаграма спорт“.</li><li><b>OK</b> – появява се нов етикет на лист само с диаграмата.</li></ol></div>
+<div class="card fn gr"><h3>Копиране в друг лист</h3><ol><li>Щракни диаграмата и натисни <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li><li>Щракни етикета на друг лист (или създай нов с <b>+</b>).</li><li>Щракни клетка и натисни <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li><li>Копието остава свързано с данните от първия лист.</li></ol></div>
+</div>
+<h3 style="margin-top:22px">Упражнение: коя диаграма е подходяща?</h3><div id="cls" style="margin-top:14px"></div>
+  </div>
+</section>
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Каква диаграма ще избереш, за да покажеш как се е променял броят на учениците в училището от 2018 до 2026 г.?</p><div class="hint">Подсказка: промяна във времето</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>Линейна</b> – показва промяна във времето.</p></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>Как се разпределят 100% от времето ти през денонощието (сън, училище, игра…)? Каква диаграма?</p><div class="hint">Подсказка: части от цялото</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>Кръгова</b> – всеки сектор е част от денонощието.</p></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Защо кръговата диаграма не е подходяща за сравняване на оценките на 7а и 7б по 5 предмета?</p><div class="hint">Подсказка: колко реда данни</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Кръговата диаграма показва <b>само един ред данни</b> като части от цяло. Тук имаме два реда (7а и 7б) и искаме сравнение – подходяща е <b>колонна диаграма с два реда</b> (два цвята и легенда).</p></div></div></div>
+<div class="task"><div class="num">4</div><div class="b"><p>Каква е ролята на легендата? Кога може да се махне?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Легендата обяснява кой цвят какъв ред данни е. Ако има <b>само един ред</b> данни (колонна диаграма), заглавието стига и легендата може да се махне.</p></div></div></div>
+<div class="task"><div class="num">5</div><div class="b"><p>Направи в програма за ЕТ таблицата „Любим спорт“ от урока и създай колонна диаграма с заглавие и етикети на данни. После я премести в нов лист с име „Спорт“.</p><div class="hint">Подсказка: Вмъкване → Диаграми · Премести диаграмата</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Проверка: в книгата има лист „Спорт“ само с диаграмата; заглавието е например „Любим спорт в 7а“; над всеки стълб има число; при промяна на число в таблицата стълбът се променя.</p></div></div></div>
+<div class="task"><div class="num">6</div><div class="b"><p>Промени същата диаграма на кръгова. Какъв процент от класа предпочита футбол?</p><div class="hint">Подсказка: 9 от 24</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>9 / 24 = 0,375 → <b>около 38%</b>.</p></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">8 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-11-sortirane-uprazhnenie.html"><small>← Урок 11</small>Сортиране, търсене и замяна на данни (упражнение)</a><a class="nx" href="urok-13-klimatogrma.html"><small>Урок 13 →</small>Създаване на климатограма (упражнение)</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=15;</script>
+<script src="kmit.js?v=20261210a"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+{
+K7.chart("ch1",{title:"Любим спорт в 7а",labels:["Футбол", "Баскетбол", "Волейбол", "Плуване", "Тенис"],series:[{name:"Гласове",data:[9, 5, 4, 3, 3]}],types:["col","bar","line","pie"],notes:{col:"Колонната диаграма е най-добра за сравняване: веднага се вижда, че футболът е най-предпочитан.",bar:"Лентовата е същата, но завъртяна – удобна при дълги имена.",line:"Линейна диаграма тук е <b>неподходяща</b>: спортовете не са подредени във времето, а линията подсказва, че нещо „намалява“.",pie:"Кръговата показва каква част от класа е избрала всеки спорт. 9 от 24 гласа са около 38%."}});
+K7.chart("ch2",{title:"Посещения на библиотеката",labels:["Септ.","Окт.","Ноем.","Дек.","Ян."],series:[{name:"Момичета",data:[34,41,38,25,30]},{name:"Момчета",data:[22,27,31,18,26]}],types:["col","line"]});
+K7.chart("ch3",{title:"Температура през деня",labels:["8:00","10:00","12:00","14:00","16:00","18:00"],series:[{name:"Температура, °C",data:[6,9,13,15,12,8],color:"#DC2626"}],types:["line","col"]});
+IT.classify("cls",{cats:["Колонна","Линейна","Кръгова"],items:[["Брой гласове за всеки кандидат за председател на класа",0,"Сравнение на стойности."],["Средна месечна температура през годината",1,"Промяна във времето."],["Какъв процент от бюджета отива за храна, транспорт и забавления",2,"Части от цяло."],["Височината ти всяка година от 1. до 7. клас",1,"Промяна във времето."],["Събрани килограми хартия от всеки клас",0,"Сравнение."],["Каква част от учениците идват пеша, с автобус и с кола",2,"Части от цяло – 100%."],["Население на петте най-големи града в България",0,"Сравнение."]]});
+IT.init();MK.init();
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Коя диаграма е най-подходяща за промяна на температурата през седмицата?", ["кръгова", "линейна", "лентова", "никоя"], 1, "Линейната показва промяна във времето."], ["Коя диаграма показва части от едно цяло?", ["колонна", "линейна", "кръгова", "лентова"], 2, "Секторите на кръга са части от 100%."], ["Какво е легенда?", ["заглавието на диаграмата", "обяснение кой цвят какви данни показва", "вертикалната ос", "числата върху стълбовете"], 1, ""], ["Какво трябва да маркираш, преди да вмъкнеш диаграма?", ["само числата", "данните заедно със заглавията", "цялия лист", "нищо"], 1, "Заглавията стават надписи на осите и легендата."], ["Какво става с диаграмата, ако промениш число в таблицата?", ["нищо", "променя се сама", "изтрива се", "трябва да се направи наново"], 1, "Диаграмата е свързана с данните."], ["В кой раздел на лентата (Excel) е командата за вмъкване на диаграма?", ["Начало", "Вмъкване", "Формули", "Изглед"], 1, ""], ["Как се премества диаграма в отделен лист в Excel?", ["Файл → Запиши", "Конструктор на диаграми → Премести диаграмата → Нов лист", "Начало → Изрежи", "не може"], 1, ""], ["Лентовата диаграма е удобна, когато:", ["имаме части от цяло", "имената на категориите са дълги", "данните са по часове", "има само едно число"], 1, "Хоризонталните ленти оставят място за дългите надписи."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

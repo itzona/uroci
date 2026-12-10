@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 19: Основни типове данни. Списък – КМИТ, 7 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/7-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="kmit.css?v=20261210a">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s15">
+<script src="../../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/gen7/p19.py – промените се правят там. -->
+
+<header class="hero xl s15">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 19 · Компютърно моделиране с Python · 7 клас</span>
+      <h1>Основни типове данни. Списък</h1>
+      <p>Списъкът пази много стойности в една променлива. Номера (индекси), добавяне и премахване, сбор, най-голямо и най-малко, подреждане и проверка дали нещо е в списъка.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">📋</div><span class="w" style="left:6%;top:8%">[ ]</span><span class="w" style="left:64%;top:2%">list</span><span class="w" style="left:74%;top:44%">append()</span><span class="w" style="left:0;top:58%">len()</span><span class="w" style="left:56%;top:84%">sum()</span><span class="w" style="left:4%;top:86%">sorted()</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#spisak">Какво е списък</a><a href="#promeni">Добавяне и премахване</a><a href="#funkcii">Сбор, максимум, подреждане</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="spisak">
+  <div class="wrap">
+    <h2>Какво е списък</h2>
+    
+<div class="grid2" style="margin-top:14px"><div>
+<p><b>Списъкът</b> (<code>list</code>) е подредена поредица от стойности в една променлива. Пише се в <b>квадратни скоби</b>, стойностите (<b>елементите</b>) са разделени със запетая:</p>
+<div class="fx"><code>ocenki = [5, 6, 4, 6, 5]</code></div><div class="fx"><code>priateli = ["Ана", "Боян", "Вера"]</code></div>
+<p>Всеки елемент има <b>номер (индекс)</b>. Номерата започват от <b>0</b>! Отрицателните номера броят от края: <code>[-1]</code> е последният.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>индекс</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>елемент</td><td>5</td><td>6</td><td>4</td><td>6</td><td>5</td></tr><tr><td>отзад</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr></tbody></table></div>
+</div><div><pre class="pyc" data-title="Индекси">
+ocenki = [5, 6, 4, 6, 5]
+print(ocenki)
+print(ocenki[0])
+print(ocenki[-1])
+print(len(ocenki))
+ocenki[2] = 5
+print(ocenki)
+</pre><ol class="lx"><li data-l="1">Списък с 5 оценки.</li><li data-l="3"><code>[0]</code> – първият елемент: 5.</li><li data-l="4"><code>[-1]</code> – последният: 5.</li><li data-l="5"><code>len()</code> – брой елементи: 5.</li><li data-l="6">Елементът с индекс 2 (4) става 5.</li></ol></div></div>
+  </div>
+</section>
+<section class="band alt" id="promeni">
+  <div class="wrap">
+    <h2>Добавяне и премахване</h2>
+    
+<div class="grid2" style="margin-top:14px"><div>
+<div class="scroll"><table class="stack"><thead><tr><th>Действие</th><th>Пример</th><th>Какво прави</th></tr></thead><tbody><tr><td><code>append(x)</code></td><td><code>l.append(7)</code></td><td>добавя x в <b>края</b></td></tr><tr><td><code>insert(i, x)</code></td><td><code>l.insert(0, 7)</code></td><td>вмъква x на място i</td></tr><tr><td><code>remove(x)</code></td><td><code>l.remove(7)</code></td><td>премахва първото x</td></tr><tr><td><code>pop()</code></td><td><code>l.pop()</code></td><td>премахва и връща последния елемент</td></tr><tr><td><code>x in l</code></td><td><code>7 in l</code></td><td>True, ако x е в списъка</td></tr></tbody></table></div>
+</div><div><div class="py" data-title="Списък за пазаруване" data-out="[&#x27;яйца&#x27;, &#x27;хляб&#x27;, &#x27;мляко&#x27;, &#x27;ябълки&#x27;]
+[&#x27;яйца&#x27;, &#x27;хляб&#x27;, &#x27;ябълки&#x27;]
+True
+False">
+pazarski = ["хляб", "мляко"]
+pazarski.append("ябълки")
+pazarski.insert(0, "яйца")
+print(pazarski)
+pazarski.remove("мляко")
+print(pazarski)
+print("хляб" in pazarski)
+print("сирене" in pazarski)
+</div></div></div>
+  </div>
+</section>
+<section class="band" id="funkcii">
+  <div class="wrap">
+    <h2>Сбор, максимум, подреждане</h2>
+    
+<div class="grid2" style="margin-top:14px"><div>
+<div class="scroll"><table class="stack"><thead><tr><th>Функция</th><th>Дава</th></tr></thead><tbody><tr><td><code>sum(l)</code></td><td>сбора на числата</td></tr><tr><td><code>max(l)</code>, <code>min(l)</code></td><td>най-голямото, най-малкото</td></tr><tr><td><code>len(l)</code></td><td>броя на елементите</td></tr><tr><td><code>sorted(l)</code></td><td>нов, подреден списък (възходящо)</td></tr><tr><td><code>sorted(l, reverse=True)</code></td><td>подреден низходящо</td></tr><tr><td><code>l[1:4]</code></td><td>част от списъка – елементите с индекси 1, 2, 3</td></tr><tr><td><code>l.count(x)</code></td><td>колко пъти се среща x</td></tr></tbody></table></div><div class="tip">Средно аритметично: <code>sum(l) / len(l)</code> – също като AVERAGE в електронните таблици.</div>
+</div><div><div class="py" data-title="Температури за седмицата" data-out="Най-висока: 21
+Най-ниска: 9
+Сбор: 106
+Средна: 15.1
+Подредени: [9, 12, 14, 15, 17, 18, 21]
+Първите три: [12, 15, 9]">
+temp = [12, 15, 9, 18, 21, 17, 14]
+print("Най-висока:", max(temp))
+print("Най-ниска:", min(temp))
+print("Сбор:", sum(temp))
+print("Средна:", round(sum(temp) / len(temp), 1))
+print("Подредени:", sorted(temp))
+print("Първите три:", temp[0:3])
+</div></div></div>
+<h3 style="margin-top:22px">Упражнение: какво ще изведе? (l = [3, 8, 1, 8])</h3><div id="cls" style="margin-top:14px"></div>
+  </div>
+</section>
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Създай списък с 5 любими храни и изведи първата и последната.</p><div class="hint">Подсказка: [0] и [-1]</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+hrani = ["пица", "баница", "паста", "сладолед", "ябълки"]
+print(hrani[0])
+print(hrani[-1])
+</pre></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>Какво ще изведе <code>print([4, 7, 2][1])</code>?</p><div class="hint">Подсказка: индексите започват от 0</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>7</b>.</p></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Имаш списък с оценки <code>[6, 5, 4, 6, 3, 5]</code>. Изведи средния успех с 2 знака и броя на шестиците.</p><div class="hint">Подсказка: sum/len, count</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+ocenki = [6, 5, 4, 6, 3, 5]
+print(round(sum(ocenki) / len(ocenki), 2))
+print(ocenki.count(6))
+</pre></div></div></div>
+<div class="task"><div class="num">4</div><div class="b"><p>Добави в списъка <code>klas = ["Ана", "Боян"]</code> имената „Вера“ (в края) и „Асен“ (в началото). Изведи списъка подреден по азбучен ред.</p><div class="hint">Подсказка: append, insert, sorted</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+klas = ["Ана", "Боян"]
+klas.append("Вера")
+klas.insert(0, "Асен")
+print(sorted(klas))
+</pre></div></div></div>
+<div class="task"><div class="num">5</div><div class="b"><p>Напиши програма, която пита за име и казва дали е в списъка на поканените на рожден ден.</p><div class="hint">Подсказка: in</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+pokaneni = ["Ана", "Боян", "Вера", "Гошо"]
+ime = input("Име: ")
+if ime in pokaneni:
+    print("Поканен си!")
+else:
+    print("Няма те в списъка.")
+</pre></div></div></div>
+<div class="task"><div class="num">6</div><div class="b"><p>Подреди височините <code>[152, 160, 148, 171, 158]</code> от най-високия към най-ниския.</p><div class="hint">Подсказка: reverse=True</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+vis = [152, 160, 148, 171, 158]
+print(sorted(vis, reverse=True))
+</pre></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">8 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-18-bulevi.html"><small>← Урок 18</small>Основни типове данни. Булеви</a><a class="nx" href="urok-20-cikal-while.html"><small>Урок 20 →</small>Приложение на циклични конструкции. Цикъл while</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=23;</script>
+<script src="kmit.js?v=20261210a"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+{
+IT.classify("cls",{cats:["8","1","4","20","3"],items:[["l[1]",0,"Индекс 1 е второто число."],["max(l)",0,""],["min(l)",1,""],["l[2]",1,""],["len(l)",2,"Четири елемента."],["sum(l)",3,"3 + 8 + 1 + 8."],["l[0]",4,""],["l[-1]",0,"Последният."],["sorted(l)[0]",1,"Най-малкото след подреждане."]]});
+IT.init();MK.init();
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["С какви скоби се записва списък?", ["( )", "[ ]", "{ }", "&lt; &gt;"], 1, ""], ["Какъв е индексът на първия елемент?", ["1", "0", "-1", "зависи от списъка"], 1, ""], ["l = [10, 20, 30]. Какво е l[-1]?", ["10", "30", "-1", "грешка"], 1, "-1 е последният елемент."], ["Какво дава len([3, 5, 7, 9])?", ["9", "4", "24", "3"], 1, ""], ["Как добавяш 8 в края на списъка l?", ["l.add(8)", "l.append(8)", "l + 8", "append(l, 8)"], 1, ""], ["Какво дава sum([2, 4, 6])?", ["6", "12", "3", "246"], 1, ""], ["Какво дава sorted([3, 1, 2])?", ["[3, 1, 2]", "[1, 2, 3]", "[3, 2, 1]", "6"], 1, ""], ["Какво дава \"Ана\" in [\"Ана\", \"Боян\"]?", ["True", "False", "0", "грешка"], 0, ""]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

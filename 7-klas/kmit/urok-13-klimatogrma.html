@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 13: Създаване на климатограма (упражнение) – КМИТ, 7 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/7-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="kmit.css?v=20261210a">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s8">
+<script src="../../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/gen7/t13.py – промените се правят там. -->
+
+<header class="hero xl s8">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 13 · Обработка на таблични данни · 7 клас</span>
+      <h1>Създаване на климатограма (упражнение)</h1>
+      <p>Упражнение: по данни за температурата и валежите строим климатограма – комбинирана диаграма с колони, линия и две вертикални оси – и я разчитаме.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🌦️</div><span class="w" style="left:6%;top:8%">°C</span><span class="w" style="left:64%;top:2%">мм</span><span class="w" style="left:74%;top:44%">Валежи</span><span class="w" style="left:0;top:58%">Температура</span><span class="w" style="left:56%;top:84%">Втора ос</span><span class="w" style="left:4%;top:86%">Комбинирана</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#kakvo">Какво е климатограма</a><a href="#stapki">Построяване</a><a href="#analiz">Разчитане и изчисления</a><a href="#varna">Самостоятелна работа</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="kakvo">
+  <div class="wrap">
+    <h2>Какво е климатограма</h2>
+    
+<div class="grid2" style="margin-top:14px"><div>
+<p><b>Климатограмата</b> показва климата на едно място през годината. Познаваш я от уроците по география. Тя е <b>комбинирана диаграма</b>:</p>
+<ul><li><b>валежите</b> (в милиметри, мм) – като <b>сини колони</b>, отчитат се по <b>дясната</b> ос;</li><li><b>средната месечна температура</b> (в °C) – като <b>червена линия</b>, отчита се по <b>лявата</b> ос;</li><li>по хоризонталната ос са <b>месеците</b>.</li></ul>
+<div class="tip">Защо две оси? Температурите са от −1 до 21, а валежите – до 75. Ако са на една ос, линията ще бъде „смачкана“ долу. Втората (вторична) ос дава на всеки ред от данни собствена скала.</div>
+<p class="note">Данните в урока са приблизителни средни месечни стойности, подходящи за упражнение.</p>
+</div><div><div id="cl1" style=""></div></div></div>
+  </div>
+</section>
+<section class="band alt" id="stapki">
+  <div class="wrap">
+    <h2>Построяване</h2>
+    
+<div class="grid2" style="margin-top:14px"><div>
+<h3>1. Таблицата</h3>
+<p><a class="btn" href="files/klimatogrma-sofia.xlsx" download>Изтегли файла klimatogrma-sofia.xlsx</a></p>
+<div class="k7box"><div class="k7t">София</div><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th><th class="cl">C</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Месец</td><td>Температура, °C</td><td>Валежи, мм</td></tr><tr><th class="rn">2</th><td>Януари</td><td class="n">-1</td><td class="n">33</td></tr><tr><th class="rn">3</th><td>Февруари</td><td class="n">1</td><td class="n">35</td></tr><tr><th class="rn">4</th><td>Март</td><td class="n">5</td><td class="n">38</td></tr><tr><th class="rn">5</th><td>Април</td><td class="n">10,5</td><td class="n">52</td></tr><tr><th class="rn">6</th><td>Май</td><td class="n">15</td><td class="n">68</td></tr><tr><th class="rn">7</th><td>Юни</td><td class="n">18,5</td><td class="n">75</td></tr><tr><th class="rn">8</th><td>Юли</td><td class="n">21</td><td class="n">63</td></tr><tr><th class="rn">9</th><td>Август</td><td class="n">20,5</td><td class="n">53</td></tr><tr><th class="rn">10</th><td>Септември</td><td class="n">16,5</td><td class="n">40</td></tr><tr><th class="rn">11</th><td>Октомври</td><td class="n">11</td><td class="n">39</td></tr><tr><th class="rn">12</th><td>Ноември</td><td class="n">5,5</td><td class="n">44</td></tr><tr><th class="rn">13</th><td>Декември</td><td class="n">0,5</td><td class="n">40</td></tr></tbody></table></div></div>
+</div><div>
+<h3>2. Диаграмата в Excel</h3>
+<ol><li>Маркирай <b>A1:C13</b> (със заглавията).</li><li><b>Вмъкване → Препоръчани диаграми → Всички диаграми → Комбинирана</b>.</li><li>За „Валежи, мм“ избери <b>Колонна групирана</b> и сложи отметка <b>Вторична ос</b>.</li><li>За „Температура, °C“ избери <b>Линия с маркери</b>.</li><li><b>OK</b>. Напиши заглавие: „Климатограма на София“.</li><li><b>Добавяне на елемент → Заглавия на осите</b>: лява – °C, дясна – мм.</li><li>Оцвети колоните в синьо, а линията – в червено (десен бутон върху реда → <b>Форматиране на ред от данни</b>).</li></ol>
+<h3>В LibreOffice Calc</h3>
+<ol><li>Маркирай A1:C13 → <b>Вмъкване → Диаграма</b>.</li><li>Вид: <b>Колона и линия</b>, брой линии: <b>1</b>. Готово.</li><li>Двойно щракване върху колоните → <b>Форматиране на редове от данни → Опции → Вторична ос Y</b>.</li></ol>
+<div class="tip">Ако линията е на мястото на колоните (температурата е колони), смени вида на всеки ред от данни: десен бутон → <b>Промяна на типа диаграма на реда</b>.</div>
+</div></div>
+  </div>
+</section>
+<section class="band" id="analiz">
+  <div class="wrap">
+    <h2>Разчитане и изчисления</h2>
+    
+<p>Климатограмата се <b>разчита</b>: кой месец е най-топъл, кога вали най-много. Някои стойности се пресмятат с формули. Напиши формулите за данните на София.</p>
+<div id="frm" style="margin-top:14px"></div>
+<div class="tip"><b>Годишна амплитуда</b> на температурата = най-високата средна месечна температура − най-ниската. Колкото по-голяма е, толкова по-континентален е климатът.</div>
+  </div>
+</section>
+<section class="band alt" id="varna">
+  <div class="wrap">
+    <h2>Самостоятелна работа</h2>
+    
+<div class="goal"><h3>Климатограма на Варна</h3><p>Построй климатограма на Варна по данните отдолу и я сравни с тази на София.</p><div class="time"><span>1 учебен час</span><span>индивидуално</span><span>файл .xlsx</span></div></div>
+<div class="grid2" style="margin-top:22px"><div>
+<p><a class="btn" href="files/klimatogrma-varna.xlsx" download>Изтегли файла klimatogrma-varna.xlsx</a></p>
+<div class="k7box"><div class="k7t">Варна</div><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th><th class="cl">C</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Месец</td><td>Температура, °C</td><td>Валежи, мм</td></tr><tr><th class="rn">2</th><td>Януари</td><td class="n">2</td><td class="n">36</td></tr><tr><th class="rn">3</th><td>Февруари</td><td class="n">3</td><td class="n">33</td></tr><tr><th class="rn">4</th><td>Март</td><td class="n">6</td><td class="n">31</td></tr><tr><th class="rn">5</th><td>Април</td><td class="n">11</td><td class="n">33</td></tr><tr><th class="rn">6</th><td>Май</td><td class="n">16</td><td class="n">39</td></tr><tr><th class="rn">7</th><td>Юни</td><td class="n">21</td><td class="n">50</td></tr><tr><th class="rn">8</th><td>Юли</td><td class="n">23,5</td><td class="n">46</td></tr><tr><th class="rn">9</th><td>Август</td><td class="n">23,5</td><td class="n">38</td></tr><tr><th class="rn">10</th><td>Септември</td><td class="n">19,5</td><td class="n">37</td></tr><tr><th class="rn">11</th><td>Октомври</td><td class="n">14,5</td><td class="n">51</td></tr><tr><th class="rn">12</th><td>Ноември</td><td class="n">9</td><td class="n">47</td></tr><tr><th class="rn">13</th><td>Декември</td><td class="n">4</td><td class="n">50</td></tr></tbody></table></div></div>
+</div><div>
+<h3>Изисквания</h3>
+<ol class="req"><li>Таблица с месеците, температурата и валежите; заглавен ред – удебелен и оцветен.</li><li>Комбинирана диаграма: валежи – сини колони на вторичната ос, температура – червена линия.</li><li>Заглавие „Климатограма на Варна“ и заглавия на осите (°C и мм).</li><li>Под таблицата: средногодишна температура, годишна сума на валежите и годишна амплитуда – с формули.</li><li>Премести диаграмата в отделен лист „Варна“.</li><li>Отговори писмено: къде зимата е по-мека? Къде лятото е по-дъждовно?</li></ol>
+<p style="margin-top:14px"><b>Така трябва да изглежда:</b></p><div id="cl2" style=""></div>
+</div></div>
+  </div>
+</section>
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Кой е най-топлият и кой – най-студеният месец в София? Колко е годишната амплитуда?</p><div class="hint">Подсказка: MAX и MIN на колона B</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Най-топъл – <b>юли</b> (21 °C), най-студен – <b>януари</b> (−1 °C). Амплитуда: <code>=MAX(B2:B13)-MIN(B2:B13)</code> = 21 − (−1) = <b>22 °C</b>.</p></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>През кой месец в София вали най-много? А във Варна?</p><div class="hint">Подсказка: най-високата колона</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>София – <b>юни</b> (75 мм). Варна – <b>октомври</b> (51 мм), почти колкото юни и декември (по 50 мм).</p></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Пресметни годишната сума на валежите за Варна.</p><div class="hint">Подсказка: SUM</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><code>=SUM(C2:C13)</code> = <b>491 мм</b> (в София – 580 мм).</p></div></div></div>
+<div class="task"><div class="num">4</div><div class="b"><p>Къде зимата е по-мека – в София или във Варна? Защо според теб?</p><div class="hint">Подсказка: сравни януари</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Във <b>Варна</b> – средната температура през януари е +2 °C срещу −1 °C в София. Черно море смекчава зимата, а София е в котловина, на около 550 м надморска височина.</p></div></div></div>
+<div class="task"><div class="num">5</div><div class="b"><p>Колко е годишната амплитуда във Варна? Сравни я със София.</p><div class="hint">Подсказка: MAX − MIN</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>23,5 − 2 = <b>21,5 °C</b>, малко по-малка от тази на София (22 °C) – морето смекчава разликите между зимата и лятото.</p></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">6 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-12-diagrami.html"><small>← Урок 12</small>Основни типове диаграми. Графична интерпретация на данни</a><a class="nx" href="urok-14-tablichni-danni-uprazhnenie.html"><small>Урок 14 →</small>Обработка на таблични данни (упражнение)</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=16;</script>
+<script src="kmit.js?v=20261210a"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+{
+K7.climate("cl1",{title:"Климатограма на София",months:["Яну", "Фев", "Мар", "Апр", "Май", "Юни", "Юли", "Авг", "Сеп", "Окт", "Ное", "Дек"],t:[-1, 1, 5, 10.5, 15, 18.5, 21, 20.5, 16.5, 11, 5.5, 0.5],p:[33, 35, 38, 52, 68, 75, 63, 53, 40, 39, 44, 40]});
+K7.climate("cl2",{title:"Климатограма на Варна",months:["Яну", "Фев", "Мар", "Апр", "Май", "Юни", "Юли", "Авг", "Сеп", "Окт", "Ное", "Дек"],t:[2, 3, 6, 11, 16, 21, 23.5, 23.5, 19.5, 14.5, 9, 4],p:[36, 33, 31, 33, 39, 50, 46, 38, 37, 51, 47, 50]});
+K7.formula("frm",{title:"София",head:["Месец", "Температура, °C", "Валежи, мм"],rows:[["Януари", -1, 33], ["Февруари", 1, 35], ["Март", 5, 38], ["Април", 10.5, 52], ["Май", 15, 68], ["Юни", 18.5, 75], ["Юли", 21, 63], ["Август", 20.5, 53], ["Септември", 16.5, 40], ["Октомври", 11, 39], ["Ноември", 5.5, 44], ["Декември", 0.5, 40]],tasks:[
+ {q:"Средногодишна температура (средно от B2:B13)",ans:"=AVERAGE(B2:B13)",hint:"AVERAGE"},
+ {q:"Годишна сума на валежите",ans:"=SUM(C2:C13)",hint:"SUM на колона C"},
+ {q:"Най-високата средна месечна температура",ans:"=MAX(B2:B13)",hint:"MAX"},
+ {q:"Годишна амплитуда на температурата",ans:"=MAX(B2:B13)-MIN(B2:B13)",hint:"MAX(…) − MIN(…)"},
+ {q:"С колко мм повече вали през юни, отколкото през януари?",ans:"=C7-C2",hint:"юни е на ред 7, януари – на ред 2"}]});
+IT.init();MK.init();
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Какво показва климатограмата?", ["населението по месеци", "температурата и валежите през годината", "надморската височина", "посоката на вятъра"], 1, ""], ["Как обикновено се показват валежите в климатограмата?", ["с червена линия", "със сини колони", "с кръгова диаграма", "с точки"], 1, ""], ["Защо в климатограмата има две вертикални оси?", ["за красота", "температурата и валежите имат различни мерни единици и скали", "за да има повече място", "така е по закон"], 1, "Вторичната ос дава на валежите собствена скала в мм."], ["Какъв вид диаграма е климатограмата в Excel?", ["кръгова", "комбинирана", "лентова", "точкова"], 1, "Комбинира колони и линия."], ["Коя формула дава средногодишната температура, ако месечните са в B2:B13?", ["=SUM(B2:B13)", "=AVERAGE(B2:B13)", "=MAX(B2:B13)", "=B2+B13"], 1, ""], ["Как се пресмята годишната амплитуда на температурата?", ["=MAX(B2:B13)-MIN(B2:B13)", "=SUM(B2:B13)/12", "=MAX(B2:B13)+MIN(B2:B13)", "=C13-C2"], 0, "Най-високата минус най-ниската средна месечна температура."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 11: Сортиране, търсене и замяна на данни (упражнение) – КМИТ, 7 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/7-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="kmit.css?v=20261210a">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s8">
+<script src="../../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/gen7/t11.py – промените се правят там. -->
+
+<header class="hero xl s8">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 11 · Обработка на таблични данни · 7 клас</span>
+      <h1>Сортиране, търсене и замяна на данни (упражнение)</h1>
+      <p>Практическо упражнение: подреждаме, търсим и поправяме данните от училищния „Книжен маратон“ – по един и по няколко критерия.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">📚</div><span class="w" style="left:6%;top:8%">Сортиране</span><span class="w" style="left:64%;top:2%">2 нива</span><span class="w" style="left:74%;top:44%">Ctrl+H</span><span class="w" style="left:0;top:58%">Класиране</span><span class="w" style="left:56%;top:84%">А → Я</span><span class="w" style="left:4%;top:86%">SUM</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#zadanie">Задание</a><a href="#proba">Опитай тук</a><a href="#proverka">Провери се</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="zadanie">
+  <div class="wrap">
+    <h2>Задание</h2>
+    
+<div class="goal"><h3>Книжен маратон</h3><p>Училищната библиотека събрала колко книги и страници е прочел всеки участник през месеца. Твоята задача е да подредиш данните, да поправиш грешките в тях и да намериш победителите.</p><div class="time"><span>1 учебен час</span><span>индивидуално</span><span>файл .xlsx</span></div></div>
+<div class="grid2" style="margin-top:22px"><div>
+<h3>Данните</h3>
+<p><a class="btn" href="files/knizhen-maraton.xlsx" download>Изтегли файла knizhen-maraton.xlsx</a></p>
+<div class="k7box"><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th><th class="cl">C</th><th class="cl">D</th><th class="cl">E</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Име</td><td>Фамилия</td><td>Клас</td><td>Книги</td><td>Страници</td></tr><tr><th class="rn">2</th><td>Ива</td><td>Петрова</td><td>7а</td><td class="n">5</td><td class="n">980</td></tr><tr><th class="rn">3</th><td>Никола</td><td>Стоянов</td><td>7 б</td><td class="n">3</td><td class="n">610</td></tr><tr><th class="rn">4</th><td>Яна</td><td>Георгиева</td><td>7в</td><td class="n">8</td><td class="n">1540</td></tr><tr><th class="rn">5</th><td>Калоян</td><td>Димитров</td><td>7а</td><td class="n">4</td><td class="n">1120</td></tr><tr><th class="rn">6</th><td>Мария</td><td>Колева</td><td>7 б</td><td class="n">6</td><td class="n">1310</td></tr><tr><th class="rn">7</th><td>Стефан</td><td>Илиев</td><td>7в</td><td class="n">2</td><td class="n">450</td></tr><tr><th class="rn">8</th><td>Деница</td><td>Маринова</td><td>7а</td><td class="n">7</td><td class="n">1480</td></tr><tr><th class="rn">9</th><td>Алекс</td><td>Тодоров</td><td>7б</td><td class="n">5</td><td class="n">1025</td></tr><tr><th class="rn">10</th><td>Виктория</td><td>Атанасова</td><td>7в</td><td class="n">6</td><td class="n">1190</td></tr><tr><th class="rn">11</th><td>Борислав</td><td>Николов</td><td>7а</td><td class="n">3</td><td class="n">720</td></tr><tr><th class="rn">12</th><td>Христина</td><td>Попова</td><td>7б</td><td class="n">9</td><td class="n">1765</td></tr><tr><th class="rn">13</th><td>Тео</td><td>Василев</td><td>7в</td><td class="n">4</td><td class="n">860</td></tr></tbody></table></div></div>
+</div><div>
+<h3>Стъпки – точно в този ред</h3>
+<ol class="req"><li>Изтегли файла и го отвори в Excel или LibreOffice Calc. Запиши го с твоето име: <b>maraton-ime.xlsx</b>.</li><li><b>Поправи класовете.</b> С <kbd>Ctrl</kbd>+<kbd>H</kbd> замени „7 б“ с „7б“ (с отметка „цялото съдържание на клетката“). Колко замени направи програмата?</li><li><b>Сортирай по фамилия</b> (А→Я). Кой е първи и кой е последен?</li><li><b>Класиране:</b> сортирай по <b>Страници</b> низходящо. Кои са първите трима?</li><li><b>Сортиране по две нива:</b> първо по <b>Клас</b> (А→Я), после по <b>Книги</b> (от най-много към най-малко).</li><li><b>Търсене:</b> с <kbd>Ctrl</kbd>+<kbd>F</kbd> → „Намери всички“ преброй участниците от 7в.</li><li>Под таблицата, в D14 и E14, пресметни с <b>SUM</b> общия брой книги и страници.</li><li>Оформи таблицата: заглавие над нея, удебелен и оцветен заглавен ред, граници.</li></ol>
+</div></div>
+  </div>
+</section>
+<section class="band alt" id="proba">
+  <div class="wrap">
+    <h2>Опитай тук</h2>
+    
+<p>Ако нямаш компютър с програма за таблици, направи стъпки 2–6 в таблицата отдолу. Бутоните ▲ ▼ сортират по една колона. За две нива: сортирай <b>първо по второстепенния</b> критерий (Книги ▼), а <b>после по главния</b> (Клас ▲) – редовете с еднакъв клас запазват реда си.</p>
+<div id="sh" style="margin-top:14px"></div>
+<div class="tip">Така работи и програмата при „Добавяне на ниво“ – но там е по-лесно и по-сигурно: всички критерии се задават наведнъж в един прозорец.</div>
+  </div>
+</section>
+<section class="band" id="proverka">
+  <div class="wrap">
+    <h2>Провери се</h2>
+    
+<p>Сравни своите резултати с верните. Отвори отговора само след като си готов.</p>
+<div style="margin-top:14px">
+<details class="card"><summary><b>Стъпка 2 – замяна</b></summary><p>Направени са <b>2</b> замени (Никола Стоянов и Мария Колева).</p></details>
+<details class="card"><summary><b>Стъпка 3 – по фамилия</b></summary><p>Първа е <b>Виктория Атанасова</b>, последен – <b>Алекс Тодоров</b>.</p><p class="note">Целият ред: Виктория Атанасова, Тео Василев, Яна Георгиева, Калоян Димитров, Стефан Илиев, Мария Колева, Деница Маринова, Борислав Николов, Ива Петрова, Христина Попова, Никола Стоянов, Алекс Тодоров.</p></details>
+<details class="card"><summary><b>Стъпка 4 – класиране по страници</b></summary><p>1. Христина Попова – 1765 стр.; 2. Яна Георгиева – 1540 стр.; 3. Деница Маринова – 1480 стр.</p></details>
+<details class="card"><summary><b>Стъпка 5 – по клас, после по книги</b></summary><div class="k7box"><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th><th class="cl">C</th><th class="cl">D</th><th class="cl">E</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Име</td><td>Фамилия</td><td>Клас</td><td>Книги</td><td>Страници</td></tr><tr><th class="rn">2</th><td>Деница</td><td>Маринова</td><td>7а</td><td class="n">7</td><td class="n">1480</td></tr><tr><th class="rn">3</th><td>Ива</td><td>Петрова</td><td>7а</td><td class="n">5</td><td class="n">980</td></tr><tr><th class="rn">4</th><td>Калоян</td><td>Димитров</td><td>7а</td><td class="n">4</td><td class="n">1120</td></tr><tr><th class="rn">5</th><td>Борислав</td><td>Николов</td><td>7а</td><td class="n">3</td><td class="n">720</td></tr><tr><th class="rn">6</th><td>Христина</td><td>Попова</td><td>7б</td><td class="n">9</td><td class="n">1765</td></tr><tr><th class="rn">7</th><td>Мария</td><td>Колева</td><td>7б</td><td class="n">6</td><td class="n">1310</td></tr><tr><th class="rn">8</th><td>Алекс</td><td>Тодоров</td><td>7б</td><td class="n">5</td><td class="n">1025</td></tr><tr><th class="rn">9</th><td>Никола</td><td>Стоянов</td><td>7б</td><td class="n">3</td><td class="n">610</td></tr><tr><th class="rn">10</th><td>Яна</td><td>Георгиева</td><td>7в</td><td class="n">8</td><td class="n">1540</td></tr><tr><th class="rn">11</th><td>Виктория</td><td>Атанасова</td><td>7в</td><td class="n">6</td><td class="n">1190</td></tr><tr><th class="rn">12</th><td>Тео</td><td>Василев</td><td>7в</td><td class="n">4</td><td class="n">860</td></tr><tr><th class="rn">13</th><td>Стефан</td><td>Илиев</td><td>7в</td><td class="n">2</td><td class="n">450</td></tr></tbody></table></div></div></details>
+<details class="card"><summary><b>Стъпки 6 и 7</b></summary><p>От 7в са <b>4</b> участници. Общо книги: <code>=SUM(D2:D13)</code> = <b>62</b>; общо страници: <code>=SUM(E2:E13)</code> = <b>13050</b>.</p></details>
+</div>
+  </div>
+</section>
+<section class="band alt" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Кой е спечелил по брой <b>книги</b> и кой – по брой <b>страници</b>? Еднакво ли е класирането?</p><div class="hint">Подсказка: сортирай веднъж по Книги, веднъж по Страници</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Първите трима са едни и същи и в двете класирания: <b>Христина Попова</b>, Яна Георгиева, Деница Маринова. По-надолу има разлики: Калоян Димитров е прочел само 4 книги, но 1120 страници – по страници е 6-и, а по книги е сред последните. Явно е чел дебели книги!</p></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>Как ще намериш всички участници, чиято фамилия съдържа „ова“?</p><div class="hint">Подсказка: търсене на част от текста</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><kbd>Ctrl</kbd>+<kbd>F</kbd> → Намери: <b>ова</b>, <b>без</b> отметка „цялото съдържание“ → <b>Намери всички</b>. Намират се 4 клетки: <b>Петрова, Маринова, Атанасова, Попова</b>.</p></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Учителката иска списък по класове, а в един клас – по азбучен ред на фамилиите. Какви нива на сортиране ще зададеш?</p><div class="hint">Подсказка: две нива</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Ниво 1: <b>Клас</b>, А до Я. Ниво 2: <b>Фамилия</b>, А до Я.</p></div></div></div>
+<div class="task"><div class="num">4</div><div class="b"><p>Добави колона F „Средно страници на книга“ и я попълни с формула за всеки участник.</p><div class="hint">Подсказка: страници / книги</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>В F2: <code>=E2/D2</code>, после маркер за попълване надолу до F13. Например за Калоян: 1120 / 4 = 280.</p></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">5 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="urok-10-sortirane-tarsene-zamyana.html"><small>← Урок 10</small>Сортиране на данни по зададени критерии. Търсене и замяна на данни</a><a class="nx" href="urok-12-diagrami.html"><small>Урок 12 →</small>Основни типове диаграми. Графична интерпретация на данни</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=14;</script>
+<script src="kmit.js?v=20261210a"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+{
+K7.sheet("sh",{title:"Книжен маратон",sort:true,find:true,q:"7 б",r:"7б",head:["Име", "Фамилия", "Клас", "Книги", "Страници"],rows:[["Ива", "Петрова", "7а", 5, 980], ["Никола", "Стоянов", "7 б", 3, 610], ["Яна", "Георгиева", "7в", 8, 1540], ["Калоян", "Димитров", "7а", 4, 1120], ["Мария", "Колева", "7 б", 6, 1310], ["Стефан", "Илиев", "7в", 2, 450], ["Деница", "Маринова", "7а", 7, 1480], ["Алекс", "Тодоров", "7б", 5, 1025], ["Виктория", "Атанасова", "7в", 6, 1190], ["Борислав", "Николов", "7а", 3, 720], ["Христина", "Попова", "7б", 9, 1765], ["Тео", "Василев", "7в", 4, 860]]});
+IT.init();MK.init();
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Искаш класиране от най-много към най-малко страници. Как сортираш?", ["възходящо по Страници", "низходящо по Страници", "по Име", "по Клас"], 1, "Низходящо – най-голямото е отгоре."], ["В колоната „Клас“ има „7 б“ и „7б“. Как най-бързо ги уеднаквяваш?", ["пиша всяка клетка наново", "с Намиране и замяна (Ctrl + H)", "със сортиране", "с изтриване на колоната"], 1, "Замени всички сменя всички клетки наведнъж."], ["Сортираш по Клас, после по Книги. Кой критерий е главен?", ["Книги", "Клас", "и двата еднакво", "никой"], 1, "Първото ниво е главното; второто решава само при еднакъв клас."], ["Коя формула събира страниците в E2:E13?", ["=SUM(E2:E13)", "=E2:E13", "SUM(E2-E13)", "=ADD(E2:E13)"], 0, "SUM с областта в скоби."], ["Защо е по-добре в клетката да има само числото 980, а не „980 стр.“?", ["изглежда по-добре", "с текст програмата не може да смята и да сортира правилно", "заема по-малко място", "няма разлика"], 1, "„980 стр.“ е текст – SUM го пропуска, а сортирането е азбучно."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>
