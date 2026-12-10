@@ -67,7 +67,7 @@
 <div class="scroll"><table class="stack"><thead><tr><th>Знак</th><th>Действие</th><th>Пример</th></tr></thead><tbody><tr><td>+</td><td>събиране</td><td><code>=A2+B2</code></td></tr><tr><td>-</td><td>изваждане</td><td><code>=B2-C2</code></td></tr><tr><td>*</td><td>умножение</td><td><code>=B2*C2</code></td></tr><tr><td>/</td><td>деление</td><td><code>=B2/4</code></td></tr><tr><td>^</td><td>степенуване</td><td><code>=A2^2</code></td></tr></tbody></table></div>
 <div class="tip">Редът на действията е като в математиката: първо ^, после * и /, накрая + и -. Скобите сменят реда: <code>=(B2+C2)/2</code>.</div>
 </div><div>
-<div class="k7box"><div class="k7t">Стойност = Цена × Брой</div><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th><th class="cl">C</th><th class="cl">D</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Продукт</td><td>Цена, лв.</td><td>Брой</td><td>Стойност, лв.</td></tr><tr><th class="rn">2</th><td>Тетрадка</td><td class="n">2,5</td><td class="n">4</td><td class="f sel">=B2*C2</td></tr><tr><th class="rn">3</th><td>Химикалка</td><td class="n">1,2</td><td class="n">10</td><td class="f">=B3*C3</td></tr><tr><th class="rn">4</th><td>Молив</td><td class="n">0,8</td><td class="n">6</td><td class="f">=B4*C4</td></tr><tr><th class="rn">5</th><td>Гума</td><td class="n">1,5</td><td class="n">2</td><td class="f">=B5*C5</td></tr></tbody></table></div></div>
+<div class="k7box"><div class="k7t">Стойност = Цена × Брой</div><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th><th class="cl">C</th><th class="cl">D</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Продукт</td><td>Цена, €</td><td>Брой</td><td>Стойност, €</td></tr><tr><th class="rn">2</th><td>Тетрадка</td><td class="n">2,5</td><td class="n">4</td><td class="f sel">=B2*C2</td></tr><tr><th class="rn">3</th><td>Химикалка</td><td class="n">1,2</td><td class="n">10</td><td class="f">=B3*C3</td></tr><tr><th class="rn">4</th><td>Молив</td><td class="n">0,8</td><td class="n">6</td><td class="f">=B4*C4</td></tr><tr><th class="rn">5</th><td>Гума</td><td class="n">1,5</td><td class="n">2</td><td class="f">=B5*C5</td></tr></tbody></table></div></div>
 <p class="note">В <b>D2</b> пишем <code>=B2*C2</code> и натискаме Enter – в клетката се вижда 10. После плъзгаме маркера за попълване надолу: в D3 формулата става <code>=B3*C3</code>, в D4 – <code>=B4*C4</code>. Адресите се променят <b>относително</b> – затова се наричат <b>относителни адреси</b>.</p>
 </div></div>
   </div>
@@ -99,7 +99,7 @@
 <div class="task"><div class="num">4</div><div class="b"><p>Напиши формула, която пресмята средната стойност на числата в B2 и C2, без да използваш функция.</p><div class="hint">Подсказка: скоби</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=(B2+C2)/2</code></div></div></div></div>
 <div class="task"><div class="num">5</div><div class="b"><p>В B2:B31 са температурите за всеки ден от месеца. Напиши формули за най-високата, най-ниската и средната температура.</p><div class="hint">Подсказка: MAX, MIN, AVERAGE</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=MAX(B2:B31)</code></div><div class="fx"><code>=MIN(B2:B31)</code></div><div class="fx"><code>=AVERAGE(B2:B31)</code></div></div></div></div>
 <div class="task"><div class="num">6</div><div class="b"><p>Защо е по-добре да напишеш =B2+B3, а не =15+20, дори ако в B2 е 15, а в B3 е 20?</p><div class="hint">Подсказка: какво става при промяна</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Ако по-късно числото в B2 или B3 се промени, формулата с адреси <b>преизчислява резултата сама</b>, а =15+20 винаги ще дава 35.</p></div></div></div>
-<div class="task"><div class="num">7</div><div class="b"><p>Направи в програма за ЕТ таблицата „Покупки за училище“ от урока. Попълни колона D с формула и я копирай надолу. Под таблицата пресметни общата сума с SUM.</p><div class="hint">Подсказка: D2: =B2*C2 · D6: =SUM(D2:D5)</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>D2…D5: 10; 12; 4,8; 3. Общо: <code>=SUM(D2:D5)</code> = <b>29,8 лв.</b></p></div></div></div>
+<div class="task"><div class="num">7</div><div class="b"><p>Направи в програма за ЕТ таблицата „Покупки за училище“ от урока. Попълни колона D с формула и я копирай надолу. Под таблицата пресметни общата сума с SUM.</p><div class="hint">Подсказка: D2: =B2*C2 · D6: =SUM(D2:D5)</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>D2…D5: 10; 12; 4,8; 3. Общо: <code>=SUM(D2:D5)</code> = <b>29,8 €</b></p></div></div></div>
     </div>
   </div>
 </section>
@@ -139,7 +139,7 @@
 </footer>
 
 <script>const CUR=12;</script>
-<script src="kmit.js?v=20261210a"></script>
+<script src="kmit.js?v=20261211a"></script>
 <script src="../../interaktivni/mk.js?v=20261230"></script>
 <script>
 {

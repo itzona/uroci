@@ -4,7 +4,7 @@
 import html, json, sys, os, importlib, subprocess, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, "../../7-klas/kmit/")
-V = dict(js="20261210a", css="20261210a", mk="20261230", mkjs="20261230", ip="20261232", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
+V = dict(js="20261211a", css="20261210a", mk="20261230", mkjs="20261230", ip="20261232", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
 E = lambda s: html.escape(s, quote=False)
 EQ = lambda s: html.escape(s, quote=True)
 

@@ -37,7 +37,7 @@ const P=[
  ["urok-13-klimatogrma.html","Създаване на климатограма (упражнение)","13"],
  ["urok-14-tablichni-danni-uprazhnenie.html","Обработка на таблични данни (упражнение)","14"],
  ["test-tablichni-danni.html","Тест: Обработка на таблични данни","Т"],
- ["urok-15-python-pregovor.html","Преговор: алгоритми и първи стъпки в Python","15"],
+ ["urok-15-python-pregovor.html","Преговор: алгоритми и Python","15"],
  ["urok-16-tekstove.html","Основни типове данни в Python. Текстове","16"],
  ["urok-17-chisla.html","Основни типове данни. Числа","17"],
  ["urok-18-bulevi.html","Основни типове данни. Булеви","18"],

@@ -61,7 +61,7 @@ while i &lt;= 5:
     print("Обиколка", i)
     i = i + 1
 print("Край на тренировката!")
-</div><div class="tip">Блокът „повтаряй до …“ в Scratch повтаря, <b>докато условието стане вярно</b>. <code>while</code> в Python повтаря, <b>докато условието е вярно</b> – обратното!</div></div></div>
+</div><div class="tip">Условието се проверява <b>преди</b> всяко повторение. Ако още в началото е False, тялото не се изпълнява нито веднъж.</div></div></div>
 <h3 style="margin-top:22px">Проследи стъпка по стъпка</h3><div id="tr" style="margin-top:14px"></div>
   </div>
 </section>
@@ -70,21 +70,21 @@ print("Край на тренировката!")
     <h2>Натрупване</h2>
     
 <div class="grid2" style="margin-top:14px"><div>
-<p>Често не знаем предварително колко пъти ще се повтори цикълът – знаем само <b>кога да спре</b>. Пример: всяка седмица спестяваш 15 лв. След колко седмици ще имаш поне 100 лв.?</p>
-<div class="py" data-title="Спестяване до цел" data-out="Седмица 1 -&gt; 15 лв.
-Седмица 2 -&gt; 30 лв.
-Седмица 3 -&gt; 45 лв.
-Седмица 4 -&gt; 60 лв.
-Седмица 5 -&gt; 75 лв.
-Седмица 6 -&gt; 90 лв.
-Седмица 7 -&gt; 105 лв.
+<p>Често не знаем предварително колко пъти ще се повтори цикълът – знаем само <b>кога да спре</b>. Пример: всяка седмица спестяваш 15 € След колко седмици ще имаш поне 100 €?</p>
+<div class="py" data-title="Спестяване до цел" data-out="Седмица 1 -&gt; 15 €
+Седмица 2 -&gt; 30 €
+Седмица 3 -&gt; 45 €
+Седмица 4 -&gt; 60 €
+Седмица 5 -&gt; 75 €
+Седмица 6 -&gt; 90 €
+Седмица 7 -&gt; 105 €
 Целта е постигната след 7 седмици.">
 spestqvania = 0
 sedmica = 0
 while spestqvania &lt; 100:
     sedmica = sedmica + 1
     spestqvania = spestqvania + 15
-    print("Седмица", sedmica, "-&gt;", spestqvania, "лв.")
+    print("Седмица", sedmica, "-&gt;", spestqvania, "€")
 print("Целта е постигната след", sedmica, "седмици.")
 </div>
 </div><div><div class="py" data-title="Обратно броене през 3" data-out="10
@@ -231,7 +231,7 @@ print("Сбор:", sbor)
 </footer>
 
 <script>const CUR=24;</script>
-<script src="kmit.js?v=20261210a"></script>
+<script src="kmit.js?v=20261211a"></script>
 <script src="../../interaktivni/mk.js?v=20261230"></script>
 <script>
 {

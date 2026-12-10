@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 15: Преговор: алгоритми и първи стъпки в Python – КМИТ, 7 клас</title>
+<title>Урок 15: Преговор: алгоритми и Python – КМИТ, 7 клас</title>
 <link rel="icon" type="image/svg+xml" href="../../icons/7-klas.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -22,8 +22,8 @@
   <div class="wrap">
     <div>
       <span class="tag">Урок 15 · Компютърно моделиране с Python · 7 клас</span>
-      <h1>Преговор: алгоритми и първи стъпки в Python</h1>
-      <p>Припомняме какво е алгоритъм и как се програмира в блокова среда, и правим първите стъпки в Python – текстов език за програмиране.</p>
+      <h1>Преговор: алгоритми и Python</h1>
+      <p>Припомняме какво е алгоритъм и какво вече знаем за Python от 6. клас: среда за програмиране, извеждане с print(), коментари и как се четат съобщенията за грешки.</p>
     </div>
     <div class="hart" aria-hidden="true"><div class="big">🐍</div><span class="w" style="left:6%;top:8%">Алгоритъм</span><span class="w" style="left:64%;top:2%">print()</span><span class="w" style="left:74%;top:44%">Python</span><span class="w" style="left:0;top:58%">Thonny</span><span class="w" style="left:56%;top:84%"># коментар</span><span class="w" style="left:4%;top:86%">SyntaxError</span></div>
   </div>
@@ -31,7 +31,7 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Теория</summary><div class="menu"><a href="#algoritam">Алгоритъм</a><a href="#python">Езикът Python</a><a href="#print">Първа програма</a><a href="#greshki">Грешки</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+    <details><summary>Теория</summary><div class="menu"><a href="#algoritam">Алгоритъм</a><a href="#python">Езикът Python</a><a href="#print">Програма на Python</a><a href="#greshki">Грешки</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
   </div>
 </nav>
 
@@ -42,7 +42,7 @@
     
 <div class="grid2" style="margin-top:14px"><div>
 <p><b>Алгоритъмът</b> е последователност от ясни стъпки, които водят до решение на задача. Рецептата за палачинки, упътването как да стигнеш до училище и инструкцията за сглобяване на шкаф са алгоритми.</p>
-<p>В 6. клас програмирахте в <b>блокова среда</b> (например Scratch): нареждахте блокове един под друг. Програмата е алгоритъм, записан на език, който компютърът разбира.</p>
+<p><b>Програмата</b> е алгоритъм, записан на език, който компютърът разбира. В 6. клас започнахте да програмирате на <b>Python</b>, а тази година ще продължим с типовете данни, условията и циклите.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Конструкция</th><th>Какво прави</th><th>Пример</th></tr></thead><tbody><tr><td><b>последователност</b></td><td>стъпките се изпълняват една след друга</td><td>вземи чаша → сипи вода → сложи чай</td></tr><tr><td><b>разклонение (условие)</b></td><td>избира между два пътя</td><td><b>ако</b> вали, вземи чадър, <b>иначе</b> – шапка</td></tr><tr><td><b>повторение (цикъл)</b></td><td>повтаря стъпки</td><td><b>повтори</b> 10 пъти: направи клек</td></tr></tbody></table></div>
 </div><div><h3>Упражнение: подреди алгоритъма</h3><p>Как се изпраща снимка на приятел по телефона?</p><div id="ord" style=""></div></div></div>
   </div>
@@ -52,15 +52,15 @@
     <h2>Езикът Python</h2>
     
 <div class="grid2" style="margin-top:14px"><div>
-<p><b>Python</b> е <b>текстов</b> език за програмиране: вместо да нареждаме блокове, пишем команди. Той е един от най-използваните езици в света – с него се правят сайтове, игри, анализ на данни и изкуствен интелект. Командите са на английски, а програмата се чете почти като изречения.</p>
+<p><b>Python</b> е <b>текстов</b> език за програмиране – програмата се пише като поредица от команди. Той е един от най-използваните езици в света – с него се правят сайтове, игри, анализ на данни и изкуствен интелект. Командите са на английски, а програмата се чете почти като изречения.</p>
 <h3>Къде пишем програмите</h3>
 <ul><li><b>Thonny</b> – безплатна и лесна среда за начинаещи (thonny.org);</li><li><b>IDLE</b> – идва заедно с Python;</li><li>в браузъра – например полетата „▶ Изпълни“ в нашите уроци.</li></ul><div class="tip">Програмата на Python се записва във файл с разширение <b>.py</b>. В Thonny се пуска с бутона ▶ <b>Run</b> или с <kbd>F5</kbd>.</div>
-</div><div><h3>От блокове към текст</h3><div class="scroll"><table class="stack"><thead><tr><th>Блок (Scratch)</th><th>Python</th></tr></thead><tbody><tr><td>кажи „Здравей!“</td><td><code>print("Здравей!")</code></td></tr><tr><td>питай „Как се казваш?“ и чакай</td><td><code>ime = input("Как се казваш? ")</code></td></tr><tr><td>задай [точки] да бъде 0</td><td><code>tochki = 0</code></td></tr><tr><td>промени [точки] с 1</td><td><code>tochki = tochki + 1</code></td></tr><tr><td>повтори 10</td><td><code>for i in range(10):</code></td></tr><tr><td>ако … то … иначе</td><td><code>if …:</code> … <code>else:</code></td></tr><tr><td>повтаряй до …</td><td><code>while …:</code></td></tr></tbody></table></div></div></div>
+</div><div><h3>Припомни си от 6. клас</h3><div class="scroll"><table class="stack"><thead><tr><th>Python</th><th>Какво прави</th></tr></thead><tbody><tr><td><code>print("Здравей!")</code></td><td>извежда текст на екрана</td></tr><tr><td><code>ime = input("Как се казваш? ")</code></td><td>чете въведено от клавиатурата</td></tr><tr><td><code>tochki = 0</code></td><td>записва стойност в променлива</td></tr><tr><td><code>tochki = tochki + 1</code></td><td>увеличава стойността с 1</td></tr><tr><td><code>if …:</code> … <code>else:</code></td><td>избира между два пътя</td></tr><tr><td><code>for i in range(10):</code></td><td>повтаря 10 пъти</td></tr><tr><td><code>while …:</code></td><td>повтаря, докато условието е вярно</td></tr></tbody></table></div></div></div>
   </div>
 </section>
 <section class="band" id="print">
   <div class="wrap">
-    <h2>Първа програма</h2>
+    <h2>Програма на Python</h2>
     
 <div class="grid2" style="margin-top:14px"><div>
 <pre class="pyc" data-title="parva.py">
@@ -155,7 +155,7 @@ print("Минути в седмицата:", 7 * 24 * 60)
 </footer>
 
 <script>const CUR=19;</script>
-<script src="kmit.js?v=20261210a"></script>
+<script src="kmit.js?v=20261211a"></script>
 <script src="../../interaktivni/mk.js?v=20261230"></script>
 <script>
 {
