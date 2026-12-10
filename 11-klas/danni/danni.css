@@ -88,3 +88,15 @@ body{--acc:#1d6f42}
 .xl-nb .xl-m,.xl-f .xl-m{position:static;display:inline-block;margin-left:8px;vertical-align:1px}
 .xl-f{padding-right:10px}
 .xl-menu{margin:4px 8px 8px}
+/* превод на командите и обяснение на съкращенията (bg.py в генератора) */
+.tr{color:#5f6b64;font-weight:400;font-size:.92em}
+.xdl .ft .tr{color:inherit;opacity:.8}
+.abr{color:#5f6b64;font-weight:400;font-size:.92em}
+.abr i{font-style:italic}
+/* речник на урока */
+.glw{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:20px;align-items:start}
+.glw .card{min-width:0}
+.glw table{width:100%;font-size:14.5px}
+.glw td,.glw th{text-align:left;vertical-align:top}
+.glw .note{font-size:14px;color:#4b5563;margin:4px 0 10px}
+@media(max-width:640px){.task .b>.xlw{margin-left:-44px;width:calc(100% + 44px)}}

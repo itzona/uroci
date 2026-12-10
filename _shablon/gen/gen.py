@@ -2,8 +2,9 @@
 # Пускане: cd _shablon/gen && python3 gen.py l01 l02 … (OUT по-долу е папката на модула). Урок 3 е ръчно писан и не се генерира.
 import html, json, sys, importlib, os, datetime
 from xlui import xl, dlg, pivotpanel
+import bg as BG
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../11-klas/danni/")
-VCSS = "20261231"; VJS = "20261207c"
+VCSS = "20261210u6"; VJS = "20261207c"
 E = lambda s: html.escape(s, quote=False)
 
 # ---------- помощни функции за съдържанието ----------
@@ -163,6 +164,8 @@ FOOT = '''<footer class="site-footer">
       </div>
       <ul class="sf-links" aria-label="Навигация във футъра">
         <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
         <li><a href="../../9-klas/index.html">9. клас</a></li>
         <li><a href="../../10-klas/index.html">10. клас</a></li>
         <li><a href="../../11-klas/index.html">11. клас</a></li>
@@ -281,6 +284,7 @@ def page(cur, L):
     out += f'<section class="band"><div class="wrap pager">{prev}{nxt}</div></section>\n\n' + FOOT
     import random
     qq = []
+    if not L.get("nobg"): q = [(BG.plain(a), [BG.plain(x) for x in b], c, BG.plain(d)) for a, b, c, d in q]
     for a, b, c, d in q:  # разбъркване на отговорите (стабилно), за да не е верният винаги на едно място
         idx = list(range(len(b))); random.Random(sum(map(ord, a))).shuffle(idx)
         qq.append([E(a), [E(b[i]) for i in idx], idx.index(c), E(d)])
@@ -299,6 +303,7 @@ const QUIZ={qj};
 </script>
 ''' + QUIZJS
     if L.get("post"): out = L["post"](out)
+    if not L.get("nobg"): out = BG.process(out)  # превод на командите, обяснение на съкращенията, речник
     if L.get("js"): out = out.replace('</body>', f'<script>\n{L["js"]}\n</script>\n</body>')
     open(OUT + f, "w").write(out)
     print("OK", f, len(out))
