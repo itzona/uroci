@@ -347,7 +347,7 @@ function svgChart(type,o){const W=560,H=320,pl=46,pr=o.right?46:16,pt=16,pb=58,i
     for(let k=0;k<=up;k++)s+=`<text x="${W-pr+6}" y="${Y(st*k)+4}" class="ax">${fmt(rst*k)}</text>`;
     s+=`<text x="${W-8}" y="${pt-4}" text-anchor="end" class="ax">${esc(o.right)}</text>`;o._rY=v=>Y(0)-v/rmx*(Y(0)-Y(mx))}
   if(o.left)s+=`<text x="4" y="${pt-4}" class="ax">${esc(o.left)}</text>`;
-  if(type=="bar"){/* хоризонтални ленти */s=`<svg viewBox="0 0 ${W} ${H}" class="k7c" role="img" aria-label="${esc(o.title||"Диаграма")}">`;const lw=110,ix=W-lw-24,bh=(H-pt-40)/n,X=v=>lw+v/mx*ix;
+  if(type=="bar"){/* хоризонтални ленти */s=`<svg viewBox="0 0 ${W} ${H}" class="k7c" role="img" aria-label="${esc(o.title||"Диаграма")}">`;const lw=Math.min(250,Math.max(110,Math.max(...lab.map(x=>String(x).length))*7+14)),ix=W-lw-24,bh=(H-pt-40)/n,X=v=>lw+v/mx*ix;
     for(let k=0;k<=nt;k++){const v=st*k;s+=`<line y1="${pt}" y2="${H-40}" x1="${X(v)}" x2="${X(v)}" class="gl"/><text y="${H-24}" x="${X(v)}" text-anchor="middle" class="ax">${fmt(v)}</text>`}
     lab.forEach((l,i)=>{s+=`<text x="${lw-8}" y="${pt+i*bh+bh/2+4}" text-anchor="end" class="ax">${esc(l)}</text>`;
       ser.forEach((se,j)=>{const h=bh*.7/ser.length,y=pt+i*bh+bh*.15+j*h;s+=`<rect x="${lw}" y="${y}" width="${Math.max(0,X(se.data[i])-lw)}" height="${h-1}" rx="2" fill="${se.color||PAL[j]}"><title>${esc(l)}: ${se.data[i]}</title></rect>`})});

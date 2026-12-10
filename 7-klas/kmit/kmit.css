@@ -123,6 +123,7 @@ span.chip{display:inline-block;cursor:default;min-height:0;padding:5px 9px;font-
 .k7t{font:800 15px Inter,"Nunito Sans",sans-serif;margin:0 0 10px;color:var(--ink)}
 table.k7s{border-collapse:collapse;width:100%;font:14px/1.35 Inter,Calibri,"Segoe UI",sans-serif;background:#fff;border:1px solid #c9ced6;box-shadow:none}
 table.k7s th,table.k7s td{border:1px solid #d5d9e0;padding:6px 9px;text-align:left;white-space:nowrap}
+.k7wrap table.k7s td{white-space:normal;min-width:44px}
 table.k7s thead th{background:#eef1f5;color:#4b5563;font-weight:600;text-align:center;font-size:12px;padding:3px 6px}
 table.k7s th.rn{background:#eef1f5;color:#4b5563;font-weight:600;text-align:center;font-size:12px;width:32px;padding:3px 4px}
 table.k7s tr.hdr td{font-weight:700;background:#f8fafc;color:#111}

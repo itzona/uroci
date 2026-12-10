@@ -4,7 +4,7 @@
 import html, json, sys, os, importlib, subprocess, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, "../../7-klas/kmit/")
-V = dict(js="20261211a", css="20261210g", mk="20261230", mkjs="20261230", ip="20261232", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
+V = dict(js="20261212a", css="20261212a", mk="20261230", mkjs="20261230", ip="20261232", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
 E = lambda s: html.escape(s, quote=False)
 sys.path.insert(0, os.path.join(D, "../gen")); import bg as BG  # превод на командите, съкращения, речник (общо с 11. клас)
 EQ = lambda s: html.escape(s, quote=True)
@@ -24,7 +24,7 @@ def ol(*xs): return '<ol>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ol>'
 def table(head, rows): return ('<div class="scroll"><table class="stack"><thead><tr>' + ''.join(f'<th>{x}</th>' for x in head) + '</tr></thead><tbody>' +
             ''.join('<tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>' for r in rows) + '</tbody></table></div>')
 
-def sheet(head, rows, hl=(), title=""):
+def sheet(head, rows, hl=(), title="", r0=1):
     """статична електронна таблица: head – заглавният ред (ред 1), rows – данните; hl – клетки за открояване ("B3")."""
     L = lambda i: chr(65 + i)
     num = lambda s: re.fullmatch(r'-?\d+([.,]\d+)?( ?(лв\.?|€|%|°C|мм|кг|км))?', str(s)) is not None
@@ -38,8 +38,8 @@ def sheet(head, rows, hl=(), title=""):
             if f'{L(i)}{n}' in hl: cls.append('sel')
             o += f'<td class="{" ".join(cls)}">{E(s)}</td>' if cls else f'<td>{E(s)}</td>'
         return o + '</tr>'
-    if head: h += row(head, 1, True)
-    for k, r in enumerate(rows): h += row(r, k + 2)
+    if head: h += row(head, r0, True)
+    for k, r in enumerate(rows): h += row(r, k + r0 + 1)
     return '<div class="k7box">' + h + '</tbody></table></div></div>'
 
 def pyc(code, title="Python", notes=()):
@@ -77,22 +77,32 @@ def steps(*xs):
 def xlsx(name, head, rows, title=None, widths=None):
     """записва файл с данни за упражнението в 7-klas/kmit/files/ и връща бутон за изтегляне.
     Числата (и текст като 4,5) се записват като числа; клетки, започващи с '=', са формули."""
+    return xlsx_book(name, [("Данни", title, head, rows, widths)])
+
+def xlsx_book(name, sheets, label=None):
+    """книга с няколко листа: sheets = [(име на листа, заглавие или None, head, rows[, widths]), …].
+    При заглавие то е в A1, а таблицата започва от ред 3."""
     from openpyxl import Workbook
-    from openpyxl.styles import Font
+    from openpyxl.styles import Font, PatternFill
     os.makedirs(os.path.join(OUT, "files"), exist_ok=True)
-    wb = Workbook(); ws = wb.active; ws.title = "Данни"
-    r0 = 1
-    if title: ws.cell(1, 1, title).font = Font(bold=True, size=14); r0 = 3
-    for j, h in enumerate(head): ws.cell(r0, j + 1, h).font = Font(bold=True)
-    for i, r in enumerate(rows):
-        for j, v in enumerate(r):
-            if isinstance(v, str) and re.fullmatch(r'-?\d+([.,]\d+)?', v): v = float(v.replace(',', '.')) if re.search('[.,]', v) else int(v)
-            ws.cell(r0 + 1 + i, j + 1, v)
-    for j in range(len(head)):
-        w = (widths or {}).get(j) or max(len(str(head[j])), *(len(str(r[j])) for r in rows if j < len(r))) + 3
-        ws.column_dimensions[chr(65 + j)].width = w
+    wb = Workbook(); wb.remove(wb.active)
+    for sh in sheets:
+        sname, title, head, rows = sh[:4]; widths = sh[4] if len(sh) > 4 else None
+        ws = wb.create_sheet(sname)
+        r0 = 1
+        if title: ws.cell(1, 1, title).font = Font(bold=True, size=14); r0 = 3
+        for j, h in enumerate(head):
+            c = ws.cell(r0, j + 1, h); c.font = Font(bold=True)
+            if len(sheets) > 1: c.fill = PatternFill("solid", fgColor="DBEAFE")
+        for i, r in enumerate(rows):
+            for j, v in enumerate(r):
+                if isinstance(v, str) and re.fullmatch(r'-?\d+([.,]\d+)?', v): v = float(v.replace(',', '.')) if re.search('[.,]', v) else int(v)
+                ws.cell(r0 + 1 + i, j + 1, v)
+        for j in range(len(head)):
+            w = (widths or {}).get(j) or max(len(str(head[j])), *(len(str(r[j])) for r in rows if j < len(r))) + 3
+            ws.column_dimensions[chr(65 + j)].width = w
     wb.save(os.path.join(OUT, "files", name))
-    return f'<p><a class="btn" href="files/{name}" download>Изтегли файла {name}</a></p>'
+    return f'<p><a class="btn" href="files/{name}" download>{label or "Изтегли файла " + name}</a></p>'
 
 # ---------- страница ----------
 SEC = {8: ("Обработка на таблични данни", "s8"), 15: ("Компютърно моделиране с Python", "s15")}
