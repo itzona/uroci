@@ -115,6 +115,7 @@ body.theme-12klas.clean.page-web{--m:#6D28D9;--m2:#A855F7;--ms:#EDE9FE;--mb:#DDD
 body.theme-12klas.clean.page-ikt{--m:#BE123C;--m2:#F43F5E;--ms:#FFE4E6;--mb:#FECDD3}
 body.theme-12klas.clean.page-ip{--m:#0369A1;--m2:#0EA5E9;--ms:#E0F2FE;--mb:#BAE6FD}
 body.theme-12klas.clean.page-k11{--m:#4338CA;--m2:#6366F1;--ms:#E0E7FF;--mb:#C7D2FE}
+body.theme-12klas.clean.page-k6.page-k6{--m:#A21CAF;--m2:#D946EF;--ms:#FAE8FF;--mb:#F5D0FE}
 body.theme-12klas.clean.page-k7.page-k7{--m:#4F46E5;--m2:#818CF8;--ms:#E0E7FF;--mb:#C7D2FE}
 body.theme-12klas.clean.page-k12{--m:#7E22CE;--m2:#DB2777;--ms:#F3E8FF;--mb:#E9D5FF}
 body.theme-12klas.clean.page-igri{--m:#C2410C;--m2:#F59E0B;--ms:#FEF3C7;--mb:#FDE68A}
@@ -201,7 +202,7 @@ html:not(.uc) body.theme-12klas.clean :is(.profiles,.kabout,.box){background:#ff
 html:not(.uc) body.theme-12klas.clean .fact{border-left:4px solid var(--m)!important;box-shadow:0 1px 2px rgba(26,26,26,.05),0 6px 20px -8px rgba(26,26,26,.12)}
 html:not(.uc) body.theme-12klas.clean .fact .yr{display:inline-block!important;background:var(--ms);color:var(--m)!important;border-radius:999px!important;padding:3px 10px!important}
 
-/* карта за раздел, който още не е готов (7. клас) */
+/* карта за раздел, който още не е готов (6. и 7. клас) */
 body.theme-12klas.clean .kcard.soon{cursor:default;opacity:.62}
 body.theme-12klas.clean .kcard.soon:hover{transform:none;box-shadow:var(--shadow)}
 body.theme-12klas.clean .kcard.soon .kgo{color:var(--muted,#6b7280)}

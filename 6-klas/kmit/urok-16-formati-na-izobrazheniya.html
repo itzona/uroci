@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 16: Основни файлови формати при създаване и обработка на изображения – КМИТ, 6 клас</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/6-klas.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../../urok-format.css?v=20261205">
+<link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
+<link rel="stylesheet" href="kmit.css?v=20261212a">
+<link rel="stylesheet" href="../../footer.css?v=20261128">
+</head>
+<body class="s16">
+<script src="../../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/gen6/g16.py – промените се правят там. -->
+
+<header class="hero xl s16">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 16 · Работа с графични изображения · 6 клас</span>
+      <h1>Основни файлови формати при създаване и обработка на изображения</h1>
+      <p>Растерни и векторни изображения, пиксели и цветове, най-използваните файлови формати – BMP, JPG, PNG, GIF, SVG и WEBP – и кога кой да избереш.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🖼️</div><span class="w" style="left:6%;top:8%">Пиксел</span><span class="w" style="left:64%;top:2%">JPG</span><span class="w" style="left:74%;top:44%">PNG</span><span class="w" style="left:0;top:58%">GIF</span><span class="w" style="left:56%;top:84%">SVG</span><span class="w" style="left:4%;top:86%">Компресия</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <details><summary>Теория</summary><div class="menu"><a href="#rastersni">Растерни изображения</a><a href="#vektorni">Векторни изображения</a><a href="#formati">Файлови формати</a><a href="#kompresia">Компресия и размер на файла</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="rastersni">
+  <div class="wrap">
+    <h2>Растерни изображения</h2>
+    
+<p>Всяка снимка на телефона или компютъра е съставена от много малки квадратчета – <b>пиксели</b> (от англ. <i>picture element</i> – елемент на картината). Всеки пиксел има <b>един цвят</b>. Отдалече не ги различаваме и виждаме цялата картина. Такива изображения се наричат <b>растерни</b>.</p>
+<div class="grid">
+<div class="card fn bl"><h3>Пиксел</h3><p>Най-малката част от растерното изображение. Цветът му се записва с три числа: колко <b>червено (R)</b>, <b>зелено (G)</b> и <b>синьо (B)</b> има в него – всяко от 0 до 255.</p></div>
+<div class="card fn gr"><h3>Размер в пиксели</h3><p>Ширина × височина, например <b>1920 × 1080</b>. Колкото повече пиксели, толкова повече детайли – и толкова по-голям файл.</p></div>
+<div class="card fn or"><h3>Растерни програми</h3><p>Paint, Снимки (Photos) в Windows, GIMP, Photopea, галерията на телефона. С тях обработваме снимки и рисуваме „с четка“.</p></div>
+</div>
+<h3 style="margin-top:22px">Разгледай пикселите</h3>
+<p>Това е малко парче от пейзаж, уголемено толкова, че всеки пиксел е квадратче. Посочи пиксел, за да видиш цвета му.</p>
+<div id="pix" style="margin-top:14px"></div>
+  </div>
+</section>
+<section class="band alt" id="vektorni">
+  <div class="wrap">
+    <h2>Векторни изображения</h2>
+    
+<p><b>Векторното изображение</b> не е съставено от пиксели, а от <b>геометрични фигури</b> – линии, криви, кръгове, многоъгълници, текст. Файлът пази „рецептата“: например „кръг с център тук, радиус 20, жълт цвят“. Затова картината може да се увеличава <b>колкото искаш, без да се разваля</b>.</p>
+<div id="zoom" style="margin-top:14px"></div>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Растерно изображение</th><th>Векторно изображение</th></tr></thead><tbody><tr><td>От какво е съставено</td><td>пиксели</td><td>геометрични фигури (линии, криви, текст)</td></tr><tr><td>При увеличение</td><td>вижда се „начупено“ – квадратчета</td><td>остава гладко</td></tr><tr><td>Подходящо за</td><td>снимки, сложни картини с много цветове и преливания</td><td>лога, икони, схеми, надписи, карти</td></tr><tr><td>Файлови формати</td><td>BMP, JPG, PNG, GIF, WEBP</td><td>SVG (също PDF, AI, EPS)</td></tr><tr><td>Програми</td><td>Paint, GIMP, Photopea</td><td>Inkscape, Canva, Illustrator, LibreOffice Draw</td></tr></tbody></table></div>
+<div class="tip">Снимката от телефона винаги е <b>растерна</b>. Логото на училището е добре да е <b>векторно</b> – тогава става и за значка, и за огромен плакат.</div>
+  </div>
+</section>
+<section class="band" id="formati">
+  <div class="wrap">
+    <h2>Файлови формати</h2>
+    
+<p>Когато записваме изображение, избираме <b>файлов формат</b>. Той се познава по <b>разширението</b> – буквите след точката в името на файла: <code>ekskurzia.jpg</code>, <code>logo.png</code>. Форматите се различават по това как пазят пикселите, колко голям е файлът и дали поддържат прозрачност и анимация.</p>
+<div class="grid">
+<div class="card fn bl"><h3>BMP (.bmp)</h3><p>Bitmap – пикселите се пазят <b>без компресия</b>. Качеството е отлично, но файлът е много голям. Днес се ползва рядко.</p></div>
+<div class="card fn or"><h3>JPG / JPEG (.jpg, .jpeg)</h3><p>Най-разпространеният формат за <b>снимки</b>. Компресия <b>със загуба</b> – малък файл. Не поддържа прозрачност. При всяко ново записване губи малко качество.</p></div>
+<div class="card fn gr"><h3>PNG (.png)</h3><p>Компресия <b>без загуба</b>, поддържа <b>прозрачен фон</b>. За лога, рисунки, схеми, екранни снимки с текст.</p></div>
+<div class="card fn rd"><h3>GIF (.gif)</h3><p>Най-много <b>256 цвята</b>. Поддържа <b>анимация</b> (движещи се картинки) и прозрачност. За прости рисунки и кратки анимации.</p></div>
+<div class="card fn bl"><h3>SVG (.svg)</h3><p><b>Векторен</b> формат. Увеличава се без загуба на качество. За лога, икони, илюстрации в уеб страници.</p></div>
+<div class="card fn gr"><h3>WEBP (.webp)</h3><p>Съвременен формат за интернет – по-малък файл от JPG и PNG при същото качество; поддържа прозрачност и анимация.</p></div>
+</div>
+<h3 style="margin-top:22px">Сравни форматите</h3>
+<p>Избери формат и виж колко голям ще бъде файлът и как изглежда картината. При <b>JPG</b> намали качеството и разгледай увеличения детайл с табелата. Превключи на <b>Лого с прозрачен фон</b> – шахматният фон показва къде картината е прозрачна.</p>
+<div id="fmt" style="margin-top:14px"></div>
+  </div>
+</section>
+<section class="band alt" id="kompresia">
+  <div class="wrap">
+    <h2>Компресия и размер на файла</h2>
+    
+<p>Снимка 4000 × 3000 пиксела има 12 милиона пиксела. Всеки пиксел се пази с 3 байта (R, G, B) – това прави 36 MB! За да е файлът по-малък, програмите използват <b>компресия</b> (сгъстяване) на данните.</p>
+<div class="grid2" style="margin-top:14px"><div>
+<div class="card fn gr"><h3>Компресия без загуба</h3><p>Данните се записват по-кратко, но <b>нищо не се губи</b> – при отваряне картината е точно като оригинала. Пример: вместо „синьо, синьо, синьо… (100 пъти)“ се записва „100 × синьо“. Формати: <b>PNG, GIF</b>, WEBP без загуба.</p></div>
+</div><div>
+<div class="card fn or"><h3>Компресия със загуба</h3><p>Програмата <b>изхвърля</b> детайли, които окото трудно забелязва. Файлът става много по-малък, но качеството намалява. Колкото по-силна е компресията, толкова повече се виждат „квадратчета“. Формати: <b>JPG</b>, WEBP със загуба.</p></div>
+</div></div>
+<h3 style="margin-top:22px">Как да видя формата и размера на файл</h3>
+<ol><li>Във <b>File Explorer</b> (Проводник) отвори папката с изображенията.</li><li>Включи <b>Изглед → Покажи → Разширения на имената на файлове</b>, за да се виждат буквите след точката.</li><li>Избери изглед <b>Подробности</b> – в колоната <b>Размер</b> се вижда колко KB или MB е файлът.</li><li>С десен бутон → <b>Свойства → Подробни данни</b> се виждат и размерите в пиксели (ширина и височина).</li></ol>
+<div class="tip">Когато изпращаш снимки по имейл или ги качваш в училищната платформа, малкият файл (JPG) се изпраща по-бързо. Оригинала пази отделно, за да не губиш качество.</div>
+<h3 style="margin-top:22px">Упражнение: кой формат е най-подходящ?</h3><div id="cls" style="margin-top:14px"></div>
+  </div>
+</section>
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Каква е разликата между растерно и векторно изображение? Дай по един пример.</p><div class="hint">Подсказка: от какво е съставено</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>Растерното</b> е съставено от пиксели (снимка от телефона). <b>Векторното</b> – от геометрични фигури (лого, икона в SVG). Векторното може да се увеличава без загуба на качество.</p></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>Снимка е 1200 × 800 пиксела. Колко пиксела има общо?</p><div class="hint">Подсказка: ширина × височина</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>1200 × 800 = <b>960 000 пиксела</b> (почти 1 мегапиксел).</p></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Колко място заема същата снимка, ако е записана като BMP (3 байта на пиксел)? А ако като JPG е 120 KB – колко пъти е по-малък файлът?</p><div class="hint">Подсказка: 960 000 × 3</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>960 000 × 3 = 2 880 000 байта ≈ <b>2,7 MB</b>. JPG файлът от 120 KB е около <b>23 пъти</b> по-малък.</p></div></div></div>
+<div class="task"><div class="num">4</div><div class="b"><p>Направи лого за училищния отбор, което ще се поставя върху снимки с различен фон. В какъв формат ще го запишеш? Защо?</p><div class="hint">Подсказка: прозрачност</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>В <b>PNG</b> (или SVG, ако е векторно) – поддържат <b>прозрачен фон</b>, така логото изглежда добре върху всяка снимка. JPG не поддържа прозрачност – около логото ще остане бял правоъгълник.</p></div></div></div>
+<div class="task"><div class="num">5</div><div class="b"><p>Защо не е добре да отваряш и записваш отново и отново една и съща снимка като JPG?</p><div class="hint">Подсказка: загуба</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>JPG използва компресия <b>със загуба</b> – при всяко записване се губят още малко детайли и качеството постепенно намалява.</p></div></div></div>
+<div class="task"><div class="num">6</div><div class="b"><p>Във File Explorer включи разширенията на имената на файлове. Намери в папката <b>Картини</b> (Pictures) по едно изображение във възможно най-много формати и запиши в тетрадката името, формата и размера им.</p><div class="hint">Подсказка: Изглед → Покажи → Разширения</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Например: <code>more.jpg</code> – 2,4 MB; <code>ekran.png</code> – 310 KB; <code>smeh.gif</code> – 850 KB. Снимките обикновено са JPG, екранните снимки – PNG.</p></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">12 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><span></span><a class="nx" href="urok-17-digitalizirane.html"><small>Урок 17 →</small>Дигитализиране на изображение чрез смартфон, скенер или цифров фотоапарат. Обработване и запазване на изображение</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../../6-klas/index.html">6. клас</a></li>
+        <li><a href="../../7-klas/index.html">7. клас</a></li>
+        <li><a href="../../9-klas/index.html">9. клас</a></li>
+        <li><a href="../../10-klas/index.html">10. клас</a></li>
+        <li><a href="../../11-klas/index.html">11. клас</a></li>
+        <li><a href="../../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=18;</script>
+<script src="kmit.js?v=20261212a"></script>
+<script src="../../interaktivni/mk.js?v=20261230"></script>
+<script>
+{
+K6.pixels("pix");K6.zoom("zoom");K6.formats("fmt");
+IT.classify("cls",{cats:["JPG","PNG","GIF","SVG"],items:[["Снимка от планината, която ще изпратиш на баба",0,"Снимка – малък файл с добро качество."],["Лого на класа с прозрачен фон",1,"PNG пази прозрачността без загуба на качество."],["Кратка движеща се картинка (весело котенце)",2,"GIF поддържа анимация."],["Икона за сайт, която трябва да е остра и на малък, и на голям екран",3,"Векторна – увеличава се без загуба."],["Екранна снимка на урок с много текст",1,"PNG пази буквите остри, без петна."],["50 снимки от тържеството за училищния сайт",0,"JPG – малки файлове, бързо зареждане."],["Емблема за плакат с размер 2 метра",3,"Векторна – увеличава се колкото трябва."],["Анимиран бутон „Ново!“",2,"GIF – анимация."]]});
+IT.init();MK.init();
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Как се нарича най-малкият елемент на растерното изображение?", ["байт", "пиксел", "вектор", "формат"], 1, "Пикселът е едно квадратче с един цвят."], ["Какво се случва с растерно изображение при силно увеличение?", ["остава гладко", "виждат се квадратчета (пиксели)", "става векторно", "изчезва"], 1, ""], ["Кой формат е векторен?", ["JPG", "PNG", "SVG", "BMP"], 2, "SVG пази фигури, а не пиксели."], ["Кой формат е най-подходящ за снимки от екскурзия?", ["JPG", "GIF", "SVG", "BMP"], 0, "Малък файл и добро качество за снимки."], ["Кой формат поддържа анимация?", ["BMP", "JPG", "GIF", "TXT"], 2, ""], ["Кои формати поддържат прозрачен фон?", ["JPG и BMP", "PNG и GIF", "само BMP", "само JPG"], 1, "Също WEBP и SVG."], ["Какво означава компресия със загуба?", ["файлът се изтрива", "част от детайлите се губят, но файлът е по-малък", "картината става черно-бяла", "нищо не се губи"], 1, ""], ["Кой формат използва компресия БЕЗ загуба?", ["JPG", "PNG", "и двата", "никой"], 1, ""], ["Кой формат дава най-голям файл при същата снимка?", ["JPG", "PNG", "BMP", "WEBP"], 2, "BMP не използва компресия."], ["По какво разпознаваме формата на файла?", ["по размера", "по разширението след точката в името", "по датата", "по цвета на иконата"], 1, ""], ["Колко най-много цвята може да има GIF изображение?", ["16", "256", "милиони", "2"], 1, ""], ["Снимка е 1000 × 500 пиксела. Колко пиксела има?", ["1500", "50 000", "500 000", "5 000 000"], 2, "1000 × 500 = 500 000."]];
+</script>
+<script src="../../interaktivni/ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../../totop.js?v=20261202c" defer></script>
+</body>
+</html>

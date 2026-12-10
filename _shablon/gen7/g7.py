@@ -104,7 +104,7 @@ def P():
     return json.loads(body[len("const P="):])
 
 def footer(pre):
-    links = [("https://itzona.github.io/", "Начало"), (pre + "7-klas/index.html", "7. клас"), (pre + "9-klas/index.html", "9. клас"),
+    links = [("https://itzona.github.io/", "Начало"), (pre + "6-klas/index.html", "6. клас"), (pre + "7-klas/index.html", "7. клас"), (pre + "9-klas/index.html", "9. клас"),
              (pre + "10-klas/index.html", "10. клас"), (pre + "11-klas/index.html", "11. клас"), (pre + "12-klas/index.html", "12. клас")]
     return ('<footer class="site-footer">\n  <div class="sf-inner">\n    <div class="sf-top">\n      <div class="sf-brand">\n        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>\n'
             '        <div class="sf-brand-text">\n          <div class="sf-name">IT Зона</div>\n          <div class="sf-tagline">Образователен портал по информационни технологии</div>\n        </div>\n      </div>\n'
