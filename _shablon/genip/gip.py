@@ -5,7 +5,7 @@
 import html, json, sys, os, importlib, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, "../../interaktivni/")
-V = dict(ipjs_mod="20261210b", css="20261210b", js="20261210b", ip="20261232", ipjs="20261127", fmt="20261205", foot="20261128", top="20261203f", totop="20261202c")
+V = dict(ipjs_mod="20261210b", css="20261210d", js="20261210b", ip="20261232", ipjs="20261127", fmt="20261205", foot="20261128", top="20261203f", totop="20261202c")
 E = lambda s: html.escape(s, quote=False)
 OFF = 6  # урок 1 от програмата е P[7]
 
@@ -42,6 +42,16 @@ def slide(title, body="", cls="", cap=""):
     """схематичен слайд 16:9; cls: good / bad / dark …; cap – надпис под слайда"""
     s = f'<div class="sl {cls}"><div class="sl-in">' + (f'<h4>{title}</h4>' if title else '') + body + '</div></div>'
     return f'<figure class="slf">{s}' + (f'<figcaption>{cap}</figcaption>' if cap else '') + '</figure>'
+
+def pair(title, intro, bad, good, why_bad=(), why_good=()):
+    """визуален пример „лошо – добре“: bad и good са (заглавие, съдържание[, допълнителен клас]) на схематичен слайд"""
+    def side(sl, cls, lab, why):
+        c = f'<b class="{"no" if cls == "bad" else "ok"}">{lab}</b>'
+        if isinstance(sl, str):  # готов HTML (напр. няколко малки слайда) с рамка в цвета на оценката
+            return f'<figure class="slf"><div class="seq {cls}">{sl}</div><figcaption>{c}</figcaption></figure>' + (ul(*why) if why else "")
+        return slide(sl[0], sl[1], (cls + " " + (sl[2] if len(sl) > 2 else "")).strip(), c) + (ul(*why) if why else "")
+    return (f'<div class="vx"><h3>{title}</h3>' + (f'<p>{intro}</p>' if intro else '') +
+            f'<div class="pair"><div>{side(bad, "bad", "✘ Лошо", why_bad)}</div><div>{side(good, "good", "✔ Добре", why_good)}</div></div></div>')
 
 def task(text, hint, ans):
     return ('<div class="task"><div class="num">{N}</div><div class="b"><p>' + text + '</p>' +
