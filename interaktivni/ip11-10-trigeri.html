@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 10: Тригери (Triggers) – същност и приложения – Интерактивни презентации, 11 клас</title>
+<meta name="description" content="Тригерът кара анимацията да започне при щракване върху определен обект или при отметка във видео. Така се правят куизове, игри и скрити отговори.">
+<link rel="icon" type="image/svg+xml" href="../icons/interaktivni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../urok-format.css?v=20261205">
+<link rel="stylesheet" href="ip11.css?v=20261210b">
+<link rel="stylesheet" href="../footer.css?v=20261128">
+</head>
+<body>
+<script src="../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/genip/u10.py – промените се правят там. -->
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 10 · Нови знания · 11 клас</span>
+      <h1>Тригери (Triggers) – същност и приложения</h1>
+      <p>Тригерът кара анимацията да започне при щракване върху определен обект или при отметка във видео. Така се правят куизове, игри и скрити отговори.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🎯</div><span class="w" style="left:6%;top:8%">Trigger</span><span class="w" style="left:64%;top:2%">On Click of</span><span class="w" style="left:74%;top:44%">On Bookmark</span><span class="w" style="left:0;top:58%">Куиз</span><span class="w" style="left:56%;top:84%">Animation Pane</span><span class="w" style="left:4%;top:86%">Отговор</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <a href="#sashtnost">Същност</a><a href="#stapki">Как се прави</a><a href="#prilozhenia">Приложения</a><a href="#greshki">Чести грешки</a><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="sashtnost">
+  <div class="wrap">
+    <h2>Същност</h2>
+<p><b>Тригерът</b> (Trigger – спусък) е условие, при което се изпълнява анимация. Без тригер анимациите вървят по ред при всяко щракване. С тригер анимацията чака <b>конкретно събитие</b>:</p>
+<div class="grid2" style="margin-top:18px"><div><div class="card fn bl"><h3>При щракване върху (On Click of)</h3><p>щракване върху определен обект – бутон, картинка, отговор. Анимацията може да се пусне многократно и в произволен ред.</p></div></div><div><div class="card fn gr"><h3>При отметка (On Bookmark)</h3><p>видео или аудио достига до отметка, която сме поставили. Използва се за синхронизация на текст и картинки със звука.</p></div></div></div>
+<h3 style="margin-top:24px">Опитай: слайд с тригери</h3>
+<p>Всеки отговор е тригер за своя анимация. Под слайда е Екранът за анимация – тригерите са отделени в групи.</p>
+<div id="tr" style="margin-top:16px"></div>
+  </div>
+</section>
+<section class="band alt" id="stapki">
+  <div class="wrap">
+    <h2>Как се прави</h2>
+<ol class="req"><li>Преименувай обектите в <b>Екрана за селекция</b> (Selection Pane) (<kbd>Alt</kbd>+<kbd>F10</kbd>): „Отговор_А“, „Отговор_Б“, „Вярно“, „Грешно_А“… Така ще ги разпознаваш в списъка.</li><li>Маркирай обекта, който ще се появява (надпис „Вярно!“), и му дай анимация – напр. вход <b>Мащабиране</b>.</li><li>При маркиран същия обект: <span class="mp"><b>Анимации</b> (Animations) → <b>Тригер</b> (Trigger) → <b>При щракване върху</b> (On Click of)</span> → избери „Отговор_Б“.</li><li>Повтори за грешните отговори – например акцент <b>Разклащане</b> на надпис „Опитай пак“.</li><li>В <b>Екрана за анимация</b> (Animation Pane) тригерите се виждат в отделна група „Тригер: Отговор_Б“.</li><li>Провери в режим Слайдшоу. Щракването извън тригерите сменя слайда – затова често се включва режим „павилион“ или се добавя бутон „Напред“.</li></ol>
+  </div>
+</section>
+<section class="band" id="prilozhenia">
+  <div class="wrap">
+    <h2>Приложения</h2>
+<div class="grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"><div class="card fn bl"><h3>Куиз</h3><p>Въпрос с отговори – верният показва „Браво“, грешните – „Опитай пак“. Може и точки.</p></div><div class="card fn gr"><h3>Скрит отговор</h3><p>Бутон „Покажи отговора“ разкрива решението на задача само когато поискаме.</p></div><div class="card fn or"><h3>Интерактивна карта или схема</h3><p>Щракване върху част от картинка (орган, държава, детайл от машина) показва описание.</p></div><div class="card fn rd"><h3>Игра</h3><p>„Познай кой е“, „Колело на късмета“, „Стани богат“ – с тригери и бутони за действие.</p></div></div>
+<div class="tip">Ако искаш един обект да изчезне при щракване, а друг да се появи, дай им анимации със <b>същия тригер</b>: първата „При щракване“, втората „С предишния“.</div>
+  </div>
+</section>
+<section class="band alt" id="greshki">
+  <div class="wrap">
+    <h2>Чести грешки</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Проблем</th><th>Причина и решение</th></tr></thead><tbody><tr><td>Надписът „Вярно!“ се вижда още в началото</td><td>Липсва ефект за <b>вход</b> – обект без анимация за вход винаги се вижда.</td></tr><tr><td>Щракнах отговора, но се смени слайдът</td><td>Тригерът е зададен на друг обект или щракването е извън фигурата. Провери името в Екрана за анимация.</td></tr><tr><td>Всички надписи се появяват при едно щракване</td><td>Анимациите не са тригерирани, а са „При щракване“ в общата последователност.</td></tr><tr><td>Не знам кой „Овал 12“ е отговор Б</td><td>Преименувай обектите в Екрана за селекция.</td></tr><tr><td>При второ щракване надписът не се показва пак</td><td>Добави и анимация за изход или ползвай „Превъртане след изпълнение“.</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Направи слайд с картинка на сърце и 3 надписа (предсърдие, камера, клапа), които се появяват при щракване върху съответната част.</p><div class="hint">Подсказка: Три невидими (прозрачни) фигури върху картинката като тригери.</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><ol class="req"><li>Сложи прозрачни фигури върху частите на картинката и ги преименувай.</li><li>Сложи 3 надписа с анимация за вход.</li><li>На всеки надпис задай тригер – щракване върху съответната фигура.</li></ol></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>С какво се различава тригерът от хипервръзката?</p><div class="hint">Подсказка: Сменя ли се слайдът?</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Хипервръзката <b>отива на друг слайд</b> (или файл), а тригерът <b>пуска анимация на същия слайд</b>.</p></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Бутон „Отговор“ трябва да показва решението, а второ натискане да го скрива. Как?</p><div class="hint">Подсказка: Две анимации с един тригер</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>На решението: вход (тригер „Отговор“) и изход (същият тригер). Първото щракване изпълнява входа, второто – изхода.</p></div></div></div>
+<div class="task"><div class="num">4</div><div class="b"><p>Защо е важно да преименуваш обектите, преди да правиш тригери?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>В списъка на тригерите обектите се показват с имената си. „Отговор_Б“ се разпознава веднага, а „Правоъгълник 17“ – не.</p></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">8 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="ip11-09-nelineyna-navigacia.html"><small>← Урок 9</small>Нелинейна навигация с хипервръзки и бутони</a><a class="nx" href="ip11-11-kuiz-s-trigeri-1.html"><small>Урок 11 →</small>Интерактивен куиз с тригери (част 1)</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../6-klas/index.html">6. клас</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=16;</script>
+<script src="ip.js?v=20261210a"></script>
+<script src="ip11.js?v=20261210b"></script>
+<script>
+{
+IP.trigger("tr",{q:"Коя е най-голямата планета в Слънчевата система?",o:["Сатурн","Юпитер","Земя","Нептун"],a:1});
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Какво е тригер?", ["Вид шрифт", "Условие (събитие), при което започва анимация", "Шаблон", "Вид преход"], 1, "Trigger – спусък."], ["Къде се задава тригер?", ["Анимации → Тригер", "Вмъкване → Връзка", "Преходи → Звук", "Изглед → Мрежа"], 0, "Animations → Trigger."], ["Кой вид тригер се използва за синхронизация с видео?", ["При щракване върху", "При отметка (On Bookmark)", "Mouse Over", "Автоматично"], 1, "Отметката отбелязва момент във видеото или аудиото."], ["Надписът „Вярно!“ се вижда, преди да се щракне отговорът. Каква е причината?", ["Няма ефект за вход", "Шрифтът е малък", "Има преход", "Файлът е .pptx"], 0, "Обект без вход се вижда от самото начало."], ["Каква е разликата между тригер и хипервръзка?", ["Няма разлика", "Тригерът пуска анимация на същия слайд, хипервръзката отива на друго място", "Хипервръзката е само за текст", "Тригерът е само в Canva"], 1, "Двете се допълват в интерактивните презентации."], ["Какво помага да се ориентираш в тригерите?", ["Смислени имена на обектите в Екрана за селекция", "Повече цветове", "Повече слайдове", "Звук"], 0, "Имената се виждат в менюто Тригер."], ["Може ли един обект да е тригер за няколко анимации?", ["Не", "Да – всички анимации в неговата група се изпълняват по ред", "Само за две", "Само в Google Slides"], 1, "Например един бутон показва решението и скрива въпроса."], ["Къде се виждат тригерираните анимации?", ["В отделни групи в Екрана за анимация", "Не се виждат", "В бележките", "В преходите"], 0, "Всяка група започва с „Тригер: …“."]];
+</script>
+<script src="ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../totop.js?v=20261202c" defer></script>
+</body>
+</html>

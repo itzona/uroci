@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 28: Годишен проект: интерактивност – Интерактивни презентации, 11 клас</title>
+<meta name="description" content="Годишен проект: навигация с бутони и хипервръзки, мащабиране, тригери за скрито съдържание и куиз, препратки към външни ресурси.">
+<link rel="icon" type="image/svg+xml" href="../icons/interaktivni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../urok-format.css?v=20261205">
+<link rel="stylesheet" href="ip11.css?v=20261210b">
+<link rel="stylesheet" href="../footer.css?v=20261128">
+</head>
+<body>
+<script src="../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/genip/u28.py – промените се правят там. -->
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 28 · Упражнение · 11 клас</span>
+      <h1>Годишен проект: интерактивност</h1>
+      <p>Годишен проект: навигация с бутони и хипервръзки, мащабиране, тригери за скрито съдържание и куиз, препратки към външни ресурси.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🕹</div><span class="w" style="left:6%;top:8%">Бутони</span><span class="w" style="left:64%;top:2%">Тригери</span><span class="w" style="left:74%;top:44%">Препратки</span><span class="w" style="left:0;top:58%">Zoom</span><span class="w" style="left:56%;top:84%">Куиз</span><span class="w" style="left:4%;top:86%">Kiosk</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <a href="#navigacia">Навигация</a><a href="#trigeri">Тригери</a><a href="#preprapki">Препратки</a><a href="#zadanie">Работа в час</a><a href="#zadachi">Задачи</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="navigacia">
+  <div class="wrap">
+    <h2>Навигация</h2>
+<ol class="req"><li>Свържи менюто с разделите – хипервръзки (<span class="mp"><b>Вмъкване</b> (Insert) → <b>Връзка</b> (Link) → <b>Място в този документ</b> (Place in This Document)</span>) или <b>Мащабиране на раздел</b> (Section Zoom).</li><li>Провери бутоните от оформленията: „Меню“, „Напред“, „Назад“.</li><li>Слайдовете, до които се стига само с връзки (отговори, подробности), скрий (<b>Скриване на слайд</b> (Hide Slide)).</li><li>Реши: режим „павилион“ (зрителят сам обикаля) или нормален (ти водиш).</li></ol>
+  </div>
+</section>
+<section class="band alt" id="trigeri">
+  <div class="wrap">
+    <h2>Тригери</h2>
+<p>Добави поне един вид интерактивност с тригери. Идеи според вида проект:</p>
+<div class="grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"><div class="card fn bl"><h3>Скрито съдържание</h3><p>Щракване върху експонат, част от карта или схема показва описание (вход с тригер) и го скрива при второ щракване (изход със същия тригер).</p></div><div class="card fn gr"><h3>Куиз</h3><p>3–5 въпроса с обратна връзка „Вярно / Опитай пак“; бутон „Следващ“ се появява след верен отговор.</p></div><div class="card fn or"><h3>Разкриване на части</h3><p>Снимка, покрита с плочки; всяка плочка изчезва при щракване – „Познай какво е“.</p></div><div class="card fn rd"><h3>Бутони за видео/аудио</h3><p>Свои бутони „Пусни“ и „Пауза“ – анимации на видеото с тригер.</p></div></div>
+<h3 style="margin-top:22px">Напомняне: как работи тригерът</h3>
+<div id="tr" style="margin-top:16px"></div>
+  </div>
+</section>
+<section class="band" id="preprapki">
+  <div class="wrap">
+    <h2>Препратки</h2>
+<div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Към уеб страници</h3><p>Връзки към източници, карти, онлайн тестове – с описателен текст. Провери, че адресите работят.</p></div><div class="card fn gr"><h3>Към файлове</h3><p>Документ, таблица, друга презентация – в папката на проекта. Относителните пътища работят, само ако папката се копира цялата.</p></div><div class="card fn or"><h3>QR код</h3><p>QR код към онлайн версията или към куиз за публиката (Kahoot!, Forms) – зрителите го сканират с телефона.</p></div></div>
+  </div>
+</section>
+<section class="band alt" id="zadanie">
+  <div class="wrap">
+    <h2>Работа в час</h2>
+<div id="ck" style="margin-top:16px"></div>
+<div class="tip">Прави малки проверки след всяка добавка (<kbd>Shift</kbd>+<kbd>F5</kbd> – слайдшоу от текущия слайд). Една грешка се намира лесно, десет наведнъж – трудно.</div>
+  </div>
+</section>
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Как да покажеш и скриеш описание с щракване върху един и същ обект?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Описанието получава вход и изход с <b>един и същ тригер</b>. Първото щракване изпълнява входа, второто – изхода.</p></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>Кога избираш режим „павилион“ за годишния проект?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Когато презентацията се разглежда самостоятелно от зрителите (табло, виртуален музей, урок на компютрите) и навигацията трябва да е само с бутоните.</p></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Връзката към файл работи вкъщи, но не и в училище. Какво проверяваш?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Дали файлът е в папката на проекта и дали е копирана цялата папка, а не само презентацията.</p></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="ip11-27-struktura-i-dizain.html"><small>← Урок 27</small>Годишен проект: структура и дизайн</a><a class="nx" href="ip11-29-multimedia-i-testvane.html"><small>Урок 29 →</small>Годишен проект: мултимедия и тестване</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../6-klas/index.html">6. клас</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=34;</script>
+<script src="ip.js?v=20261210a"></script>
+<script src="ip11.js?v=20261210b"></script>
+<script>
+{
+IP.trigger("tr",{q:"Кой е създал първата българска граматика?",o:["Неофит Рилски","Паисий Хилендарски","Христо Ботев","Васил Левски"],a:0});
+IP.check("ck",{key:"u28",grade:false,label:"Готово",items:[["Менюто води към всички раздели"],["От всеки слайд има изход"],["Поне един тригер (скрито съдържание, куиз, разкриване)"],["Скрити са слайдовете извън основния път"],["Препратки към източници/ресурси"],["Избран режим на показване (павилион или нормален)"]]});
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[];
+</script>
+<script src="ip-urok.js?v=20261127"></script>
+
+<script src="../totop.js?v=20261202c" defer></script>
+</body>
+</html>

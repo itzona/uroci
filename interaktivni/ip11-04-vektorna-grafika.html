@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 4: Графични обекти и векторна графика в презентации – Интерактивни презентации, 11 клас</title>
+<meta name="description" content="Растерна и векторна графика, фигури, икони, SVG, обединяване и редактиране на точки, подравняване, групиране и екран за селекция.">
+<link rel="icon" type="image/svg+xml" href="../icons/interaktivni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../urok-format.css?v=20261205">
+<link rel="stylesheet" href="ip11.css?v=20261210b">
+<link rel="stylesheet" href="../footer.css?v=20261128">
+</head>
+<body>
+<script src="../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/genip/u04.py – промените се правят там. -->
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 4 · Нови знания · 11 клас</span>
+      <h1>Графични обекти и векторна графика в презентации</h1>
+      <p>Растерна и векторна графика, фигури, икони, SVG, обединяване и редактиране на точки, подравняване, групиране и екран за селекция.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🔷</div><span class="w" style="left:6%;top:8%">SVG</span><span class="w" style="left:64%;top:2%">Вектор</span><span class="w" style="left:74%;top:44%">Растер</span><span class="w" style="left:0;top:58%">Фигури</span><span class="w" style="left:56%;top:84%">Merge Shapes</span><span class="w" style="left:4%;top:86%">Икони</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <a href="#raster">Растер и вектор</a><a href="#figuri">Фигури и икони</a><a href="#obedinyavane">Обединяване на фигури</a><a href="#podrezhdane">Подравняване и групиране</a><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="raster">
+  <div class="wrap">
+    <h2>Растер и вектор</h2>
+<div class="grid2" style="margin-top:18px"><div><div class="card fn bl"><h3>Растерна графика</h3><p>Изображението е мрежа от точки (<b>пиксели</b>). Снимките са растерни. При увеличаване се виждат квадратчетата и изображението става размазано.</p><div class="fx"><code>.jpg  .png  .gif  .webp</code><small>растерни формати</small></div></div></div><div><div class="card fn gr"><h3>Векторна графика</h3><p>Изображението е описано с <b>математически формули</b> – линии, криви, запълване. Може да се увеличава без загуба на качество, файлът е малък, а цветовете се сменят лесно.</p><div class="fx"><code>.svg  .emf  .ai</code><small>векторни формати</small></div></div></div></div>
+<div class="tip">В презентации използвай векторни икони и логота (SVG), а растерни – само за снимки. Така текстът и иконите са остри и на голям екран.</div>
+  </div>
+</section>
+<section class="band alt" id="figuri">
+  <div class="wrap">
+    <h2>Фигури и икони</h2>
+<div class="grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"><div class="card fn bl"><h3>Фигури</h3><p><span class="mp"><b>Вмъкване</b> (Insert) → <b>Фигури</b> (Shapes)</span></p><ul><li>линии, правоъгълници, кръгове, стрелки, звезди, обяснителни бележки</li><li>с <kbd>Shift</kbd> – идеален кръг, квадрат, права линия</li><li>в фигурата може да се пише текст</li><li>жълтата точка променя формата (заобляне, острие)</li></ul></div><div class="card fn gr"><h3>Икони</h3><p><span class="mp"><b>Вмъкване</b> (Insert) → <b>Икони</b> (Icons)</span></p><ul><li>векторни SVG икони по теми</li><li>сменят цвета си като фигура</li><li>с <b>Преобразуване във фигура</b> (Convert to Shape) се разделят на части и всяка се оцветява отделно</li></ul></div><div class="card fn or"><h3>Форматиране</h3><p>Раздел <b>Формат на фигура</b> (Shape Format):</p><ul><li><b>Запълване</b> (Shape Fill) – цвят, градиент, текстура, картина</li><li><b>Контур</b> (Shape Outline) – цвят, дебелина, пунктир</li><li><b>Ефекти</b> (Shape Effects) – сянка, сияние, заобляне, 3D</li><li>прозрачност – в панела <b>Форматиране на фигура</b></li></ul></div><div class="card fn rd"><h3>SmartArt</h3><p><span class="mp"><b>Вмъкване</b> (Insert) → <b>SmartArt</b></span></p><p>Готови графики за списъци, процеси, цикли, йерархии. Текстът се пише в панел, а графиката се подрежда сама. С <b>Преобразуване във фигури</b> става набор от отделни фигури.</p></div></div>
+  </div>
+</section>
+<section class="band" id="obedinyavane">
+  <div class="wrap">
+    <h2>Обединяване на фигури</h2>
+<p>С <b>обединяването на фигури</b> (Merge Shapes) от прости фигури се правят сложни – лого, силует, икона. Маркираме поне две фигури и избираме <span class="mp"><b>Формат на фигура</b> (Shape Format) → <b>Обединяване на фигури</b> (Merge Shapes)</span>.</p>
+<div id="mg" style="margin-top:16px"></div>
+<div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Редактиране на точки</h3><p>Десен бутон върху фигура → <b>Редактиране на точки</b> (Edit Points). Всяка точка може да се мести, а с дръжките ѝ се огъват кривите. Така от правоъгълник става вълна или листо.</p></div><div class="card fn gr"><h3>Пипета</h3><p><b>Пипетата</b> (Eyedropper) в менюто за запълване взема точен цвят от снимка или лого – така цветовете на слайда си пасват.</p></div><div class="card fn or"><h3>Подреждане</h3><p>Порядъкът на маркиране е важен: при <b>Изваждане</b> остава първата маркирана фигура, а цветът на резултата се взема от нея.</p></div></div>
+  </div>
+</section>
+<section class="band alt" id="podrezhdane">
+  <div class="wrap">
+    <h2>Подравняване и групиране</h2>
+<div class="grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"><div class="card fn bl"><h3>Подравняване</h3><p><span class="mp"><b>Формат на фигура</b> (Shape Format) → <b>Подравняване</b> (Align)</span></p><ul><li>ляво, център, дясно, горе, среда, долу</li><li><b>Разпредели хоризонтално/вертикално</b> – еднакви разстояния</li><li>умните водачи (червените пунктири) показват кога обектите са подравнени</li></ul></div><div class="card fn gr"><h3>Групиране</h3><ul><li><kbd>Ctrl</kbd>+<kbd>G</kbd> – групиране</li><li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> – разгрупиране</li><li>групата се мести, оразмерява и анимира като един обект</li></ul></div><div class="card fn or"><h3>Екран за селекция</h3><p><span class="mp"><b>Начало</b> (Home) → <b>Подреждане</b> (Arrange) → <b>Екран за селекция</b> (Selection Pane)</span></p><ul><li>списък на всички обекти на слайда</li><li>преименуване (важно за анимациите и тригерите!)</li><li>скриване и показване с иконата на окото</li><li>смяна на реда отпред–отзад</li></ul></div><div class="card fn rd"><h3>Отпред и отзад</h3><ul><li><b>Преместване отпред</b> (Bring Forward)</li><li><b>Преместване отзад</b> (Send Backward)</li><li>текстът трябва да е над фигурите и снимките</li></ul></div></div>
+<div class="tip">Давай смислени имена на обектите в <b>Екрана за селекция</b> – „Бутон_Верен“, „Лого“, „Стрелка_1“. Когато правиш анимации и тригери, ще знаеш кой обект кой е.</div>
+  </div>
+</section>
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Нарисувай с фигури и обединяване проста икона на къща: триъгълник за покрив, квадрат за стена и правоъгълник за врата, която да е „изрязана“.</p><div class="hint">Подсказка: Union за покрива и стената, после Subtract за вратата.</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><ol class="req"><li>Нарисувай триъгълник и квадрат и ги подреди.</li><li>Маркирай двете → <b>Обединение</b> (Union).</li><li>Нарисувай правоъгълник за вратата върху стената.</li><li>Маркирай първо къщата, после вратата → <b>Изваждане</b> (Subtract).</li></ol></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>Защо логото на училището трябва да е в SVG, а не в JPG?</p><div class="hint">Подсказка: увеличаване</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Векторното лого остава остро при всякакъв размер, файлът е малък и цветовете могат да се сменят. JPG се размазва при увеличаване и има бял фон.</p></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Вмъкни икона, преобразувай я във фигура и оцвети частите ѝ в различни цветове.</p><div class="hint">Подсказка: Convert to Shape, после разгрупиране</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Вмъкване → Икони → избор → <b>Преобразуване във фигура</b> → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> → всяка част се оцветява поотделно.</p></div></div></div>
+<div class="task"><div class="num">4</div><div class="b"><p>Подреди 4 кръга в права линия с еднакви разстояния, без да ги местиш на око.</p><div class="hint">Подсказка: Align + Distribute</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Маркирай кръговете → Подравняване → <b>Подравни по средата</b> → <b>Разпредели хоризонтално</b>.</p></div></div></div>
+<div class="task"><div class="num">5</div><div class="b"><p>На слайд има 12 обекта и не можеш да маркираш малка фигура зад снимката. Какво правиш?</p><div class="hint">Подсказка: панел със списък на обектите</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Отваряш <b>Екрана за селекция</b> и маркираш фигурата от списъка (или временно скриваш снимката с иконата на окото).</p></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="band alt" id="test">
+  <div class="wrap" style="max-width:820px">
+    <h2>Тест: провери знанията си</h2>
+    <p class="muted">9 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
+    <form id="quiz" style="margin-top:18px"></form>
+    <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="ip11-03-podbor-na-instrumenti.html"><small>← Урок 3</small>Подбор на инструменти спрямо целта и аудиторията</a><a class="nx" href="ip11-05-konceptualen-slaid.html"><small>Урок 5 →</small>Графично оформяне на концептуален слайд</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../6-klas/index.html">6. клас</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=10;</script>
+<script src="ip.js?v=20261210a"></script>
+<script src="ip11.js?v=20261210b"></script>
+<script>
+{
+IP.merge("mg");
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[["Какво се случва с растерно изображение при силно увеличаване?", ["Остава остро", "Става размазано и се виждат пикселите", "Сменя цвета си", "Става векторно"], 1, "Растерът е мрежа от пиксели."], ["Кой формат е векторен?", [".jpg", ".png", ".svg", ".gif"], 2, "SVG описва изображението с формули."], ["Кое обединяване оставя само общата част на две фигури?", ["Union", "Combine", "Intersect", "Subtract"], 2, "Intersect (Пресичане)."], ["Кое обединяване изрязва втората фигура от първата?", ["Subtract", "Union", "Fragment", "Intersect"], 0, "Subtract (Изваждане) – остава първата маркирана фигура."], ["Как се прави идеален кръг?", ["С Ctrl", "С Shift", "С Alt", "С Tab"], 1, "Shift запазва пропорциите."], ["Какво прави Ctrl+G?", ["Отваря Google", "Групира маркираните обекти", "Изтрива обекта", "Дублира слайда"], 1, "Групата се държи като един обект."], ["Защо е полезен Екранът за селекция?", ["Сменя темата", "Показва всички обекти, позволява да ги преименуваме и скриваме", "Пуска слайдшоуто", "Записва файла"], 1, "Смислените имена помагат при анимациите и тригерите."], ["Какво прави Edit Points?", ["Изтрива фигурата", "Позволява да се местят точките и кривите на фигурата", "Добавя анимация", "Сменя шрифта"], 1, "Така се получават нови форми."], ["С кой инструмент взимаме точен цвят от снимка?", ["Пипета (Eyedropper)", "Гума", "Четка", "Лупа"], 0, "Пипетата е в менюто за запълване и контур."]];
+</script>
+<script src="ip-urok.js?v=20261127"></script>
+<script>
+/* Тест: верен или грешен отговор и обяснение веднага след избора */
+(function(){const form=document.getElementById("quiz"),sc=document.getElementById("score");if(!form)return;
+  const upd=()=>{const n=form.querySelectorAll(".qz.answered").length,ok=form.querySelectorAll(".qz.right").length;
+    sc.textContent=n?`Верни: ${ok} от ${n} отговорени (общо ${QUIZ.length})`:""};
+  form.addEventListener("change",e=>{const inp=e.target;if(inp.type!=="radio")return;
+    const i=+inp.name.slice(1),q=QUIZ[i],box=inp.closest(".qz"),j=+inp.value,ok=j===q[2];
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    document.getElementById(`l${i}_${q[2]}`).classList.add("ok");if(!ok)document.getElementById(`l${i}_${j}`).classList.add("bad");
+    const v=document.createElement("p");v.className="verdict "+(ok?"yes":"no");
+    v.innerHTML=ok?"✔ Вярно!":`✘ Грешно. Верният отговор е: <b>${q[1][q[2]]}</b>`;
+    box.querySelector(".why").before(v);box.classList.add("answered");if(ok)box.classList.add("right");upd()});
+  document.getElementById("again").addEventListener("click",()=>{sc.textContent=""});
+})();
+</script>
+<script src="../totop.js?v=20261202c" defer></script>
+</body>
+</html>

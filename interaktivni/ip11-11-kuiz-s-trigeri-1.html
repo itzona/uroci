@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 11: Интерактивен куиз с тригери (част 1) – Интерактивни презентации, 11 клас</title>
+<meta name="description" content="Проект: интерактивен куиз или игра в PowerPoint с тригери и бутони. Част 1 – идея, сценарий, схема, оформление и първите въпроси.">
+<link rel="icon" type="image/svg+xml" href="../icons/interaktivni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../urok-format.css?v=20261205">
+<link rel="stylesheet" href="ip11.css?v=20261210b">
+<link rel="stylesheet" href="../footer.css?v=20261128">
+</head>
+<body>
+<script src="../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/genip/u11.py – промените се правят там. -->
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 11 · Упражнение · 11 клас</span>
+      <h1>Интерактивен куиз с тригери (част 1)</h1>
+      <p>Проект: интерактивен куиз или игра в PowerPoint с тригери и бутони. Част 1 – идея, сценарий, схема, оформление и първите въпроси.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🎮</div><span class="w" style="left:6%;top:8%">Сценарий</span><span class="w" style="left:64%;top:2%">Схема</span><span class="w" style="left:74%;top:44%">Тригер</span><span class="w" style="left:0;top:58%">Въпрос</span><span class="w" style="left:56%;top:84%">Точки</span><span class="w" style="left:4%;top:86%">Slide Master</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <a href="#proekt">Проектът</a><a href="#scenarii">Сценарий и схема</a><a href="#oformlenie">Оформление</a><a href="#zadanie">Работа в час</a><a href="#zadachi">Задачи</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="proekt">
+  <div class="wrap">
+    <h2>Проектът</h2>
+<div class="goal"><h3>Проект: интерактивен куиз с тригери</h3><p>В два учебни часа ще направиш куиз или образователна игра по учебен предмет по избор. Играчът отговаря на въпроси, получава обратна връзка веднага и стига до края. Проектът се представя пред класа в уроци 13 и 14.</p><div class="time"><span>2 учебни часа + домашна работа</span><span>индивидуално или по двойки</span><span>PowerPoint</span></div></div>
+<div class="grid" style="margin-top:20px"><div class="card fn bl"><h3>Задължително</h3><ul><li>заглавен слайд и слайд с правила</li><li>поне <b>8 въпроса</b></li><li>обратна връзка с <b>тригери</b> за всеки отговор</li><li>навигация с <b>бутони за действие</b></li><li>финален слайд</li></ul></div><div class="card fn gr"><h3>За по-висока оценка</h3><ul><li>различни видове въпроси (избор, вярно/невярно, картинка)</li><li>меню с нива или теми</li><li>резултат или „живот“ (сърчица)</li><li>звук при верен отговор</li><li>собствени векторни елементи</li></ul></div><div class="card fn or"><h3>Идеи</h3><ul><li>„Стани отличник“ – 10 въпроса с нарастваща трудност</li><li>„Пътешествие по картата“ – въпрос за всяка държава</li><li>„Ескейп стая“ – отключи вратата с верните отговори</li><li>„Познай кой е“ – скрита снимка се разкрива на части</li></ul></div></div>
+  </div>
+</section>
+<section class="band alt" id="scenarii">
+  <div class="wrap">
+    <h2>Сценарий и схема</h2>
+<p>Преди да отвориш PowerPoint, напиши <b>сценария</b>: какво вижда играчът на всеки слайд и какво се случва при всяко щракване.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Слайд</th><th>Съдържание</th><th>Бутони и тригери</th></tr></thead><tbody><tr><td>1</td><td>Заглавие, автор</td><td>„Старт“ → слайд 2</td></tr><tr><td>2</td><td>Правила</td><td>„Напред“ → слайд 3</td></tr><tr><td>3–10</td><td>Въпрос 1–8 с 4 отговора</td><td>тригери: верен → „Браво!“ + бутон „Следващ“; грешен → „Опитай пак“</td></tr><tr><td>11</td><td>Край, поздравление</td><td>„Отначало“ → слайд 1</td></tr></tbody></table></div>
+<div class="tip">Два начина за проверка на отговора: <b>с тригери</b> на същия слайд (надписът се появява до въпроса) или <b>с хипервръзки</b> към слайд „Вярно“ / „Грешно“. В проекта използвай поне тригерите.</div>
+  </div>
+</section>
+<section class="band" id="oformlenie">
+  <div class="wrap">
+    <h2>Оформление</h2>
+<p>Куизът има много еднакви слайдове. Направи ги веднъж в <b>образеца</b> и после само дублирай:</p>
+<ol class="req"><li><span class="mp"><b>Изглед</b> (View) → <b>Образец на слайдовете</b> (Slide Master)</span> → създай оформление „Въпрос“: фон, място за заглавие, логото на играта, бутон „Меню“.</li><li>Затвори образеца и направи първия слайд с въпрос: заглавие (въпросът) и 4 фигури-отговора, подредени и разпределени.</li><li>Преименувай обектите: „Въпрос“, „О_А“, „О_Б“, „О_В“, „О_Г“, „Вярно“, „Грешно“.</li><li>Добави анимациите и тригерите (виж урок 10).</li><li>Когато слайдът работи, го <b>дублирай</b> (<kbd>Ctrl</kbd>+<kbd>D</kbd>) – анимациите и тригерите се копират. После само сменяш текста и местиш надписа „Вярно“ при правилния отговор.</li></ol>
+  </div>
+</section>
+<section class="band alt" id="zadanie">
+  <div class="wrap">
+    <h2>Работа в час</h2>
+<h3>До края на часа трябва да имаш:</h3>
+<div id="ck" style="margin-top:16px"></div>
+<p class="note">Отметките се пазят на това устройство – следващия час ще продължиш от тук.</p>
+  </div>
+</section>
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Защо е по-лесно първо да направиш един напълно работещ слайд с въпрос и чак тогава да го дублираш?</p><div class="hint">Подсказка: Какво се копира при дублиране?</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>При дублиране се копират и обектите, и анимациите, и тригерите. Ако първият слайд има грешка, тя ще се повтори 8 пъти – затова първо проверяваш, после дублираш.</p></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>След дублиране на слайда верният отговор е Б, а не А. Какво трябва да промениш?</p><div class="hint">Подсказка: Тригерите</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Тригерът на надписа „Вярно“ трябва да е щракване върху „О_Б“, а надписите „Опитай пак“ – върху останалите отговори. Удобно е да размениш <b>текстовете</b> на отговорите, вместо да пипаш тригерите.</p></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Напиши правилата за своята игра в 3 кратки точки.</p><div class="hint">Подсказка: Как се отговаря, колко въпроса, как се печели?</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><ul><li>Отговори на 8 въпроса.</li><li>Щракни върху отговора, който смяташ за верен.</li><li>Продължаваш след верен отговор.</li></ul></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="ip11-10-trigeri.html"><small>← Урок 10</small>Тригери (Triggers) – същност и приложения</a><a class="nx" href="ip11-12-kuiz-s-trigeri-2.html"><small>Урок 12 →</small>Интерактивен куиз с тригери (част 2)</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../6-klas/index.html">6. клас</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=17;</script>
+<script src="ip.js?v=20261210a"></script>
+<script src="ip11.js?v=20261210b"></script>
+<script>
+{
+IP.check("ck",{key:"u11",grade:false,label:"Готово",items:[["Избрана тема и вид на играта"],["Написан сценарий (таблица) и схема на слайдовете"],["Оформление „Въпрос“ в образеца на слайдовете"],["Заглавен слайд и слайд с правила с бутони"],["Първият въпрос работи с тригери (верен и грешни отговори)"],["Поне 3 въпроса са готови"]]});
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[];
+</script>
+<script src="ip-urok.js?v=20261127"></script>
+
+<script src="../totop.js?v=20261202c" defer></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 12: Интерактивен куиз с тригери (част 2) – Интерактивни презентации, 11 клас</title>
+<meta name="description" content="Проект: интерактивен куиз с тригери. Част 2 – останалите въпроси, по-сложна интерактивност, звук, тестване и подготовка за представяне.">
+<link rel="icon" type="image/svg+xml" href="../icons/interaktivni.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ip-urok.css?v=20261232">
+<link rel="stylesheet" href="../urok-format.css?v=20261205">
+<link rel="stylesheet" href="ip11.css?v=20261210b">
+<link rel="stylesheet" href="../footer.css?v=20261128">
+</head>
+<body>
+<script src="../site-top.js?v=20261203f"></script>
+<!-- Генерирано от _shablon/genip/u12.py – промените се правят там. -->
+
+<header class="hero xl">
+  <div class="wrap">
+    <div>
+      <span class="tag">Урок 12 · Упражнение · 11 клас</span>
+      <h1>Интерактивен куиз с тригери (част 2)</h1>
+      <p>Проект: интерактивен куиз с тригери. Част 2 – останалите въпроси, по-сложна интерактивност, звук, тестване и подготовка за представяне.</p>
+    </div>
+    <div class="hart" aria-hidden="true"><div class="big">🏁</div><span class="w" style="left:6%;top:8%">Тест</span><span class="w" style="left:64%;top:2%">Звук</span><span class="w" style="left:74%;top:44%">Kiosk</span><span class="w" style="left:0;top:58%">Точки</span><span class="w" style="left:56%;top:84%">Бутон</span><span class="w" style="left:4%;top:86%">.ppsx</span></div>
+  </div>
+</header>
+
+<nav aria-label="Съдържание">
+  <div class="wrap">
+    <a href="#dovarshvane">Довършване</a><a href="#idei">По-сложна интерактивност</a><a href="#testvane">Тестване</a><a href="#predstavyane">Подготовка за представяне</a><a href="#zadachi">Задачи</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="dovarshvane">
+  <div class="wrap">
+    <h2>Довършване</h2>
+<ol class="req"><li>Завърши всички въпроси (поне 8). Смени текстовете и провери тригерите на всеки слайд.</li><li>Добави навигацията: бутон „Следващ въпрос“, който се появява едва след верен отговор (вход с тригер – щракване върху верния отговор).</li><li>Добави финалния слайд и бутон „Отначало“.</li><li>Включи режим „павилион“ (<span class="mp"><b>Слайдшоу</b> (Slide Show) → <b>Настройване на слайдшоуто</b> (Set Up Slide Show)</span>), за да не се прескачат въпроси с щракване.</li><li>Запиши файла и копие като <b>Слайдшоу на PowerPoint</b> (PowerPoint Show) (.ppsx) – отваря се направо като игра.</li></ol>
+  </div>
+</section>
+<section class="band alt" id="idei">
+  <div class="wrap">
+    <h2>По-сложна интерактивност</h2>
+<div class="grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"><div class="card fn bl"><h3>Звук при отговор</h3><p>В Опции за ефекти на анимацията „Вярно!“ → <b>Звук</b>: „Аплодисменти“ или свой файл (.wav). Не прекалявай – кратък звук, само при верен отговор.</p></div><div class="card fn gr"><h3>Зачеркване на грешен отговор</h3><p>На всеки грешен отговор – акцент <b>Цвят на запълване</b> (сив) или изход <b>Избледняване</b> с тригер върху самия него. Играчът вижда кои вече е опитал.</p></div><div class="card fn or"><h3>Сърчица (животи)</h3><p>Три сърца в ъгъла. При грешен отговор едно сърце изчезва (изход с тригер). При 3 грешки – бутон към слайд „Край на играта“.</p></div><div class="card fn rd"><h3>Точки с хипервръзки</h3><p>За брояч на точки без макроси: верният отговор води към слайд „Точки: 1“, следващият – към „Точки: 2“… За истински брояч са нужни <b>макроси</b> (VBA) – виж уроците за макроси.</p></div></div>
+  </div>
+</section>
+<section class="band" id="testvane">
+  <div class="wrap">
+    <h2>Тестване</h2>
+<p>Изиграй играта <b>като играч</b>, а после дай на съученик да я изиграе, без да му обясняваш. Наблюдавай къде се затруднява.</p>
+<div id="ck" style="margin-top:16px"></div>
+<div class="tip">Най-честите грешки при тестване: надписът „Вярно“ е на грешното място след дублиране; бутон „Следващ“ води към същия слайд; щракване извън отговорите сменя слайда; правописни грешки във въпросите.</div>
+  </div>
+</section>
+<section class="band alt" id="predstavyane">
+  <div class="wrap">
+    <h2>Подготовка за представяне</h2>
+<p>В уроци 13 и 14 всеки ще представи играта си пред класа за <b>3–4 минути</b>:</p>
+<ol><li>какво е играта и за кого е (предмет, клас);</li><li>демонстрация на 2–3 въпроса – и верен, и грешен отговор;</li><li>кои техники си използвал (тригери, бутони, звук, павилион);</li><li>какво беше най-трудно и как го реши.</li></ol>
+<div class="tip">Запиши файла на флашка и в облака. Провери го на училищен компютър преди часа.</div>
+  </div>
+</section>
+<section class="band" id="zadachi">
+  <div class="wrap" style="max-width:900px">
+    <h2>Задачи за упражнение</h2>
+    <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
+    <div style="margin-top:18px">
+<div class="task"><div class="num">1</div><div class="b"><p>Как да направиш бутон „Следващ въпрос“, който се появява само след верен отговор?</p><div class="hint">Подсказка: тригер + вход</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Бутонът получава вход (напр. Избледняване) с <b>тригер – щракване върху верния отговор</b>, „С предишния“ спрямо надписа „Вярно!“. На бутона има хипервръзка към следващия слайд.</p></div></div></div>
+<div class="task"><div class="num">2</div><div class="b"><p>Защо е добре да запишеш играта като .ppsx?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Файлът .ppsx се отваря направо в режим Слайдшоу – играчът не вижда програмата и не може случайно да промени слайдовете.</p></div></div></div>
+<div class="task"><div class="num">3</div><div class="b"><p>Съученикът щракна извън отговорите и прескочи въпрос. Как поправяш?</p><div class="hint">Подсказка: павилион</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Включи <b>Разглеждане в павилион</b> или махни „При щракване с мишката“ в Преходи за всички слайдове.</p></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band"><div class="wrap pager"><a href="ip11-11-kuiz-s-trigeri-1.html"><small>← Урок 11</small>Интерактивен куиз с тригери (част 1)</a><a class="nx" href="ip11-13-predstavyane-1.html"><small>Урок 13 →</small>Представяне на интерактивния куиз (1)</a></div></section>
+
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <div class="sf-logo" aria-hidden="true">&lt;/&gt;</div>
+        <div class="sf-brand-text">
+          <div class="sf-name">IT Зона</div>
+          <div class="sf-tagline">Образователен портал по информационни технологии</div>
+        </div>
+      </div>
+      <ul class="sf-links" aria-label="Навигация във футъра">
+        <li><a href="https://itzona.github.io/">Начало</a></li>
+        <li><a href="../6-klas/index.html">6. клас</a></li>
+        <li><a href="../7-klas/index.html">7. клас</a></li>
+        <li><a href="../9-klas/index.html">9. клас</a></li>
+        <li><a href="../10-klas/index.html">10. клас</a></li>
+        <li><a href="../11-klas/index.html">11. клас</a></li>
+        <li><a href="../12-klas/index.html">12. клас</a></li>
+      </ul>
+    </div>
+    <div class="sf-copy">© 2026 IT Зона · Учебни материали с образователна цел</div>
+  </div>
+</footer>
+
+<script>const CUR=18;</script>
+<script src="ip.js?v=20261210a"></script>
+<script src="ip11.js?v=20261210b"></script>
+<script>
+{
+IP.check("ck",{key:"u12",grade:false,label:"Проверени",items:[["Всички въпроси (поне 8) са с верни тригери"],["Надписът „Вярно“ е при правилния отговор на всеки слайд"],["Всички бутони водят към правилния слайд"],["Щракване извън отговорите не сменя слайда"],["Няма правописни грешки"],["Съученик изигра играта без помощ"],["Запазени .pptx и .ppsx, копие в облака"]]});
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".task .tg");if(!b)return;const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?"Покажи отговора":"Скрий отговора";b.setAttribute("aria-expanded",!a.hidden)});
+/* [въпрос, [отговори], индекс на верния (от 0), обяснение] */
+const QUIZ=[];
+</script>
+<script src="ip-urok.js?v=20261127"></script>
+
+<script src="../totop.js?v=20261202c" defer></script>
+</body>
+</html>
