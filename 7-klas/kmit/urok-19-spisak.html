@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
 <link rel="stylesheet" href="../../urok-format.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
-<link rel="stylesheet" href="kmit.css?v=20261210a">
+<link rel="stylesheet" href="kmit.css?v=20261210g">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s15">
@@ -31,7 +31,7 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Теория</summary><div class="menu"><a href="#spisak">Какво е списък</a><a href="#promeni">Добавяне и премахване</a><a href="#funkcii">Сбор, максимум, подреждане</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+    <details><summary>Теория</summary><div class="menu"><a href="#spisak">Какво е списък</a><a href="#promeni">Добавяне и премахване</a><a href="#funkcii">Сбор, максимум, подреждане</a></div></details><a href="#rechnik">Речник</a><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
   </div>
 </nav>
 
@@ -100,7 +100,15 @@ print("Първите три:", temp[0:3])
 <h3 style="margin-top:22px">Упражнение: какво ще изведе? (l = [3, 8, 1, 8])</h3><div id="cls" style="margin-top:14px"></div>
   </div>
 </section>
-<section class="band alt" id="zadachi">
+<section class="band alt" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>len</b></td><td><i lang="en">length</i><br>дължина</td></tr></table></div></div><div class="card fn gr gl"><h3>Функции</h3><p class="note">В Excel на български имената на функциите са същите – на английски. Разделителят между аргументите е <b>;</b> (точка и запетая), а при английски регионални настройки – <b>,</b> (запетая).</p><div class="scroll"><table><tr><th>Функция</th><th>Какво значи името</th></tr><tr><td><b>AVERAGE</b></td><td>средно аритметично</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>input</b></td><td>въведи – прочети от клавиатурата</td></tr><tr><td lang="en"><b>if</b></td><td>ако</td></tr><tr><td lang="en"><b>else</b></td><td>иначе</td></tr><tr><td lang="en"><b>in</b></td><td>в</td></tr><tr><td lang="en"><b>True</b></td><td>истина</td></tr><tr><td lang="en"><b>append</b></td><td>добави в края</td></tr><tr><td lang="en"><b>len</b></td><td>дължина (length)</td></tr><tr><td lang="en"><b>round</b></td><td>закръгли</td></tr><tr><td lang="en"><b>sum</b></td><td>сбор</td></tr><tr><td lang="en"><b>max</b></td><td>максимум</td></tr><tr><td lang="en"><b>min</b></td><td>минимум</td></tr><tr><td lang="en"><b>sorted</b></td><td>сортиран</td></tr><tr><td lang="en"><b>count</b></td><td>преброй</td></tr><tr><td lang="en"><b>list</b></td><td>списък</td></tr></table></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="zadachi">
   <div class="wrap" style="max-width:900px">
     <h2>Задачи за упражнение</h2>
     <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
@@ -111,7 +119,7 @@ print(hrani[0])
 print(hrani[-1])
 </pre></div></div></div>
 <div class="task"><div class="num">2</div><div class="b"><p>Какво ще изведе <code>print([4, 7, 2][1])</code>?</p><div class="hint">Подсказка: индексите започват от 0</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><b>7</b>.</p></div></div></div>
-<div class="task"><div class="num">3</div><div class="b"><p>Имаш списък с оценки <code>[6, 5, 4, 6, 3, 5]</code>. Изведи средния успех с 2 знака и броя на шестиците.</p><div class="hint">Подсказка: sum/len, count</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
+<div class="task"><div class="num">3</div><div class="b"><p>Имаш списък с оценки <code>[6, 5, 4, 6, 3, 5]</code>. Изведи средния успех с 2 знака и броя на шестиците.</p><div class="hint">Подсказка: sum/len <span class="abr">(от англ. <i lang="en">length</i> – дължина)</span>, count</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><pre class="pyc" data-title="Решение">
 ocenki = [6, 5, 4, 6, 3, 5]
 print(round(sum(ocenki) / len(ocenki), 2))
 print(ocenki.count(6))
@@ -137,7 +145,7 @@ print(sorted(vis, reverse=True))
     </div>
   </div>
 </section>
-<section class="band" id="test">
+<section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
     <p class="muted">8 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>

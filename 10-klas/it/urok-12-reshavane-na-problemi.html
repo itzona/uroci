@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
-<link rel="stylesheet" href="it.css?v=20261128">
+<link rel="stylesheet" href="it.css?v=20261210bg">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s3">
@@ -29,7 +29,7 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Теория</summary><div class="menu"><a href="#metod">Метод в 6 стъпки</a><a href="#chesti">Чести проблеми</a><a href="#instrumenti">Инструменти</a></div></details><a href="#diagnoza">Практика</a><a href="#zadacha">Задача</a><a href="#test">Тест</a>
+    <details><summary>Теория</summary><div class="menu"><a href="#metod">Метод в 6 стъпки</a><a href="#chesti">Чести проблеми</a><a href="#instrumenti">Инструменти</a></div></details><a href="#diagnoza">Практика</a><a href="#rechnik">Речник</a><a href="#zadacha">Задача</a><a href="#test">Тест</a>
   </div>
 </nav>
 
@@ -41,12 +41,12 @@
     <div class="flow" style="margin-top:24px">
       <div class="card"><b>Опиши проблема</b><p class="note">Какво точно не работи? Кога започна? Има ли съобщение за грешка – запиши го дословно.</p></div>
       <div class="card"><b>Събери информация</b><p class="note">Какво се промени преди това – обновяване, нова програма, преместване?</p></div>
-      <div class="card"><b>Предположи причина</b><p class="note">Започни с най-простата и най-вероятната: кабел, захранване, Wi-Fi.</p></div>
+      <div class="card"><b>Предположи причина</b><p class="note">Започни с най-простата и най-вероятната: кабел, захранване, Wi-Fi <span class="abr">(от англ. <i lang="en">Wireless Fidelity</i> – безжична мрежа)</span>.</p></div>
       <div class="card"><b>Провери</b><p class="note">Променяй само едно нещо наведнъж и гледай резултата.</p></div>
     </div>
     <div class="flow" style="margin-top:30px;counter-reset:s 4;grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px">
       <div class="card"><b>Реши и провери</b><p class="note">Работи ли наистина? Няма ли нов проблем?</p></div>
-      <div class="card"><b>Запиши</b><p class="note">Какво беше и как се реши – следващия път ще е по-бързо.</p></div>
+      <div class="card"><b>Запиши <span class="tr" lang="en">(Save)</span></b><p class="note">Какво беше и как се реши – следващия път ще е по-бързо.</p></div>
     </div>
     <div class="tip"><b>Първото правило на поддръжката:</b> „Опитахте ли да го изключите и включите?“ Рестартът наистина решава много проблеми – изчиства паметта и спира „заседнали“ програми.</div>
   </div>
@@ -59,10 +59,10 @@
       <thead><tr><th>Проблем</th><th>Първо провери</th><th>После</th></tr></thead><tbody>
       <tr><td>🌐 Няма интернет</td><td>Свързан ли е Wi-Fi/кабелът? Работи ли интернет на друго устройство?</td><td>Рестарт на рутера (изключи за 30 сек). „Отстраняване на неизправности“ в Windows.</td></tr>
       <tr><td>🐢 Компютърът е бавен</td><td>Колко програми и раздели са отворени? Диспечер на задачите – какво натоварва процесора и паметта?</td><td>Рестарт, премахване на ненужни програми при стартиране, свободно място на диска, проверка за вируси.</td></tr>
-      <tr><td>🧊 Програма „замръзна“</td><td>Изчакай малко. Има ли незаписана работа?</td><td>Диспечер на задачите → Край на задачата. Обнови програмата.</td></tr>
+      <tr><td>🧊 Програма „замръзна“</td><td>Изчакай малко. Има ли незаписана работа?</td><td>Диспечер на задачите <span class="tr" lang="en">(Task Manager)</span> → Край на задачата <span class="tr" lang="en">(End task)</span>. Обнови програмата.</td></tr>
       <tr><td>🔇 Няма звук</td><td>Звукът включен ли е, не е ли заглушен? Правилното устройство ли е избрано (слушалки/високоговорители)?</td><td>Друг кабел/порт, обновяване на драйвера.</td></tr>
       <tr><td>🖨️ Принтерът не печата</td><td>Включен ли е, има ли хартия и мастило, свързан ли е? Има ли заседнала хартия?</td><td>Изчисти опашката за печат, рестартирай принтера, преинсталирай драйвера.</td></tr>
-      <tr><td>💾 „Няма достатъчно място“</td><td>Какво заема място (Настройки → Система → Съхранение)?</td><td>Изтрий временни файлове, изпразни кошчето, премести снимки в облака.</td></tr>
+      <tr><td>💾 „Няма достатъчно място“</td><td>Какво заема място (Настройки <span class="tr" lang="en">(Settings)</span> → Система <span class="tr" lang="en">(System)</span> → Съхранение <span class="tr" lang="en">(Storage)</span>)?</td><td>Изтрий временни файлове, изпразни кошчето, премести снимки в облака.</td></tr>
       <tr><td>🔑 Забравена парола</td><td>Не опитвай много пъти – може да се заключи.</td><td>„Забравена парола“ → възстановяване по имейл или телефон.</td></tr>
       <tr><td>🦠 Странни изскачащи прозорци</td><td>Не щраквай по тях! Не въвеждай данни.</td><td>Проверка с антивирусна програма (Защита на Windows), премахни подозрителни разширения на браузъра.</td></tr>
     </tbody></table></div>
@@ -74,13 +74,13 @@
     <div>
       <h2>Полезни инструменти в Windows</h2>
       <table class="stack"><thead><tr><th>Инструмент</th><th>Как се отваря</th></tr></thead><tbody>
-        <tr><td><b>Диспечер на задачите</b></td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td></tr>
-        <tr><td><b>Настройки</b></td><td><kbd>Win</kbd>+<kbd>I</kbd></td></tr>
-        <tr><td><b>Отстраняване на неизправности</b></td><td>Настройки → Система → Отстраняване на неизправности</td></tr>
-        <tr><td><b>Windows Update</b></td><td>Настройки → Windows Update</td></tr>
-        <tr><td><b>Съхранение</b></td><td>Настройки → Система → Съхранение</td></tr>
-        <tr><td><b>Защита на Windows</b> (антивирус)</td><td>Настройки → Поверителност и защита</td></tr>
-        <tr><td><b>Команден ред</b> – <code>ping</code></td><td><kbd>Win</kbd> → „cmd“ → <code>ping google.com</code></td></tr>
+        <tr><td><b>Диспечер на задачите <span class="tr" lang="en">(Task Manager)</span></b></td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td></tr>
+        <tr><td><b>Настройки <span class="tr" lang="en">(Settings)</span></b></td><td><kbd>Win</kbd>+<kbd>I</kbd></td></tr>
+        <tr><td><b>Отстраняване на неизправности <span class="tr" lang="en">(Troubleshoot)</span></b></td><td>Настройки <span class="tr" lang="en">(Settings)</span> → Система <span class="tr" lang="en">(System)</span> → Отстраняване на неизправности <span class="tr" lang="en">(Troubleshoot)</span></td></tr>
+        <tr><td><b>Windows Update</b></td><td>Настройки <span class="tr" lang="en">(Settings)</span> → Windows Update</td></tr>
+        <tr><td><b>Съхранение <span class="tr" lang="en">(Storage)</span></b></td><td>Настройки <span class="tr" lang="en">(Settings)</span> → Система <span class="tr" lang="en">(System)</span> → Съхранение <span class="tr" lang="en">(Storage)</span></td></tr>
+        <tr><td><b>Защита на Windows <span class="tr" lang="en">(Windows Security)</span></b> (антивирус)</td><td>Настройки <span class="tr" lang="en">(Settings)</span> → Поверителност и защита <span class="tr" lang="en">(Privacy & security)</span></td></tr>
+        <tr><td><b>Команден ред <span class="tr" lang="en">(Command Prompt)</span></b> – <code>ping</code></td><td><kbd>Win</kbd> → „cmd <span class="abr">(от англ. <i lang="en">command</i> – команда – командният ред на Windows)</span>“ → <code>ping google.com</code></td></tr>
       </tbody></table>
     </div>
     <div class="card"><h3>⚠️ Безопасност преди всичко</h3><ul><li>Не отваряй компютъра и зарядните – има опасност от ток.</li><li>Не теглиш „чистачки“ и „ускорители“ от непознати сайтове – често са вируси.</li><li>Преди сериозни промени – <b>резервно копие</b> на важните файлове.</li><li>Ако проблемът е в училищен компютър – кажи на учителя, не променяй системни настройки.</li><li>Мирис на изгоряло, подут батерия, искри – <b>изключи от тока</b> и потърси възрастен.</li></ul></div>
@@ -100,7 +100,15 @@
     </div>
   </div>
 </section>
-<section class="band" id="zadacha">
+<section class="band" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>Wi-Fi</b></td><td><i lang="en">Wireless Fidelity</i><br>безжична мрежа</td></tr><tr><td><b>Ctrl</b></td><td><i lang="en">Control</i><br>клавиш за управление</td></tr><tr><td><b>Esc</b></td><td><i lang="en">Escape</i><br>отказ, излизане</td></tr><tr><td><b>cmd</b></td><td><i lang="en">command</i><br>команда – командният ред на Windows</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Save</td><td>Запиши</td></tr><tr><td lang="en">Settings</td><td>Настройки</td></tr><tr><td lang="en">System</td><td>Система</td></tr><tr><td lang="en">Storage</td><td>Съхранение</td></tr><tr><td lang="en">Privacy &amp; security</td><td>Поверителност и защита</td></tr><tr><td lang="en">Task Manager</td><td>Диспечер на задачите</td></tr><tr><td lang="en">End task</td><td>Край на задачата</td></tr><tr><td lang="en">Troubleshoot</td><td>Отстраняване на неизправности</td></tr><tr><td lang="en">Windows Security</td><td>Защита на Windows</td></tr><tr><td lang="en">Command Prompt</td><td>Команден ред</td></tr></table></div></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="zadacha">
   <div class="wrap">
     <h2>Задача за часа</h2>
     <div class="goal"><h3>Дневник на проблемите</h3><p>Реши два проблема по метода от шест стъпки и ги запиши като специалист по поддръжка.</p><div class="time"><span>⏱ 1 учебен час</span><span>👥 по двойки</span><span>🎯 20 точки</span></div></div>
@@ -110,7 +118,7 @@
     </div>
   </div>
 </section>
-<section class="band alt" id="test">
+<section class="band" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
     <p class="muted">8 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>

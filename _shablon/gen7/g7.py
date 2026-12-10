@@ -4,8 +4,9 @@
 import html, json, sys, os, importlib, subprocess, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, "../../7-klas/kmit/")
-V = dict(js="20261211a", css="20261210a", mk="20261230", mkjs="20261230", ip="20261232", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
+V = dict(js="20261211a", css="20261210g", mk="20261230", mkjs="20261230", ip="20261232", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
 E = lambda s: html.escape(s, quote=False)
+sys.path.insert(0, os.path.join(D, "../gen")); import bg as BG  # превод на командите, съкращения, речник (общо с 11. клас)
 EQ = lambda s: html.escape(s, quote=True)
 
 # ---------- съдържание ----------
@@ -174,6 +175,7 @@ def build(m):
         p = plist[i]; lb = "Тест" if p[2] == "Т" else f"Урок {p[2]}"
         return f'<a{cls_} href="{p[0]}"><small>{arrow[0]}{lb}{arrow[1]}</small>{E(p[1])}</a>'
     pager = (pl(ready[j - 1], '', ('← ', '')) if j > 0 else '<span></span>') + (pl(ready[j + 1], ' class="nx"', ('', ' →')) if j + 1 < len(ready) else '')
+    quiz = [(BG.plain(q[0]), [BG.plain(a) for a in q[1]], q[2], BG.plain(q[3])) for q in quiz]
     qz = json.dumps([[qesc(q[0]), [qesc(a) for a in q[1]], q[2], qesc(q[3])] for q in quiz], ensure_ascii=False)
     js = getattr(m, "JS", "")
     doc = f'''<!DOCTYPE html>
@@ -238,6 +240,7 @@ const QUIZ={qz};
 </body>
 </html>
 '''
+    doc = BG.process(doc)
     open(os.path.join(OUT, f), "w", encoding="utf-8").write(doc)
     print("✔", f)
 

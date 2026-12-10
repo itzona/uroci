@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
-<link rel="stylesheet" href="it.css?v=20261128">
+<link rel="stylesheet" href="it.css?v=20261210bg">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s3">
@@ -29,7 +29,7 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Упражнение</summary><div class="menu"><a href="#sluchai">Три случая</a><a href="#ping">ping</a><a href="#dnevnik">Протокол</a></div></details><a href="#zadacha">Задача</a><a href="#test">Тест</a>
+    <details><summary>Упражнение</summary><div class="menu"><a href="#sluchai">Три случая</a><a href="#ping">ping</a><a href="#dnevnik">Протокол</a></div></details><a href="#rechnik">Речник</a><a href="#zadacha">Задача</a><a href="#test">Тест</a>
   </div>
 </nav>
 
@@ -52,7 +52,7 @@
       <h2>Стъпка по стъпка: проверка на връзката с ping</h2>
       <div class="walk" data-walk="ping" data-title="Команден ред: ping" style="margin-top:8px"></div>
     </div>
-    <div class="card"><h3>Как да четеш резултата</h3><ul><li><b>Reply from … time=15ms</b> – има връзка; времето е колко бързо отговаря сървърът (под 50 ms е добре).</li><li><b>Request timed out</b> – няма отговор.</li><li><code>ping 8.8.8.8</code> работи, а <code>ping google.com</code> – не? Тогава интернет има, но не работи <b>DNS</b> – „телефонният указател“, който превръща имената в адреси.</li><li><code>ipconfig</code> показва IP адреса на компютъра и адреса на рутера.</li></ul></div>
+    <div class="card"><h3>Как да четеш резултата</h3><ul><li><b>Reply from … time=15ms</b> – има връзка; времето е колко бързо отговаря сървърът (под 50 ms е добре).</li><li><b>Request timed out</b> – няма отговор.</li><li><code>ping 8.8.8.8</code> работи, а <code>ping google.com</code> – не? Тогава интернет има, но не работи <b>DNS <span class="abr">(от англ. <i lang="en">Domain Name System</i> – система, която превръща имена на сайтове в IP адреси)</span></b> – „телефонният указател“, който превръща имената в адреси.</li><li><code>ipconfig</code> показва IP <span class="abr">(от англ. <i lang="en">Internet Protocol</i> – интернет протокол – адрес на устройство в мрежата)</span> адреса на компютъра и адреса на рутера.</li></ul></div>
   </div>
 </section>
 
@@ -70,6 +70,14 @@
     </tbody></table>
   </div>
 </section>
+<section class="band alt" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>DNS</b></td><td><i lang="en">Domain Name System</i><br>система, която превръща имена на сайтове в IP адреси</td></tr><tr><td><b>IP</b></td><td><i lang="en">Internet Protocol</i><br>интернет протокол – адрес на устройство в мрежата</td></tr></table></div></div></div>
+  </div>
+</section>
+
 <section class="band" id="zadacha">
   <div class="wrap">
     <h2>Задача за часа</h2>

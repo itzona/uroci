@@ -48,16 +48,16 @@
     <details><summary>Теория</summary><div class="menu"><a href="#osnovi">Основи на VBA</a><a href="#range">Range и Cells</a><a href="#posleden">Последният ред</a><a href="#cikal">Цикъл през редовете</a><a href="#select">Select Case</a></div></details>
     <details><summary>Пробвай</summary><div class="menu"><a href="#simulator">Оцвети оценките</a><a href="#dobavi">Добави ученик</a><a href="#modul">Целият модул</a></div></details>
     <details><summary>Стъпка по стъпка</summary><div class="menu"><a href="#stapki">Пиши и проследи кода</a><a href="#greshki">Чести грешки</a></div></details>
-    <details><summary>Задача</summary><div class="menu"><a href="#zadacha">Задача за часа</a><a href="#kriterii">Критерии за оценяване</a></div></details>
+    <details><summary>Задача</summary><div class="menu"><a href="#rechnik">Речник</a><a href="#zadacha">Задача за часа</a><a href="#kriterii">Критерии за оценяване</a></div></details>
     <a href="#test">Тест</a>
   </div>
 </nav>
 
 <main>
-<section class="band alt" id="osnovi">
+<section class="band" id="osnovi">
   <div class="wrap">
     <h2>Основи на VBA – четири неща, които ще ти трябват</h2>
-    <p class="muted">Рекордерът от урок 1 не пише такъв код – него пишеш сам в модул (<kbd>Alt</kbd>+<kbd>F11</kbd> → Insert → Module). Щракни върху обясненията, за да видиш редовете.</p>
+    <p class="muted">Рекордерът от урок 1 не пише такъв код – него пишеш сам в модул (<kbd>Alt</kbd>+<kbd>F11</kbd> → Insert <span class="tr">(Вмъкване)</span> → Module <span class="tr">(Модул)</span>). Щракни върху обясненията, за да видиш редовете.</p>
     <div class="grid2" style="margin-top:16px">
       <div>
         <h3>1. Макрос, съобщение и въпрос</h3>
@@ -107,18 +107,18 @@ Next i
           <li data-l="2,4"><code>i</code> започва от 2 и при всеки <code>Next i</code> расте с 1, докато стигне 6. Командите вътре се изпълняват 5 пъти.</li>
           <li data-l="3">При i = 2 пише 1 в A2, при i = 3 – 2 в A3… Така номерираш учениците. (<code>Cells</code> – виж по-долу.)</li>
         </ol>
-        <div class="tip"><b>4. Грешки</b> – нормални са! Червен ред = правописна грешка в кода. Съобщение „Run-time error“ → натисни <b>Debug</b>, виж жълтия ред, после ■ <b>Reset</b>, поправи и пусни пак.</div>
+        <div class="tip"><b>4. Грешки</b> – нормални са! Червен ред = правописна грешка в кода. Съобщение „Run-time error“ → натисни <b>Debug <span class="tr">(Отстраняване на грешки)</span></b>, виж жълтия ред, после ■ <b>Reset <span class="tr">(Нулиране)</span></b>, поправи и пусни пак.</div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="range">
+<section class="band alt" id="range">
   <div class="wrap">
     <h2>Range и Cells – как стигаш до клетка</h2>
     <div class="grid2" style="margin-top:8px">
       <div>
-        <p>Има два начина да кажеш на VBA коя клетка искаш:</p>
+        <p>Има два начина да кажеш на VBA <span class="abr">(от англ. <i lang="en">Visual Basic for Applications</i> – езикът на макросите в Excel и Word)</span> коя клетка искаш:</p>
         <ul>
           <li><code>Range("C3")</code> – с <b>адрес</b>, както го пишеш във формула. Добро за неподвижни места: <code>Range("A1:D1")</code>.</li>
           <li><code>Cells(3, 3)</code> – с <b>номер на ред и номер на колона</b> (A=1, B=2, C=3…). Добро за цикли, защото числата могат да се променят: <code>Cells(i, 3)</code>.</li>
@@ -146,7 +146,7 @@ Next i
   </div>
 </section>
 
-<section class="band alt" id="posleden">
+<section class="band" id="posleden">
   <div class="wrap grid2">
     <div>
       <h2>Колко реда има таблицата?</h2>
@@ -168,7 +168,7 @@ posleden = Cells(Rows.Count, 1).End(xlUp).Row
   </div>
 </section>
 
-<section class="band" id="cikal">
+<section class="band alt" id="cikal">
   <div class="wrap grid2">
     <div>
       <h2>Цикъл през редовете + условие</h2>
@@ -198,7 +198,7 @@ End Sub
       </ol>
     </div>
     <div>
-      <div class="card"><h3>Защо не условно форматиране?</h3><p>В Excel има и <b>Условно форматиране</b>, което прави същото без макрос – и то е добър избор! Макросът е полезен, когато правилото е сложно, когато трябва и да се пише нещо (напр. „Слаб“), или когато искаш да оцветиш и името, и целия ред.</p></div>
+      <div class="card"><h3>Защо не условно форматиране?</h3><p>В Excel има и <b>Условно форматиране <span class="tr" lang="en">(Conditional Formatting)</span></b>, което прави същото без макрос – и то е добър избор! Макросът е полезен, когато правилото е сложно, когато трябва и да се пише нещо (напр. „Слаб“), или когато искаш да оцветиш и името, и целия ред.</p></div>
 <pre class="vba" data-title="Оцвети целия ред">
 Range("A" & i & ":D" & i).Interior.Color = RGB(255, 199, 206)
 </pre>
@@ -222,7 +222,7 @@ End Sub
   </div>
 </section>
 
-<section class="band alt" id="simulator">
+<section class="band" id="simulator">
   <div class="wrap">
     <h2>🧪 Оцвети оценките – стъпка по стъпка</h2>
     <p class="muted">Промени оценките в полетата, ако искаш, после изпълни макроса наведнъж или ред по ред (F8). Следи как <code>i</code> минава през редовете.</p>
@@ -238,7 +238,7 @@ End Sub
   </div>
 </section>
 
-<section class="band" id="select">
+<section class="band alt" id="select">
   <div class="wrap grid2">
     <div>
       <h2>Select Case – много случаи</h2>
@@ -278,7 +278,7 @@ End Sub
   </div>
 </section>
 
-<section class="band alt" id="dobavi">
+<section class="band" id="dobavi">
   <div class="wrap grid2">
     <div>
       <h2>Добави ученик с два въпроса</h2>
@@ -315,21 +315,21 @@ End Sub
   </div>
 </section>
 
-<section class="band" id="modul">
+<section class="band alt" id="modul">
   <div class="wrap">
     <h2>Целият модул „Умен дневник“</h2>
     <p class="muted">Всички макроси от урока в един модул. Свържи всеки с бутон (урок 1, стъпка 4).</p>
     <div class="grid" style="margin-top:16px">
       <div class="card"><span class="pill">OcvetiOcenki</span><p>Червено под 3, зелено от 5.50.</p></div>
       <div class="card"><span class="pill">Slovom</span><p>Колона E: Отличен … Слаб.</p></div>
-      <div class="card"><span class="pill">Sredno</span><p>MsgBox със средния успех.</p></div>
+      <div class="card"><span class="pill">Sredno</span><p>MsgBox <span class="abr">(от англ. <i lang="en">Message Box</i> – прозорче със съобщение)</span> със средния успех.</p></div>
       <div class="card"><span class="pill">DobaviUchenik</span><p>Нов ред с проверка на оценката.</p></div>
     </div>
     <div class="row" style="margin-top:16px"><button type="button" class="btn ghost" id="cpAll">📋 Копирай целия модул</button><span class="note" id="cpOk"></span></div>
   </div>
 </section>
 
-<section class="band alt" id="stapki">
+<section class="band" id="stapki">
   <div class="wrap">
     <h2>Стъпка по стъпка: пиши и проследи кода</h2>
     <p class="muted">Excel и редакторът могат да са един до друг на екрана. Така при <kbd>F8</kbd> виждаш как всяка клетка се оцветява.</p>
@@ -337,7 +337,7 @@ End Sub
   </div>
 </section>
 
-<section class="band" id="greshki">
+<section class="band alt" id="greshki">
   <div class="wrap">
     <h2>Чести грешки</h2>
     <div class="scroll" style="margin-top:16px">
@@ -388,6 +388,14 @@ Next i
   </div>
 </section>
 
+<section class="band" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>VBA</b></td><td><i lang="en">Visual Basic for Applications</i><br>езикът на макросите в Excel и Word</td></tr><tr><td><b>Alt</b></td><td><i lang="en">Alternate</i><br>клавиш за алтернативни команди</td></tr><tr><td><b>Dim</b></td><td><i lang="en">Dimension</i><br>обяви променлива</td></tr><tr><td><b>MsgBox</b></td><td><i lang="en">Message Box</i><br>прозорче със съобщение</td></tr><tr><td><b>Ctrl</b></td><td><i lang="en">Control</i><br>клавиш за управление</td></tr><tr><td><b>.xlsm</b></td><td><i lang="en">eXcel Spreadsheet, Macro-enabled</i><br>работна книга с макроси</td></tr></table></div></div><div class="card fn gr gl"><h3>Функции</h3><p class="note">В Excel на български имената на функциите са същите – на английски. Разделителят между аргументите е <b>;</b> (точка и запетая), а при английски регионални настройки – <b>,</b> (запетая).</p><div class="scroll"><table><tr><th>Функция</th><th>Какво значи името</th></tr><tr><td><b>AVERAGE</b></td><td>средно аритметично</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в VBA</h3><p class="note">Думите във VBA са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>Sub</b></td><td>подпрограма (subroutine)</td></tr><tr><td lang="en"><b>End Sub</b></td><td>край на подпрограмата</td></tr><tr><td lang="en"><b>Dim</b></td><td>обяви променлива (dimension)</td></tr><tr><td lang="en"><b>As</b></td><td>като</td></tr><tr><td lang="en"><b>Integer</b></td><td>цяло число</td></tr><tr><td lang="en"><b>Long</b></td><td>голямо цяло число</td></tr><tr><td lang="en"><b>String</b></td><td>текст</td></tr><tr><td lang="en"><b>Range</b></td><td>област от клетки</td></tr><tr><td lang="en"><b>Cells</b></td><td>клетки (по номер на ред и колона)</td></tr><tr><td lang="en"><b>If</b></td><td>ако</td></tr><tr><td lang="en"><b>Then</b></td><td>тогава</td></tr><tr><td lang="en"><b>Else</b></td><td>иначе</td></tr><tr><td lang="en"><b>ElseIf</b></td><td>иначе, ако</td></tr><tr><td lang="en"><b>End If</b></td><td>край на условието</td></tr><tr><td lang="en"><b>For</b></td><td>за</td></tr><tr><td lang="en"><b>To</b></td><td>до</td></tr><tr><td lang="en"><b>Next</b></td><td>следващ</td></tr><tr><td lang="en"><b>MsgBox</b></td><td>прозорче със съобщение (Message Box)</td></tr><tr><td lang="en"><b>InputBox</b></td><td>прозорче за въвеждане</td></tr><tr><td lang="en"><b>Font</b></td><td>шрифт</td></tr><tr><td lang="en"><b>Application</b></td><td>приложението (Excel)</td></tr><tr><td lang="en"><b>Rows</b></td><td>редове</td></tr><tr><td lang="en"><b>End</b></td><td>край</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Insert</td><td>Вмъкване</td></tr><tr><td lang="en">Debug</td><td>Отстраняване на грешки</td></tr><tr><td lang="en">Reset</td><td>Нулиране</td></tr><tr><td lang="en">Module</td><td>Модул</td></tr><tr><td lang="en">File</td><td>Файл</td></tr><tr><td lang="en">Conditional Formatting</td><td>Условно форматиране</td></tr><tr><td lang="en">New Module</td><td>Нов модул</td></tr></table></div></div></div>
+  </div>
+</section>
+
 <section class="band alt" id="zadacha">
   <div class="wrap">
     <h2>Задача за часа</h2>
@@ -397,8 +405,8 @@ Next i
       <div>
         <h3>Изисквания – точно в този ред</h3>
         <ol class="req">
-          <li><b>Файл</b> Dnevnik-Ime-Familia.xlsm, лист <b>Оценки</b> с поне 10 ученика (колони №, Ученик, Оценка, Отсъствия).</li>
-          <li><b>Нов модул</b> <code>Umen</code> (Insert → Module, после <kbd>F4</kbd> → (Name)).</li>
+          <li><b>Файл <span class="tr" lang="en">(File)</span></b> Dnevnik-Ime-Familia.xlsm, лист <b>Оценки</b> с поне 10 ученика (колони №, Ученик, Оценка, Отсъствия).</li>
+          <li><b>Нов модул <span class="tr" lang="en">(New Module)</span></b> <code>Umen</code> (Insert <span class="tr">(Вмъкване)</span> → Module <span class="tr">(Модул)</span>, после <kbd>F4</kbd> → (Name)).</li>
           <li><code>OcvetiOcenki</code> – с <code>End(xlUp)</code>, <code>For</code>, <code>If/ElseIf/Else</code>.</li>
           <li><code>Slovom</code> – колона E с оценката словом чрез <code>Select Case</code>.</li>
           <li><code>Otsastvia</code> – <b>твой код</b>: ако отсъствията (колона D) са над 10, името (колона B) става удебелено и червено (<code>Font.Color = RGB(192, 0, 0)</code>), иначе нормално.</li>
@@ -409,7 +417,7 @@ Next i
         </ol>
       </div>
       <div>
-        <div class="card"><h3>Какво предаваш</h3><ul><li>Файла <b>.xlsm</b></li><li>Снимка на листа след всички макроси</li><li>Снимка на кода на <code>Otsastvia</code></li><li>Отговор: <i>Защо не пишем For i = 2 To 11, а намираме последния ред?</i></li></ul></div>
+        <div class="card"><h3>Какво предаваш</h3><ul><li>Файла <b>.xlsm <span class="abr">(от англ. <i lang="en">eXcel Spreadsheet, Macro-enabled</i> – работна книга с макроси)</span></b></li><li>Снимка на листа след всички макроси</li><li>Снимка на кода на <code>Otsastvia</code></li><li>Отговор: <i>Защо не пишем For i = 2 To 11, а намираме последния ред?</i></li></ul></div>
         <div class="card" style="margin-top:20px"><h3>Подсказка за Otsastvia</h3><p>Структурата е като <code>OcvetiOcenki</code>. Сменят се колоната в условието (4), колоната, която оформяш (2), и свойствата: <code>Font.Bold</code> и <code>Font.Color</code>. В <code>Else</code> върни <code>Font.Bold = False</code> и <code>Font.Color = RGB(0, 0, 0)</code>.</p></div>
         <div class="card" style="margin-top:20px"><h3>⭐ Бонус</h3><ul><li><code>Nomeriraj</code> – преномерира колона A от 1 (полезно след изтриване на ученик).</li><li>В <code>DobaviUchenik</code> поискай и отсъствията.</li></ul></div>
       </div>
@@ -424,7 +432,7 @@ Next i
       <table class="crit">
         <thead><tr><th>Критерий</th><th>Точки</th></tr></thead>
         <tbody>
-          <tr><td><b>Файл, лист, модул Umen</b></td><td>1</td></tr>
+          <tr><td><b>Файл <span class="tr" lang="en">(File)</span>, лист, модул Umen</b></td><td>1</td></tr>
           <tr><td><b>OcvetiOcenki</b> – End(xlUp), цикъл от 2, три случая</td><td>4</td></tr>
           <tr><td><b>Slovom</b> – Select Case, правилни граници</td><td>3</td></tr>
           <tr><td><b>Otsastvia</b> – собствен код, работи и за Else</td><td>4</td></tr>

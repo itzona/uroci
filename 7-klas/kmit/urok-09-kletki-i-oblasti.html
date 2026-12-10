@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
 <link rel="stylesheet" href="../../urok-format.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
-<link rel="stylesheet" href="kmit.css?v=20261210a">
+<link rel="stylesheet" href="kmit.css?v=20261210g">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s8">
@@ -31,7 +31,7 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Теория</summary><div class="menu"><a href="#markirane">Маркиране</a><a href="#operacii">Копиране и попълване</a><a href="#formuli">Формули</a><a href="#funkcii">Функции</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+    <details><summary>Теория</summary><div class="menu"><a href="#markirane">Маркиране</a><a href="#operacii">Копиране и попълване</a><a href="#formuli">Формули</a><a href="#funkcii">Функции</a></div></details><a href="#rechnik">Речник</a><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
   </div>
 </nav>
 
@@ -54,7 +54,7 @@
 <div class="card fn bl"><h3>Въвеждане и поправка</h3><ul><li>пишем и натискаме <kbd>Enter</kbd> (надолу) или <kbd>Tab</kbd> (надясно)</li><li>поправка: двойно щракване в клетката или <kbd>F2</kbd></li><li><kbd>Delete</kbd> изтрива съдържанието, но не и форматирането</li><li><kbd>Ctrl</kbd>+<kbd>Z</kbd> отменя последното действие</li></ul></div>
 <div class="card fn gr"><h3>Копиране и преместване</h3><ul><li>копиране: <kbd>Ctrl</kbd>+<kbd>C</kbd> → щракваме новото място → <kbd>Ctrl</kbd>+<kbd>V</kbd></li><li>преместване: <kbd>Ctrl</kbd>+<kbd>X</kbd> → <kbd>Ctrl</kbd>+<kbd>V</kbd> или плъзгане за рамката на маркираната област</li><li>копира се всичко: съдържание, формули и формат</li></ul></div>
 <div class="card fn or"><h3>Маркер за попълване</h3><p>Малкото квадратче в долния десен ъгъл на маркираната клетка. Като го плъзнем, програмата <b>продължава редицата</b>:</p><ul><li><code>1, 2</code> → 3, 4, 5…</li><li><code>понеделник</code> → вторник, сряда…</li><li><code>януари</code> → февруари, март…</li><li>формула → копира се надолу с променени адреси</li></ul></div>
-<div class="card fn rd"><h3>Редове и колони</h3><ul><li>вмъкване: десен бутон върху номера на реда (буквата на колоната) → <b>Вмъкване</b></li><li>изтриване: десен бутон → <b>Изтриване</b></li><li>новият ред се вмъква <b>над</b> маркирания, новата колона – <b>вляво</b></li></ul></div>
+<div class="card fn rd"><h3>Редове и колони</h3><ul><li>вмъкване: десен бутон върху номера на реда (буквата на колоната) → <b>Вмъкване <span class="tr" lang="en">(Insert)</span></b></li><li>изтриване: десен бутон → <b>Изтриване <span class="tr" lang="en">(Delete)</span></b></li><li>новият ред се вмъква <b>над</b> маркирания, новата колона – <b>вляво</b></li></ul></div>
 </div>
   </div>
 </section>
@@ -78,7 +78,7 @@
     
 <p><b>Функцията</b> е готова формула с име. Пишем името, а в скобите – областта: <code>=SUM(B2:B6)</code>. В LibreOffice Calc и в българския Excel разделителят между аргументите е <b>точка и запетая</b> (;).</p>
 <div class="grid">
-<div class="card fn gr"><h3>SUM – сбор</h3><div class="fx"><code>=SUM(B2:B6)</code><small>събира всички числа в областта</small></div><p>Бутонът <b>Σ Автосумиране</b> пише SUM сам.</p></div>
+<div class="card fn gr"><h3>SUM – сбор</h3><div class="fx"><code>=SUM(B2:B6)</code><small>събира всички числа в областта</small></div><p>Бутонът <b>Σ Автосумиране <span class="tr" lang="en">(Σ AutoSum)</span></b> пише SUM сам.</p></div>
 <div class="card fn bl"><h3>AVERAGE – средно</h3><div class="fx"><code>=AVERAGE(B2:B6)</code><small>средно аритметично = сбор / брой</small></div></div>
 <div class="card fn or"><h3>MAX и MIN</h3><div class="fx"><code>=MAX(B2:B6)</code><small>най-голямото число</small></div><div class="fx"><code>=MIN(B2:B6)</code><small>най-малкото число</small></div></div>
 <div class="card fn rd"><h3>COUNT – брой</h3><div class="fx"><code>=COUNT(B2:B6)</code><small>колко клетки съдържат числа</small></div></div>
@@ -88,7 +88,15 @@
 <div id="frm" style="margin-top:14px"></div>
   </div>
 </section>
-<section class="band" id="zadachi">
+<section class="band" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>Ctrl</b></td><td><i lang="en">Control</i><br>клавиш за управление</td></tr><tr><td><b>БЕЛ</b></td><td>български език и литература</td></tr><tr><td><b>ЕТ</b></td><td>електронна таблица</td></tr></table></div></div><div class="card fn gr gl"><h3>Функции</h3><p class="note">В Excel на български имената на функциите са същите – на английски. Разделителят между аргументите е <b>;</b> (точка и запетая), а при английски регионални настройки – <b>,</b> (запетая).</p><div class="scroll"><table><tr><th>Функция</th><th>Какво значи името</th></tr><tr><td><b>AVERAGE</b></td><td>средно аритметично</td></tr><tr><td><b>COUNT</b></td><td>преброй числата</td></tr><tr><td><b>MAX</b></td><td>максимум – най-голямото</td></tr><tr><td><b>MIN</b></td><td>минимум – най-малкото</td></tr><tr><td><b>SUM</b></td><td>сбор</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Insert</td><td>Вмъкване</td></tr><tr><td lang="en">Delete</td><td>Изтриване</td></tr><tr><td lang="en">Σ AutoSum</td><td>Σ Автосумиране</td></tr></table></div></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="zadachi">
   <div class="wrap" style="max-width:900px">
     <h2>Задачи за упражнение</h2>
     <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
@@ -99,11 +107,11 @@
 <div class="task"><div class="num">4</div><div class="b"><p>Напиши формула, която пресмята средната стойност на числата в B2 и C2, без да използваш функция.</p><div class="hint">Подсказка: скоби</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=(B2+C2)/2</code></div></div></div></div>
 <div class="task"><div class="num">5</div><div class="b"><p>В B2:B31 са температурите за всеки ден от месеца. Напиши формули за най-високата, най-ниската и средната температура.</p><div class="hint">Подсказка: MAX, MIN, AVERAGE</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><div class="fx"><code>=MAX(B2:B31)</code></div><div class="fx"><code>=MIN(B2:B31)</code></div><div class="fx"><code>=AVERAGE(B2:B31)</code></div></div></div></div>
 <div class="task"><div class="num">6</div><div class="b"><p>Защо е по-добре да напишеш =B2+B3, а не =15+20, дори ако в B2 е 15, а в B3 е 20?</p><div class="hint">Подсказка: какво става при промяна</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Ако по-късно числото в B2 или B3 се промени, формулата с адреси <b>преизчислява резултата сама</b>, а =15+20 винаги ще дава 35.</p></div></div></div>
-<div class="task"><div class="num">7</div><div class="b"><p>Направи в програма за ЕТ таблицата „Покупки за училище“ от урока. Попълни колона D с формула и я копирай надолу. Под таблицата пресметни общата сума с SUM.</p><div class="hint">Подсказка: D2: =B2*C2 · D6: =SUM(D2:D5)</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>D2…D5: 10; 12; 4,8; 3. Общо: <code>=SUM(D2:D5)</code> = <b>29,8 €</b></p></div></div></div>
+<div class="task"><div class="num">7</div><div class="b"><p>Направи в програма за ЕТ <span class="abr">(електронна таблица)</span> таблицата „Покупки за училище“ от урока. Попълни колона D с формула и я копирай надолу. Под таблицата пресметни общата сума с SUM.</p><div class="hint">Подсказка: D2: =B2*C2 · D6: =SUM(D2:D5)</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>D2…D5: 10; 12; 4,8; 3. Общо: <code>=SUM(D2:D5)</code> = <b>29,8 €</b></p></div></div></div>
     </div>
   </div>
 </section>
-<section class="band alt" id="test">
+<section class="band" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
     <p class="muted">8 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>

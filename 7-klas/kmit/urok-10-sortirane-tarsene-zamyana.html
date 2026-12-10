@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
 <link rel="stylesheet" href="../../urok-format.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
-<link rel="stylesheet" href="kmit.css?v=20261210a">
+<link rel="stylesheet" href="kmit.css?v=20261210g">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s8">
@@ -31,7 +31,7 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Теория</summary><div class="menu"><a href="#sortirane">Сортиране</a><a href="#kriterii">По няколко критерия</a><a href="#tarsene">Търсене и замяна</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+    <details><summary>Теория</summary><div class="menu"><a href="#sortirane">Сортиране</a><a href="#rechnik">Речник</a><a href="#kriterii">По няколко критерия</a><a href="#tarsene">Търсене и замяна</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
   </div>
 </nav>
 
@@ -44,56 +44,64 @@
 <p><b>Сортирането</b> подрежда редовете на таблицата според стойностите в една колона – така бързо виждаме кой е първи, кой е последен и кои данни са еднакви.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Данни</th><th>Възходящ ред</th><th>Низходящ ред</th></tr></thead><tbody><tr><td>текст</td><td>А → Я (азбучен)</td><td>Я → А</td></tr><tr><td>числа</td><td>от най-малкото към най-голямото</td><td>от най-голямото към най-малкото</td></tr><tr><td>дати</td><td>от най-старата към най-новата</td><td>от най-новата към най-старата</td></tr></tbody></table></div>
 <h3>Как се сортира</h3>
-<ol><li>Щракни <b>една клетка</b> в колоната, по която сортираш (не маркирай само колоната!).</li><li><b>Данни → Сортиране възходящо</b> (А→Я) или <b>низходящо</b> (Я→А).</li><li>Програмата сама открива цялата таблица и мести <b>целите редове</b>.</li></ol>
+<ol><li>Щракни <b>една клетка</b> в колоната, по която сортираш (не маркирай само колоната!).</li><li><b>Данни <span class="tr" lang="en">(Data)</span> → Сортиране възходящо <span class="tr" lang="en">(Sort Ascending)</span></b> (А→Я) или <b>низходящо</b> (Я→А).</li><li>Програмата сама открива цялата таблица и мести <b>целите редове</b>.</li></ol>
 </div><div>
-<div class="tip"><b>Внимание!</b> Ако маркираш само една колона и сортираш, програмата пита дали да разшири маркирането. Избери <b>„Разшири маркираната област“</b>. Иначе само тази колона ще се подреди и имената ще се разминат с точките – данните ще се развалят.</div>
-<p class="note">Заглавният ред не се сортира – програмата го разпознава. В прозореца за сортиране има отметка <b>„Моите данни имат заглавия“</b>.</p>
+<div class="tip"><b>Внимание!</b> Ако маркираш само една колона и сортираш, програмата пита дали да разшири маркирането. Избери <b>„Разшири маркираната област“ <span class="tr" lang="en">(Expand the selection)</span></b>. Иначе само тази колона ще се подреди и имената ще се разминат с точките – данните ще се развалят.</div>
+<p class="note">Заглавният ред не се сортира – програмата го разпознава. В прозореца за сортиране има отметка <b>„Моите данни имат заглавия“ <span class="tr" lang="en">(My data has headers)</span></b>.</p>
 </div></div>
 <h3 style="margin-top:22px">Опитай: сортирай по всяка колона</h3><p>Натисни ▲ (възходящо) или ▼ (низходящо) до заглавието на колоната.</p><div id="sh1" style="margin-top:14px"></div>
   </div>
 </section>
-<section class="band alt" id="kriterii">
+<section class="band alt" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>OK</b></td><td><i lang="en">Okay</i><br>добре, потвърди</td></tr><tr><td><b>Ctrl</b></td><td><i lang="en">Control</i><br>клавиш за управление</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Home</td><td>Начало</td></tr><tr><td lang="en">Data</td><td>Данни</td></tr><tr><td lang="en">Sort</td><td>Сортиране</td></tr><tr><td lang="en">Sort Ascending</td><td>Сортиране възходящо</td></tr><tr><td lang="en">Sort by:</td><td>Сортиране по:</td></tr><tr><td lang="en">Add Level</td><td>Добавяне на ниво</td></tr><tr><td lang="en">Then by:</td><td>След това по:</td></tr><tr><td lang="en">Find &amp; Select</td><td>Намиране и избор</td></tr><tr><td lang="en">Find</td><td>Намери</td></tr><tr><td lang="en">Find All</td><td>Намери всички</td></tr><tr><td lang="en">Find Next</td><td>Намери следващото</td></tr><tr><td lang="en">Replace</td><td>Замени</td></tr><tr><td lang="en">Replace with</td><td>Замени с</td></tr><tr><td lang="en">Replace All</td><td>Замени всички</td></tr><tr><td lang="en">Match case</td><td>Съвпадение на малки/главни букви</td></tr><tr><td lang="en">Expand the selection</td><td>Разшири маркираната област</td></tr><tr><td lang="en">My data has headers</td><td>Моите данни имат заглавия</td></tr><tr><td lang="en">Match entire cell contents</td><td>цялото съдържание на клетката</td></tr></table></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="kriterii">
   <div class="wrap">
     <h2>По няколко критерия</h2>
     
 <p>Понякога една колона не стига. Ако двама ученици имат еднакви точки, кой да е пръв? Тогава сортираме по <b>няколко критерия (нива)</b>: първо по първия, а при еднакви стойности – по втория.</p>
 <div class="grid2" style="margin-top:14px"><div>
 <h3>Как се прави</h3>
-<ol><li>Щракни в таблицата → <b>Данни → Сортиране</b> (отваря се прозорец).</li><li><b>Сортиране по:</b> Клас, <b>Ред:</b> А до Я.</li><li>Натисни <b>Добавяне на ниво</b> (в Calc – <b>Ключ 2</b>).</li><li><b>След това по:</b> Точки, <b>Ред:</b> от най-голямо към най-малко.</li><li><b>OK</b>.</li></ol>
+<ol><li>Щракни в таблицата → <b>Данни <span class="tr" lang="en">(Data)</span> → Сортиране <span class="tr" lang="en">(Sort)</span></b> (отваря се прозорец).</li><li><b>Сортиране по: <span class="tr" lang="en">(Sort by:)</span></b> Клас, <b>Ред:</b> А до Я.</li><li>Натисни <b>Добавяне на ниво <span class="tr" lang="en">(Add Level)</span></b> (в Calc – <b>Ключ 2</b>).</li><li><b>След това по: <span class="tr" lang="en">(Then by:)</span></b> Точки, <b>Ред:</b> от най-голямо към най-малко.</li><li><b>OK <span class="abr">(от англ. <i lang="en">Okay</i> – добре, потвърди)</span></b>.</li></ol>
 <p class="note">Резултат: учениците са групирани по класове (7а, 7б, 7в), а във всеки клас са подредени от най-много към най-малко точки.</p>
 </div><div>
 <div class="k7box"><div class="k7t">Сортирано по Клас (А→Я), после по Точки (низходящо)</div><div class="scroll"><table class="k7s"><thead><tr><th class="rn"></th><th class="cl">A</th><th class="cl">B</th><th class="cl">C</th><th class="cl">D</th></tr></thead><tbody><tr class="hdr"><th class="rn">1</th><td>Име</td><td>Клас</td><td>Точки</td><td>Град</td></tr><tr><th class="rn">2</th><td>Ана</td><td>7а</td><td class="n">92</td><td>София</td></tr><tr><th class="rn">3</th><td>Димо</td><td>7а</td><td class="n">84</td><td>Пловдив</td></tr><tr><th class="rn">4</th><td>Георги</td><td>7а</td><td class="n">65</td><td>Варна</td></tr><tr><th class="rn">5</th><td>Борис</td><td>7б</td><td class="n">84</td><td>София</td></tr><tr><th class="rn">6</th><td>Петър</td><td>7б</td><td class="n">78</td><td>Пловдив</td></tr><tr><th class="rn">7</th><td>Мила</td><td>7в</td><td class="n">92</td><td>Пловдив</td></tr><tr><th class="rn">8</th><td>Елена</td><td>7в</td><td class="n">71</td><td>Бургас</td></tr></tbody></table></div></div>
 </div></div>
   </div>
 </section>
-<section class="band" id="tarsene">
+<section class="band alt" id="tarsene">
   <div class="wrap">
     <h2>Търсене и замяна</h2>
     
 <div class="grid">
-<div class="card fn bl"><h3>Търсене – Ctrl + F</h3><p><b>Начало → Намиране и избор → Намери</b>. Пишем какво търсим, а <b>Намери следващото</b> или <b>Намери всички</b> показва клетките.</p></div>
-<div class="card fn gr"><h3>Замяна – Ctrl + H</h3><p>В полето <b>Намери</b> пишем какво има, в <b>Замени с</b> – с какво да се смени. <b>Замени</b> сменя една клетка, <b>Замени всички</b> – всички наведнъж.</p></div>
-<div class="card fn or"><h3>Опции</h3><ul><li><b>Съвпадение на малки/главни букви</b> – „София“ ≠ „софия“</li><li><b>Съвпадение с цялото съдържание на клетката</b> – търси клетки, в които има точно това, а не само част</li><li>търсене в листа или в цялата работна книга</li></ul></div>
+<div class="card fn bl"><h3>Търсене – Ctrl + F</h3><p><b>Начало <span class="tr" lang="en">(Home)</span> → Намиране и избор <span class="tr" lang="en">(Find & Select)</span> → Намери <span class="tr" lang="en">(Find)</span></b>. Пишем какво търсим, а <b>Намери следващото <span class="tr" lang="en">(Find Next)</span></b> или <b>Намери всички <span class="tr" lang="en">(Find All)</span></b> показва клетките.</p></div>
+<div class="card fn gr"><h3>Замяна – Ctrl + H</h3><p>В полето <b>Намери <span class="tr" lang="en">(Find)</span></b> пишем какво има, в <b>Замени с <span class="tr" lang="en">(Replace with)</span></b> – с какво да се смени. <b>Замени <span class="tr" lang="en">(Replace)</span></b> сменя една клетка, <b>Замени всички <span class="tr" lang="en">(Replace All)</span></b> – всички наведнъж.</p></div>
+<div class="card fn or"><h3>Опции</h3><ul><li><b>Съвпадение на малки/главни букви <span class="tr" lang="en">(Match case)</span></b> – „София“ ≠ „софия“</li><li><b>Съвпадение с цялото съдържание на клетката</b> – търси клетки, в които има точно това, а не само част</li><li>търсене в листа или в цялата работна книга</li></ul></div>
 </div>
-<div class="tip">Без отметката „цялото съдържание“ замяната на <b>7а</b> с <b>7А</b> ще смени и „17а“. Затова преди <b>Замени всички</b> е добре първо да натиснеш <b>Намери всички</b> и да видиш какво ще се промени.</div>
+<div class="tip">Без отметката „цялото съдържание“ замяната на <b>7а</b> с <b>7А</b> ще смени и „17а“. Затова преди <b>Замени всички <span class="tr" lang="en">(Replace All)</span></b> е добре първо да натиснеш <b>Намери всички <span class="tr" lang="en">(Find All)</span></b> и да видиш какво ще се промени.</div>
 <h3 style="margin-top:22px">Опитай: намери и замени</h3><p>Градът „Пловдив“ трябва да се пише „гр. Пловдив“. Напиши <b>Пловдив</b> в „Търси“, <b>гр. Пловдив</b> в „Замени с“ и натисни „Намери всички“, после „Замени всички“. Опитай и със „7а“ → „7 А“.</p><div id="sh2" style="margin-top:14px"></div>
   </div>
 </section>
-<section class="band alt" id="zadachi">
+<section class="band" id="zadachi">
   <div class="wrap" style="max-width:900px">
     <h2>Задачи за упражнение</h2>
     <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
     <div style="margin-top:18px">
-<div class="task"><div class="num">1</div><div class="b"><p>Как ще подредиш списък от имена по азбучен ред?</p><div class="hint">Подсказка: възходящо</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Щракни клетка в колоната с имената → <b>Данни → Сортиране възходящо (А→Я)</b>.</p></div></div></div>
+<div class="task"><div class="num">1</div><div class="b"><p>Как ще подредиш списък от имена по азбучен ред?</p><div class="hint">Подсказка: възходящо</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Щракни клетка в колоната с имената → <b>Данни <span class="tr" lang="en">(Data)</span> → Сортиране възходящо <span class="tr" lang="en">(Sort Ascending)</span> (А→Я)</b>.</p></div></div></div>
 <div class="task"><div class="num">2</div><div class="b"><p>Искаш класиране – най-много точки отгоре. Как сортираш колона „Точки“?</p><div class="hint">Подсказка: низходящо</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Сортиране <b>низходящо</b> (от най-голямото към най-малкото, Я→А).</p></div></div></div>
 <div class="task"><div class="num">3</div><div class="b"><p>След сортиране имената вече не съответстват на точките. Какво се е случило и как да поправиш?</p><div class="hint">Подсказка: маркирана е била само една колона</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Сортирана е била <b>само една колона</b>. Натисни веднага <kbd>Ctrl</kbd>+<kbd>Z</kbd>, щракни само една клетка в колоната и сортирай отново (или избери „Разшири маркираната област“).</p></div></div></div>
-<div class="task"><div class="num">4</div><div class="b"><p>Подреди таблицата от урока така, че учениците да са по градове (А→Я), а в един град – по азбучен ред на имената.</p><div class="hint">Подсказка: две нива</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Данни → Сортиране: ниво 1 – <b>Град</b>, А до Я; ниво 2 – <b>Име</b>, А до Я. Резултат: Бургас – Елена; Варна – Георги; Пловдив – Димо, Мила, Петър; София – Ана, Борис.</p></div></div></div>
-<div class="task"><div class="num">5</div><div class="b"><p>В списък с продукти навсякъде е написано „бр“, а трябва „бр.“. Как да поправиш всички наведнъж?</p><div class="hint">Подсказка: Ctrl + H</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><kbd>Ctrl</kbd>+<kbd>H</kbd> → Намери: <b>бр</b>, Замени с: <b>бр.</b>, отметка <b>„цялото съдържание на клетката“</b> (за да не се сменят думи, съдържащи „бр“) → <b>Замени всички</b>.</p></div></div></div>
+<div class="task"><div class="num">4</div><div class="b"><p>Подреди таблицата от урока така, че учениците да са по градове (А→Я), а в един град – по азбучен ред на имената.</p><div class="hint">Подсказка: две нива</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>Данни <span class="tr" lang="en">(Data)</span> → Сортиране <span class="tr" lang="en">(Sort)</span>: ниво 1 – <b>Град</b>, А до Я; ниво 2 – <b>Име</b>, А до Я. Резултат: Бургас – Елена; Варна – Георги; Пловдив – Димо, Мила, Петър; София – Ана, Борис.</p></div></div></div>
+<div class="task"><div class="num">5</div><div class="b"><p>В списък с продукти навсякъде е написано „бр“, а трябва „бр.“. Как да поправиш всички наведнъж?</p><div class="hint">Подсказка: Ctrl <span class="abr">(от англ. <i lang="en">Control</i> – клавиш за управление)</span> + H</div><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p><kbd>Ctrl</kbd>+<kbd>H</kbd> → Намери <span class="tr" lang="en">(Find)</span>: <b>бр</b>, Замени с: <b>бр.</b>, отметка <b>„цялото съдържание на клетката“ <span class="tr" lang="en">(Match entire cell contents)</span></b> (за да не се сменят думи, съдържащи „бр“) → <b>Замени всички <span class="tr" lang="en">(Replace All)</span></b>.</p></div></div></div>
 <div class="task"><div class="num">6</div><div class="b"><p>Каква е разликата между „Намери следващото“ и „Намери всички“?</p><button class="btn ghost tg" type="button" aria-expanded="false">Покажи отговора</button><div class="ans" hidden><p>„Намери следващото“ отива до следващата клетка с търсения текст, една по една. „Намери всички“ показва списък с всички намерени клетки наведнъж.</p></div></div></div>
     </div>
   </div>
 </section>
-<section class="band" id="test">
+<section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
     <p class="muted">8 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
