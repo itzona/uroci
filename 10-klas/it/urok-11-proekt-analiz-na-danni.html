@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
-<link rel="stylesheet" href="it.css?v=20261210bg">
+<link rel="stylesheet" href="it.css?v=20261211gl">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s2">
@@ -29,20 +29,12 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Проект</summary><div class="menu"><a href="#rechnik">Речник</a><a href="#proekt">Накратко</a><a href="#plan">План и роли</a><a href="#primer">Пример</a></div></details><a href="#kriterii">Критерии</a><a href="#test">Тест</a>
+    <details><summary>Проект</summary><div class="menu"><a href="#proekt">Накратко</a><a href="#plan">План и роли</a><a href="#primer">Пример</a></div></details><a href="#kriterii">Критерии</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
   </div>
 </nav>
 
 <main>
-<section class="band" id="rechnik">
-  <div class="wrap">
-    <h2>Речник на урока</h2>
-    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
-<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>НСИ</b></td><td>Национален статистически институт</td></tr><tr><td><b>len</b></td><td><i lang="en">length</i><br>дължина</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>import</b></td><td>внеси (модул)</td></tr><tr><td lang="en"><b>as</b></td><td>като</td></tr><tr><td lang="en"><b>len</b></td><td>дължина (length)</td></tr><tr><td lang="en"><b>round</b></td><td>закръгли</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Data</td><td>Данни</td></tr><tr><td lang="en">Charts</td><td>Диаграми</td></tr><tr><td lang="en">Google Forms</td><td>Google Формуляри</td></tr></table></div></div></div>
-  </div>
-</section>
-
-<section class="band alt" id="proekt">
+<section class="band" id="proekt">
   <div class="wrap">
     <h2>Проектът накратко</h2>
     <div class="goal"><h3>„Анализ на реален набор от данни“</h3><p>В екип от 2–3 души изберете <b>реален набор от данни</b>, задайте <b>изследователски въпрос</b>, почистете и анализирайте данните с Python или електронна таблица, направете <b>диаграми</b> и представете <b>изводите</b> си пред класа.</p>
@@ -63,7 +55,7 @@
   </div>
 </section>
 
-<section class="band" id="plan">
+<section class="band alt" id="plan">
   <div class="wrap grid2">
     <div>
       <h2>План по часове</h2>
@@ -91,7 +83,7 @@
   </div>
 </section>
 
-<section class="band alt" id="primer">
+<section class="band" id="primer">
   <div class="wrap">
     <h2>Пример: целият анализ в един код</h2>
     <p class="muted">Въпрос: <i>„Свързани ли са времето с телефона и сънят при учениците?“</i> Това е скелет – копирай го и го промени за своите данни.</p>
@@ -133,19 +125,28 @@ plt.show()
     </div>
   </div>
 </section>
-<section class="band" id="kriterii">
+<section class="band alt" id="kriterii">
   <div class="wrap grid2">
     <div><h2>Критерии за оценяване</h2><table class="crit"><thead><tr><th>Критерий</th><th>Точки</th></tr></thead><tbody><tr><td><b>Въпрос</b> – конкретен и измерим</td><td>2</td></tr><tr><td><b>Данни <span class="tr" lang="en">(Data)</span></b> – реални, с източник, дата и лиценз; описани колони</td><td>3</td></tr><tr><td><b>Почистване</b> – описано какво и защо</td><td>2</td></tr><tr><td><b>Анализ</b> – поне 3 изчисления (средни, групи, сравнение/корелация)</td><td>4</td></tr><tr><td><b>Диаграми <span class="tr" lang="en">(Charts)</span></b> – 2–4, подходящ вид, заглавия и надписи на осите</td><td>4</td></tr><tr><td><b>Изводи и ограничения</b> – отговор на въпроса, без грешни причинни твърдения</td><td>3</td></tr><tr><td><b>Представяне</b> – ясно, в срок, всеки участва</td><td>2</td></tr><tr><td><b>Общо</b></td><td><b>20</b></td></tr></tbody></table></div>
     <div><h3 style="margin-top:8px">Оценка</h3><table class="crit"><thead><tr><th>Точки</th><th>Оценка</th></tr></thead><tbody><tr><td>18–20</td><td>Отличен 6</td></tr><tr><td>15–17</td><td>Много добър 5</td></tr><tr><td>12–14</td><td>Добър 4</td></tr><tr><td>9–11</td><td>Среден 3</td></tr><tr><td>0–8</td><td>Слаб 2</td></tr></tbody></table>
     <div class="card" style="margin-top:20px"><h3>Провери се, преди да предадеш</h3><label class="chk"><input type="checkbox"> Въпросът ни е конкретен</label><label class="chk"><input type="checkbox"> Посочихме източника и лиценза на данните</label><label class="chk"><input type="checkbox"> Описахме почистването</label><label class="chk"><input type="checkbox"> Диаграмите имат заглавия и надписи на осите</label><label class="chk"><input type="checkbox"> Различаваме корелация от причина</label><label class="chk"><input type="checkbox"> Всеки от екипа ще говори</label></div></div>
   </div>
 </section>
-<section class="band alt" id="test">
+<section class="band" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
     <p class="muted">6 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+<section class="band alt" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>НСИ</b></td><td>Национален статистически институт</td></tr><tr><td><b>len</b></td><td><i lang="en">length</i><br>дължина</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>import</b></td><td>внеси (модул)</td></tr><tr><td lang="en"><b>as</b></td><td>като</td></tr><tr><td lang="en"><b>len</b></td><td>дължина (length)</td></tr><tr><td lang="en"><b>round</b></td><td>закръгли</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Data</td><td>Данни</td></tr><tr><td lang="en">Charts</td><td>Диаграми</td></tr><tr><td lang="en">Google Forms</td><td>Google Формуляри</td></tr></table></div></div></div>
+    </details>
   </div>
 </section>
 </main>

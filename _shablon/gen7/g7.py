@@ -4,7 +4,7 @@
 import html, json, sys, os, importlib, subprocess, re
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, "../../7-klas/kmit/")
-V = dict(js="20261212a", css="20261212a", mk="20261230", mkjs="20261230", ip="20261232", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
+V = dict(js="20261212a", css="20261213gl", mk="20261230", mkjs="20261230", ip="20261232", ipjs="20261127", foot="20261128", top="20261203f", totop="20261202c")
 E = lambda s: html.escape(s, quote=False)
 sys.path.insert(0, os.path.join(D, "../gen")); import bg as BG  # превод на командите, съкращения, речник (общо с 11. клас)
 EQ = lambda s: html.escape(s, quote=True)

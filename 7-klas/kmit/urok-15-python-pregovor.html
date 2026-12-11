@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
 <link rel="stylesheet" href="../../urok-format.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
-<link rel="stylesheet" href="kmit.css?v=20261212a">
+<link rel="stylesheet" href="kmit.css?v=20261213gl">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s15">
@@ -31,7 +31,7 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Теория</summary><div class="menu"><a href="#algoritam">Алгоритъм</a><a href="#python">Езикът Python</a><a href="#print">Програма на Python</a><a href="#greshki">Грешки</a></div></details><a href="#rechnik">Речник</a><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+    <details><summary>Теория</summary><div class="menu"><a href="#algoritam">Алгоритъм</a><a href="#python">Езикът Python</a><a href="#print">Програма на Python</a><a href="#greshki">Грешки</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
   </div>
 </nav>
 
@@ -96,15 +96,7 @@ print(10 + 5
 <h3 style="margin-top:22px">Упражнение: вярно или грешно написано?</h3><div id="cls" style="margin-top:14px"></div>
   </div>
 </section>
-<section class="band" id="rechnik">
-  <div class="wrap">
-    <h2>Речник на урока</h2>
-    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
-<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>IDLE</b></td><td><i lang="en">Integrated Development and Learning Environment</i><br>средата за програмиране, която идва с Python</td></tr><tr><td><b>.py</b></td><td><i lang="en">Python</i><br>файл с програма на Python</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>input</b></td><td>въведи – прочети от клавиатурата</td></tr><tr><td lang="en"><b>if</b></td><td>ако</td></tr><tr><td lang="en"><b>else</b></td><td>иначе</td></tr><tr><td lang="en"><b>while</b></td><td>докато</td></tr><tr><td lang="en"><b>for</b></td><td>за (всеки)</td></tr><tr><td lang="en"><b>in</b></td><td>в</td></tr><tr><td lang="en"><b>range</b></td><td>диапазон – поредица от числа</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Run</td><td>Изпълнение</td></tr></table></div></div></div>
-  </div>
-</section>
-
-<section class="band alt" id="zadachi">
+<section class="band" id="zadachi">
   <div class="wrap" style="max-width:900px">
     <h2>Задачи за упражнение</h2>
     <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
@@ -127,12 +119,21 @@ print("Минути в седмицата:", 7 * 24 * 60)
     </div>
   </div>
 </section>
-<section class="band" id="test">
+<section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
     <p class="muted">8 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+<section class="band" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>IDLE</b></td><td><i lang="en">Integrated Development and Learning Environment</i><br>средата за програмиране, която идва с Python</td></tr><tr><td><b>.py</b></td><td><i lang="en">Python</i><br>файл с програма на Python</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>input</b></td><td>въведи – прочети от клавиатурата</td></tr><tr><td lang="en"><b>if</b></td><td>ако</td></tr><tr><td lang="en"><b>else</b></td><td>иначе</td></tr><tr><td lang="en"><b>while</b></td><td>докато</td></tr><tr><td lang="en"><b>for</b></td><td>за (всеки)</td></tr><tr><td lang="en"><b>in</b></td><td>в</td></tr><tr><td lang="en"><b>range</b></td><td>диапазон – поредица от числа</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Run</td><td>Изпълнение</td></tr></table></div></div></div>
+    </details>
   </div>
 </section>
 </main>

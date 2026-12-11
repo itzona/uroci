@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
-<link rel="stylesheet" href="it.css?v=20261210bg">
+<link rel="stylesheet" href="it.css?v=20261211gl">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s2">
@@ -29,7 +29,7 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Теория</summary><div class="menu"><a href="#obrabotka">Обработка</a><a href="#diagrami">Коя диаграма</a><a href="#matplotlib">matplotlib</a></div></details><a href="#uprazhnenie">Упражнение</a><a href="#rechnik">Речник</a><a href="#zadacha">Задача</a><a href="#test">Тест</a>
+    <details><summary>Теория</summary><div class="menu"><a href="#obrabotka">Обработка</a><a href="#diagrami">Коя диаграма</a><a href="#matplotlib">matplotlib</a></div></details><a href="#uprazhnenie">Упражнение</a><a href="#zadacha">Задача</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
   </div>
 </nav>
 
@@ -179,15 +179,7 @@ print(&quot;Ученици:&quot;, len(df))
     </div>
   </div>
 </section>
-<section class="band" id="rechnik">
-  <div class="wrap">
-    <h2>Речник на урока</h2>
-    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
-<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>len</b></td><td><i lang="en">length</i><br>дължина</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>True</b></td><td>истина</td></tr><tr><td lang="en"><b>False</b></td><td>лъжа</td></tr><tr><td lang="en"><b>import</b></td><td>внеси (модул)</td></tr><tr><td lang="en"><b>as</b></td><td>като</td></tr><tr><td lang="en"><b>len</b></td><td>дължина (length)</td></tr><tr><td lang="en"><b>round</b></td><td>закръгли</td></tr><tr><td lang="en"><b>index</b></td><td>индекс – място</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Column</td><td>Колонна</td></tr><tr><td lang="en">Line</td><td>Линейна</td></tr><tr><td lang="en">Pie</td><td>Кръгова</td></tr><tr><td lang="en">Scatter</td><td>Точкова</td></tr><tr><td lang="en">Histogram</td><td>Хистограма</td></tr></table></div></div></div>
-  </div>
-</section>
-
-<section class="band alt" id="zadacha">
+<section class="band" id="zadacha">
   <div class="wrap">
     <h2>Задача за часа</h2>
     <div class="goal"><h3>Анализ с диаграми</h3><p>Използвай <b>anketa.csv</b> или набора, който описа в урок 7, и отговори с данни и диаграми на два въпроса.</p><div class="time"><span>⏱ 1 учебен час</span><span>👤 индивидуално</span><span>🎯 20 точки</span></div></div>
@@ -197,12 +189,21 @@ print(&quot;Ученици:&quot;, len(df))
     </div>
   </div>
 </section>
-<section class="band" id="test">
+<section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
     <p class="muted">8 въпроса. Избери отговор на всеки и натисни „Провери“. Под всеки въпрос ще видиш обяснение.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+<section class="band" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>len</b></td><td><i lang="en">length</i><br>дължина</td></tr></table></div></div><div class="card fn gr gl"><h3>Команди в Python</h3><p class="note">Думите в Python са на английски – ето какво значат.</p><div class="scroll"><table><tr><th>Дума</th><th>Какво значи</th></tr><tr><td lang="en"><b>print</b></td><td>отпечатай – изведи на екрана</td></tr><tr><td lang="en"><b>True</b></td><td>истина</td></tr><tr><td lang="en"><b>False</b></td><td>лъжа</td></tr><tr><td lang="en"><b>import</b></td><td>внеси (модул)</td></tr><tr><td lang="en"><b>as</b></td><td>като</td></tr><tr><td lang="en"><b>len</b></td><td>дължина (length)</td></tr><tr><td lang="en"><b>round</b></td><td>закръгли</td></tr><tr><td lang="en"><b>index</b></td><td>индекс – място</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Column</td><td>Колонна</td></tr><tr><td lang="en">Line</td><td>Линейна</td></tr><tr><td lang="en">Pie</td><td>Кръгова</td></tr><tr><td lang="en">Scatter</td><td>Точкова</td></tr><tr><td lang="en">Histogram</td><td>Хистограма</td></tr></table></div></div></div>
+    </details>
   </div>
 </section>
 </main>

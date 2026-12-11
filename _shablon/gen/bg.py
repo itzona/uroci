@@ -428,11 +428,45 @@ def glossary(main, cmds, bcmds=()):
   <div class="wrap">
     <h2>Речник на урока</h2>
     <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
 <div class="glw">{h}</div>
+    </details>
   </div>
 </section>
-
 '''
+
+def _alt(out):
+    """редуване на светли и цветни ленти"""
+    a, b = out.index("<main>"), out.index("</main>")
+    k = [0]
+    def alt(m):
+        r = f'<section class="band{" alt" if k[0] % 2 else ""}" id="'; k[0] += 1; return r
+    return out[:a] + re.sub(r'<section class="band(?: alt)?" id="', alt, out[a:b]) + out[b:]
+
+def _nav_end(out):
+    """връзката „Речник“ – последна в лентата със съдържанието"""
+    a = out.index("<main>")
+    nav = re.search(r'<nav aria-label="Съдържание">.*?</nav>', out[:a], flags=re.S)
+    if not nav: return out
+    nv = nav.group(0).replace('<a href="#rechnik">Речник</a>', '')
+    nv = re.sub(r'(\s*</div>\s*</nav>)$', r'<a href="#rechnik">Речник</a>\1', nv)
+    return out[:nav.start()] + nv + out[nav.end():]
+
+def to_end(out):
+    """стар урок: речникът се мести най-накрая и се скрива зад бутон"""
+    m = re.search(r'<section class="band(?: alt)?" id="rechnik">.*?</section>\n*', out, flags=re.S)
+    if not m or 'class="gl-dd"' in m.group(0): return out
+    sec = m.group(0)
+    h = re.search(r'<div class="glw">.*</div>(?=\s*</div>\s*</section>)', sec, flags=re.S).group(0)
+    p = re.search(r'<p class="muted">.*?</p>', sec, flags=re.S)
+    new = ('<section class="band" id="rechnik">\n  <div class="wrap">\n    <h2>Речник на урока</h2>\n'
+           + (f'    {p.group(0)}\n' if p else '')
+           + '    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>\n'
+           + h + '\n    </details>\n  </div>\n</section>\n')
+    out = out[:m.start()] + out[m.end():]
+    b = out.index("</main>")
+    out = out[:b] + new + out[b:]
+    return _alt(_nav_end(out))
 
 def process(out):
     if 'id="rechnik"' in out: return out
@@ -442,22 +476,10 @@ def process(out):
     main = out[a:b]
     g = glossary(main, C.cmd, C.bcmd)
     if g:
-        # речникът – след теорията (преди задачите / практиката / теста)
-        m = re.search(r'<section class="band[^"]*" id="(zadachi|zadacha|praktika|test|proekt|primeri|kriterii)"', main)
-        at = a + (m.start() if m else len(main))
-        out = out[:at] + g + out[at:]
-        nav = re.search(r'<nav aria-label="Съдържание">.*?</nav>', out[:a], flags=re.S)
-        if nav:
-            nv = nav.group(0)
-            if m and f'href="#{m.group(1)}"' in nv: nv = nv.replace(f'<a href="#{m.group(1)}"', f'<a href="#rechnik">Речник</a><a href="#{m.group(1)}"', 1)
-            else: nv = re.sub(r'(\s*</div>\s*</nav>)$', r'<a href="#rechnik">Речник</a>\1', nv)
-            out = out[:nav.start()] + nv + out[nav.end():]
-        # редуване на светли и цветни ленти
-        a, b = out.index("<main>"), out.index("</main>")
-        k = [0]
-        def alt(m):
-            r = f'<section class="band{" alt" if k[0] % 2 else ""}" id="'; k[0] += 1; return r
-        out = out[:a] + re.sub(r'<section class="band(?: alt)?" id="', alt, out[a:b]) + out[b:]
+        # речникът – най-накрая на урока, скрит зад бутон
+        b = out.index("</main>")
+        out = out[:b] + g + out[b:]
+        out = _alt(_nav_end(out))
     return out
 
 def quiz(out):
@@ -470,6 +492,6 @@ def quiz(out):
 if __name__ == "__main__":
     for f in sys.argv[1:]:
         s = open(f).read()
-        n = s if 'id="rechnik"' in s else process(quiz(s))
+        n = to_end(s) if 'id="rechnik"' in s else process(quiz(s))
         if n != s: open(f, "w").write(n); print("OK", f)
         else: print("без промяна", f)

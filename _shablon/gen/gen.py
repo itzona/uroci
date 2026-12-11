@@ -4,7 +4,7 @@ import html, json, sys, importlib, os, datetime
 from xlui import xl, dlg, pivotpanel
 import bg as BG
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../11-klas/danni/")
-VCSS = "20261210u6"; VJS = "20261207c"
+VCSS = "20261211gl"; VJS = "20261207c"
 E = lambda s: html.escape(s, quote=False)
 
 # ---------- помощни функции за съдържанието ----------

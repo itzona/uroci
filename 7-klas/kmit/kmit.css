@@ -173,3 +173,14 @@ svg.k7c .pl{font:700 13px Inter,sans-serif;fill:#fff}
 .glw table{width:100%;font-size:14.5px}
 .glw td,.glw th{text-align:left;vertical-align:top}
 .glw .note{font-size:14px;color:#4b5563;margin:4px 0 10px}
+/* Речник на урока – най-накрая, отваря се с бутон */
+.gl-dd{margin-top:16px;text-align:center}
+.gl-dd>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:10px 22px;border-radius:999px;background:var(--ua,var(--acc,#334155));color:#fff!important;font-weight:600;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.12);user-select:none}
+.gl-dd>summary::-webkit-details-marker{display:none}
+.gl-dd>summary::after{content:"";width:7px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.gl-dd[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.gl-dd>summary span{color:#fff!important}
+.gl-dd>summary:hover{filter:brightness(1.08)}
+.gl-dd>summary .gl-c,.gl-dd[open]>summary .gl-o{display:none}
+.gl-dd[open]>summary .gl-c{display:inline}
+.gl-dd .glw{text-align:left}

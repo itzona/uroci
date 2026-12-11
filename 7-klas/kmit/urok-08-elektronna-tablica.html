@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
 <link rel="stylesheet" href="../../urok-format.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
-<link rel="stylesheet" href="kmit.css?v=20261212a">
+<link rel="stylesheet" href="kmit.css?v=20261213gl">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s8">
@@ -31,7 +31,7 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Теория</summary><div class="menu"><a href="#et">Електронна таблица</a><a href="#danni">Типове данни</a><a href="#rechnik">Речник</a><a href="#proekt">Проектиране</a><a href="#format">Форматиране</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+    <details><summary>Теория</summary><div class="menu"><a href="#et">Електронна таблица</a><a href="#danni">Типове данни</a><a href="#proekt">Проектиране</a><a href="#format">Форматиране</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
   </div>
 </nav>
 
@@ -66,15 +66,7 @@
 <h3 style="margin-top:22px">Упражнение: какъв е типът на данните?</h3><div id="clsTip" style="margin-top:14px"></div>
   </div>
 </section>
-<section class="band" id="rechnik">
-  <div class="wrap">
-    <h2>Речник на урока</h2>
-    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
-<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>ЕТ</b></td><td>електронна таблица</td></tr><tr><td><b>.xlsx</b></td><td><i lang="en">eXcel Spreadsheet, XML</i><br>работна книга без макроси</td></tr><tr><td><b>.ods</b></td><td><i lang="en">OpenDocument Spreadsheet</i><br>електронна таблица на LibreOffice</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">File</td><td>Файл</td></tr><tr><td lang="en">Home</td><td>Начало</td></tr><tr><td lang="en">Save As</td><td>Запиши като</td></tr><tr><td lang="en">Format</td><td>Форматиране</td></tr><tr><td lang="en">Alignment</td><td>Подравняване</td></tr><tr><td lang="en">Borders</td><td>Граници</td></tr><tr><td lang="en">Font</td><td>Шрифт</td></tr><tr><td lang="en">Merge &amp; Center</td><td>Обедини и центрирай</td></tr><tr><td lang="en">Wrap Text</td><td>Пренеси текста</td></tr><tr><td lang="en">Fill Color</td><td>Цвят на запълване</td></tr><tr><td lang="en">Google Sheets</td><td>Google Таблици</td></tr></table></div></div></div>
-  </div>
-</section>
-
-<section class="band alt" id="proekt">
+<section class="band" id="proekt">
   <div class="wrap">
     <h2>Проектиране</h2>
     
@@ -89,7 +81,7 @@
 <h3 style="margin-top:22px">Упражнение: подреди стъпките</h3><div id="ordProekt" style="margin-top:14px"></div>
   </div>
 </section>
-<section class="band" id="format">
+<section class="band alt" id="format">
   <div class="wrap">
     <h2>Форматиране</h2>
     
@@ -108,7 +100,7 @@
 <div class="tip">Запазване: <b>Файл <span class="tr" lang="en">(File)</span> → Запиши като <span class="tr" lang="en">(Save As)</span></b>. Excel записва във формат <b>.xlsx</b>, Calc – в <b>.ods</b>, но може да запише и .xlsx, за да се отвори в Excel.</div>
   </div>
 </section>
-<section class="band alt" id="zadachi">
+<section class="band" id="zadachi">
   <div class="wrap" style="max-width:900px">
     <h2>Задачи за упражнение</h2>
     <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
@@ -123,12 +115,21 @@
     </div>
   </div>
 </section>
-<section class="band" id="test">
+<section class="band alt" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
     <p class="muted">8 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+<section class="band" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>ЕТ</b></td><td>електронна таблица</td></tr><tr><td><b>.xlsx</b></td><td><i lang="en">eXcel Spreadsheet, XML</i><br>работна книга без макроси</td></tr><tr><td><b>.ods</b></td><td><i lang="en">OpenDocument Spreadsheet</i><br>електронна таблица на LibreOffice</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">File</td><td>Файл</td></tr><tr><td lang="en">Home</td><td>Начало</td></tr><tr><td lang="en">Save As</td><td>Запиши като</td></tr><tr><td lang="en">Format</td><td>Форматиране</td></tr><tr><td lang="en">Alignment</td><td>Подравняване</td></tr><tr><td lang="en">Borders</td><td>Граници</td></tr><tr><td lang="en">Font</td><td>Шрифт</td></tr><tr><td lang="en">Merge &amp; Center</td><td>Обедини и центрирай</td></tr><tr><td lang="en">Wrap Text</td><td>Пренеси текста</td></tr><tr><td lang="en">Fill Color</td><td>Цвят на запълване</td></tr><tr><td lang="en">Google Sheets</td><td>Google Таблици</td></tr></table></div></div></div>
+    </details>
   </div>
 </section>
 </main>

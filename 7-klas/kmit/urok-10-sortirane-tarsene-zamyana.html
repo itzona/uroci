@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../interaktivni/ip-urok.css?v=20261232">
 <link rel="stylesheet" href="../../urok-format.css?v=20261205">
 <link rel="stylesheet" href="../../interaktivni/mk.css?v=20261230">
-<link rel="stylesheet" href="kmit.css?v=20261212a">
+<link rel="stylesheet" href="kmit.css?v=20261213gl">
 <link rel="stylesheet" href="../../footer.css?v=20261128">
 </head>
 <body class="s8">
@@ -31,7 +31,7 @@
 
 <nav aria-label="Съдържание">
   <div class="wrap">
-    <details><summary>Теория</summary><div class="menu"><a href="#sortirane">Сортиране</a><a href="#rechnik">Речник</a><a href="#kriterii">По няколко критерия</a><a href="#tarsene">Търсене и замяна</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a>
+    <details><summary>Теория</summary><div class="menu"><a href="#sortirane">Сортиране</a><a href="#kriterii">По няколко критерия</a><a href="#tarsene">Търсене и замяна</a></div></details><a href="#zadachi">Задачи</a><a href="#test">Тест</a><a href="#rechnik">Речник</a>
   </div>
 </nav>
 
@@ -52,15 +52,7 @@
 <h3 style="margin-top:22px">Опитай: сортирай по всяка колона</h3><p>Натисни ▲ (възходящо) или ▼ (низходящо) до заглавието на колоната.</p><div id="sh1" style="margin-top:14px"></div>
   </div>
 </section>
-<section class="band alt" id="rechnik">
-  <div class="wrap">
-    <h2>Речник на урока</h2>
-    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
-<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>OK</b></td><td><i lang="en">Okay</i><br>добре, потвърди</td></tr><tr><td><b>Ctrl</b></td><td><i lang="en">Control</i><br>клавиш за управление</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Home</td><td>Начало</td></tr><tr><td lang="en">Data</td><td>Данни</td></tr><tr><td lang="en">Sort</td><td>Сортиране</td></tr><tr><td lang="en">Sort Ascending</td><td>Сортиране възходящо</td></tr><tr><td lang="en">Sort by:</td><td>Сортиране по:</td></tr><tr><td lang="en">Add Level</td><td>Добавяне на ниво</td></tr><tr><td lang="en">Then by:</td><td>След това по:</td></tr><tr><td lang="en">Find &amp; Select</td><td>Намиране и избор</td></tr><tr><td lang="en">Find</td><td>Намери</td></tr><tr><td lang="en">Find All</td><td>Намери всички</td></tr><tr><td lang="en">Find Next</td><td>Намери следващото</td></tr><tr><td lang="en">Replace</td><td>Замени</td></tr><tr><td lang="en">Replace with</td><td>Замени с</td></tr><tr><td lang="en">Replace All</td><td>Замени всички</td></tr><tr><td lang="en">Match case</td><td>Съвпадение на малки/главни букви</td></tr><tr><td lang="en">Expand the selection</td><td>Разшири маркираната област</td></tr><tr><td lang="en">My data has headers</td><td>Моите данни имат заглавия</td></tr><tr><td lang="en">Match entire cell contents</td><td>цялото съдържание на клетката</td></tr></table></div></div></div>
-  </div>
-</section>
-
-<section class="band" id="kriterii">
+<section class="band alt" id="kriterii">
   <div class="wrap">
     <h2>По няколко критерия</h2>
     
@@ -74,7 +66,7 @@
 </div></div>
   </div>
 </section>
-<section class="band alt" id="tarsene">
+<section class="band" id="tarsene">
   <div class="wrap">
     <h2>Търсене и замяна</h2>
     
@@ -87,7 +79,7 @@
 <h3 style="margin-top:22px">Опитай: намери и замени</h3><p>Градът „Пловдив“ трябва да се пише „гр. Пловдив“. Напиши <b>Пловдив</b> в „Търси“, <b>гр. Пловдив</b> в „Замени с“ и натисни „Намери всички“, после „Замени всички“. Опитай и със „7а“ → „7 А“.</p><div id="sh2" style="margin-top:14px"></div>
   </div>
 </section>
-<section class="band" id="zadachi">
+<section class="band alt" id="zadachi">
   <div class="wrap" style="max-width:900px">
     <h2>Задачи за упражнение</h2>
     <p class="muted">Опитай да решиш задачите сам, преди да видиш отговора.</p>
@@ -101,12 +93,21 @@
     </div>
   </div>
 </section>
-<section class="band alt" id="test">
+<section class="band" id="test">
   <div class="wrap" style="max-width:820px">
     <h2>Тест: провери знанията си</h2>
     <p class="muted">8 въпроса. Щом избереш отговор, ще видиш дали е верен и защо. Накрая натисни „Провери“ за общия резултат.</p>
     <form id="quiz" style="margin-top:18px"></form>
     <div class="row"><button class="btn" id="check" type="button">Провери</button><button class="btn ghost" id="again" type="button">Започни отначало</button><span id="score" aria-live="polite"></span></div>
+  </div>
+</section>
+<section class="band alt" id="rechnik">
+  <div class="wrap">
+    <h2>Речник на урока</h2>
+    <p class="muted">Съкращенията и командите от урока – откъде идват и как се казват на английски и на български.</p>
+    <details class="gl-dd"><summary><span class="gl-o">Покажи речника</span><span class="gl-c">Скрий речника</span></summary>
+<div class="glw"><div class="card fn bl gl"><h3>Съкращения</h3><div class="scroll"><table><tr><th>Съкращение</th><th>Идва от (англ.) и какво значи</th></tr><tr><td><b>OK</b></td><td><i lang="en">Okay</i><br>добре, потвърди</td></tr><tr><td><b>Ctrl</b></td><td><i lang="en">Control</i><br>клавиш за управление</td></tr></table></div></div><div class="card fn or gl"><h3>Команди</h3><p class="note">Програмата може да е на английски или на български – търсете командата по името, което виждате.</p><div class="scroll"><table><tr><th>На английски</th><th>На български</th></tr><tr><td lang="en">Home</td><td>Начало</td></tr><tr><td lang="en">Data</td><td>Данни</td></tr><tr><td lang="en">Sort</td><td>Сортиране</td></tr><tr><td lang="en">Sort Ascending</td><td>Сортиране възходящо</td></tr><tr><td lang="en">Sort by:</td><td>Сортиране по:</td></tr><tr><td lang="en">Add Level</td><td>Добавяне на ниво</td></tr><tr><td lang="en">Then by:</td><td>След това по:</td></tr><tr><td lang="en">Find &amp; Select</td><td>Намиране и избор</td></tr><tr><td lang="en">Find</td><td>Намери</td></tr><tr><td lang="en">Find All</td><td>Намери всички</td></tr><tr><td lang="en">Find Next</td><td>Намери следващото</td></tr><tr><td lang="en">Replace</td><td>Замени</td></tr><tr><td lang="en">Replace with</td><td>Замени с</td></tr><tr><td lang="en">Replace All</td><td>Замени всички</td></tr><tr><td lang="en">Match case</td><td>Съвпадение на малки/главни букви</td></tr><tr><td lang="en">Expand the selection</td><td>Разшири маркираната област</td></tr><tr><td lang="en">My data has headers</td><td>Моите данни имат заглавия</td></tr><tr><td lang="en">Match entire cell contents</td><td>цялото съдържание на клетката</td></tr></table></div></div></div>
+    </details>
   </div>
 </section>
 </main>
