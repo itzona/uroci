@@ -317,9 +317,11 @@ ID = [(72, "Emily", "Smith", "$64,901"), (66, "James", "Anderson", "$70,855"), (
 rows = [["", ("1", "y"), ("2", "y"), ("3", "y"), ("4", "y"), "", "", ""], ["", ("ID", "h"), ("First Name", "h"), ("Last Name", "h"), ("Salary", "h"), "", ("ID", "h"), "79"]]
 for i, (a, b, c, d) in enumerate(ID):
     rows.append(["", str(a), b, c, (d, "n"), "", ("Last Name", "h") if i == 0 else "", ("Lopez", "sel") if i == 0 else ""])
-addto(L, "vlookup", '<div class="grid2">' + xl(rows, sel="H3", fbar="=VLOOKUP(H2;B3:E9;3;FALSE)", rng="B3:E9", box="D9", file="Заплати.xlsx", tab="Formulas", hi="Lookup & Reference",
+import re
+nocap = lambda h: re.sub(r'<i class="xl-m">\d+</i>', '', re.sub(r'<figcaption>.*?</figcaption>', '', h, flags=re.S))  # без обяснението и номерата под прозореца
+addto(L, "vlookup", '<div class="grid2">' + nocap(xl(rows, sel="H3", fbar="=VLOOKUP(H2;B3:E9;3;FALSE)", rng="B3:E9", box="D9", file="Заплати.xlsx", tab="Formulas", hi="Lookup & Reference",
    cap="Пример: в H2 е търсеното ID (79). VLOOKUP го намира в първата колона на B3:E9 и връща 3-тата колона на същия ред (Last Name – фамилия) → Lopez. "
-       "Жълтите числа 1–4 са номерата на колоните в табличния масив. С английски регионални настройки формулата се пише със запетаи: =VLOOKUP(H2,B3:E9,3,FALSE).") +
+       "Жълтите числа 1–4 са номерата на колоните в табличния масив. С английски регионални настройки формулата се пише със запетаи: =VLOOKUP(H2,B3:E9,3,FALSE).")) +
    dlg("Function Arguments", [("#VLOOKUP", ), ("Lookup_value", "H2", True), ("Table_array", "B3:E9", True), ("Col_index_num", "3", True), ("Range_lookup", "FALSE", True), ("html", "<small>FALSE = точно съвпадение</small><div><b>Formula result = Lopez</b></div>")],
        cap="Formulas → Lookup &amp; Reference → VLOOKUP: четирите аргумента") + '</div>', first=True)
 
