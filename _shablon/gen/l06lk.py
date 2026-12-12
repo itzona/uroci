@@ -31,8 +31,28 @@ def diag(kind):
     arrow = {"V": "→", "H": "↓", "L": "→", "X": "←"}[kind]
     return f'<div class="lk-dg" aria-hidden="true">{"".join(cells)}<b>{arrow}</b></div>'
 
+# откъде идва името на функцията: (английските думи, превод на български)
+ORIG = {
+ "VLOOKUP": ("Vertical Lookup", "вертикално търсене"), "HLOOKUP": ("Horizontal Lookup", "хоризонтално търсене"),
+ "LOOKUP": ("Look up", "търся, справям се – търсене"), "XLOOKUP": ("eXtended Lookup", "разширено търсене"),
+ "INDEX": ("Index", "индекс, указател – стойността на дадено място"), "MATCH": ("Match", "съвпадение – на кое място е стойността"),
+ "TRIM": ("Trim", "подрязвам – маха излишните интервали"), "IFERROR": ("If Error", "ако е грешка"),
+ "SUMIFS": ("Sum + Ifs", "сумирай, ако… (няколко условия)"), "COUNTIFS": ("Count + Ifs", "преброй, ако… (няколко условия)"),
+ "AVERAGEIFS": ("Average + Ifs", "средно, ако… (няколко условия)"), "MAXIFS": ("Maximum + Ifs", "най-голямото, ако…"),
+ "MINIFS": ("Minimum + Ifs", "най-малкото, ако…"), "SUMPRODUCT": ("Sum of Products", "сбор от произведения"),
+ "UNIQUE": ("Unique", "единствен, уникален – без повторения"), "SORT": ("Sort", "сортирай, подреди"), "SORTBY": ("Sort By", "подреди по…"),
+ "FILTER": ("Filter", "филтрирай, пресей"), "CLEAN": ("Clean", "почисти"), "PROPER": ("Proper case", "правилни главни букви – Всяка Дума С Главна"),
+ "UPPER": ("Upper case", "главни букви"), "LOWER": ("Lower case", "малки букви"), "LEFT": ("Left", "отляво"), "RIGHT": ("Right", "отдясно"),
+ "MID": ("Middle", "от средата"), "LEN": ("Length", "дължина"), "FIND": ("Find", "намери"), "SUBSTITUTE": ("Substitute", "замести"),
+ "TEXTJOIN": ("Text Join", "съедини текст"), "VALUE": ("Value", "стойност – текст в число"), "DATE": ("Date", "дата"), "MONTH": ("Month", "месец"),
+}
+def orig(*fns):
+    """ред с етикети: ИМЕ ← английските думи – превод"""
+    return '<div class="fn-or">' + ''.join(f'<span><b>{f}</b> ← <code class="fo" lang="en">{ORIG[f][0]}</code> – {ORIG[f][1]}</span>' for f in fns) + '</div>'
+def origt(f): return f'<code class="fo" lang="en">{ORIG[f][0]}</code> – {ORIG[f][1]}'
+
 def ovcard(c, name, full, what, where, ret, kind):
-    return (f'<div class="lk-ov {c}">{diag(kind)}<h3>{name}</h3><p class="lk-ovf">{full}</p>'
+    return (f'<div class="lk-ov {c}">{diag(kind)}<h3>{name}</h3><p class="lk-ovo">{origt(name)}</p>' + (f'<p class="lk-ovf">{full}</p>' if full else '') +
             f'<p>{what}</p><dl><dt>Търси в</dt><dd>{where}</dd><dt>Връща</dt><dd>{ret}</dd></dl></div>')
 
 LEG = ('<div class="lk-lg"><span><i class="sc"></i>търси тук</span><span><i class="key"></i>намерено</span>'
@@ -51,6 +71,11 @@ span.lk-v,span.lk-r,span.lk-i,span.lk-m,b.lk-v,b.lk-r,b.lk-i,b.lk-m{padding:1px 
 .lk-ov.gr{--c:#10b981}.lk-ov.bl{--c:#3b82f6}.lk-ov.or{--c:#f59e0b}.lk-ov.pu{--c:#8b5cf6}
 .lk-ov h3{margin:10px 0 0;font-size:21px}.lk-ov .lk-ovf{margin:0 0 6px;color:var(--c);font-weight:700;font-size:14px}
 .lk-ov p{margin:4px 0;color:#4b5563;font-size:15px}
+.lk-ov p.lk-ovo{margin:2px 0 0;font-size:14px;color:#374151}.lk-ov p.lk-ovo i{color:var(--c);font-weight:700}
+.fn-or{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.fn-or span{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:4px 10px;font-size:14px;color:#374151;text-align:left}
+code.fo{font:italic 700 1em Inter,"Nunito Sans",sans-serif;color:var(--acc,#1d6f42);background:none;padding:0;border:0}
+.lk-ov p.lk-ovo code.fo{color:var(--c)}code.fnl{font:inherit;background:none;padding:0;border:0;color:inherit}
+.lk-f[hidden]{display:none}
 .lk-ov dl{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;text-align:left;margin:10px 0 0;font-size:14px;border-top:1px dashed #e5e7eb;padding-top:8px}
 .lk-ov dt{font-weight:700;color:#374151}.lk-ov dd{margin:0;color:#4b5563}
 .lk-dg{position:relative;display:inline-grid;grid-template-columns:repeat(5,22px);gap:3px;padding:6px;background:#f8fafc;border-radius:8px}
