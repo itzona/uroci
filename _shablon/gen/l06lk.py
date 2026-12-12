@@ -59,6 +59,10 @@ LEG = ('<div class="lk-lg"><span><i class="sc"></i>търси тук</span><span
        '<span><i class="pt"></i>същият ред / колона</span><span><i class="res"></i>резултат</span></div>')
 
 CSS = r"""
+/* текстът – през цялата ширина на кутията; два примера един до друг */
+main .band p{max-width:none}.mid{max-width:none}
+.lk-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin:8px 0}.lk-2>div{min-width:0}
+@media(max-width:760px){.lk-2{grid-template-columns:1fr}}
 /* ---------- урок 6: цветове на аргументите ---------- */
 .lk-v{color:#c2410c;background:#ffedd5}.lk-r{color:#1d4ed8;background:#dbeafe}.lk-i{color:#047857;background:#d1fae5}.lk-m{color:#6d28d9;background:#ede9fe}
 span.lk-v,span.lk-r,span.lk-i,span.lk-m,b.lk-v,b.lk-r,b.lk-i,b.lk-m{padding:1px 6px;border-radius:5px;font-weight:700}
