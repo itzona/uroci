@@ -121,22 +121,22 @@ L = dict(
  big="🔍",
  words=["VLOOKUP", "HLOOKUP", "LOOKUP", "TRIM", "#N/A", "FALSE"],
  bg=["=VLOOKUP()", "=HLOOKUP()", "=LOOKUP()", "=XLOOKUP()", "=INDEX()", "=MATCH()", "=TRIM()", "FALSE", "TRUE", "#N/A", "'Лист2'!A1", "col_index_num", "lookup_value"],
- css=".u6-steps{margin:6px 0 10px;padding-left:22px}.u6-steps li{margin:4px 0}\n.u6-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}\n.u6-3 .card{margin:0}",
+ css=".u6-sx{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;margin:14px 0}.u6-sx>.card{margin:0}.u6-sx .xdw{margin:0 auto}@media(max-width:860px){.u6-sx{grid-template-columns:1fr}}\n.u6-steps{margin:6px 0 10px;padding-left:22px}.u6-steps li{margin:4px 0}\n.u6-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}\n.u6-3 .card{margin:0}",
  sections=[
  ("vlookup", "VLOOKUP", "1. Функция VLOOKUP – вертикално търсене",
   "<b>Действие:</b> VLOOKUP търси стойност в таблица или в област от данни <b>по колона</b> и връща стойност от <b>същия ред</b>, но от <b>друга колона</b>. Като да намериш име в телефонен указател и да прочетеш номера до него.",
-  mid(card("gr", "Синтаксис",
+  '<div class="u6-sx">' + card("gr", "Синтаксис",
    fx("=VLOOKUP(Lookup_Value; Table_Array; Col_Index_Num; Range_Lookup)") +
    fx("=VLOOKUP(търсена стойност; табличен масив; номер на колона; обхват на търсене)") +
    table(["Аргумент", "На български", "Какво е"], [
     ["<b>Lookup_value</b>", "Търсена стойност", "стойността, която ще търсим в <b>първата колона</b> на областта от данни; може да е стойност или препратка към клетка"],
     ["<b>Table_array</b>", "Табличен масив", "областта от клетки, в които функцията извършва търсене"],
     ["<b>Col_index_num</b>", "Номер на колона", "от коя колона на дадения табличен масив ще се върнат данните (1, 2, 3…)"],
-    ["<b>Range_lookup</b>", "Обхват на търсене", "логическа стойност; параметърът <b>не е задължителен</b> – по подразбиране се приема TRUE"]]) +
+    ["<b>Range_lookup</b>", "Обхват на търсене", "логическа стойност; параметърът <b>не е задължителен</b> – по подразбиране се приема TRUE"]])) + '%DLGV%</div>' +
    '<div class="u6-3">' +
    card("or", "TRUE (1) – приблизително", "<p>Търси се <b>приблизително съответствие</b> на търсената стойност – намира се <b>най-близката по-малка</b> стойност. Данните в първата колона <b>задължително</b> трябва да са подредени във <b>възходящ ред</b>.</p>") +
    card("bl", "FALSE (0) – точно", "<p>Търси се <b>точно съответствие</b>. Ако стойността я няма, функцията връща грешка #N/A.</p>") +
-   '</div>')) +
+   '</div>' + '%XLV%' +
   '<h3 style="margin-top:26px">Изпробвайте: как VLOOKUP намира резултата</h3><p>Изберете кого търсим и от коя колона да се върне резултатът, после натиснете бутона. Жълто – колоната, в която се търси; зелено – резултатът.</p>' + SIM_V +
   '<h3 style="margin-top:26px">TRUE или FALSE?</h3><p>Напишете брой точки и сменете начина на търсене. С <b>FALSE</b> число, което го няма в таблицата, дава #N/A; с <b>TRUE</b> се взима най-близкият по-малък праг.</p>' + SIM_V2 +
   card("rd", "За VLOOKUP запомнете поне тези 3 неща", "<ul><li>Търси данни <b>отляво надясно</b>.</li><li>Търси се по <b>уникална стойност</b>.</li><li>При използване на VLOOKUP за прехвърляне на данни препоръчителното търсене е по <b>точно съвпадение</b> (FALSE).</li></ul>") +
@@ -319,11 +319,13 @@ for i, (a, b, c, d) in enumerate(ID):
     rows.append(["", str(a), b, c, (d, "n"), "", ("Last Name", "h") if i == 0 else "", ("Lopez", "sel") if i == 0 else ""])
 import re
 nocap = lambda h: re.sub(r'<i class="xl-m">\d+</i>', '', re.sub(r'<figcaption>.*?</figcaption>', '', h, flags=re.S))  # без обяснението и номерата под прозореца
-addto(L, "vlookup", '<div class="grid2">' + nocap(xl(rows, sel="H3", fbar="=VLOOKUP(H2;B3:E9;3;FALSE)", rng="B3:E9", box="D9", file="Заплати.xlsx", tab="Formulas", hi="Lookup & Reference",
+XLV = nocap(xl(rows, sel="H3", fbar="=VLOOKUP(H2;B3:E9;3;FALSE)", rng="B3:E9", box="D9", file="Заплати.xlsx", tab="Formulas", hi="Lookup & Reference",
    cap="Пример: в H2 е търсеното ID (79). VLOOKUP го намира в първата колона на B3:E9 и връща 3-тата колона на същия ред (Last Name – фамилия) → Lopez. "
-       "Жълтите числа 1–4 са номерата на колоните в табличния масив. С английски регионални настройки формулата се пише със запетаи: =VLOOKUP(H2,B3:E9,3,FALSE).")) +
-   dlg("Function Arguments", [("#VLOOKUP", ), ("Lookup_value", "H2", True), ("Table_array", "B3:E9", True), ("Col_index_num", "3", True), ("Range_lookup", "FALSE", True), ("html", "<small>FALSE = точно съвпадение</small><div><b>Formula result = Lopez</b></div>")],
-       cap="Formulas → Lookup &amp; Reference → VLOOKUP: четирите аргумента") + '</div>', first=True)
+       "Жълтите числа 1–4 са номерата на колоните в табличния масив. С английски регионални настройки формулата се пише със запетаи: =VLOOKUP(H2,B3:E9,3,FALSE)."))
+DLGV = dlg("Function Arguments", [("#VLOOKUP", ), ("Lookup_value", "H2", True), ("Table_array", "B3:E9", True), ("Col_index_num", "3", True), ("Range_lookup", "FALSE", True), ("html", "<small>FALSE = точно съвпадение</small><div><b>Formula result = Lopez</b></div>")],
+       cap="Formulas → Lookup &amp; Reference → VLOOKUP: четирите аргумента")
+for i, sec in enumerate(L["sections"]):  # прозорецът „Function Arguments“ – до таблицата с аргументите; примерът в Excel – след TRUE/FALSE
+    if sec[0] == "vlookup": L["sections"][i] = sec[:4] + (sec[4].replace("%DLGV%", DLGV).replace("%XLV%", '<h3 style="margin-top:26px">Пример в Excel</h3>' + XLV),)
 
 # ---------- файлове за практика ----------
 import random
