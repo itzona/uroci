@@ -45,10 +45,24 @@ ORIG = {
  "UPPER": ("Upper case", "главни букви"), "LOWER": ("Lower case", "малки букви"), "LEFT": ("Left", "отляво"), "RIGHT": ("Right", "отдясно"),
  "MID": ("Middle", "от средата"), "LEN": ("Length", "дължина"), "FIND": ("Find", "намери"), "SUBSTITUTE": ("Substitute", "замести"),
  "TEXTJOIN": ("Text Join", "съедини текст"), "VALUE": ("Value", "стойност – текст в число"), "DATE": ("Date", "дата"), "MONTH": ("Month", "месец"),
+ "AVERAGE": ("Average", "средно (аритметично)"), "MEDIAN": ("Median", "медиана – средната по ред стойност"),
+ "MODE.SNGL": ("Mode + Single", "мода (най-честата стойност) + единична – само една"),
+ "MIN": ("Minimum", "най-малкото"), "MAX": ("Maximum", "най-голямото"), "COUNT": ("Count", "преброй (числата)"),
+ "COUNTIF": ("Count + If", "преброй, ако…"), "AVERAGEIF": ("Average + If", "средно, ако…"),
+ "STDEV.S": ("Standard Deviation + Sample", "стандартно отклонение – за извадка"),
+ "STDEV.P": ("Standard Deviation + Population", "стандартно отклонение – за цялата съвкупност"),
+ "VAR.S": ("Variance + Sample", "дисперсия (разсейване) – за извадка"),
+ "RANK.EQ": ("Rank + Equal", "място в класирането; равните – на едно място"),
+ "LARGE": ("Large", "голям – k-тото по големина"), "SMALL": ("Small", "малък – k-тото най-малко"),
+ "QUARTILE.INC": ("Quartile + Inclusive", "квартил (четвъртина), включително 0 и 4"),
+ "PERCENTILE.INC": ("Percentile + Inclusive", "перцентил (процентна граница), включително 0 и 1"),
+ "FREQUENCY": ("Frequency", "честота – колко пъти"), "TRIMMEAN": ("Trimmed Mean", "подрязано средно – без крайните стойности"),
+ "CORREL": ("Correlation", "корелация – връзка между две величини"),
+ "FORECAST.LINEAR": ("Forecast + Linear", "прогноза по права линия"), "SLOPE": ("Slope", "наклон"),
 }
 def orig(*fns):
     """ред с етикети: ИМЕ ← английските думи – превод"""
-    return '<div class="fn-or">' + ''.join(f'<span><b>{f}</b> ← <code class="fo" lang="en">{ORIG[f][0]}</code> – {ORIG[f][1]}</span>' for f in fns) + '</div>'
+    return '<div class="fn-or">' + ''.join(f'<span><b><code class="fnl">{f}</code></b> ← <code class="fo" lang="en">{ORIG[f][0]}</code> – {ORIG[f][1]}</span>' for f in fns) + '</div>'
 def origt(f): return f'<code class="fo" lang="en">{ORIG[f][0]}</code> – {ORIG[f][1]}'
 
 def ovcard(c, name, full, what, where, ret, kind):

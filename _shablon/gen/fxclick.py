@@ -40,7 +40,7 @@ function parse(s){let i=0;
     fl();out.push(cur);return out}
   return args()[0]||[]}
 const txt=a=>a.map(x=>typeof x==="string"?x:x.fn+"("+x.a.map(txt).join(";")+")").join("");
-const KNOWN=/^(VLOOKUP|HLOOKUP|LOOKUP|XLOOKUP|MATCH|INDEX|SUMIFS|COUNTIFS|AVERAGEIFS|MAXIFS|MINIFS|SUMIF|COUNTIF|SORT|FILTER|UNIQUE|SUMPRODUCT)$/;
+const KNOWN=/^(VLOOKUP|HLOOKUP|LOOKUP|XLOOKUP|MATCH|INDEX|SUMIFS|COUNTIFS|AVERAGEIFS|MAXIFS|MINIFS|SUMIF|COUNTIF|SORT|FILTER|UNIQUE|SUMPRODUCT|AVERAGE|MEDIAN|MODE\.SNGL|MIN|MAX|COUNT|STDEV\.S|STDEV\.P|VAR\.S|RANK\.EQ|LARGE|SMALL|QUARTILE\.INC|PERCENTILE\.INC|TRIMMEAN|FREQUENCY|CORREL|FORECAST\.LINEAR|SLOPE)$/;
 function html(nodes){return nodes.map(x=>typeof x==="string"?E(x):call(x)).join("")}
 function call(x){const A=x.a.map(a=>txt(a).trim());
   return `<span class="fc" data-f="${x.fn}" data-a="${E(JSON.stringify(A)).replace(/"/g,"&quot;")}">${x.fn}(`+x.a.map((a,k)=>{
@@ -74,6 +74,7 @@ const NAMES={VLOOKUP:["търсена стойност","табличен мас
   HLOOKUP:["търсена стойност","табличен масив – къде търсим","номер на ред – откъде връщаме","начин на търсене"],
   LOOKUP:["търсена стойност","вектор за търсене","вектор на резултатите"],XLOOKUP:["търсена стойност","къде търсим","откъде връщаме","ако няма"],
   MATCH:["търсена стойност","къде търсим","вид на съвпадението"],INDEX:["област","номер на ред","номер на колона"]};
+const STW={AVERAGE:"средното",MEDIAN:"медианата",MIN:"най-малкото",MAX:"най-голямото",COUNT:"броят на числата",STDEV:"",TRIMMEAN:"средното без крайните стойности","STDEV.S":"стандартното отклонение (извадка)","STDEV.P":"стандартното отклонение (цялата съвкупност)","VAR.S":"дисперсията","MODE.SNGL":"модата – най-честото число",LARGE:"k-тото по големина",SMALL:"k-тото най-малко","QUARTILE.INC":"квартилът","PERCENTILE.INC":"перцентилът","RANK.EQ":"мястото",FREQUENCY:"честотата",CORREL:"корелацията","FORECAST.LINEAR":"прогнозата",SLOPE:"наклонът"};
 function explain(S,fn,A,k){const on=[],no=(cl,L)=>L.forEach(x=>on.push([x.td,cl]));const t=A[k];let n="";
   const nm=(NAMES[fn]||[])[k],lab=nm?`<b>${E(t)}</b> – ${nm}`:`<b>${E(t)}</b>`;
   if(fn==="VLOOKUP"||fn==="HLOOKUP"){const H=fn==="HLOOKUP",ar=area(A[1]),v=val(S,A[0]),approx=A[3]==null||/^(TRUE|1)$/i.test(A[3]);
@@ -121,6 +122,19 @@ function explain(S,fn,A,k){const on=[],no=(cl,L)=>L.forEach(x=>on.push([x.td,cl]
     else if(k===1&&ar){const C=ar.c1+(+t)-1;for(let r=ar.r1;r<=ar.r2;r++){const td=cell(S,C,r);td&&on.push([td,"hl-i"])}const hd=cell(S,C,ar.r1-1);
       n=`<b>${E(t)}</b> – подрежда се по ${ord(+t,true)} колона на областта → колона ${N2C(C)}`+(hd?` („${E(hd.textContent.trim())}“)`:"")+"."}
     else n=`<b>${E(t)}</b> – ${t==="-1"?"низходящо (от голямо към малко)":"възходящо (от малко към голямо, А→Я)"}.`}
+  else if(STW[fn]){const nums=L=>L.filter(x=>NUM.test(x.td.textContent.trim()));
+    if(/^(CORREL|FORECAST\.LINEAR|SLOPE)$/.test(fn)){const fc=fn==="FORECAST.LINEAR",j=fc?k-1:k,isY=fc||fn==="SLOPE"?j===0:j===1;
+      if(fc&&k===0)n=`<b>${E(t)}</b> – стойността на x, за която се прави прогноза.`;
+      else{no(isY?"hl-r":"hl-i",cellsOf(S,t));n=`<b>${E(t)}</b> – ${isY?"стойностите y (това, което се прогнозира / зависи)":"стойностите x (това, от което зависи)"}; ${fn==="CORREL"?"CORREL сравнява двойките x и y":"по двойките (x; y) се прекарва права линия"}.`}}
+    else if(fn==="FREQUENCY"){no(k===0?"hl-r":"hl-i",cellsOf(S,t));n=k===0?`<b>${E(t)}</b> – числата, които се разпределят по интервали.`:`<b>${E(t)}</b> – горните граници на интервалите (≤ граница); резултатът има с 1 число повече – за всичко над последната граница.`}
+    else if(fn==="RANK.EQ"){if(k===0){no("hl-v",cellsOf(S,t));n=`<b>${E(t)}</b> – числото, чието място търсим.`}
+      else if(k===1){no("hl-r",cellsOf(S,t));n=`<b>${E(t)}</b> – всички числа, сред които се класира${/\$/.test(t)?"; с $ областта не се мести при копиране надолу":""}.`}
+      else n=`<b>${E(t)}</b> – ${t==="1"?"възходящо: най-малкото число е 1-во (напр. време в бягане)":"низходящо: най-голямото число е 1-во"}.`}
+    else if(/^(LARGE|SMALL|PERCENTILE\.INC|QUARTILE\.INC|TRIMMEAN)$/.test(fn)&&k===1){const L=nums(cellsOf(S,A[0])),v=L.map(x=>+x.td.textContent.trim()),kk=+t;
+      if(/^(LARGE|SMALL)$/.test(fn)){const srt=v.slice().sort((a,b)=>fn==="LARGE"?b-a:a-b),w=srt[kk-1];L.forEach(x=>on.push([x.td,"hl-r"]));const h=L.find(x=>+x.td.textContent.trim()===w);if(h)on.push([h.td,"hl-res"]);
+        n=`<b>${E(t)}</b> – ${kk}-${kk===1?"вото":kk===2?"рото":kk===7||kk===8?"мото":"тото"} ${fn==="LARGE"?"по големина":"най-малко"} число`+(w!=null?` → <b>${w}</b> (зелено).`:".")}
+      else n=fn==="TRIMMEAN"?`<b>${E(t)}</b> – каква част от стойностите се махат (поравно отгоре и отдолу), преди да се сметне средното.`:fn==="QUARTILE.INC"?`<b>${E(t)}</b> – кой квартил: 0 = най-малкото, 1 = 25%, 2 = медианата, 3 = 75%, 4 = най-голямото.`:`<b>${E(t)}</b> – процентът стойности под търсената граница (0.9 = 90%).`}
+    else{no("hl-r",nums(cellsOf(S,t)));n=`<b>${E(t)}</b> – числата, от които се смята ${STW[fn]}.`}}
   else{const cs=conds(S,A.join(";"));
     if(fn==="FILTER"&&k===2){n=`<b>${E(t)}</b> – какво да се покаже, ако нито един ред не отговаря (иначе #CALC!).`}
     else if(fn==="FILTER"&&k===0){const ar=area(t);let y=0;if(ar)for(let r=ar.r1;r<=ar.r2;r++){const g=cs.every(c=>c.ok(r));if(g)y++;for(let q=ar.c1;q<=ar.c2;q++){const td=cell(S,q,r);td&&on.push([td,g?"hl-res":"hl-r"])}}
@@ -137,7 +151,7 @@ function conds(S,t){const L=[];String(t).replace(/(\$?[A-Z]{1,2}\$?\d+:\$?[A-Z]{
   const ar=area(ref),f=crit(op+v.replace(/^"|"$/g,"")),cells=[];if(ar)for(let r=ar.r1;r<=ar.r2;r++){const td=cell(S,ar.c1,r);if(td)cells.push([td,f(td.textContent.trim())])}
   L.push({s:m,cells,ok:r=>{const td=ar&&cell(S,ar.c1,r);return !!td&&f(td.textContent.trim())}});return m});return L}
 function findSheet(fx){let a=fx.parentElement;
-  while(a&&a!==document.body){if(a.tagName==="MAIN")return null;const c=[...a.querySelectorAll("table.sh")].filter(s=>(s.compareDocumentPosition(fx)&Node.DOCUMENT_POSITION_FOLLOWING)&&(()=>{const k=s.closest(".card,.lk-2>div,.ex");return !k||k.contains(fx)})());
+  while(a&&a!==document.body){if(a.tagName==="MAIN")return null;const c=[...a.querySelectorAll("table.sh")].filter(s=>(s.compareDocumentPosition(fx)&Node.DOCUMENT_POSITION_FOLLOWING)&&(()=>{const k=s.closest(".card,.lk-2>div,.ex"),n=k&&k.matches(".lk-2>div")&&k.nextElementSibling;return !k||k.contains(fx)||!!n&&n.contains(fx)&&!n.querySelector("table.sh")})());
     if(c.length)return c[c.length-1];if(a.tagName==="SECTION")return null;a=a.parentElement}return null}
 const tipDone=new Set();
 document.querySelectorAll("main .fx").forEach(fx=>{const code=fx.querySelector("code");if(!code)return;const f=code.textContent.trim();
