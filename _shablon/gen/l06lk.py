@@ -154,9 +154,10 @@ const lab=(f,k)=>(f==="H"&&LABH[k])||(f==="L"&&LABL[k])||LAB[k];
 /* сравнение като в Excel: числата са преди текста, без значение малки/главни букви */
 const cmp=(a,b)=>{a=String(a);b=String(b);const na=NUM.test(a),nb=NUM.test(b);
   if(na&&nb)return Math.sign(+a-+b);if(na!==nb)return na?-1:1;return a.localeCompare(b,"bg",{sensitivity:"base"})};
-/* точно – първото съвпадение; приблизително – двоично търсене (както Excel): последната стойност <= търсената */
+/* точно – първото съвпадение; приблизително – двоично търсене (както Excel): разполовява списъка; щом попадне на
+   равна стойност, спира (и минава през повторенията ѝ); иначе – последната стойност <= търсената */
 const find=(arr,v,ap)=>{if(!ap)return arr.findIndex(x=>cmp(x,v)===0);let lo=0,hi=arr.length-1;
-  while(lo<=hi){const m=(lo+hi)>>1;if(cmp(arr[m],v)<=0)lo=m+1;else hi=m-1}return hi};
+  while(lo<=hi){const m=(lo+hi)>>1,k=cmp(arr[m],v);if(k===0){let j=m;while(j+1<arr.length&&cmp(arr[j+1],v)===0)j++;return j}if(k<0)lo=m+1;else hi=m-1}return hi};
 const RG=s=>{const t=String(s||"").toUpperCase().replace(/[\s$]/g,""),m=t.match(/^([A-Z])(\d+):([A-Z])(\d+)$/);if(!m)return null;
   let c1=m[1].charCodeAt(0)-65,r1=+m[2]-1,c2=m[3].charCodeAt(0)-65,r2=+m[4]-1;if(c1>c2)[c1,c2]=[c2,c1];if(r1>r2)[r1,r2]=[r2,r1];
   return{c1,r1,c2,r2,s:COL(c1)+(r1+1)+":"+COL(c2)+(r2+1)}};
