@@ -168,6 +168,9 @@
   Урок 7 (защита) – от `_shablon/gen/l07lk.py`: Data Validation (прозорец с Settings/Input Message/Error Alert, въвеждане със Stop/Warning/Information,
   Circle Invalid Data, Custom с COUNTIF – абсолютна и относителна област), Locked/Hidden + Protect Sheet (маркиране на клетки, опит за промяна,
   Tab само през отключените) и нивата на защита (какво може друг човек при Protect Sheet/Workbook, Encrypt, Mark as Final); упражненията проверяват настройките.
+  Урок 8 (обобщаващи таблици) – от `_shablon/gen/l08lk.py`: симулатор на PivotTable с 500-те продажби от файла за практика (общи данни `window.PVD`,
+  `set_data()`): четирите зони, Summarize Values By, Show Values As, Group по месеци, Slicer, щракване върху число – редовете зад него,
+  „Промени данните“ + Refresh, PivotChart (Column/Line/Pie); упражненията „Трябва да се получи“ сравняват таблицата на ученика с целта.
   Урок 10 (статистически функции) – от `_shablon/gen/l10lk.py` (средни, разсейване с колони за отклоненията, класиране, COUNTIF/FREQUENCY,
   CORREL/FORECAST/SLOPE с точкова диаграма; числата в таблицата на симулаторите могат да се променят – `edit`).
   Урок 11 (сценарии) – от `_shablon/gen/l11lk.py`: моделът се смята в браузъра (формули с + − * /, SUM, AVERAGE, PMT; щракване върху клетка

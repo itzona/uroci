@@ -84,7 +84,14 @@ ORIG = {
  "Protect Sheet": ("Protect Sheet", "защити листа"), "Unprotect Sheet": ("Unprotect Sheet", "махни защитата на листа"),
  "Protect Workbook": ("Protect Workbook", "защити работната книга – структурата"), "Encrypt with Password": ("Encrypt with Password", "шифровай с парола"),
  "Mark as Final": ("Mark as Final", "отбележи като окончателен"), "Allow Edit Ranges": ("Allow Edit Ranges", "разреши редактиране на области"),
- "Read-only": ("Read-only", "само за четене"), "GDPR": ("General Data Protection Regulation", "Общ регламент за защита на данните (ЕС)"),
+ "Read-only": ("Read-only", "само за четене"),
+ "PivotTable": ("Pivot + Table", "обобщаваща таблица – „въртяща се“: полетата се местят"), "PivotChart": ("Pivot + Chart", "обобщаваща диаграма"),
+ "Rows": ("Rows", "редове"), "Columns": ("Columns", "колони"), "Values": ("Values", "стойности – какво се пресмята"), "Filters": ("Filters", "филтри"),
+ "Value Field Settings": ("Value Field Settings", "настройки на полето за стойности"), "Summarize Values By": ("Summarize Values By", "обобщи стойностите чрез"),
+ "Show Values As": ("Show Values As", "покажи стойностите като"), "% of Grand Total": ("% of Grand Total", "% от общия сбор"),
+ "Sum": ("Sum", "сума"), "Count": ("Count", "брой"), "Average": ("Average", "средно"),
+ "Group": ("Group", "групирай – напр. датите по месеци"), "Slicer": ("Slicer", "„резачка“ – бутони за филтър"), "Timeline": ("Timeline", "времева линия – филтър по период"),
+ "Grand Total": ("Grand Total", "общ сбор"), "Row Labels": ("Row Labels", "етикети на редовете"), "Drill down": ("Drill down", "„пробий надолу“ – виж детайлите"), "GDPR": ("General Data Protection Regulation", "Общ регламент за защита на данните (ЕС)"),
 }
 def orig(*fns):
     """ред с етикети: ИМЕ ← английските думи – превод (ако името е самите думи – само ИМЕ – превод)"""
